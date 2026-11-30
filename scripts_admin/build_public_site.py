@@ -264,6 +264,11 @@ def should_skip(root: Path, candidate: Path) -> bool:
 
     if candidate.is_symlink():
         return True
+    # PDFs do Jornal Diário 360 ficam no repositório e são servidos pelo GitHub
+    # (build_jornal_360.PDF_BASE), fora do artefato do Pages, para respeitar o
+    # limite de 900 MiB sem apagar nenhuma edição (decisão do proprietário, 30/11/2026).
+    if relative.startswith("jornal-360/edicoes/") and name.endswith(".pdf"):
+        return True
     # Cópias de conflito criadas por sincronização (ex.: ``index 2.html``)
     # não são fontes canônicas e podem carregar versões obsoletas ou privadas.
     if candidate.suffix and candidate.stem.endswith(" 2"):

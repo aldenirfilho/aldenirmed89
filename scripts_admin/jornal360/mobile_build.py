@@ -87,7 +87,7 @@ doc = f"""<!DOCTYPE html>
   <button id="menos" aria-label="Diminuir letra">A−</button><button id="mais" aria-label="Aumentar letra">A+</button>
   <button id="tema" aria-label="Alternar modo escuro">🌓</button><button id="od" aria-label="Alternar fonte para dislexia">Aa</button>
 </nav>
-<div class="topo360">📰 <b>Jornal Diário 360</b> · nº {int(numero):03d} · {dbr} · {len(pages)} páginas · <a href="../../edicoes/Jornal_Diario_360_{data}.pdf">PDF A4</a></div>
+<div class="topo360">📰 <b>Jornal Diário 360</b> · nº {int(numero):03d} · {dbr} · {len(pages)} páginas · <a href="https://github.com/aldenirfilho/aldenirmed89/blob/main/jornal-360/edicoes/Jornal_Diario_360_{data}.pdf" target="_blank" rel="noopener">PDF A4</a></div>
 {''.join(body)}
 <script>
 (function(){{var b=document.body,r=document.documentElement;function g(k,d){{try{{var v=localStorage.getItem(k);return v===null?d:v}}catch(e){{return d}}}}function s(k,v){{try{{localStorage.setItem(k,v)}}catch(e){{}}}}
