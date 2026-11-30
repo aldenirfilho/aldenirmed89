@@ -16,6 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 HOME = (ROOT / "index.html").read_text(encoding="utf-8")
+PDF_BASE = "https://github.com/aldenirfilho/aldenirmed89/blob/main/jornal-360/edicoes/"
 
 
 class Home360xTests(unittest.TestCase):
@@ -98,9 +99,18 @@ class Home360xTests(unittest.TestCase):
                 path = ROOT / "jornal-360/edicoes" / name
                 self.assertTrue(path.is_file(), name)
                 self.assertEqual(path.read_bytes()[:5], b"%PDF-", name)
-                self.assertIn(f'href="./edicoes/{name}"', page)
+                # PDFs servidos pelo repositório, fora do artefato do Pages (30/11/2026)
+                self.assertIn(f'href="{PDF_BASE}{name}"', page)
         latest = editions[0]
         self.assertIn(f'jornal-360/edicoes/{latest["arquivos"]["jornal"]}', HOME)
+        # Os PDFs continuam no repositório, mas não entram no artefato do Pages.
+        spec = importlib.util.spec_from_file_location("build_public_site_j360", ROOT / "scripts_admin/build_public_site.py")
+        site = importlib.util.module_from_spec(spec)
+        sys.path.insert(0, str(ROOT / "scripts_admin"))
+        spec.loader.exec_module(site)
+        pdf = ROOT / "jornal-360/edicoes" / latest["arquivos"]["jornal"]
+        self.assertTrue(site.should_skip(ROOT, pdf))
+        self.assertFalse(site.should_skip(ROOT, ROOT / "jornal-360/index.html"))
         self.assertIn("Não substitui o julgamento clínico", page)
 
     def test_apps_360_are_connected_and_focusai_download_is_allowlisted(self) -> None:

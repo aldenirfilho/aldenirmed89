@@ -12,6 +12,8 @@ Como publicar uma nova edição (passo a passo curto):
   4. Confira com ``python3 scripts_admin/build_jornal_360.py --check``.
 
 O script não apaga PDFs antigos: o arquivo do jornal cresce edição a edição.
+Desde 30/11/2026 os PDFs ficam no repositório, mas fora do artefato do Pages
+(limite de 900 MiB): os links apontam para ``PDF_BASE`` (visualizador do GitHub).
 Arquivos citados no JSON e ausentes na pasta viram botão desativado
 ("PDF em publicação"), nunca link quebrado.
 """
@@ -29,6 +31,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "jornal-360/data/edicoes.json"
 PAGE = ROOT / "jornal-360/index.html"
 EDITIONS_DIR = ROOT / "jornal-360/edicoes"
+# PDFs servidos pelo repositório público (fora do artefato do Pages desde 30/11/2026).
+PDF_BASE = "https://github.com/aldenirfilho/aldenirmed89/blob/main/jornal-360/edicoes/"
 HOME = ROOT / "index.html"
 HOME_START = "<!-- JORNAL360:INICIO (gerado por scripts_admin/build_jornal_360.py) -->"
 HOME_END = "<!-- JORNAL360:FIM -->"
@@ -109,6 +113,12 @@ def anchor(edition: dict) -> str:
     return f"edicao-{edition['numero']:03d}"
 
 
+def pdf_url(name: str) -> str:
+    """Endereço público de um PDF da edição (repositório, não o artefato do Pages)."""
+
+    return PDF_BASE + name
+
+
 def size_label(path: Path) -> str:
     size = path.stat().st_size
     if size >= 1024 * 1024:
@@ -128,7 +138,7 @@ def file_buttons(edition: dict, prefix: str, compact: bool = False) -> str:
         text = label if not compact else label.split(" ")[0]
         if path.is_file():
             items.append(
-                f'<a class="j360-file j360-file-{key}" href="{esc(prefix + "edicoes/" + name)}" '
+                f'<a class="j360-file j360-file-{key}" href="{esc(pdf_url(name))}" '
                 f'target="_blank" rel="noopener" type="application/pdf">'
                 f'<span aria-hidden="true">{icon}</span> {esc(text)}'
                 f'<small>PDF · {esc(size_label(path))}</small></a>'
@@ -165,13 +175,13 @@ def render_app_json(data: dict) -> str:
             "number": e["numero"],
             "pages": e["paginas"],
             "title": e["temaDoDia"],
-            "pdf": "../edicoes/" + jornal,
+            "pdf": pdf_url(jornal),
             "html": f'../leitura/{e["data"]}/index.html' if leitura.is_file() else "",
             "cover": f'capas/{e["data"]}.webp' if cover.is_file() else "icons/icon-512.png",
             "font": e.get("fonte", "OpenDyslexic"),
             "highlights": e.get("manchetes", [])[:6],
             "pills": [{"area": k, "icon": PILL_ICONS[k], "text": e["pilulas"][k]} for k in PILL_ORDER if e.get("pilulas", {}).get(k)],
-            "humanitarian": ("../edicoes/" + files["humanitario"]) if files.get("humanitario") and (EDITIONS_DIR / files["humanitario"]).is_file() else "",
+            "humanitarian": pdf_url(files["humanitario"]) if files.get("humanitario") and (EDITIONS_DIR / files["humanitario"]).is_file() else "",
         })
     return json.dumps({"updated": data.get("atualizadoEm", ""), "editions": eds}, ensure_ascii=False, indent=2) + "\n"
 
@@ -187,9 +197,9 @@ def cadernos_list(edition: dict, prefix: str, css: str) -> str:
         if source == "leitura" and leitura.is_file():
             href = prefix + "leitura/" + edition["data"] + "/index.html"
         elif source == "leitura" and files.get("jornal") and (EDITIONS_DIR / files["jornal"]).is_file():
-            href = prefix + "edicoes/" + files["jornal"]
+            href = pdf_url(files["jornal"])
         elif files.get(source) and (EDITIONS_DIR / files[source]).is_file():
-            href = prefix + "edicoes/" + files[source]
+            href = pdf_url(files[source])
         body = (
             f'<span class="{css}-icon" aria-hidden="true">{icon}</span>'
             f'<span class="{css}-text"><b>{esc(title)}</b><small>{esc(desc)}</small></span>'
