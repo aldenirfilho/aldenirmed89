@@ -192,6 +192,8 @@ LEGACY_REPOSITORY_URL = "https://github.com/aldenirfilho/antigravity-consultas"
 PUBLIC_HOST = "aldenirfilho.github.io"
 ANALYTICS_CONFIG_PATH = "data/site-analytics.json"
 PUBLIC_METADATA_MARKER = "antigravity-public-metadata:v1"
+READING_MODES_MARKER = "antigravity-reading-modes:v1"
+READING_MODES_SCRIPT = "assets/reading-modes/reading-modes.js"
 # Documentos autorais com identidade, atribuição e metadados próprios. O HTML
 # portátil incorpora seus recursos; a transformação alteraria aliases históricos
 # e acrescentaria dependências externas ao arquivo oferecido para uso offline.
@@ -1437,6 +1439,84 @@ def inject_public_metadata(site: Path, analytics: dict) -> int:
     return updated
 
 
+def csp_blocks_self_scripts(html: str) -> bool:
+    """Verdadeiro quando a CSP real da página não aceita scripts do próprio site.
+
+    Usa o parser HTML para ler só as <meta> do documento: modelos de CSP
+    guardados em strings JavaScript (prévias geradas no navegador) não contam.
+    """
+
+    class CspParser(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.policies: list[str] = []
+
+        def handle_starttag(self, name, attrs):
+            if name != "meta":
+                return
+            values = {key.casefold(): value or "" for key, value in attrs}
+            if values.get("http-equiv", "").casefold() == "content-security-policy":
+                self.policies.append(values.get("content", ""))
+
+    parser = CspParser()
+    parser.feed(html)
+    for policy in parser.policies:
+        directives = {}
+        for part in policy.replace("\\'", "'").split(";"):
+            tokens = part.split()
+            if tokens:
+                directives[tokens[0].casefold()] = tokens[1:]
+        sources = directives.get("script-src", directives.get("default-src"))
+        if sources is not None and "'self'" not in sources:
+            return True
+    return False
+
+
+def inject_reading_modes(site: Path) -> int:
+    """Carrega o seletor global de leitura (OpenDyslexic, Códice, Pergaminho).
+
+    Como a atribuição editorial, a injeção acontece só no artefato público:
+    um único script no <head> de cada página aplica a preferência salva
+    antes da primeira pintura e cria o botão "Aa". Prévias com hash e
+    páginas cuja CSP não aceita scripts do próprio site ficam intactas.
+    """
+
+    updated = 0
+    for html_path in sorted(site.rglob("*.html")):
+        relative = html_path.relative_to(site).as_posix()
+        if relative in PUBLIC_DOCUMENT_TRANSFORM_EXCLUSIONS:
+            continue
+        if relative.startswith(LIBRARY_ROOT_PREFIX + "previews/"):
+            continue
+        try:
+            html = html_path.read_text(encoding="utf-8")
+        except UnicodeDecodeError as exc:
+            raise ValueError(f"HTML público sem codificação UTF-8: {relative}") from exc
+        if READING_MODES_MARKER in html or READING_MODES_SCRIPT in html:
+            continue
+        if csp_blocks_self_scripts(html):
+            continue
+
+        parent = PurePosixPath(relative).parent.as_posix()
+        root_prefix = posixpath.relpath(".", start=parent or ".")
+        root_prefix = "" if root_prefix == "." else root_prefix + "/"
+        block = (
+            f"<!-- {READING_MODES_MARKER} -->\n"
+            f'<script src="{root_prefix}{READING_MODES_SCRIPT}" data-reading-modes></script>'
+        )
+        closing_head = closing_document_tag(html, "head")
+        if closing_head is not None:
+            html = html[:closing_head] + block + "\n" + html[closing_head:]
+        else:
+            closing_body = closing_document_tag(html, "body")
+            if closing_body is None:
+                continue
+            html = html[:closing_body] + block + "\n" + html[closing_body:]
+        html_path.write_text(html, encoding="utf-8")
+        updated += 1
+    return updated
+
+
 def write_search_discovery(root: Path, site: Path) -> tuple[int, int]:
     """Gera sitemap e robots a partir das rotas canônicas homologadas."""
 
@@ -1619,6 +1699,7 @@ def build(root: Path, site: Path) -> int:
     attributed = inject_editorial_attribution(site)
     enriched = inject_public_metadata(site, analytics_config)
     indexed_urls, _ = write_search_discovery(root, site)
+    reading = inject_reading_modes(site)
     normalize_permissions(site)
     total = sum(path.stat().st_size for path in site.rglob("*") if path.is_file())
     count = sum(1 for path in site.rglob("*") if path.is_file())
@@ -1626,6 +1707,7 @@ def build(root: Path, site: Path) -> int:
     print(f"✨ Identidade AldenirMed89 aplicada a {rebranded} página(s) HTML.")
     print(f"🛡️ Atribuição editorial aplicada a {attributed} página(s) HTML.")
     print(f"🔎 Canonical e métricas preparados em {enriched} página(s) HTML.")
+    print(f"📖 Modos de leitura (OpenDyslexic, Códice, Pergaminho) em {reading} página(s) HTML.")
     print(f"🗺️ Sitemap público gerado com {indexed_urls} URL(s) canônicas.")
     if analytics_config["enabled"]:
         print("📊 Métricas públicas habilitadas com contador de visitas registradas.")
