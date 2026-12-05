@@ -1,0 +1,400 @@
+/* ══════════════════════════════════════════════════════════════
+   AldenirMed 360X · Modos de leitura (v1 · 05/12/2026)
+   Camada global, sem dependências externas, carregada em todo HTML
+   público pelo build (scripts_admin/build_public_site.py).
+
+   Dois eixos independentes, aplicados no elemento <html>:
+     data-rm-font="dyslexic"            → fonte OpenDyslexic + espaçamento
+     data-rm-style="codice|pergaminho"  → formatação de leitura
+
+   Só atua na tela (@media screen): impressão e PDF ficam como estavam.
+   Imagens, vídeos, canvas e SVG preservam cores e resolução nativas.
+   ══════════════════════════════════════════════════════════════ */
+
+@font-face {
+  font-family: "OpenDyslexic 360X";
+  src: url("../fonts/opendyslexic/OpenDyslexic-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "OpenDyslexic 360X";
+  src: url("../fonts/opendyslexic/OpenDyslexic-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Painel do seletor (sempre visível, em qualquer modo) ───────── */
+.rm-ui {
+  --rm-ui-bg: #0B1016;
+  --rm-ui-surface: #151C26;
+  --rm-ui-text: #EDE9E1;
+  --rm-ui-muted: #C3C8CE;
+  --rm-ui-accent: #D8BD7E;
+  --rm-ui-line: rgba(237, 233, 225, .22);
+  position: fixed;
+  left: max(12px, env(safe-area-inset-left));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 100000;
+  font: 500 15px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+  letter-spacing: normal !important;
+  word-spacing: normal !important;
+  color: var(--rm-ui-text) !important;
+}
+
+.rm-ui *,
+.rm-ui *::before,
+.rm-ui *::after {
+  box-sizing: border-box;
+  font: inherit !important;
+  letter-spacing: inherit !important;
+  word-spacing: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+.rm-ui__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 .9rem;
+  border: 1px solid var(--rm-ui-accent) !important;
+  border-radius: 999px;
+  background: var(--rm-ui-bg) !important;
+  color: var(--rm-ui-text) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+  cursor: pointer;
+  opacity: .92;
+}
+
+.rm-ui__toggle:hover,
+.rm-ui__toggle[aria-expanded="true"] { opacity: 1; }
+
+.rm-ui__toggle-mark {
+  font-family: Georgia, "Times New Roman", serif !important;
+  font-weight: 700 !important;
+  font-size: 1.05rem !important;
+  color: var(--rm-ui-accent) !important;
+}
+
+.rm-ui__toggle-label { font-size: .85rem !important; }
+
+.rm-ui__panel {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 10px);
+  width: min(320px, calc(100vw - 24px));
+  max-height: calc(100dvh - 90px);
+  overflow: auto;
+  padding: 1rem;
+  border: 1px solid var(--rm-ui-line) !important;
+  border-radius: 16px;
+  background: var(--rm-ui-bg) !important;
+  color: var(--rm-ui-text) !important;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .45);
+}
+
+.rm-ui__panel[hidden] { display: none !important; }
+
+.rm-ui__title {
+  margin: 0 0 .25rem;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  color: var(--rm-ui-accent) !important;
+}
+
+.rm-ui__hint {
+  margin: 0 0 .75rem;
+  font-size: .8rem !important;
+  color: var(--rm-ui-muted) !important;
+}
+
+.rm-ui__group {
+  margin: 0 0 .85rem;
+  padding: 0;
+  border: 0 !important;
+  background: transparent !important;
+}
+
+.rm-ui__legend {
+  margin-bottom: .4rem;
+  padding: 0;
+  font-size: .75rem !important;
+  font-weight: 700 !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase;
+  color: var(--rm-ui-muted) !important;
+}
+
+.rm-ui__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+.rm-ui__option {
+  min-height: 44px;
+  padding: .45rem .8rem;
+  border: 1px solid var(--rm-ui-line) !important;
+  border-radius: 10px;
+  background: var(--rm-ui-surface) !important;
+  color: var(--rm-ui-text) !important;
+  cursor: pointer;
+  text-align: left;
+}
+
+.rm-ui__option[aria-checked="true"] {
+  border-color: var(--rm-ui-accent) !important;
+  background: #2A2416 !important;
+  color: #F4E3B5 !important;
+  font-weight: 700 !important;
+}
+
+.rm-ui__option[aria-checked="true"]::before { content: "✓ "; }
+
+.rm-ui__reset {
+  min-height: 44px;
+  width: 100%;
+  margin-top: .25rem;
+  padding: .45rem .8rem;
+  border: 1px dashed var(--rm-ui-line) !important;
+  border-radius: 10px;
+  background: transparent !important;
+  color: var(--rm-ui-muted) !important;
+  cursor: pointer;
+}
+
+.rm-ui button:focus-visible {
+  outline: 3px solid #8CCFDD !important;
+  outline-offset: 2px;
+}
+
+.rm-ui__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .rm-ui__toggle-label { display: none; }
+}
+
+@media print {
+  .rm-ui { display: none !important; }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   1 · OpenDyslexic
+   ══════════════════════════════════════════════════════════════ */
+@media screen {
+  html[data-rm-font="dyslexic"] body,
+  html[data-rm-font="dyslexic"] body :where(*):not(code, pre, kbd, samp, code *, pre *, svg, svg *, i, .rm-ui, .rm-ui *, [class*="icon"], [class^="fa-"], [class*=" fa-"], [class*="material-"], [class*="glyph"], [data-icon]) {
+    font-family: "OpenDyslexic 360X", "OpenDyslexic", Verdana, Tahoma, sans-serif !important;
+  }
+
+  html[data-rm-font="dyslexic"] body {
+    letter-spacing: .02em !important;
+    word-spacing: .06em !important;
+  }
+
+  html[data-rm-font="dyslexic"] body :where(p, li, dd, dt, td, th, blockquote, figcaption, label, summary) {
+    line-height: 1.65 !important;
+  }
+
+  html[data-rm-font="dyslexic"] body :where(p, li, dd, blockquote) {
+    text-align: left !important;
+    hyphens: none !important;
+  }
+
+  html[data-rm-font="dyslexic"] body :where(em, i, cite) {
+    font-style: normal !important;
+    text-decoration: underline dotted !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   2 · Formatações de leitura (Códice e Pergaminho)
+   Tokens próprios; cada modo só troca as variáveis.
+   ══════════════════════════════════════════════════════════════ */
+html[data-rm-style="codice"] {
+  --rm-paper: #0B1016;
+  --rm-surface: #151C26;
+  --rm-solid: #10161E;
+  --rm-ink: #EDE9E1;
+  --rm-heading: #D8BD7E;
+  --rm-link: #8CCFDD;
+  --rm-accent: #D8BD7E;
+  --rm-line: rgba(201, 169, 98, .32);
+  --rm-code-bg: #1B2430;
+  --rm-mark-bg: #3A3119;
+  --rm-serif: "New York", ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  color-scheme: dark;
+}
+
+html[data-rm-style="pergaminho"] {
+  --rm-paper: #F3E7C9;
+  --rm-surface: #EADBB4;
+  --rm-solid: #F0E2C0;
+  --rm-ink: #2B1D0E;
+  --rm-heading: #6B2D0F;
+  --rm-link: #6A3108;
+  --rm-accent: #6A3108;
+  --rm-line: rgba(107, 45, 15, .30);
+  --rm-code-bg: #E4D3A8;
+  --rm-mark-bg: #E8C97A;
+  --rm-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "New York", ui-serif, Georgia, serif;
+  color-scheme: light;
+}
+
+@media screen {
+  html[data-rm-style] {
+    background: var(--rm-paper) !important;
+  }
+
+  html[data-rm-style] body {
+    background-color: var(--rm-paper) !important;
+    color: var(--rm-ink) !important;
+  }
+
+  html[data-rm-style="codice"] body {
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(201, 169, 98, .10), transparent 32rem),
+      radial-gradient(circle at 90% 100%, rgba(140, 207, 221, .07), transparent 30rem) !important;
+    background-attachment: fixed !important;
+  }
+
+  html[data-rm-style="pergaminho"] body {
+    background-image:
+      radial-gradient(ellipse at 50% 40%, rgba(255, 250, 235, .55), transparent 70%),
+      radial-gradient(ellipse at 0% 0%, rgba(140, 95, 40, .16), transparent 45%),
+      radial-gradient(ellipse at 100% 100%, rgba(140, 95, 40, .18), transparent 45%) !important;
+    background-attachment: fixed !important;
+  }
+
+  /* Repintura geral: texto, fundo e bordas. Mídia preservada. */
+  html[data-rm-style] body :where(*):not(svg, svg *, img, picture, video, canvas, iframe, object, embed, .rm-ui, .rm-ui *) {
+    color: var(--rm-ink) !important;
+    -webkit-text-fill-color: currentColor !important;
+    background-color: transparent !important;
+    border-color: var(--rm-line) !important;
+    text-shadow: none !important;
+  }
+
+  /* Gradientes decorativos marcados pelo script (não remove fotos). */
+  html[data-rm-style] body .rm-no-gradient {
+    background-image: none !important;
+  }
+
+  /* Camadas flutuantes precisam de fundo sólido para não sobrepor texto. */
+  html[data-rm-style] body :where(header, nav, dialog, [role="dialog"], [role="menu"], [role="listbox"], [role="tooltip"], [role="banner"], [role="navigation"], [class*="drawer"], [class*="modal"], [class*="popover"], [class*="dropdown"], [class*="tooltip"], [class*="toast"], [class*="topbar"], [class*="navbar"], [class*="sidebar"], [class*="sheet"]):not(.rm-ui, .rm-ui *) {
+    background-color: var(--rm-solid) !important;
+  }
+
+  html[data-rm-style] body :where(button, input, select, textarea, [role="button"], [role="tab"], .btn, [class*="btn-"], [class*="chip"], [class*="badge"], [class*="tag"]):not(.rm-ui, .rm-ui *) {
+    background-color: var(--rm-surface) !important;
+    border-color: var(--rm-line) !important;
+  }
+
+  html[data-rm-style] body :where(button, [role="tab"])[aria-pressed="true"]:not(.rm-ui *),
+  html[data-rm-style] body :where(button, [role="tab"])[aria-selected="true"]:not(.rm-ui *),
+  html[data-rm-style] body :where(button, [role="tab"]).active:not(.rm-ui *) {
+    outline: 2px solid var(--rm-accent) !important;
+    outline-offset: -2px;
+  }
+
+  html[data-rm-style] body :where(h1, h2, h3, h4, h5, h6, h1 *, h2 *, h3 *, h4 *, h5 *, h6 *, [role="heading"]):not(svg, svg *, .rm-ui *) {
+    color: var(--rm-heading) !important;
+    font-family: var(--rm-serif) !important;
+  }
+
+  html[data-rm-style] body :where(p, li, dd, dt, blockquote, figcaption, td, th, article, section, main) {
+    font-family: var(--rm-serif) !important;
+  }
+
+  html[data-rm-style] body :where(a, a *):not(svg, svg *, .rm-ui *) {
+    color: var(--rm-link) !important;
+  }
+
+  html[data-rm-style] body :where(p, li, td, dd, blockquote) a:not(.rm-ui *) {
+    text-decoration: underline !important;
+    text-underline-offset: .18em;
+  }
+
+  html[data-rm-style] body :where(strong, b, mark):not(.rm-ui *) {
+    color: var(--rm-accent) !important;
+  }
+
+  html[data-rm-style] body mark:not(.rm-ui *) {
+    background-color: var(--rm-mark-bg) !important;
+    color: var(--rm-ink) !important;
+  }
+
+  html[data-rm-style] body :where(code, pre, kbd, samp):not(.rm-ui *) {
+    background-color: var(--rm-code-bg) !important;
+  }
+
+  html[data-rm-style] body :where(hr) {
+    border-color: var(--rm-line) !important;
+    background-color: var(--rm-line) !important;
+  }
+
+  html[data-rm-style] body ::selection {
+    background: var(--rm-mark-bg);
+    color: var(--rm-ink);
+  }
+
+  html[data-rm-style] body :where(input, textarea)::placeholder {
+    color: var(--rm-ink) !important;
+    opacity: .7;
+  }
+
+  /* Camadas puramente decorativas do tema original. */
+  html[data-rm-style] .aldenirmed89-cosmos,
+  html[data-rm-style] body :where(.orb, .orbs, [class*="starfield"], [class*="particles"]) {
+    display: none !important;
+  }
+
+  /* Pergaminho: títulos com filete e primeira letra de manuscrito. */
+  html[data-rm-style="pergaminho"] body :where(h1, h2):not(.rm-ui *) {
+    letter-spacing: .01em !important;
+  }
+
+  html[data-rm-style="pergaminho"] body :where(main, article) > p:first-of-type::first-letter {
+    float: left;
+    margin: .08em .08em 0 0;
+    font-size: 2.6em;
+    line-height: .9;
+    color: var(--rm-heading);
+    font-family: var(--rm-serif);
+  }
+
+  /* Códice: títulos em versalete dourado, filete orbital. */
+  html[data-rm-style="codice"] body :where(h1, h2):not(.rm-ui *) {
+    font-variant: small-caps;
+    letter-spacing: .03em !important;
+  }
+
+  html[data-rm-style="codice"] body :where(h2):not(.rm-ui *) {
+    border-bottom: 1px solid var(--rm-line) !important;
+    padding-bottom: .2em;
+  }
+
+  /* A fonte OpenDyslexic, quando ligada, vence a serifa dos estilos. */
+  html[data-rm-font="dyslexic"][data-rm-style] body :where(*):not(code, pre, kbd, samp, code *, pre *, svg, svg *, i, .rm-ui, .rm-ui *, [class*="icon"], [class^="fa-"], [class*=" fa-"], [class*="material-"], [class*="glyph"], [data-icon]) {
+    font-family: "OpenDyslexic 360X", "OpenDyslexic", Verdana, Tahoma, sans-serif !important;
+  }
+
+  html[data-rm-font="dyslexic"][data-rm-style] body :where(main, article) > p:first-of-type::first-letter {
+    float: none;
+    font-size: inherit;
+    margin: 0;
+  }
+}

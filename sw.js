@@ -1,7 +1,7 @@
 "use strict";
 
 const CACHE_PREFIX = "antigravity-root-";
-const CACHE_NAME = `${CACHE_PREFIX}v62`;
+const CACHE_NAME = `${CACHE_PREFIX}v63`;
 // Índices mutáveis precisam refletir o último acervo, mantendo fallback offline.
 const LIBRARY_MANIFEST_PATHS = new Set([
   "biblioteca_catalogo.json",
@@ -59,6 +59,10 @@ const SHELL_ASSETS = [
   "./ecossistema/data/catalog.json",
   "./assets/site-analytics.css",
   "./assets/site-analytics.js",
+  "./assets/reading-modes/reading-modes.css",
+  "./assets/reading-modes/reading-modes.js",
+  "./assets/fonts/opendyslexic/OpenDyslexic-Regular.woff2",
+  "./assets/fonts/opendyslexic/OpenDyslexic-Bold.woff2",
   "./assets/brand-360x/aldenirmed-360x-launch-card.png",
   "./assets/brand-360x/aldenirmed-360x-mark.svg",
   "./assets/brand-360x/icons/aldenirmed-360x-192.png",

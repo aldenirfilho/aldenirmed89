@@ -90,6 +90,22 @@ de movimento, instalação PWA e os pacotes de acesso rápido. As preferências
 ficam somente no navegador, sem conta, nuvem ou telemetria, e podem variar
 entre aparelhos ou perfis.
 
+O botão **Aa Leitura**, no canto inferior esquerdo de toda página pública,
+abre os **📖 Modos de leitura**, que valem para o site inteiro e podem ser
+combinados:
+
+| Eixo | Opção | O que faz |
+|---|---|---|
+| Fonte | **OpenDyslexic** | Fonte livre (SIL OFL, servida do próprio site) com espaçamento ampliado, itálico trocado por sublinhado pontilhado e texto alinhado à esquerda |
+| Formatação | **Códice** | Obsidiana, marfim e ouro do Códice 360X, títulos em versalete serifado e links em ciano orbital |
+| Formatação | **Pergaminho** | Papel envelhecido, tinta sépia, serifa de livro e capitular no primeiro parágrafo |
+
+Os modos são injetados pelo build em todo HTML público
+(`scripts_admin/build_public_site.py` → `assets/reading-modes/`), atuam só na
+tela (impressão e PDF não mudam), preservam imagens, vídeos, gráficos e SVG, e
+mantêm contraste AAA (≥ 7:1). A preferência fica em
+`localStorage["antigravity:reading-modes:v1"]` e acompanha as outras abas.
+
 ---
 
 ## 🎯 O que é este projeto
