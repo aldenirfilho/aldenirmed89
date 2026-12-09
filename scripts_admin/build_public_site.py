@@ -101,6 +101,7 @@ OPTIONAL = (
     "creditos-autor",
     "blog-plantao",
     "instalar",
+    "mensagens-que-importam",
     "biblioteca",
     "updown",
     "calculadoras",
