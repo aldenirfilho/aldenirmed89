@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Extubação segura passo a passo: o que checar, que testes fazer e como evitar a reintubação · Blog de Plantão UTI · AldenirMed 360X</title>
+<meta name="description" content="Critérios de prontidão (gasometria, hemoglobina, ventilador, hemodinâmica, consciência, tosse e secreção), teste de respiração espontânea, índices preditivos, teste de vazamento do cuff e a estratégia pós-extubação que reduz reintubação."/>
+<meta property="og:title" content="Extubação segura passo a passo: o que checar, que testes fazer e como evitar a reintubação · Blog de Plantão UTI · AldenirMed 360X"/>
+<meta property="og:description" content="Critérios de prontidão (gasometria, hemoglobina, ventilador, hemodinâmica, consciência, tosse e secreção), teste de respiração espontânea, índices preditivos, teste de vazamento do cuff e a estratégia pós-extubação que reduz reintubação."/>
+<meta property="og:url" content="https://aldenirfilho.github.io/aldenirmed89/blog-plantao/extubacao-segura/"/>
+<meta property="og:type" content="article"/>
+<meta name="theme-color" content="#05070d"/>
+<meta name="color-scheme" content="dark light"/>
+<link rel="canonical" href="https://aldenirfilho.github.io/aldenirmed89/blog-plantao/extubacao-segura/"/>
+<link rel="icon" type="image/x-icon" href="../../assets/icons/360x-v1/favicon.ico" sizes="64x64"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<script>(()=>{try{const p=JSON.parse(localStorage.getItem('antigravity:a11y:v1')||'{}');const c=p&&p.contrast===true;const t=p&&p.theme;
+const light=!c&&(t==='light'||(t==='system'&&matchMedia('(prefers-color-scheme: light)').matches)||(!['dark','light','system'].includes(t)&&p&&p.clarity===true));
+const r=document.documentElement;r.classList.toggle('a11y-contrast',c);r.classList.toggle('a11y-light',light);r.style.colorScheme=light?'light':'dark';}catch(_){}})();</script>
+<style>:root{--bg:#05070d;--panel:#0b1020;--line:#1d2742;--ink:#e8edf7;--mute:#9aa7c2;--acc:#5ad1ff;--acc2:#ffb347;--warn:#ff8a7a;
+--font:'Outfit',system-ui,-apple-system,Segoe UI,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;--head:'Syne',var(--font)}
+html.a11y-light{--bg:#f6f7fb;--panel:#fff;--line:#d9deea;--ink:#121826;--mute:#4f5b75;--acc:#0068a8;--acc2:#a85a00;--warn:#b3261e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--font)}
+a{color:var(--acc)}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--panel);padding:8px 12px;z-index:9}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+.top{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 88%,transparent);position:sticky;top:0;z-index:5;backdrop-filter:blur(8px)}
+.top .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 18px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:700 15px var(--head)}
+.brand small{display:block;font:500 10px var(--mono);letter-spacing:.14em;color:var(--mute)}
+.top nav{display:flex;gap:12px;flex-wrap:wrap;margin-left:auto;font-size:14px}.top nav a{text-decoration:none}
+.hero{padding:34px 0 10px}.kicker{font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acc2)}
+h1{font:800 clamp(26px,5vw,40px)/1.15 var(--head);margin:8px 0 12px}h2{font:700 22px/1.3 var(--head);margin:34px 0 10px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font:700 18px/1.35 var(--head);margin:22px 0 6px}.lead{color:var(--mute);font-size:18px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;padding:0;list-style:none;font:500 13px var(--mono);color:var(--mute)}
+.meta li{border:1px solid var(--line);border-radius:99px;padding:3px 10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;padding:0;list-style:none}
+.tag{font:500 12px var(--mono);border:1px solid var(--line);border-radius:99px;padding:3px 10px;background:var(--panel);color:var(--ink);text-decoration:none;cursor:pointer}
+.tag[aria-pressed=true]{background:var(--acc);color:#041018;border-color:var(--acc)}
+.aviso{border:1px solid var(--line);border-left:4px solid var(--warn);background:var(--panel);border-radius:10px;padding:12px 16px;margin:18px 0;font-size:15px}
+.tbl{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--panel)}
+blockquote{margin:16px 0;padding:10px 16px;border-left:4px solid var(--acc);background:var(--panel);border-radius:0 10px 10px 0}
+figure{margin:22px 0}figure img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+code{font-family:var(--mono);font-size:.9em}pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto}
+.toc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:16px 0;font-size:15px}.toc ol{margin:6px 0;padding-left:20px}
+.cards{list-style:none;padding:0;margin:16px 0;display:grid;gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h2{border:0;margin:4px 0 6px;padding:0;font-size:20px}.card h2 a{color:var(--ink);text-decoration:none}.card h2 a:hover{color:var(--acc)}
+.card p{margin:6px 0;color:var(--mute)}.when{font:500 12px var(--mono);color:var(--acc2)}
+.tools{display:grid;gap:10px;margin:18px 0}.tools input{width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:16px var(--font)}
+.count{font:500 13px var(--mono);color:var(--mute)}.side{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:22px 0}
+.side h2{border:0;margin:6px 0;padding:0;font-size:18px}.nav-posts{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:26px 0}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 40px;color:var(--mute);font-size:14px}
+@media print{.top,.tools,.nav-posts{display:none}body{background:#fff;color:#000}}</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../../index.html" aria-label="AldenirMed 360X: voltar ao início">
+      <img src="../../assets/brand-360x/aldenirmed-360x-mark.svg" alt="" width="34" height="34"/>
+      <span>AldenirMed 360X<small>BLOG DE PLANTÃO UTI</small></span>
+    </a>
+    <nav aria-label="Navegação do blog">
+      <a href="../../blog-plantao/index.html">🩺 Todos os posts</a>
+      <a href="../../index.html#blog-plantao">↩ Início</a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo" tabindex="-1">
+<article class="wrap">
+  <header class="hero">
+    <span class="kicker">Dúvida de plantão · Ventilação mecânica</span>
+    <h1>Extubação segura passo a passo: o que checar, que testes fazer e como evitar a reintubação</h1>
+    <p class="lead">Critérios de prontidão (gasometria, hemoglobina, ventilador, hemodinâmica, consciência, tosse e secreção), teste de respiração espontânea, índices preditivos, teste de vazamento do cuff e a estratégia pós-extubação que reduz reintubação.</p>
+    <ul class="meta" aria-label="Dados do post">
+      <li><time datetime="2026-12-09T10:50-03:00">🕒 09 dez 2026 · 10h50</time></li>
+      <li>🎯 Nível intermediário</li>
+      <li>🧾 Rascunho educacional · revisão médica do autor pendente</li>
+    </ul>
+    <ul class="tags" aria-label="Tags"><li><a class="tag" href="../index.html?tag=ventilacao-mecanica">#ventilação mecânica</a></li><li><a class="tag" href="../index.html?tag=desmame">#desmame</a></li><li><a class="tag" href="../index.html?tag=extubacao">#extubação</a></li><li><a class="tag" href="../index.html?tag=tre">#TRE</a></li><li><a class="tag" href="../index.html?tag=vni">#VNI</a></li><li><a class="tag" href="../index.html?tag=cateter-nasal-de-alto-fluxo">#cateter nasal de alto fluxo</a></li><li><a class="tag" href="../index.html?tag=temi">#TEMI</a></li></ul>
+  </header>
+  <p class="aviso" role="note">⚠️ Texto educacional para discussão entre profissionais. Doses e critérios citados reproduzem protocolos e normas publicados e
+  <strong>dependem do protocolo local</strong>, do contexto do paciente e do julgamento da equipe assistente.</p>
+  <nav class="toc" aria-label="Neste post"><strong>Neste post</strong><ol><li><a href="#a-duvida-do-plantao">❓ A dúvida do plantão</a></li><li><a href="#o-fluxo-em-4-etapas">🔁 O fluxo em 4 etapas</a></li><li><a href="#etapa-1-criterios-de-prontidao">✅ Etapa 1 · Critérios de prontidão</a></li><li><a href="#etapa-2-teste-de-respiracao-espontanea-tre">🫁 Etapa 2 · Teste de respiração espontânea (TRE)</a></li><li><a href="#indices-preditivos-o-que-usar-e-o-que-nao-superestimar">📏 Índices preditivos: o que usar e o que não superestimar</a></li><li><a href="#teste-de-vazamento-do-cuff-cuff-leak">🎈 Teste de vazamento do cuff (cuff-leak)</a></li><li><a href="#etapa-4-como-evitar-a-reintubacao-depois-de-extubar">🛡️ Etapa 4 · Como evitar a reintubação depois de extubar</a></li><li><a href="#pontos-que-caem-em-prova">🎯 Pontos que caem em prova</a></li><li><a href="#referencias-verificadas">📖 Referências verificadas</a></li></ol></nav>
+  <h2 id="a-duvida-do-plantao">❓ A dúvida do plantão</h2>
+<p>Paciente no 5º dia de ventilação por pneumonia, causa melhorando, sedação suspensa de manhã. A pergunta da visita: <strong>&quot;dá para extubar hoje?&quot;</strong> E, se der, <strong>como evitar que volte para o tubo em 48 horas?</strong></p>
+<p>Resposta curta: extubar é um processo em <strong>quatro etapas</strong>. Primeiro a <strong>triagem diária de prontidão</strong>; depois o <strong>teste de respiração espontânea (TRE)</strong>; em seguida a checagem de <strong>via aérea, tosse e secreção</strong>; e por fim um <strong>plano pós-extubação de acordo com o risco</strong>. Falha de extubação é reintubação em 48 a 72 horas (a janela varia entre estudos e chega a 7 dias em alguns) e está associada a maior mortalidade.</p>
+<h2 id="o-fluxo-em-4-etapas">🔁 O fluxo em 4 etapas</h2>
+<ol><li><strong>Triagem diária</strong>: a causa que levou à intubação melhorou? Os critérios abaixo foram atingidos?</li><li><strong>Despertar + TRE</strong>: interrupção da sedação pareada ao TRE.</li><li><strong>Antes de tirar o tubo</strong>: nível de consciência, tosse, volume de secreção e teste de vazamento do cuff quando houver risco de edema laríngeo.</li><li><strong>Depois de tirar o tubo</strong>: classificar o risco e escolher oxigênio convencional, cateter nasal de alto fluxo (CNAF) ou VNI profilática.</li></ol>
+<h2 id="etapa-1-criterios-de-prontidao">✅ Etapa 1 · Critérios de prontidão</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Domínio</th><th scope="col">O que buscar</th><th scope="col">Comentário</th></tr></thead><tbody><tr><td>Causa de base</td><td>Resolvida ou em clara melhora</td><td>Sem isso, nenhum índice ajuda</td></tr><tr><td>Oxigenação</td><td>PaO2 ≥ 60 mmHg com FiO2 ≤ 0,4 · PaO2/FiO2 ≥ 150 · PEEP ≤ 5 a 8 cmH2O</td><td>Faixa usual de consensos; alguns serviços aceitam PEEP até 10</td></tr><tr><td>Gasometria (ácido-base)</td><td>pH sem acidose respiratória relevante; PaCO2 no basal do paciente</td><td>No DPOC retentor, o alvo é o <strong>CO2 habitual</strong>, não 40</td></tr><tr><td>Hemoglobina</td><td>Estável, sem sangramento ativo</td><td><strong>Não há corte validado</strong>: consensos citam 7 a 10 g/dL; não transfunda só para extubar</td></tr><tr><td>Hemodinâmica</td><td>FC ≤ 140 bpm, PAS 90 a 160 mmHg, sem isquemia ativa</td><td>Vasopressor ausente ou em dose baixa e estável</td></tr><tr><td>Temperatura</td><td>Sem febre alta</td><td>Febre aumenta demanda ventilatória</td></tr><tr><td>Neurológico</td><td>Desperto, obedece comandos simples (ou GCS adequada à doença de base)</td><td>Lesão neurológica não é contraindicação absoluta, mas aumenta risco</td></tr><tr><td>Eletrólitos</td><td>K, Mg e fósforo corrigidos</td><td>Hipofosfatemia e hipomagnesemia enfraquecem o diafragma</td></tr><tr><td>Balanço hídrico</td><td>Sem sobrecarga volêmica importante</td><td>Edema pulmonar de desmame é causa clássica de falha</td></tr></tbody></table></div>
+<h2 id="etapa-2-teste-de-respiracao-espontanea-tre">🫁 Etapa 2 · Teste de respiração espontânea (TRE)</h2>
+<p><strong>Despertar primeiro.</strong> Parear a interrupção diária da sedação com o TRE (protocolo &quot;acordar e respirar&quot;) aumentou os dias sem ventilação e reduziu mortalidade em 1 ano no ensaio ABC.</p>
+<p><strong>Como fazer:</strong></p>
+<div class="tbl"><table><thead><tr><th scope="col">Modalidade</th><th scope="col">Como</th><th scope="col">O que a evidência mostra</th></tr></thead><tbody><tr><td>PSV baixa</td><td>PS 5 a 8 cmH2O, PEEP ≤ 5</td><td>Diretriz ATS/CHEST 2017 sugere pressão de suporte no <strong>primeiro</strong> TRE de quem está há mais de 24 h em VM</td></tr><tr><td>Tubo T</td><td>Desconectado do ventilador, O2 suplementar</td><td>Mais exigente; útil quando se suspeita de edema de desmame ou disfunção cardíaca</td></tr><tr><td>Duração</td><td><strong>30 minutos a 2 horas</strong></td><td>Subirà 2019: PSV 8 por 30 min teve <strong>mais extubação com sucesso</strong> (82,3% vs 74,0%) que tubo T por 2 h, <strong>sem aumento de reintubação</strong> (11,1% vs 11,9%)</td></tr></tbody></table></div>
+<p><strong>Critérios de falha do TRE</strong> (pare e volte ao modo anterior):</p>
+<ul><li>FR &gt; 35 irpm sustentada ou uso de musculatura acessória, respiração paradoxal</li><li>SpO2 &lt; 90%</li><li>FC &gt; 140 bpm ou variação &gt; 20% do basal; arritmia nova</li><li>PAS &gt; 180 ou &lt; 90 mmHg</li><li>Agitação, rebaixamento, sudorese, ansiedade intensa</li></ul>
+<p>Falhou? <strong>Procure a causa</strong> (balanço positivo, isquemia, broncoespasmo, fraqueza, delirium, distúrbio eletrolítico), corrija, deixe o paciente descansar em modo confortável e repita no dia seguinte.</p>
+<h2 id="indices-preditivos-o-que-usar-e-o-que-nao-superestimar">📏 Índices preditivos: o que usar e o que não superestimar</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Índice</th><th scope="col">Como medir</th><th scope="col">Interpretação</th></tr></thead><tbody><tr><td><strong>IRRS (Tobin)</strong></td><td>FR ÷ VC (em litros), 1 minuto em respiração espontânea</td><td><strong>&lt; 105</strong> favorece sucesso. No estudo original (Yang e Tobin, 1991) foi o melhor preditor, com área sob a curva de 0,89</td></tr><tr><td><strong>PImáx</strong></td><td>Manovacuometria com válvula unidirecional</td><td>Muito sensível, pouco específica; valores muito baixos (menos negativos que cerca de −20 a −30 cmH2O) indicam fraqueza</td></tr><tr><td><strong>Tosse e secreção</strong></td><td>Tosse ao comando, aspiração necessária a cada quanto tempo</td><td>Tosse fraca + secreção abundante = alto risco mesmo com TRE ótimo</td></tr><tr><td><strong>Nível de consciência</strong></td><td>Obedece comandos? Protege a via aérea?</td><td>Rebaixamento piora proteção da via aérea</td></tr></tbody></table></div>
+<p>📌 O IRRS é uma <strong>triagem</strong>, não substitui o TRE. O TRE bem-sucedido é o principal critério para extubar.</p>
+<h2 id="teste-de-vazamento-do-cuff-cuff-leak">🎈 Teste de vazamento do cuff (cuff-leak)</h2>
+<p><strong>Para quem:</strong> intubação prolongada, intubação traumática ou difícil, tubo calibroso, sexo feminino, reintubação prévia ou trauma de via aérea.</p>
+<p><strong>Como:</strong> em modo controlado a volume, aspirar boca e traqueia, desinsuflar o cuff e medir a diferença entre volume corrente inspirado e a média dos expirados em alguns ciclos.</p>
+<ul><li>Vazamento <strong>&lt; 110 mL</strong> (Miller e Cole, 1996) ou percentual baixo indica risco de <strong>estridor pós-extubação</strong>.</li><li>Teste negativo <strong>não proíbe</strong> extubar: é sinal de preparar a via aérea.</li></ul>
+<p><strong>Se negativo em paciente de risco:</strong> diretriz ATS/CHEST 2017 sugere <strong>corticoide sistêmico pelo menos 4 horas antes</strong> da extubação. O esquema mais citado é o de François 2007: <strong>metilprednisolona 20 mg IV 12 h antes e a cada 4 h até a extubação</strong>, que reduziu edema laríngeo (3% vs 22%) e reintubação (4% vs 8%).</p>
+<h2 id="etapa-4-como-evitar-a-reintubacao-depois-de-extubar">🛡️ Etapa 4 · Como evitar a reintubação depois de extubar</h2>
+<p><strong>Primeiro, classifique o risco de falha:</strong></p>
+<div class="tbl"><table><thead><tr><th scope="col">Baixo risco</th><th scope="col">Alto risco</th></tr></thead><tbody><tr><td>&lt; 65 anos, sem doença cardíaca ou respiratória crônica</td><td>&gt; 65 anos <strong>ou</strong> doença cardíaca ou respiratória de base</td></tr><tr><td>APACHE II &lt; 12, IMC &lt; 30</td><td>APACHE II &gt; 12, IMC &gt; 30</td></tr><tr><td>Desmame simples, poucas comorbidades</td><td>Desmame difícil ou prolongado, mais de 1 comorbidade</td></tr><tr><td>Secreção bem manejada, via aérea pérvia</td><td>Tosse fraca, secreção abundante, problema de via aérea</td></tr><tr><td>—</td><td><strong>Hipercapnia durante o TRE</strong></td></tr></tbody></table></div>
+<p><strong>Depois, escolha o suporte:</strong></p>
+<div class="tbl"><table><thead><tr><th scope="col">Situação</th><th scope="col">Estratégia</th><th scope="col">Evidência</th></tr></thead><tbody><tr><td>Baixo risco</td><td><strong>CNAF por 24 h</strong> é uma opção melhor que O2 convencional</td><td>Hernández 2016: reintubação em 72 h 4,9% vs 12,2%</td></tr><tr><td>Alto risco</td><td><strong>VNI profilática</strong> logo após extubar (recomendação forte ATS/CHEST 2017)</td><td>Thille 2019 (HIGH-WEAN): CNAF alternada com VNI reduziu reintubação no 7º dia (11,8% vs 18,2%) versus CNAF isolada</td></tr><tr><td>Alto risco sem tolerância a VNI</td><td><strong>CNAF</strong> como alternativa</td><td>Hernández 2016: CNAF não inferior à VNI para reintubação em alto risco</td></tr><tr><td>Hipercápnico crônico (DPOC e afins)</td><td><strong>VNI por 24 h</strong> após extubar</td><td>Ferrer 2009: insuficiência respiratória pós-extubação 15% vs 48%</td></tr><tr><td><strong>Falência já instalada</strong> após extubação</td><td><strong>Não insista em VNI de resgate</strong>: reintube cedo</td><td>Esteban 2004: VNI de resgate não evitou reintubação, atrasou o tubo (12 h vs 2,5 h) e teve mais mortes na UTI (25% vs 14%)</td></tr></tbody></table></div>
+<p><strong>Cuidados nas primeiras 48 horas:</strong></p>
+<ul><li>🪑 Cabeceira elevada, fisioterapia respiratória, tosse assistida e aspiração quando necessário.</li><li>💧 Evitar sobrecarga volêmica; reavaliar diurético se balanço muito positivo.</li><li>🧠 Prevenir e tratar delirium; analgesia sem sedação excessiva.</li><li>🚶 Mobilização precoce.</li><li>👀 Vigiar FR, SpO2, trabalho respiratório, estridor e gasometria se houver suspeita de hipercapnia.</li><li>🔔 Definir antes quem reintuba, com que material e em que critérios. <strong>Reintubação tardia mata mais que reintubação precoce.</strong></li></ul>
+<h2 id="pontos-que-caem-em-prova">🎯 Pontos que caem em prova</h2>
+<div class="tbl"><table><thead><tr><th scope="col">Pergunta</th><th scope="col">Resposta</th></tr></thead><tbody><tr><td>Melhor preditor isolado de sucesso?</td><td><strong>TRE bem-sucedido</strong>; entre os índices, o <strong>IRRS &lt; 105</strong></td></tr><tr><td>PSV ou tubo T no TRE?</td><td>Ambos valem; a diretriz sugere <strong>PSV 5 a 8</strong> no primeiro TRE</td></tr><tr><td>Duração do TRE?</td><td><strong>30 a 120 minutos</strong></td></tr><tr><td>Cuff-leak negativo, conduta?</td><td><strong>Corticoide ≥ 4 h antes</strong> (metilprednisolona 20 mg 12 h antes e a cada 4 h) e preparo da via aérea</td></tr><tr><td>VNI para tratar falência pós-extubação já instalada?</td><td><strong>Não</strong>: atrasa a reintubação e aumentou mortalidade</td></tr><tr><td>VNI profilática para quem?</td><td><strong>Alto risco</strong> e principalmente <strong>hipercápnicos</strong></td></tr><tr><td>CNAF em baixo risco?</td><td>Reduz reintubação em relação ao O2 convencional</td></tr><tr><td>Por que parear despertar e TRE?</td><td>Ensaio ABC: mais dias sem VM e menor mortalidade em 1 ano</td></tr></tbody></table></div>
+<h3 id="pegadinhas">Pegadinhas</h3>
+<ul><li>📌 &quot;IRRS &lt; 105 garante extubação&quot; está <strong>errado</strong>: a especificidade é limitada.</li><li>📌 &quot;Cuff-leak negativo contraindica extubar&quot; está <strong>errado</strong>: indica risco e preparo, não proibição.</li><li>📌 &quot;VNI resolve qualquer desconforto pós-extubação&quot; está <strong>errado</strong> quando a falência já está instalada.</li><li>📌 PaCO2 &quot;normal&quot; de 40 em DPOC retentor pode significar <strong>hiperventilação</strong> e falha depois; mire o basal do paciente.</li><li>📌 Falha no TRE por <strong>edema pulmonar de desmame</strong> é frequente em cardiopatas: balanço negativo e controle pressórico antes do próximo teste.</li></ul>
+<h2 id="referencias-verificadas">📖 Referências verificadas</h2>
+<ol><li>Schmidt GA, Girard TD, Kress JP, et al. Official executive summary of an ATS/ACCP clinical practice guideline: liberation from mechanical ventilation in critically ill adults. <em>Am J Respir Crit Care Med</em>. 2017;195(1):115-119. <a href="https://doi.org/10.1164/rccm.201610-2076ST" target="_blank" rel="noopener noreferrer">doi:10.1164/rccm.201610-2076ST ↗</a></li><li>Ouellette DR, Patel S, Girard TD, et al. Liberation from mechanical ventilation in critically ill adults: an official ACCP/ATS clinical practice guideline. <em>Chest</em>. 2017;151(1):166-180. <a href="https://doi.org/10.1016/j.chest.2016.10.036" target="_blank" rel="noopener noreferrer">doi:10.1016/j.chest.2016.10.036 ↗</a></li><li>Boles JM, Bion J, Connors A, et al. Weaning from mechanical ventilation. <em>Eur Respir J</em>. 2007;29(5):1033-1056. <a href="https://doi.org/10.1183/09031936.00010206" target="_blank" rel="noopener noreferrer">doi:10.1183/09031936.00010206 ↗</a></li><li>Barbas CSV, Isola AM, Farias AMC, et al. Recomendações brasileiras de ventilação mecânica 2013. Parte I. <em>Rev Bras Ter Intensiva</em>. 2014;26(2):89-121. <a href="https://doi.org/10.5935/0103-507X.20140017" target="_blank" rel="noopener noreferrer">doi:10.5935/0103-507X.20140017 ↗</a></li><li>Subirà C, Hernández G, Vázquez A, et al. Effect of pressure support vs T-piece ventilation strategies during spontaneous breathing trials on successful extubation. <em>JAMA</em>. 2019;321(22):2175-2182. <a href="https://doi.org/10.1001/jama.2019.7234" target="_blank" rel="noopener noreferrer">doi:10.1001/jama.2019.7234 ↗</a></li><li>Girard TD, Kress JP, Fuchs BD, et al. Efficacy and safety of a paired sedation and ventilator weaning protocol (ABC trial). <em>Lancet</em>. 2008;371(9607):126-134. <a href="https://doi.org/10.1016/S0140-6736(08" target="_blank" rel="noopener noreferrer">doi:10.1016/S0140-6736(08)60105-1 ↗</a>60105-1)</li><li>Yang KL, Tobin MJ. A prospective study of indexes predicting the outcome of trials of weaning from mechanical ventilation. <em>N Engl J Med</em>. 1991;324(21):1445-1450. <a href="https://doi.org/10.1056/NEJM199105233242101" target="_blank" rel="noopener noreferrer">doi:10.1056/NEJM199105233242101 ↗</a></li><li>Miller RL, Cole RP. Association between reduced cuff leak volume and postextubation stridor. <em>Chest</em>. 1996;110(4):1035-1040. <a href="https://doi.org/10.1378/chest.110.4.1035" target="_blank" rel="noopener noreferrer">doi:10.1378/chest.110.4.1035 ↗</a></li><li>François B, Bellissant E, Gissot V, et al. 12-h pretreatment with methylprednisolone versus placebo for prevention of postextubation laryngeal oedema. <em>Lancet</em>. 2007;369(9567):1083-1089. <a href="https://doi.org/10.1016/S0140-6736(07" target="_blank" rel="noopener noreferrer">doi:10.1016/S0140-6736(07)60526-1 ↗</a>60526-1)</li><li>Hernández G, Vaquero C, González P, et al. Effect of postextubation high-flow nasal cannula vs conventional oxygen therapy on reintubation in low-risk patients. <em>JAMA</em>. 2016;315(13):1354-1361. <a href="https://doi.org/10.1001/jama.2016.2711" target="_blank" rel="noopener noreferrer">doi:10.1001/jama.2016.2711 ↗</a></li><li>Hernández G, Vaquero C, Colinas L, et al. Effect of postextubation high-flow nasal cannula vs noninvasive ventilation on reintubation and postextubation respiratory failure in high-risk patients. <em>JAMA</em>. 2016;316(15):1565-1574. <a href="https://doi.org/10.1001/jama.2016.14194" target="_blank" rel="noopener noreferrer">doi:10.1001/jama.2016.14194 ↗</a></li><li>Thille AW, Muller G, Gacouin A, et al. Effect of postextubation high-flow nasal oxygen with noninvasive ventilation vs high-flow nasal oxygen alone on reintubation among patients at high risk of extubation failure (HIGH-WEAN). <em>JAMA</em>. 2019;322(15):1465-1475. <a href="https://doi.org/10.1001/jama.2019.14901" target="_blank" rel="noopener noreferrer">doi:10.1001/jama.2019.14901 ↗</a></li><li>Ferrer M, Sellarés J, Valencia M, et al. Non-invasive ventilation after extubation in hypercapnic patients with chronic respiratory disorders. <em>Lancet</em>. 2009;374(9695):1082-1088. <a href="https://doi.org/10.1016/S0140-6736(09" target="_blank" rel="noopener noreferrer">doi:10.1016/S0140-6736(09)61038-2 ↗</a>61038-2)</li><li>Esteban A, Frutos-Vivar F, Ferguson ND, et al. Noninvasive positive-pressure ventilation for respiratory failure after extubation. <em>N Engl J Med</em>. 2004;350(24):2452-2460. <a href="https://doi.org/10.1056/NEJMoa032736" target="_blank" rel="noopener noreferrer">doi:10.1056/NEJMoa032736 ↗</a></li><li>Rochwerg B, Brochard L, Elliott MW, et al. Official ERS/ATS clinical practice guidelines: noninvasive ventilation for acute respiratory failure. <em>Eur Respir J</em>. 2017;50(2):1602426. <a href="https://doi.org/10.1183/13993003.02426-2016" target="_blank" rel="noopener noreferrer">doi:10.1183/13993003.02426-2016 ↗</a></li></ol>
+  <section class="side" aria-labelledby="fontes-titulo">
+    <h2 id="fontes-titulo">🔎 Fontes a verificar</h2>
+    <ul><li>Hemoglobina mínima para extubar não tem ponto de corte validado em ensaio; valores usados vêm de consensos e protocolos locais.</li><li>Limiares do teste de vazamento do cuff variam entre estudos (absoluto em mL ou relativo em %); conferir o protocolo da UTI.</li><li>Epinefrina inalatória no estridor pós-extubação é prática comum com evidência limitada.</li></ul>
+  </section>
+  <section class="side" aria-labelledby="links-titulo">
+    <h2 id="links-titulo">🔗 Temas relacionados no site</h2>
+    <ul><li><a href="../../01_Modulos_Clinicos/Ventilacao_Mecanica/respiracrit.html">Ventilação mecânica (RespiraCrit)</a></li><li><a href="../../01_Modulos_Clinicos/Delirium_UTI/index.html">Delirium na UTI</a></li><li><a href="../../blog-plantao/morte-encefalica-protocolo-cfm/index.html">Morte encefálica passo a passo</a></li></ul>
+  </section>
+  <nav class="nav-posts" aria-label="Outros posts"><a href="../morte-encefalica-protocolo-cfm/index.html">← Morte encefálica passo a passo: o protocolo do CFM sem pegadinha</a><span></span></nav>
+</article>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Blog de Plantão UTI · AldenirMed 360X. Conteúdo educacional autoral, escrito a partir de dúvidas reais de plantão,
+    sem dados de pacientes. Não substitui julgamento clínico, diretrizes atualizadas nem o protocolo da sua instituição.</p>
+  </div>
+</footer>
+</body>
+</html>
