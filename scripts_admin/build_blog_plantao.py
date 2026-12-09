@@ -7,7 +7,7 @@ frontmatter). Saída pública (versionada, como os créditos do autor):
 * ``blog-plantao/index.html``            índice, mais recentes primeiro, filtro por tags
 * ``blog-plantao/<slug>/index.html``     página de cada post
 * ``blog-plantao/data/posts.json``       feed simples para outras páginas
-* bloco ``BLOGPLANTAO`` da página inicial com os 3 posts mais recentes
+* bloco ``BLOGPLANTAO`` no topo da página inicial (atualização contínua, 5 posts mais recentes)
 
 Publicar um post novo (várias vezes ao dia, se quiser):
   1. Copie ``25_Blog_Plantao/MODELO_POST.md`` para
@@ -40,7 +40,7 @@ REGISTRY = ROOT / "data/editorial/registry.json"
 HOME = ROOT / "index.html"
 HOME_START = "<!-- BLOGPLANTAO:INICIO (gerado por scripts_admin/build_blog_plantao.py) -->"
 HOME_END = "<!-- BLOGPLANTAO:FIM -->"
-HOME_LIMIT = 3
+HOME_LIMIT = 5
 REGISTRY_ITEM_ID = "release-blog-plantao-uti"
 BASE_URL = "https://aldenirfilho.github.io/aldenirmed89/blog-plantao/"
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -452,13 +452,21 @@ def render_index(posts: list[dict]) -> str:
 
 def render_home_block(posts: list[dict]) -> str:
     if not posts:
-        return '\n    <p class="section-sub">Os primeiros posts estão a caminho.</p>\n    '
-    items = "".join(
-        f'<li><a href="blog-plantao/{esc(p["meta"]["slug"])}/index.html">'
-        f'<time datetime="{esc(p["meta"]["date"])}">🕒 {esc(when(p["meta"]["date"]))} · {esc(p["meta"]["tema"])}</time>'
-        f'<b>{esc(p["meta"]["title"])}</b><small>{esc(p["meta"]["resumo"])}</small></a></li>'
-        for p in posts[:HOME_LIMIT])
-    return f'\n    <ul class="bp360-list" aria-label="Posts mais recentes do Blog de Plantão">{items}</ul>\n    '
+        return '\n    <p class="bp360-updated">Os primeiros posts estão a caminho.</p>\n    '
+    latest = dt.datetime.fromisoformat(posts[0]["meta"]["date"].replace("Z", "+00:00"))
+    items = []
+    for p in posts[:HOME_LIMIT]:
+        m = p["meta"]
+        fresh = (latest - dt.datetime.fromisoformat(m["date"].replace("Z", "+00:00"))).total_seconds() < 86400
+        badge = ' <span class="bp360-new">NOVO</span>' if fresh else ""
+        items.append(
+            f'<li><a href="blog-plantao/{esc(m["slug"])}/index.html">'
+            f'<time datetime="{esc(m["date"])}">🕒 {esc(when(m["date"]))} · {esc(m["tema"])}</time>'
+            f'<b>{esc(m["title"])}{badge}</b><small>{esc(m["resumo"])}</small></a></li>')
+    total = len(posts)
+    count = f"{total} post publicado" if total == 1 else f"{total} posts publicados"
+    return (f'\n    <p class="bp360-updated">Último post: {esc(when(posts[0]["meta"]["date"]))} · {count}</p>'
+            f'\n    <ul class="bp360-list" aria-label="Posts mais recentes do Blog de Plantão">{"".join(items)}</ul>\n    ')
 
 
 def home_with_block(posts: list[dict]) -> str:
