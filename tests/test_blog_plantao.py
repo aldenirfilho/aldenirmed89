@@ -58,7 +58,9 @@ class BlogPlantaoTest(unittest.TestCase):
         self.assertIn('href="blog-plantao/index.html" class="nav-highlight"', HOME)
         block = HOME[HOME.index(BLOG.HOME_START):HOME.index(BLOG.HOME_END)]
         self.assertIn(f'href="blog-plantao/{FEED["posts"][0]["slug"]}/index.html"', block)
-        order = [HOME.index('id="jornal-360"'), HOME.index('id="blog-plantao"'), HOME.index('id="portal-upgrade"')]
+        self.assertIn('class="bp360-updated"', block)
+        self.assertIn('data-blog-feed="blog-plantao/data/posts.json"', HOME)
+        order = [HOME.index('id="hero-heading"'), HOME.index('id="blog-plantao"'), HOME.index('id="comece"')]
         self.assertEqual(order, sorted(order))
 
     def test_markdown_converter_escapes_html_and_builds_tables(self) -> None:
