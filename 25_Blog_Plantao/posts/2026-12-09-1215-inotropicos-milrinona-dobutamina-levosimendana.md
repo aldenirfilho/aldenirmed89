@@ -5,7 +5,7 @@ date: 2026-12-09T12:15-03:00
 tags: [inotrópicos, dobutamina, milrinona, levosimendana, choque cardiogênico, insuficiência cardíaca, sepse, TEMI, flashcards]
 tema: Hemodinâmica
 nivel: intermediário
-resumo: "Mecanismo, indicações, doses, peculiaridades (ajuste renal da milrinona, betabloqueador, metabólito OR-1896 da levosimendana, tolerância à dobutamina) e o que os ensaios mostraram. Com 3 ilustrações, tabela comparativa e flashcards."
+resumo: "Mecanismo, indicações, doses, peculiaridades (ajuste renal da milrinona, betabloqueador, metabólito OR-1896 da levosimendana, tolerância à dobutamina) e o que os ensaios mostraram. Com 3 ilustrações, um card de plantão para cada droga, tabela comparativa e flashcards."
 revisao: "Rascunho educacional · revisão médica do autor pendente"
 fontes_a_verificar:
   - "Doses e ajuste renal reproduzem bulas e diretrizes; conferir a apresentação disponível e o protocolo da farmácia do hospital."
@@ -46,6 +46,28 @@ Resposta curta: os três aumentam a contratilidade por **caminhos diferentes**, 
 | **Pós-operatório cardíaco**, disfunção de VD, hipertensão pulmonar | Milrinona é a escolha frequente pelo efeito pulmonar | LEVO-CTS e CHEETAH 2017: levosimendana sem benefício em desfechos duros |
 | **Paciente em uso de betabloqueador** | Preferir milrinona ou levosimendana | Racional farmacológico, citado na ESC 2021 |
 | **Desmame de VM** com disfunção cardíaca | Corrigir a causa; inotrópico só se baixo débito comprovado | Levosimendana melhorou o diafragma em voluntários (Doorduin 2012), mas no LeoPARDS o grupo levosimendana desmamou **menos** |
+
+## 🪪 Cards de plantão: uma droga por card
+
+Um card vertical para cada inotrópico, no formato do celular. Toque na imagem para abrir em tamanho cheio, ou baixe a versão PNG para guardar na galeria.
+
+### Dobutamina
+
+![Card de plantão da dobutamina: mecanismo, indicações, dose, ajustes, efeitos adversos, pérola e monitorização](blog-plantao/inotropicos-milrinona-dobutamina-levosimendana/img/card-dobutamina.svg)
+
+📥 [Baixar o card da dobutamina (PNG)](blog-plantao/inotropicos-milrinona-dobutamina-levosimendana/img/card-dobutamina.png)
+
+### Milrinona
+
+![Card de plantão da milrinona: mecanismo, indicações, dose, ajuste renal, efeitos adversos, pérola e monitorização](blog-plantao/inotropicos-milrinona-dobutamina-levosimendana/img/card-milrinona.svg)
+
+📥 [Baixar o card da milrinona (PNG)](blog-plantao/inotropicos-milrinona-dobutamina-levosimendana/img/card-milrinona.png)
+
+### Levosimendana
+
+![Card de plantão da levosimendana: mecanismo, indicações, dose, ajustes, efeitos adversos, pérola e monitorização](blog-plantao/inotropicos-milrinona-dobutamina-levosimendana/img/card-levosimendana.svg)
+
+📥 [Baixar o card da levosimendana (PNG)](blog-plantao/inotropicos-milrinona-dobutamina-levosimendana/img/card-levosimendana.png)
 
 ## 💊 Doses (conferir protocolo local)
 
