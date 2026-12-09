@@ -174,6 +174,18 @@ def markdown(md: str, prefix: str) -> tuple[str, list[tuple[str, str]]]:
                 block.append(lines[i]); i += 1
             out.append(f"<pre><code>{esc(chr(10).join(block))}</code></pre>")
             i += 1; continue
+        image = re.match(r"^!\[([^\]]+)\]\(([^)\s]+)\)$", stripped)
+        if image:
+            flush()
+            alt, src = image.group(1), image.group(2)
+            if not re.match(r"^https://", src):
+                local = src.split("#", 1)[0]
+                if local.startswith("/") or ".." in local or not (ROOT / local).is_file():
+                    raise ValueError(f"imagem inexistente no repositório: {src!r}")
+                src = prefix + src
+            out.append(f'<figure><a href="{esc(src)}"><img src="{esc(src)}" alt="{esc(alt)}" loading="lazy" decoding="async"/></a>'
+                       f'<figcaption>{inline(alt, prefix)}</figcaption></figure>')
+            i += 1; continue
         heading = re.match(r"^(#{2,4})\s+(.*)$", stripped)
         if heading:
             flush()
@@ -264,6 +276,8 @@ h3{font:700 18px/1.35 var(--head);margin:22px 0 6px}.lead{color:var(--mute);font
 .tbl{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:var(--panel)}
 blockquote{margin:16px 0;padding:10px 16px;border-left:4px solid var(--acc);background:var(--panel);border-radius:0 10px 10px 0}
+figure{margin:22px 0}figure img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
 code{font-family:var(--mono);font-size:.9em}pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto}
 .toc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:16px 0;font-size:15px}.toc ol{margin:6px 0;padding-left:20px}
 .cards{list-style:none;padding:0;margin:16px 0;display:grid;gap:14px}
@@ -378,8 +392,8 @@ def render_post(post: dict, newer: dict | None, older: dict | None) -> str:
     </ul>
     <ul class="tags" aria-label="Tags">{tags}</ul>
   </header>
-  <p class="aviso" role="note">⚠️ Texto educacional para discussão entre profissionais. Doses citadas reproduzem protocolos publicados e
-  <strong>dependem do protocolo local</strong>, da função renal e do julgamento da equipe (neurointensivista, neurocirurgia, neurorradiologia intervencionista).</p>
+  <p class="aviso" role="note">⚠️ Texto educacional para discussão entre profissionais. Doses e critérios citados reproduzem protocolos e normas publicados e
+  <strong>dependem do protocolo local</strong>, do contexto do paciente e do julgamento da equipe assistente.</p>
   {toc_html}
   {body}
   <section class="side" aria-labelledby="fontes-titulo">
@@ -518,6 +532,7 @@ def outputs(posts: list[dict]) -> dict[Path, str]:
 
 def registry_paths(posts: list[dict], files: dict[Path, str]) -> list[str]:
     paths = {p.relative_to(ROOT).as_posix() for p in files if p != HOME}
+    paths.update(p.relative_to(ROOT).as_posix() for p in OUT_DIR.rglob("*") if p.is_file())
     paths.update(p["source"] for p in posts)
     return sorted(paths)
 
