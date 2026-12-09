@@ -100,6 +100,7 @@ OPTIONAL = (
     "jornal-360",
     "creditos-autor",
     "blog-plantao",
+    "mensagens-que-importam",
     "biblioteca",
     "updown",
     "calculadoras",
