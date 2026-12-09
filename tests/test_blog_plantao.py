@@ -92,3 +92,18 @@ class BlogPlantaoTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BlogPlantaoImagesTest(unittest.TestCase):
+    def test_brain_death_post_embeds_local_svg_figures(self) -> None:
+        page = (ROOT / "blog-plantao/morte-encefalica-protocolo-cfm/index.html").read_text(encoding="utf-8")
+        for name in ("fig-1-exame-clinico", "fig-2-teste-apneia", "fig-3-exames-complementares"):
+            svg = ROOT / f"blog-plantao/morte-encefalica-protocolo-cfm/img/{name}.svg"
+            self.assertTrue(svg.is_file(), svg)
+            self.assertIn(f'src="../../blog-plantao/morte-encefalica-protocolo-cfm/img/{name}.svg"', page)
+        self.assertEqual(page.count("<figure>"), 3)
+        self.assertIn("2.173/2017", page)
+
+    def test_image_with_missing_file_is_rejected(self) -> None:
+        with self.assertRaises(Exception):
+            BLOG.markdown("![x](blog-plantao/nao-existe.svg)", "../../")
