@@ -99,6 +99,7 @@ OPTIONAL = (
     "radar-biblico-3min",
     "jornal-360",
     "creditos-autor",
+    "blog-plantao",
     "biblioteca",
     "updown",
     "calculadoras",
