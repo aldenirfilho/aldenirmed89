@@ -8,7 +8,7 @@ nivel: intermediário
 resumo: "Cartão de bolso em texto: indutores, bloqueadores e sugamadex com apresentação, mg/kg, mL/kg e exemplo de 70 kg; diluições padrão de sedação, bloqueio e vasoativas com fórmula de mL/h; prescrição modelo e recado pronto para a enfermagem. Com calculadora por peso."
 revisao: "Rascunho educacional · revisão médica do autor pendente"
 fontes_a_verificar:
-  - "Doses de referência para adulto escritas de memória, sem conferência em bula nesta versão; revisar antes de uso clínico."
+  - "Doses de referência para adulto; as centrais têm fonte listada, mas não houve conferência em bula de cada apresentação. Revisar antes de uso clínico."
   - "Apresentações variam entre farmácias (por exemplo, midazolam a 1 mg/mL e propofol a 2%)."
   - "Diluições de sedação e vasoativas seguem um padrão comum; cada UTI deve usar o seu protocolo."
   - "Noradrenalina: ampola de 4 mL com 8 mg de hemitartarato equivale a 4 mg de base; as concentrações deste post estão em base."
@@ -133,6 +133,11 @@ Valores em mL/h. Vasopressina a 0,03 UI/min: 9 mL/h para qualquer peso.
 
 ## 📖 Referências verificadas
 
-Nenhuma referência foi conferida para as doses deste post. Ver a seção de fontes a verificar antes de usar em decisão clínica.
+Fontes conferidas no PubMed em 10/12/2026. Elas sustentam as doses centrais de indução, bloqueio, sedação e vasopressores; as apresentações e diluições seguem o padrão comum e continuam na seção de fontes a verificar.
+
+- Evans L et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2021. Intensive Care Med, 2021. [doi:10.1007/s00134-021-06506-y](https://doi.org/10.1007/s00134-021-06506-y)
+- Devlin JW et al. Clinical Practice Guidelines for the Prevention and Management of Pain, Agitation/Sedation, Delirium, Immobility, and Sleep Disruption in Adult Patients in the ICU. Crit Care Med, 2018. [doi:10.1097/CCM.0000000000003299](https://doi.org/10.1097/CCM.0000000000003299)
+- Tran DT et al. Rocuronium versus succinylcholine for rapid sequence induction intubation. Cochrane Database Syst Rev, 2015. [doi:10.1002/14651858.CD002788.pub3](https://doi.org/10.1002/14651858.CD002788.pub3)
+- Jabre P et al. Etomidate versus ketamine for rapid sequence intubation in acutely ill patients (KETASED). Lancet, 2009. [doi:10.1016/S0140-6736(09)60949-1](https://doi.org/10.1016/S0140-6736(09)60949-1)
 
 *ALDENIR ROCHA DE OLIVEIRA FILHO · PROJETO 360X*
