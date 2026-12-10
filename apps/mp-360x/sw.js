@@ -1,6 +1,6 @@
 "use strict";
 // MP-360X · cache do app para estudo offline.
-const CACHE = "mp-360x-v1";
+const CACHE = "mp-360x-v2";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon-180.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => {

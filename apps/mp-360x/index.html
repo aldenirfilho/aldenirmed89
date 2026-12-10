@@ -127,6 +127,30 @@ input[type=range]{width:100%;accent-color:var(--pri);height:28px}
 .divisor{text-align:center;color:var(--mute);letter-spacing:.5em;margin:18px 0}
 .sec{scroll-margin-top:70px}
 .swap{width:100%;margin:10px 0 0}
+
+/* ===== Estilos visuais dos modos (iguais aos do site AldenirMed 360X) ===== */
+:root[data-estilo=pergaminho]{
+  --bg:#F3E7C9;--card:#FBF3DF;--ink:#2B1D0E;--mute:#6E5638;--line:#D9C59A;
+  --pri:#7A3510;--pri-soft:#EBD9B0;--ok:#2F6B2A;--ok-soft:#DDE8C4;--bad:#9E2A1C;--bad-soft:#F1D0C2;
+  --yel:#F3DD8A;--yel-b:#B8860B;--red:#EFC0B0;--red-b:#A83A26;
+  --sh:0 1px 2px rgba(80,50,10,.14),0 6px 18px rgba(80,50,10,.10);color-scheme:light}
+:root[data-estilo=codice]{
+  --bg:#0B1016;--card:#151C26;--ink:#EDE9E1;--mute:#A9A08E;--line:#3A3426;
+  --pri:#D8BD7E;--pri-soft:#2A2618;--ok:#7FC98A;--ok-soft:#1C2E20;--bad:#E58A7A;--bad-soft:#3A1E1A;
+  --yel:#4A3F14;--yel-b:#D8BD7E;--red:#4A1E1E;--red-b:#E07070;--sh:0 1px 0 rgba(216,189,126,.10);color-scheme:dark}
+:root[data-estilo] body{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-size:17px}
+:root[data-estilo] :where(h1,h2,h3,.ttl){font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;letter-spacing:.01em}
+:root[data-estilo=pergaminho] body{background:#F3E7C9 radial-gradient(ellipse at 50% 40%,rgba(255,250,235,.6),transparent 70%) fixed,#F3E7C9;
+  background-image:radial-gradient(ellipse at 50% 40%,rgba(255,250,235,.55),transparent 70%),radial-gradient(ellipse at 0% 0%,rgba(140,95,40,.18),transparent 45%),radial-gradient(ellipse at 100% 100%,rgba(140,95,40,.20),transparent 45%);background-attachment:fixed}
+:root[data-estilo=pergaminho] :where(h1,h2,h3){color:#6B2D0F}
+:root[data-estilo=pergaminho] .card,:root[data-estilo=pergaminho] .topic{box-shadow:inset 0 0 24px rgba(140,95,40,.10),var(--sh)}
+:root[data-estilo=pergaminho] .divisor{color:#8B5A2B}
+:root[data-estilo=codice] body{background-image:radial-gradient(circle at 15% 0%,rgba(201,169,98,.10),transparent 32rem),radial-gradient(circle at 90% 100%,rgba(140,207,221,.07),transparent 30rem);background-attachment:fixed}
+:root[data-estilo=codice] :where(h1,h2,h3){color:#D8BD7E}
+:root[data-estilo=codice] .btn:not(.ghost),:root[data-estilo=codice] .tabs button.on{color:#0B1016}
+:root[data-estilo=codice] .card{border-color:rgba(201,169,98,.32)}
+:root[data-estilo] header.top{background:var(--bg)}
+:root[data-estilo] .hb.y{background:#ffe766}:root[data-estilo] .hb.r{background:#ff8f8f}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
@@ -1004,7 +1028,7 @@ function vMP(aid, mid) {
   if (!a || idx < 0) return go("#");
   const m = a.particulas[idx], k = a.modulos.indexOf(m._mod);
   head(`📖 ${idx + 1}/${a.particulas.length} · ${m.titulo}`, a._semModulos ? a.titulo : `Módulo ${k + 1} · ${m._mod.titulo}`, `#a/${aid}`);
-  try { localStorage.setItem(MODO_K, "codice"); } catch {} pintaModo();
+  gravaModo("codice"); pintaModo();
   MPH = {}; app.innerHTML = `<button class="btn ghost sm swap" onclick="setModo('pergaminho')">📜 Ler este módulo em modo Pergaminho</button><div id="pg"></div>`;
   renderParticula($("#pg"), a, m, "c_", () => navCodice(a, m));
 }
@@ -1012,7 +1036,7 @@ function vMP(aid, mid) {
 function vPerg(aid, moid, foco) {
   const a = aula(aid), mo = a?.modulos.find(x => x.id === moid); if (!mo) return go("#");
   const k = a.modulos.indexOf(mo), prox = a.modulos[k + 1];
-  try { localStorage.setItem(MODO_K, "pergaminho"); } catch {} pintaModo();
+  gravaModo("pergaminho"); pintaModo();
   head(`📜 ${a._semModulos ? a.titulo : `Módulo ${k + 1} · ${mo.titulo}`}`, a.titulo, `#a/${aid}`);
   MPH = {};
   app.innerHTML = `<div class="card scrollhead">${mo.emoji || "📜"} <b>Pergaminho</b> · ${mo.particulas.length} micropartículas em sequência <button class="btn ghost sm swap" onclick="setModo('codice')">📖 Voltar ao modo Códice</button>
@@ -1023,12 +1047,22 @@ function vPerg(aid, moid, foco) {
   mo.particulas.forEach((m, j) => renderParticula($("#sec_" + j), a, m, `p${j}_`, () => ""));
   if (foco) { const j = mo.particulas.findIndex(m => m.id === foco); if (j > 0) setTimeout(() => $("#sec_" + j).scrollIntoView(), 30); }
 }
-const modo = () => { try { return localStorage.getItem(MODO_K) || "codice"; } catch { return "codice"; } };
-function setModo(v) { try { localStorage.setItem(MODO_K, v); } catch {} pintaModo(); const [r, a, m] = CUR.slice(1).split("/");
+let MODO_MEM = null; // vale mesmo se o navegador bloquear o armazenamento
+const modo = () => { if (MODO_MEM) return MODO_MEM; try { return localStorage.getItem(MODO_K) || "codice"; } catch { return "codice"; } };
+const RM_K = "antigravity:reading-modes:v1"; // modos de leitura do site AldenirMed 360X
+function gravaModo(v) { MODO_MEM = v; try { localStorage.setItem(MODO_K, v); } catch {} }
+function setModo(v) { const antes = modo(); gravaModo(v); pintaModo(); const [r, a, m] = CUR.slice(1).split("/");
+  if (antes !== v && r !== "m" && r !== "p") toast(v === "pergaminho" ? "📜 Pergaminho: módulos abrem inteiros em rolagem" : "📖 Códice: uma micropartícula por página");
   if (r === "m" && v === "pergaminho") { const x = aula(a)?.particulas.find(p => p.id === m); if (x) return go(`#p/${a}/${x._mod.id}/${m}`); }
   if (r === "p" && v === "codice") { const mo = aula(a)?.modulos.find(x => x.id === m); if (mo) return go(`#m/${a}/${mo.particulas[0].id}`); }
   route(); }
-function pintaModo() { document.querySelectorAll("#modo button, .modoinfo button").forEach(b => b.classList.toggle("on", b.dataset.m === modo())); }
+function pintaModo() { const v = modo(), h = document.documentElement; h.setAttribute("data-estilo", v);
+  if (h.hasAttribute("data-rm-style")) h.removeAttribute("data-rm-style"); // o app usa as próprias cores, sem apagar os destaques 🟡/🔴
+  document.querySelectorAll("#modo button, .modoinfo button").forEach(b => b.classList.toggle("on", b.dataset.m === v)); }
+/* Se o seletor "Aa Leitura" do site escolher Códice ou Pergaminho, o app segue */
+try { const p = JSON.parse(localStorage.getItem(RM_K) || "{}"); if (p.style === "codice" || p.style === "pergaminho") MODO_MEM = p.style; } catch {}
+try { new MutationObserver(() => { const h = document.documentElement, st = h.getAttribute("data-rm-style"); if (!st) return;
+  h.removeAttribute("data-rm-style"); if ((st === "codice" || st === "pergaminho") && st !== modo()) setModo(st); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-rm-style"] }); } catch {}
 function abrir(aid, mid) { const m = aula(aid).particulas.find(p => p.id === mid); modo() === "pergaminho" ? go(`#p/${aid}/${m._mod.id}/${mid}`) : go(`#m/${aid}/${mid}`); }
 
 /* ---------- Flashcards ---------- */
