@@ -13,7 +13,7 @@ fontes_a_verificar:
   - "Diluições de sedação e vasoativas seguem um padrão comum; cada UTI deve usar o seu protocolo."
   - "Noradrenalina: ampola de 4 mL com 8 mg de hemitartarato equivale a 4 mg de base; as concentrações deste post estão em base."
 links_relacionados:
-  - "Calculadora IOT, sedação e vasoativas | calculadoras/iot-sedacao-vasoativas.html"
+  - "App IOT & BIC 360X (calculadora instalável) | apps/iot-bic-360x/index.html"
   - "Pressão do cuff no TOT e na máscara laríngea | blog-plantao/pressao-cuff-tot-mascara-laringea/index.html"
   - "Sepse e choque séptico | 01_Modulos_Clinicos/Sepse_Choque_Septico/index.html"
   - "Delirium na UTI | 01_Modulos_Clinicos/Delirium_UTI/index.html"
@@ -24,7 +24,7 @@ links_relacionados:
 
 Paciente para intubar agora. **Quanto aspirar de cada droga, em mL?** E depois: **em quantos mL/h ligar a sedação e a noradrenalina, e o que dizer para a enfermagem em uma frase?**
 
-Este post é a versão em texto do cartão de bolso. Para calcular pelo peso exato, use a [calculadora IOT, sedação e vasoativas](calculadoras/iot-sedacao-vasoativas.html): você digita o peso e ela devolve os bolus em mL, as infusões em mL/h e a prescrição pronta para copiar.
+Este post é a versão em texto do cartão de bolso. Para calcular pelo peso exato, use o [app IOT & BIC 360X](apps/iot-bic-360x/index.html): você digita o peso e ele devolve os bolus em mL, as infusões em mL/h e a prescrição pronta para copiar. Dá para instalar no celular e usar offline.
 
 ## 💉 Indução e bloqueio · sequência rápida (adulto)
 
