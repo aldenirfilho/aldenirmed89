@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora IOT e BIC</title>
+<meta name="claude:search" content="Calculadora de plantão de UTI: digita-se o peso do paciente e ela devolve, em mL, os bolus de indução e bloqueio para intubação e, em mL/h, as infusões de sedação, analgesia, bloqueio e drogas vasoativas. Doses editáveis com alerta fora da faixa e botão para copiar a prescrição. Visual escuro e dourado, estilo códice.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clínica, objetiva, de plantão. IDEA: régua de bolso do intensivista. PICTURE: o peso e os mL em números grandes. COLOUR and TYPE: obsidiana, ouro, ciano; Cinzel nos títulos, Inter nos números. LAYOUT: barra de peso fixa no topo, três blocos de linhas. */
+:root{color-scheme:light dark;--bg:light-dark(#FBF8F1,#0E0E12);--card:light-dark(#FFFFFF,#17171D);--ink:light-dark(#16161A,#F1ECDF);--mut:light-dark(#5C5648,#B9B19C);--line:light-dark(#DDD4BF,#2E2C26);--gold:light-dark(#8A6A14,#D4AF37);--cy:light-dark(#0E6F86,#3CC6DE);--warn:light-dark(#9A3412,#F59E6B);--warnbg:light-dark(#FCEBDD,#3A2012)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Cinzel,serif;margin:0;line-height:1.1}
+input,button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:5;background:#14141A;color:#F4EEDD;border-bottom:3px solid #B8902E;padding:12px max(4vw,14px)}
+.top .in{max-width:1100px;margin:auto;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+.top h1{font-size:clamp(18px,3vw,24px);color:#D4AF37}
+.wt{display:flex;align-items:center;gap:10px}
+.wt label{font-size:14px;color:#D8D0BC}
+.wt input{width:120px;height:52px;font-size:28px;font-weight:700;text-align:center;border-radius:8px;border:2px solid #22B8CF;background:#0B0B0F;color:#fff}
+.wt span{font-size:18px;color:#D8D0BC}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{height:44px;min-width:48px;border-radius:8px;border:1px solid #4A4636;background:#1F1F27;color:#F4EEDD;cursor:pointer}
+.chips button:hover{border-color:#D4AF37}
+</style>
+<header class="top"><div class="in">
+<h1>Calculadora · IOT, sedação e vasoativas</h1>
+<nav style="font-size:13px;display:flex;gap:12px"><a href="../03_Calculadoras_E_Apps/index.html" style="color:#22B8CF">Central de calculadoras</a><a href="../blog-plantao/drogas-iot-sedacao-vasoativas/index.html" style="color:#22B8CF">Post no Blog Plantão</a></nav>
+<div class="wt"><label for="peso">Peso</label><input id="peso" type="number" inputmode="decimal" min="1" max="300" step="0.5" value="70"><span>kg</span></div>
+<div class="chips" aria-label="Pesos rápidos"><button data-w="50">50</button><button data-w="60">60</button><button data-w="70">70</button><button data-w="80">80</button><button data-w="90">90</button><button data-w="100">100</button></div>
+</div></header>
+
+<style>
+main{max-width:1100px;margin:auto;padding:18px max(4vw,14px) 40px;display:grid;gap:22px}
+.err{color:var(--warn);font-size:14px;min-height:0}
+section h2{font-size:18px;color:var(--gold);margin-bottom:8px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+section h2 small{font-family:Inter,sans-serif;font-size:13px;color:var(--mut);font-weight:400}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) minmax(0,1fr);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.nm b{display:block;font-size:16px}.nm span{font-size:13px;color:var(--mut)}
+.dose{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dose input{width:84px;height:44px;font-size:16px;text-align:right;padding:0 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg)}
+.dose .u{font-size:13px;color:var(--mut)}
+.dose .rg{width:100%;font-size:13px;color:var(--mut)}
+.res{text-align:right}
+.res .big{font-size:clamp(22px,3.4vw,30px);font-weight:700;color:var(--cy);white-space:nowrap;font-variant-numeric:tabular-nums}
+.res .sm{font-size:13px;color:var(--mut);white-space:nowrap}
+.row.out{border-color:var(--warn);background:var(--warnbg)}
+.row.out .rg{color:var(--warn);font-weight:600}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) auto}.dose{grid-column:1/-1;order:3}.res{grid-column:2;grid-row:1}}
+</style>
+<main>
+<div id="err" class="err" role="alert"></div>
+<section><h2>Indução e bloqueio · bolus <small>resultado em mL para aspirar</small></h2><div class="rows" id="bolus"></div></section>
+<section><h2>Sedação, analgesia e bloqueio contínuos <small>mL/h com a diluição indicada</small></h2><div class="rows" id="inf"></div></section>
+<section><h2>Drogas vasoativas <small>mL/h com a diluição indicada</small></h2><div class="rows" id="vaso"></div></section>
+
+<style>
+.act{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.act button{height:48px;padding:0 18px;border-radius:8px;border:0;background:#B8902E;color:#14141A;font-weight:700;cursor:pointer}
+.act button.sec{background:transparent;border:1px solid var(--line);color:var(--ink)}
+#ok{font-size:14px;color:var(--cy)}
+pre{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px;margin:0}
+.note{font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:12px;display:grid;gap:4px}
+</style>
+<section>
+<h2>Prescrição para copiar <small>indução com cetamina e rocurônio; ajuste as doses acima</small></h2>
+<div class="act"><button id="copy">Copiar prescrição</button><button id="reset" class="sec">Voltar às doses padrão</button><span id="ok" aria-live="polite"></span></div>
+<pre id="rx" style="margin-top:10px"></pre>
+</section>
+<div class="note">
+<div>Doses de referência para adulto. Obeso: indutor pelo peso magro, rocurônio pelo peso ideal, succinilcolina pelo peso total. Confira a apresentação da farmácia e o padrão de diluição da sua UTI antes de usar.</div>
+<div>Linha em laranja: dose fora da faixa habitual. A calculadora não substitui a dupla checagem.</div>
+<div style="font-family:Cinzel,serif;color:var(--gold)">ALDENIR ROCHA DE OLIVEIRA FILHO · PROJETO 360X</div>
+</div>
+</main>
+
+<script>
+{
+const B=[
+{id:'fen',n:'Fentanil',c:50,cu:'mcg',d:2,lo:1,hi:3,u:'mcg/kg',p:'50 mcg/mL · amp 2, 5, 10 mL'},
+{id:'eto',n:'Etomidato',c:2,cu:'mg',d:0.3,lo:0.2,hi:0.3,u:'mg/kg',p:'2 mg/mL · amp 10 mL'},
+{id:'cet',n:'Cetamina',c:50,cu:'mg',d:1.5,lo:0.5,hi:2,u:'mg/kg',p:'50 mg/mL · fr 10 mL'},
+{id:'pro',n:'Propofol 1%',c:10,cu:'mg',d:1.5,lo:0.5,hi:2.5,u:'mg/kg',p:'10 mg/mL · amp 20 mL'},
+{id:'mid',n:'Midazolam',c:5,cu:'mg',d:0.2,lo:0.1,hi:0.3,u:'mg/kg',p:'5 mg/mL · amp 3 e 10 mL'},
+{id:'roc',n:'Rocurônio',c:10,cu:'mg',d:1.2,lo:1,hi:1.2,u:'mg/kg',p:'10 mg/mL · fr 5 mL'},
+{id:'suc',n:'Succinilcolina',c:10,cu:'mg',d:1.5,lo:1,hi:1.5,u:'mg/kg',p:'100 mg pó + 10 mL AD = 10 mg/mL'},
+{id:'sug',n:'Sugamadex',c:100,cu:'mg',d:16,lo:2,hi:16,u:'mg/kg',p:'100 mg/mL · amp 2 mL'}];
+const I=[
+{id:'ifen',n:'Fentanil',c:10,cu:'mcg',d:1,lo:0.5,hi:3,u:'mcg/kg/h',p:'20 mL (1.000 mcg) + SF 80 mL = 10 mcg/mL'},
+{id:'imid',n:'Midazolam',c:1,cu:'mg',d:0.05,lo:0.02,hi:0.1,u:'mg/kg/h',p:'30 mL (150 mg) + SF 120 mL = 1 mg/mL'},
+{id:'ipro',n:'Propofol 1%',c:10,cu:'mg',d:1,lo:0.5,hi:3,u:'mg/kg/h',p:'Puro, 10 mg/mL · máx 4 mg/kg/h'},
+{id:'idex',n:'Dexmedetomidina',c:4,cu:'mcg',d:0.5,lo:0.2,hi:1.4,u:'mcg/kg/h',p:'2 mL (200 mcg) + SF 48 mL = 4 mcg/mL'},
+{id:'icet',n:'Cetamina',c:5,cu:'mg',d:0.2,lo:0.1,hi:1,u:'mg/kg/h',p:'10 mL (500 mg) + SF 90 mL = 5 mg/mL'},
+{id:'icis',n:'Cisatracúrio',c:2,cu:'mg',d:0.1,lo:0.06,hi:0.18,u:'mg/kg/h',p:'Puro, 2 mg/mL'},
+{id:'iroc',n:'Rocurônio',c:5,cu:'mg',d:0.3,lo:0.3,hi:0.6,u:'mg/kg/h',p:'25 mL (250 mg) + SF 25 mL = 5 mg/mL'}];
+const V=[
+{id:'nor',n:'Noradrenalina',c:64,cu:'mcg',d:0.1,lo:0.05,hi:1,u:'mcg/kg/min',p:'4 amp (16 mg base) + SG 5% 234 mL = 64 mcg/mL'},
+{id:'vas',n:'Vasopressina',c:0.2,cu:'UI',d:0.03,lo:0.01,hi:0.04,u:'UI/min',fix:1,p:'1 amp (20 UI) + SF 99 mL = 0,2 UI/mL'},
+{id:'adr',n:'Adrenalina',c:64,cu:'mcg',d:0.1,lo:0.05,hi:0.5,u:'mcg/kg/min',p:'16 amp (16 mg) + SG 5% 234 mL = 64 mcg/mL'},
+{id:'dob',n:'Dobutamina',c:1000,cu:'mcg',d:5,lo:2.5,hi:20,u:'mcg/kg/min',p:'1 amp (250 mg) + SG 5% 230 mL = 1.000 mcg/mL'}];
+const all=[...B,...I,...V];
+const f=(x,dg=1)=>x.toLocaleString('pt-BR',{maximumFractionDigits:dg,minimumFractionDigits:0});
+const $=s=>document.getElementById(s);
+let saved={};try{saved=JSON.parse(localStorage.getItem('calc360x')||'{}')}catch(e){}
+all.forEach(r=>{r.v=saved[r.id]!=null?saved[r.id]:r.d});
+const row=r=>`<div class="row" id="r_${r.id}"><div class="nm"><b>${r.n}</b><span>${r.p}</span></div><div class="dose"><input id="d_${r.id}" type="number" inputmode="decimal" step="any" value="${r.v}" aria-label="Dose de ${r.n} em ${r.u}"><span class="u">${r.u}</span><span class="rg">faixa ${f(r.lo,2)}–${f(r.hi,2)}</span></div><div class="res"><div class="big" id="o_${r.id}"></div><div class="sm" id="s_${r.id}"></div></div></div>`;
+$('bolus').innerHTML=B.map(row).join('');$('inf').innerHTML=I.map(row).join('');$('vaso').innerHTML=V.map(row).join('');
+let W=70;try{const w=parseFloat(localStorage.getItem('calc360x_w'));if(w>0)W=w}catch(e){}
+$('peso').value=W;
+function calc(){
+const w=parseFloat($('peso').value);
+if(!(w>0&&w<=300)){$('err').textContent='Digite um peso entre 1 e 300 kg.';return}
+$('err').textContent='';W=w;try{localStorage.setItem('calc360x_w',w)}catch(e){}
+const out={};
+B.forEach(r=>{const tot=r.v*w,ml=tot/r.c;$('o_'+r.id).textContent=f(ml)+' mL';$('s_'+r.id).textContent=f(tot,r.cu==='mcg'?0:1)+' '+r.cu;out[r.id]={ml,tot}});
+I.forEach(r=>{const h=r.v*w,ml=h/r.c;$('o_'+r.id).textContent=f(ml)+' mL/h';$('s_'+r.id).textContent=f(h,2)+' '+r.cu+'/h';out[r.id]={ml}});
+V.forEach(r=>{const m=r.fix?r.v:r.v*w,ml=m*60/r.c;$('o_'+r.id).textContent=f(ml)+' mL/h';$('s_'+r.id).textContent=f(m,r.cu==='UI'?2:1)+' '+r.cu+'/min';out[r.id]={ml}});
+all.forEach(r=>$('r_'+r.id).classList.toggle('out',r.v<r.lo||r.v>r.hi));
+const g=id=>all.find(r=>r.id===id);
+$('rx').textContent=`Paciente com ${f(w)} kg · intubação orotraqueal em sequência rápida
+1. Fentanil 50 mcg/mL: ${f(out.fen.ml)} mL (${f(out.fen.tot,0)} mcg) EV, 3 min antes.
+2. Cetamina 50 mg/mL: ${f(out.cet.ml)} mL (${f(out.cet.tot)} mg) EV em bolus.
+3. Rocurônio 10 mg/mL: ${f(out.roc.ml)} mL (${f(out.roc.tot)} mg) EV em bolus, logo após o indutor.
+4. Noradrenalina 64 mcg/mL em BIC pronta: iniciar a ${f(out.nor.ml)} mL/h (${f(g('nor').v,2)} mcg/kg/min) se PAM < 65.
+5. Fentanil 10 mcg/mL em BIC: ${f(out.ifen.ml)} mL/h (${f(g('ifen').v,2)} mcg/kg/h).
+6. Propofol 1% puro em BIC: ${f(out.ipro.ml)} mL/h (${f(g('ipro').v,2)} mg/kg/h). Via exclusiva. Alvo RASS −2.
+7. Confirmar com capnografia, fixar o tubo e medir o cuff (20–30 cmH₂O).`;
+}
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='peso'){calc();return}
+if(t.id&&t.id.startsWith('d_')){const r=all.find(x=>'d_'+x.id===t.id);const v=parseFloat(t.value);if(v>=0){r.v=v;const s={};all.forEach(x=>{if(x.v!==x.d)s[x.id]=x.v});try{localStorage.setItem('calc360x',JSON.stringify(s))}catch(e){}calc()}}});
+document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{$('peso').value=b.dataset.w;calc()}));
+$('reset').addEventListener('click',()=>{all.forEach(r=>{r.v=r.d;$('d_'+r.id).value=r.d});try{localStorage.removeItem('calc360x')}catch(e){}calc();$('ok').textContent='Doses padrão restauradas.'});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('rx').textContent);$('ok').textContent='Prescrição copiada.'}catch(e){$('ok').textContent='Não foi possível copiar. Selecione o texto abaixo.'}});
+calc();
+}
+</script>
+</body>
+</html>
