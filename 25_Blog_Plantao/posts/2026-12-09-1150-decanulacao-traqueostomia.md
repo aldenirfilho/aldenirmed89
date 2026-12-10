@@ -12,6 +12,7 @@ fontes_a_verificar:
   - "Não há ensaio que compare tempos de oclusão diferentes (3 h, 10 h, 24 h, 48 h); as fases são definição institucional."
   - "Troca para cânula menor ou fenestrada antes da oclusão depende de protocolo local e da cânula disponível."
 links_relacionados:
+  - "Troca de cânula de traqueostomia: plástica e metálica | blog-plantao/troca-canula-traqueostomia/index.html"
   - "Extubação segura passo a passo | blog-plantao/extubacao-segura/index.html"
   - "Ventilação mecânica (RespiraCrit) | 01_Modulos_Clinicos/Ventilacao_Mecanica/respiracrit.html"
   - "Delirium na UTI | 01_Modulos_Clinicos/Delirium_UTI/index.html"
