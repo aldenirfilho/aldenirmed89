@@ -150,8 +150,18 @@
       return String(text || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     }
 
+    // Auditoria 2026-12-11: destinos reais no site (raiz relativa a esta página).
+    // Temas "planejado" sem página própria viram etiqueta sem link (evita 404).
+    const SITE_ROOT = "../../";
+    const TOPIC_ROUTES = {
+      "avc-agudo": "01_Modulos_Clinicos/AVC_Agudo/index.html",
+      "codigo-avc-10-minutos": "01_Modulos_Clinicos/AVC_Agudo/codigo_avc_10_minutos_dashboard_html.html",
+      "delirium-uti": "01_Modulos_Clinicos/Delirium_UTI/index.html",
+      "sepse": "01_Modulos_Clinicos/Sepse_Choque_Septico/index.html"
+    };
     function topicHref(t) {
-      return t.path || `../../${t.slug || ""}/index.html`;
+      const route = TOPIC_ROUTES[t.slug];
+      return route ? SITE_ROOT + route : null;
     }
 
     function updateProgress() {
@@ -209,9 +219,9 @@
           return `<div class="${cls}"><span class="letter">${letter}</span><span>${text}</span></div>`;
         }).join("");
         const links = q.relatedTopics.map(t => {
-          const statusClass = t.status === "ativo" ? "ativo" : "planejado";
-          const label = t.status === "ativo" ? "🔗" : "🧩";
-          return `<a class="topic-link ${statusClass}" href="${topicHref(t)}" title="${t.status}">${label} ${t.title}</a>`;
+          const href = topicHref(t);
+          if (!href) return `<span class="topic-link planejado" title="Tema em preparação">🧩 ${t.title} · em breve</span>`;
+          return `<a class="topic-link ativo" href="${href}">🔗 ${t.title}</a>`;
         }).join("");
         return `<article class="q-card" id="${q.id}">
           <div class="q-head">

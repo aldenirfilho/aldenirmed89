@@ -55,7 +55,10 @@ code{font-family:var(--mono);font-size:.9em}pre{background:var(--panel);border:1
 .count{font:500 13px var(--mono);color:var(--mute)}.side{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:22px 0}
 .side h2{border:0;margin:6px 0;padding:0;font-size:18px}.nav-posts{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:26px 0}
 footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 40px;color:var(--mute);font-size:14px}
-@media print{.top,.tools,.nav-posts{display:none}body{background:#fff;color:#000}}</style>
+.crumbs ol{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:16px 0 0;padding:0;font:500 13px var(--mono);color:var(--mute)}
+.crumbs li+li::before{content:"›";margin-right:6px;color:var(--mute)}.crumbs a{text-decoration:none}
+.atalhos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 14px;padding-left:18px}
+@media print{.top,.tools,.nav-posts,.crumbs{display:none}body{background:#fff;color:#000}}</style>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -67,12 +70,15 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 40px;colo
     </a>
     <nav aria-label="Navegação do blog">
       <a href="../../blog-plantao/index.html">🩺 Todos os posts</a>
+      <a href="../../calculadoras/index.html">🧮 Calculadoras</a>
       <a href="../../index.html#blog-plantao">↩ Início</a>
     </nav>
   </div>
 </header>
 <main id="conteudo" tabindex="-1">
 <article class="wrap">
+  <nav class="crumbs" aria-label="Você está em"><ol><li><a href="../../index.html">Início</a></li><li><a href="../index.html">Blog de Plantão</a></li><li aria-current="page">Ventilação mecânica</li></ol></nav>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://aldenirfilho.github.io/aldenirmed89/"}, {"@type": "ListItem", "position": 2, "name": "Blog de Plantão UTI", "item": "https://aldenirfilho.github.io/aldenirmed89/blog-plantao/"}, {"@type": "ListItem", "position": 3, "name": "Extubação segura passo a passo: o que checar, que testes fazer e como evitar a reintubação", "item": "https://aldenirfilho.github.io/aldenirmed89/blog-plantao/extubacao-segura/"}]}</script>
   <header class="hero">
     <span class="kicker">Dúvida de plantão · Ventilação mecânica</span>
     <h1>Extubação segura passo a passo: o que checar, que testes fazer e como evitar a reintubação</h1>
@@ -129,6 +135,16 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 40px;colo
   <section class="side" aria-labelledby="links-titulo">
     <h2 id="links-titulo">🔗 Temas relacionados no site</h2>
     <ul><li><a href="../../01_Modulos_Clinicos/Ventilacao_Mecanica/respiracrit.html">Ventilação mecânica (RespiraCrit)</a></li><li><a href="../../01_Modulos_Clinicos/Delirium_UTI/index.html">Delirium na UTI</a></li><li><a href="../../blog-plantao/morte-encefalica-protocolo-cfm/index.html">Morte encefálica passo a passo</a></li></ul>
+  </section>
+  <section class="side" aria-labelledby="mais-titulo"><h2 id="mais-titulo">🩺 Mais dúvidas de plantão sobre o tema</h2><ul><li><a href="../pressao-cuff-tot-mascara-laringea/index.html">Pressão do cuff no tubo orotraqueal e na máscara laríngea: alvos, evidência do controle contínuo e o bundle de PAV</a></li></ul></section>
+  <section class="side" aria-labelledby="atalhos-titulo">
+    <h2 id="atalhos-titulo">🧰 Continue estudando</h2>
+    <ul class="atalhos">
+      <li><a href="../../calculadoras/index.html">🧮 Calculadoras de UTI</a></li>
+      <li><a href="../../questoes/index.html">🏆 Banco de questões TEMI</a></li>
+      <li><a href="../../01_UpDown_Hub/index.html">↕️ UpDown · revisões</a></li>
+      <li><a href="../../02_Biblioteca_IA_Engine/index.html">📚 Biblioteca</a></li>
+    </ul>
   </section>
   <nav class="nav-posts" aria-label="Outros posts"><a href="../morte-encefalica-protocolo-cfm/index.html">← Morte encefálica passo a passo: o protocolo do CFM sem pegadinha</a><a href="../decanulacao-traqueostomia/index.html">Decanulação de traqueostomia passo a passo: do critério ao curativo →</a></nav>
 </article>

@@ -1,5 +1,6 @@
 const RECOVERY_URL = "data/authorial_recovery_public_summary.json";
 const CATALOG_URL = "data/biblioteca_catalogo.json";
+const PREVIEWS_URL = "data/biblioteca_previews.json";
 const STORE_KEY = "antigravity-clinical-review-queue-v1";
 const STORE_SCHEMA = 1;
 const MAX_JSON_BYTES = 5 * 1024 * 1024;
@@ -25,6 +26,7 @@ const BLOCKED_PATH_SEGMENTS = new Set(["_private", "inbox", "juridico-financeiro
 const state = {
   documents: [],
   byId: new Map(),
+  previews: new Map(),
   records: Object.create(null),
 };
 
@@ -202,10 +204,21 @@ function normalizeCatalog(payload) {
       format: cleanText(raw?.formatShortLabel || raw?.extension || "arquivo", 80),
       extension: cleanText(raw?.extension || "", 20),
       catalogReviewStatus: cleanText(raw?.clinicalReviewStatus || "nao-informado", 80),
+      originalPublic: raw?.originalPublic !== false,
     });
   }
   if (!documents.length) throw new Error("Nenhum documento público válido no catálogo.");
   return documents;
+}
+
+function normalizePreviews(payload) {
+  const map = new Map();
+  for (const raw of Array.isArray(payload?.items) ? payload.items : []) {
+    const id = cleanText(raw?.documentId, 220);
+    const path = cleanText(raw?.previewPath, 400);
+    if (id && /^previews\/[a-z0-9-]+\.html$/.test(path)) map.set(id, path);
+  }
+  return map;
 }
 
 function normalizeRecord(raw, documentRecord = null) {
@@ -357,14 +370,20 @@ function queueCard(doc) {
   meta.append(element("span", "", `Fonte: ${record?.source ? "registrada" : "não informada"}`));
 
   const actions = element("div", "queue-actions");
-  const original = element("a", "button ghost", "Abrir original");
-  original.href = doc.path;
-  original.target = "_blank";
-  original.rel = "noopener noreferrer";
+  // Originais "preview-only" não são publicados: apontar para a prévia gerada (ou omitir o link).
+  const previewPath = state.previews.get(doc.id);
+  const originalHref = doc.originalPublic ? doc.path : previewPath;
   const edit = element("button", "button", "Editar revisão");
   edit.type = "button";
   edit.addEventListener("click", () => openReview(doc.id));
-  actions.append(original, edit);
+  if (originalHref) {
+    const original = element("a", "button ghost", doc.originalPublic ? "Abrir original" : "Abrir prévia");
+    original.href = originalHref;
+    original.target = "_blank";
+    original.rel = "noopener noreferrer";
+    actions.append(original);
+  }
+  actions.append(edit);
 
   card.append(identity, stateBlock, meta, actions);
   return card;
@@ -550,10 +569,12 @@ async function start() {
   wireEvents();
   state.records = loadQueue();
   try {
-    const [recovery, catalog] = await Promise.all([
+    const [recovery, catalog, previews] = await Promise.all([
       fetchJsonLimited(RECOVERY_URL),
       fetchJsonLimited(CATALOG_URL),
+      fetchJsonLimited(PREVIEWS_URL).catch(() => null),
     ]);
+    state.previews = normalizePreviews(previews);
     renderRecovery(recovery);
     state.documents = normalizeCatalog(catalog);
     state.byId = new Map(state.documents.map((doc) => [doc.id, doc]));

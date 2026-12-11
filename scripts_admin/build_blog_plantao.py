@@ -43,6 +43,7 @@ HOME_END = "<!-- BLOGPLANTAO:FIM -->"
 HOME_LIMIT = 5
 REGISTRY_ITEM_ID = "release-blog-plantao-uti"
 BASE_URL = "https://aldenirfilho.github.io/aldenirmed89/blog-plantao/"
+SITE_URL = "https://aldenirfilho.github.io/aldenirmed89/"
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?(?:[+-]\d{2}:\d{2}|Z)$")
 REQUIRED = ("title", "slug", "date", "tags", "tema", "nivel", "resumo",
@@ -288,7 +289,10 @@ code{font-family:var(--mono);font-size:.9em}pre{background:var(--panel);border:1
 .count{font:500 13px var(--mono);color:var(--mute)}.side{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:22px 0}
 .side h2{border:0;margin:6px 0;padding:0;font-size:18px}.nav-posts{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:26px 0}
 footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 40px;color:var(--mute);font-size:14px}
-@media print{.top,.tools,.nav-posts{display:none}body{background:#fff;color:#000}}"""
+.crumbs ol{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:16px 0 0;padding:0;font:500 13px var(--mono);color:var(--mute)}
+.crumbs li+li::before{content:"›";margin-right:6px;color:var(--mute)}.crumbs a{text-decoration:none}
+.atalhos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 14px;padding-left:18px}
+@media print{.top,.tools,.nav-posts,.crumbs{display:none}body{background:#fff;color:#000}}"""
 
 PREFS = """(()=>{try{const p=JSON.parse(localStorage.getItem('antigravity:a11y:v1')||'{}');const c=p&&p.contrast===true;const t=p&&p.theme;
 const light=!c&&(t==='light'||(t==='system'&&matchMedia('(prefers-color-scheme: light)').matches)||(!['dark','light','system'].includes(t)&&p&&p.clarity===true));
@@ -339,6 +343,7 @@ def head(title: str, description: str, url: str, prefix: str) -> str:
     </a>
     <nav aria-label="Navegação do blog">
       <a href="{prefix}blog-plantao/index.html">🩺 Todos os posts</a>
+      <a href="{prefix}calculadoras/index.html">🧮 Calculadoras</a>
       <a href="{prefix}index.html#blog-plantao">↩ Início</a>
     </nav>
   </div>
@@ -355,7 +360,30 @@ FOOTER = """<footer>
 """
 
 
-def render_post(post: dict, newer: dict | None, older: dict | None) -> str:
+GENERIC_TAGS = {"temi", "flashcards", "concursos", "doses", "raciocinio-clinico", "semiologia", "enfermagem"}
+
+
+def topic_tags(post: dict) -> set[str]:
+    return {tag_key(t) for t in post["meta"]["tags"]} - GENERIC_TAGS
+
+
+def related_posts(post: dict, posts: list[dict], limit: int = 3) -> list[dict]:
+    """Posts que compartilham tags temáticas (ignora tags genéricas como TEMI)."""
+    mine = topic_tags(post)
+    explicit = {raw.split("|", 1)[1].strip() for raw in post["meta"]["links_relacionados"]}
+    scored = []
+    for i, other in enumerate(posts):
+        if other is post:
+            continue
+        if f"blog-plantao/{other['meta']['slug']}/index.html" in explicit:
+            continue
+        shared = len(mine & topic_tags(other))
+        if shared:
+            scored.append((-shared, i, other))
+    return [o for _, _, o in sorted(scored, key=lambda x: (x[0], x[1]))[:limit]]
+
+
+def render_post(post: dict, newer: dict | None, older: dict | None, posts: list[dict] | None = None) -> str:
     prefix = "../../"
     meta = post["meta"]
     body, toc = markdown(post["body"], prefix)
@@ -373,6 +401,19 @@ def render_post(post: dict, newer: dict | None, older: dict | None) -> str:
             links.append(f'<li><a href="{esc(target)}" target="_blank" rel="noopener noreferrer">{esc(label)} ↗</a></li>')
         else:
             links.append(f'<li><a href="{esc(prefix + target)}">{esc(label)}</a></li>')
+    related = related_posts(post, posts or [])
+    related_html = ""
+    if related:
+        related_html = ('<section class="side" aria-labelledby="mais-titulo"><h2 id="mais-titulo">🩺 Mais dúvidas de plantão sobre o tema</h2><ul>'
+                        + "".join(f'<li><a href="../{esc(o["meta"]["slug"])}/index.html">{esc(o["meta"]["title"])}</a></li>' for o in related)
+                        + "</ul></section>")
+    crumbs = (f'<nav class="crumbs" aria-label="Você está em"><ol><li><a href="{prefix}index.html">Início</a></li>'
+              f'<li><a href="../index.html">Blog de Plantão</a></li><li aria-current="page">{esc(meta["tema"])}</li></ol></nav>')
+    crumbs_ld = json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Início", "item": SITE_URL},
+        {"@type": "ListItem", "position": 2, "name": "Blog de Plantão UTI", "item": BASE_URL},
+        {"@type": "ListItem", "position": 3, "name": meta["title"], "item": BASE_URL + meta["slug"] + "/"}]},
+        ensure_ascii=False).replace("</", "<\\/")
     nav = '<nav class="nav-posts" aria-label="Outros posts">'
     nav += f'<a href="../{esc(older["meta"]["slug"])}/index.html">← {esc(older["meta"]["title"])}</a>' if older else "<span></span>"
     nav += f'<a href="../{esc(newer["meta"]["slug"])}/index.html">{esc(newer["meta"]["title"])} →</a>' if newer else "<span></span>"
@@ -381,6 +422,8 @@ def render_post(post: dict, newer: dict | None, older: dict | None) -> str:
     url = BASE_URL + meta["slug"] + "/"
     return head(f"{meta['title']} · Blog de Plantão UTI · AldenirMed 360X", meta["resumo"], url, prefix) + f"""<main id="conteudo" tabindex="-1">
 <article class="wrap">
+  {crumbs}
+  <script type="application/ld+json">{crumbs_ld}</script>
   <header class="hero">
     <span class="kicker">Dúvida de plantão · {esc(meta['tema'])}</span>
     <h1>{esc(meta['title'])}</h1>
@@ -403,6 +446,16 @@ def render_post(post: dict, newer: dict | None, older: dict | None) -> str:
   <section class="side" aria-labelledby="links-titulo">
     <h2 id="links-titulo">🔗 Temas relacionados no site</h2>
     <ul>{''.join(links)}</ul>
+  </section>
+  {related_html}
+  <section class="side" aria-labelledby="atalhos-titulo">
+    <h2 id="atalhos-titulo">🧰 Continue estudando</h2>
+    <ul class="atalhos">
+      <li><a href="{prefix}calculadoras/index.html">🧮 Calculadoras de UTI</a></li>
+      <li><a href="{prefix}questoes/index.html">🏆 Banco de questões TEMI</a></li>
+      <li><a href="{prefix}01_UpDown_Hub/index.html">↕️ UpDown · revisões</a></li>
+      <li><a href="{prefix}02_Biblioteca_IA_Engine/index.html">📚 Biblioteca</a></li>
+    </ul>
   </section>
   {nav}
 </article>
@@ -515,7 +568,7 @@ def outputs(posts: list[dict]) -> dict[Path, str]:
     for i, post in enumerate(posts):
         newer = posts[i - 1] if i > 0 else None
         older = posts[i + 1] if i + 1 < len(posts) else None
-        files[OUT_DIR / post["meta"]["slug"] / "index.html"] = render_post(post, newer, older)
+        files[OUT_DIR / post["meta"]["slug"] / "index.html"] = render_post(post, newer, older, posts)
     feed = {
         "schema": "blog-plantao-uti/v1",
         "posts": [{
