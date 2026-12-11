@@ -1565,7 +1565,7 @@ def write_search_discovery(root: Path, site: Path) -> tuple[int, int]:
     (site / "robots.txt").write_text(robots, encoding="utf-8")
     # Em GitHub Pages de projeto este arquivo fica em /aldenirmed89/robots.txt.
     # Ele não controla o host; enviar sitemap.xml diretamente ao Search Console.
-    write_html_search_index(site, urls)
+    write_html_search_index(site, urls, manifest)
     return len(urls), len(robots.splitlines())
 
 
@@ -1602,30 +1602,157 @@ def search_page_is_indexable(site: Path, url: str) -> bool:
     return parser.allowed
 
 
-def write_html_search_index(site: Path, urls: list[str]) -> None:
-    """Índice estático das mesmas páginas selecionadas para o sitemap XML."""
+SITE_MAP_HUBS = (
+    ("01_UpDown_Hub/index.html", "↕️ UpDown · revisões"),
+    ("02_Biblioteca_IA_Engine/index.html", "📚 Biblioteca"),
+    ("questoes/index.html", "🏆 Banco de questões TEMI"),
+    ("blog-plantao/index.html", "🩺 Blog de Plantão UTI"),
+    ("03_Calculadoras_E_Apps/index.html", "🧮 Calculadoras e apps"),
+    ("04_Ebooks_Intensiva_Clinica/index.html", "📖 E-books"),
+    ("07_Questoes_Comentadas/index.html", "✍️ Questões comentadas"),
+    ("09_POCUS_Hub/index.html", "🔊 POCUS"),
+    ("05_Midia_E_Feed/index.html", "🖼️ Card Feed"),
+    ("desafios/index.html", "🎯 Desafios"),
+    ("mnemonicos/index.html", "🧠 Mnemônicos"),
+    ("15_Radar_Cientifico/index.html", "📡 Radar científico"),
+    ("jornal-360/index.html", "📰 Jornal 360"),
+    ("instalar/index.html", "📲 Instalar o app"),
+)
+SITE_MAP_ECOSYSTEM_PREFIXES = ("ecossistema/", "mensagens-que-importam/", "18_Centro_Tripulacao/", "19_Integridade_Editorial/", "20_Conheca_Aldenir/", "21_Central_Ativacao/", "creditos-autor/")
+
+
+def _page_title(path: Path, fallback: str) -> str:
+    try:
+        text = path.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        return fallback
+    title = re.search(r"<title\b[^>]*>(.*?)</title\s*>", text, flags=re.I | re.S)
+    if not title:
+        return fallback
+    label = html_lib.unescape(re.sub(r"<[^>]+>", "", title.group(1))).strip()
+    return re.sub(r"\s+", " ", label) or fallback
+
+
+def _site_map_sections(site: Path, manifest: dict | None = None) -> list[tuple[str, str, list[tuple[str, str]]]]:
+    """Seções navegáveis do mapa (hubs, módulos, blog, calculadoras, ecossistema).
+
+    Só entram arquivos presentes no artefato público, então o mapa nunca aponta para 404.
+    """
+    from urllib.parse import quote
+
+    def url(relative: str) -> str:
+        return PUBLIC_BASE_URL + quote(relative)
+
+    def present(relative: str) -> bool:
+        return (site / relative).is_file()
+
+    manifest = manifest if isinstance(manifest, dict) else {}
+
+    sections = []
+    hubs = [(url(rel), label) for rel, label in SITE_MAP_HUBS if present(rel)]
+    sections.append(("hubs", "🏠 Hubs principais", hubs))
+
+    modules, seen = [], set()
+    for item in manifest.get("modules", []) if isinstance(manifest.get("modules"), list) else []:
+        rel = item.get("path") if isinstance(item, dict) else None
+        if isinstance(rel, str) and rel.startswith(("01_Modulos_Clinicos/", "24_Semiologia/")) and present(rel) and rel not in seen:
+            seen.add(rel)
+            modules.append((url(rel), str(item.get("label") or rel)))
+    sections.append(("modulos", "🩺 Módulos clínicos", sorted(modules, key=lambda x: x[1].casefold())))
+
+    posts = []
+    feed = site / "blog-plantao/data/posts.json"
+    if feed.is_file():
+        try:
+            for post in json.loads(feed.read_text(encoding="utf-8")).get("posts", []):
+                rel = post.get("url")
+                if isinstance(rel, str) and present(rel):
+                    posts.append((url(rel), str(post.get("title") or rel)))
+        except (OSError, ValueError, AttributeError):
+            posts = []
+    sections.append(("blog", "📝 Blog de Plantão UTI", posts))
+
+    tools = []
+    for rel in sorted(p.relative_to(site).as_posix() for p in (site / "calculadoras").glob("*.html")) if (site / "calculadoras").is_dir() else []:
+        tools.append((url(rel), _page_title(site / rel, rel)))
+    for rel in ("13_RenalDose_Antimicrobianos/index.html", "14_SAPS3_Calculator/index.html"):
+        if present(rel):
+            tools.append((url(rel), _page_title(site / rel, rel)))
+    if (site / "apps").is_dir():
+        for page in sorted((site / "apps").glob("*/index.html")):
+            rel = page.relative_to(site).as_posix()
+            tools.append((url(rel), _page_title(page, rel)))
+    sections.append(("calculadoras", "🧮 Calculadoras e apps", tools))
+
+    eco, seen = [], set()
+    routes = manifest.get("canonicalRoutes") if isinstance(manifest.get("canonicalRoutes"), dict) else {}
+    for rel in routes.values():
+        if isinstance(rel, str) and rel.endswith(".html") and rel.startswith(SITE_MAP_ECOSYSTEM_PREFIXES) and present(rel) and rel not in seen:
+            seen.add(rel)
+            eco.append((url(rel), _page_title(site / rel, rel)))
+    sections.append(("ecossistema", "🌐 Ecossistema e projetos", sorted(eco, key=lambda x: x[1].casefold())))
+    return [section for section in sections if section[2]]
+
+
+def write_html_search_index(site: Path, urls: list[str], manifest: dict | None = None) -> None:
+    """Mapa do site: seções navegáveis + índice estático das páginas do sitemap XML."""
     from urllib.parse import unquote
+
+    def link(href: str, label: str) -> str:
+        return f'<li><a href="{html_lib.escape(href, quote=True)}">{html_lib.escape(label)}</a></li>'
 
     entries = []
     for url in urls:
         relative = unquote(url.removeprefix(PUBLIC_BASE_URL))
         path = site / (relative + "index.html" if not relative or relative.endswith("/") else relative)
-        text = path.read_text(encoding="utf-8")
-        title = re.search(r"<title\b[^>]*>(.*?)</title\s*>", text, flags=re.I | re.S)
-        label = html_lib.unescape(re.sub(r"<[^>]+>", "", title.group(1))) if title else relative
-        entries.append(f'<li><a href="{html_lib.escape(url, quote=True)}">{html_lib.escape(label)}</a></li>')
+        entries.append(link(url, _page_title(path, relative)))
+
+    sections = _site_map_sections(site, manifest)
+    nav = "".join(f'<li><a href="#{sid}">{html_lib.escape(title)}</a></li>' for sid, title, _ in sections)
+    blocks = "".join(
+        f'<section id="{sid}" aria-labelledby="{sid}-t"><h2 id="{sid}-t">{html_lib.escape(title)} '
+        f'<span class="n">{len(items)}</span></h2><ul class="grid">' + "".join(link(h, l) for h, l in items) + "</ul></section>"
+        for sid, title, items in sections
+    )
     html = '''<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mapa de páginas | AldenirMed89</title>
-<meta name="description" content="Índice de páginas educacionais, módulos médicos e projetos públicos do AldenirMed89.">
+<title>Mapa do site | AldenirMed 360X</title>
+<meta name="description" content="Mapa do site AldenirMed 360X: hubs, módulos clínicos de UTI, posts do Blog de Plantão, calculadoras e projetos públicos.">
+<meta name="color-scheme" content="dark light">
 <link rel="canonical" href="''' + PUBLIC_BASE_URL + '''mapa-do-site.html">
-<style>body{font:1.125rem/1.7 system-ui,sans-serif;max-width:64rem;margin:2rem auto;padding:0 1rem;color:#172b4d;background:#fff}li{margin:.7rem 0}a{color:#0645ad}a:focus-visible{outline:3px solid #9b4d00;outline-offset:4px}</style>
-</head><body><a href="#conteudo">Pular para o conteúdo</a>
-<header><a href="./">Página inicial</a></header>
-<main id="conteudo"><h1>Mapa de páginas</h1>
-<p>Explore os conteúdos públicos. Abas, filtros e seções internas permanecem dentro de seus módulos.</p>
-<ul>''' + "\n".join(entries) + '''</ul></main></body></html>\n'''
+<style>
+:root{--bg:#05070d;--panel:#0b1020;--line:#1d2742;--ink:#e8edf7;--mute:#9aa7c2;--acc:#5ad1ff;--acc2:#ffb347}
+@media (prefers-color-scheme:light){:root{--bg:#f6f7fb;--panel:#fff;--line:#d9deea;--ink:#121826;--mute:#4f5b75;--acc:#0068a8;--acc2:#a85a00}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--acc)}a:focus-visible{outline:3px solid var(--acc2);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--panel);padding:8px 12px}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+header.top{border-bottom:1px solid var(--line);padding:12px 0}header.top .wrap{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+header.top strong{font-size:15px}header.top nav{margin-left:auto;display:flex;gap:12px;font-size:14px}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:26px 0 8px}.lead{color:var(--mute);margin:0 0 14px}
+.toc{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:14px 0 6px}
+.toc a{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 12px;background:var(--panel);text-decoration:none;font-size:14px}
+h2{font-size:21px;margin:30px 0 10px;padding-top:10px;border-top:1px solid var(--line)}.n{font:600 13px ui-monospace,monospace;color:var(--acc2)}
+.grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.grid li{background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.grid a{display:block;padding:10px 12px;text-decoration:none;min-height:44px}
+details{margin:30px 0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+summary{cursor:pointer;font-weight:600}details ul{columns:2 280px;padding-left:18px}details li{margin:.35rem 0;break-inside:avoid}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:18px 0 36px;color:var(--mute);font-size:14px}
+</style>
+</head><body><a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="top"><div class="wrap"><strong>AldenirMed 360X</strong>
+<nav aria-label="Atalhos"><a href="./">↩ Página inicial</a><a href="blog-plantao/index.html">🩺 Blog</a><a href="calculadoras/index.html">🧮 Calculadoras</a></nav></div></header>
+<main id="conteudo" class="wrap"><h1>🗺️ Mapa do site</h1>
+<p class="lead">Tudo o que está publicado, organizado por tipo. Abas, filtros e seções internas continuam dentro de cada módulo.</p>
+<nav aria-label="Seções do mapa"><ul class="toc">''' + nav + '''<li><a href="#todas">📄 Todas as páginas</a></li></ul></nav>
+''' + blocks + '''
+<details id="todas"><summary>📄 Todas as páginas indexáveis (''' + str(len(entries)) + ''')</summary><ul>''' + "\n".join(entries) + '''</ul></details>
+</main>
+<footer><div class="wrap">Conteúdo educacional autoral. Não substitui julgamento clínico, diretrizes atualizadas nem o protocolo da sua instituição.</div></footer>
+</body></html>
+'''
     (site / "mapa-do-site.html").write_text(html, encoding="utf-8")
 
 

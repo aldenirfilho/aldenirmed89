@@ -355,6 +355,7 @@ FOOTER = """<footer>
   <div class="wrap">
     <p>Blog de Plantão UTI · AldenirMed 360X. Conteúdo educacional autoral, escrito a partir de dúvidas reais de plantão,
     sem dados de pacientes. Não substitui julgamento clínico, diretrizes atualizadas nem o protocolo da sua instituição.</p>
+    <p><a href="https://aldenirfilho.github.io/aldenirmed89/mapa-do-site.html">🗺️ Mapa do site</a></p>
   </div>
 </footer>
 """
