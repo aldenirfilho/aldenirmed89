@@ -71,7 +71,13 @@
     result = result.replace(
       /\[([^\]]+)\]\(([^)\s]+)\)/g,
       (_, label, url) => {
-        const href = escapeHtml(safeUrl(url));
+        // Links relativos do Markdown são relativos ao .md de origem, não à página do leitor.
+        const safe = safeUrl(url);
+        const href = escapeHtml(
+          safe === "#" || /^https?:\/\//i.test(safe) || safe.startsWith("#") || !source
+            ? safe
+            : safeGuideSourceUrl(new URL(safe, new URL(source, window.location.href)).href)
+        );
         const external = /^https?:\/\//i.test(url)
           ? ' target="_blank" rel="noopener noreferrer"'
           : "";
