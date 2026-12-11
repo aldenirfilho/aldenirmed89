@@ -42,7 +42,15 @@ const out = {
   ag: M.anionGap(140,100,12,2.5,180), agNoAlb: M.anionGap(140,104,24,NaN,NaN),
   kcl: M.electrolyteRate(10,20,100).rate,
   map: M.map(90,50), si: M.shockIndex(110,90),
-  gcs: M.gcs(3,4,5), gcsT: M.gcs(2,'T',4)
+  gcs: M.gcs(3,4,5), gcsT: M.gcs(2,'T',4),
+  naGlic: M.naGlucose(128,600), osm: M.osmolarity(140,180,60),
+  actM: M.actClassic(70,'M','adulto'), actIdosaF: M.actClassic(60,'F','idoso'),
+  watsonM: M.actWatson('M',65,170,70),
+  am: M.adrogue(118,124,513,0,42), amWrong: M.adrogue(118,124,0,0,42), amHiper: M.adrogue(160,150,0,0,35),
+  fwd: M.freeWaterDeficit(42,160), w10: M.waterToLower(42,160,10),
+  prep3: M.naclPrep('3',250,'20'), prep045: M.naclPrep('0.45',500,'09'), prepBad: M.naclPrep('3',250,'09'),
+  ca: M.caCorrected(7.8,2.3), kclPrep: M.kcl(20,'191',250,2), mg: M.mgso4(2,'50',100,1),
+  kb: [M.kBand(2.4)[0], M.kBand(3.2)[0], M.kBand(4)[0], M.kBand(6.7)[0]]
 };
 process.stdout.write(JSON.stringify(out, (k,v) => (typeof v === 'number' && !Number.isFinite(v)) ? 'NaN' : v));
 """
@@ -54,7 +62,7 @@ def extract_calc_math(source: str) -> str:
     return source[start:end]
 
 
-class CalcMathReferenceTests(unittest.TestCase):
+class _CalcMathRun(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         node = shutil.which("node")
@@ -65,6 +73,9 @@ class CalcMathReferenceTests(unittest.TestCase):
             [node, "-e", script], capture_output=True, text=True, timeout=30, check=True
         )
         cls.r = json.loads(result.stdout)
+
+
+class CalcMathReferenceTests(_CalcMathRun):
 
     def test_infusions_match_hand_calculation(self) -> None:
         self.assertAlmostEqual(self.r["nora"], 5.25)   # 0,1×70×60 / 80 mcg/mL
@@ -131,13 +142,55 @@ class CalcMathReferenceTests(unittest.TestCase):
         self.assertEqual(self.r["gcsT"]["text"], "6T")
 
 
+class HydroelectrolyteReferenceTests(_CalcMathRun):
+    """Mesmas fórmulas da página calculadoras/sodio-disnatremia.html + novas."""
+
+    def test_sodium_tools(self) -> None:
+        self.assertAlmostEqual(self.r["naGlic"]["katz"], 128 + 1.6 * 5)
+        self.assertAlmostEqual(self.r["naGlic"]["hillier"], 128 + 2.4 * 5)
+        self.assertAlmostEqual(self.r["osm"]["eff"], 290)
+        self.assertAlmostEqual(self.r["osm"]["total"], 300)
+        self.assertAlmostEqual(self.r["actM"], 42)
+        self.assertAlmostEqual(self.r["actIdosaF"], 27)
+        self.assertAlmostEqual(self.r["watsonM"], 2.447 - 0.09516 * 65 + 0.1074 * 170 + 0.3362 * 70)
+        am = self.r["am"]
+        self.assertAlmostEqual(am["delta1L"], 395 / 43)          # (513 − 118) / (42 + 1)
+        self.assertAlmostEqual(am["ml"], 6 / (395 / 43) * 1000)
+        self.assertTrue(am["direction"])
+        self.assertFalse(self.r["amWrong"]["direction"])
+        self.assertEqual(self.r["amWrong"]["ml"], "NaN")
+        self.assertAlmostEqual(self.r["amHiper"]["delta1L"], -160 / 36)
+        self.assertAlmostEqual(self.r["fwd"], 42 * (160 / 140 - 1))
+        self.assertAlmostEqual(self.r["w10"], 42 * (160 / 150 - 1))
+
+    def test_preparations_and_ions(self) -> None:
+        p3 = self.r["prep3"]
+        self.assertAlmostEqual(p3["v1"], 37.5)
+        self.assertAlmostEqual(p3["vdil"], 212.5)
+        self.assertAlmostEqual(p3["mEq"], 7.5 * 17.1)
+        self.assertAlmostEqual(p3["naPerL"], 513)
+        self.assertAlmostEqual(self.r["prep045"]["v1"], 250)
+        self.assertFalse(self.r["prepBad"]["ok"])
+        self.assertAlmostEqual(self.r["ca"]["mgdl"], 9.16)
+        self.assertAlmostEqual(self.r["ca"]["mmol"], 2.29)
+        k = self.r["kclPrep"]
+        self.assertAlmostEqual(k["mlConc"], 20 / (191 / 74.55))  # ≈ 7,8 mL
+        self.assertAlmostEqual(k["mEqPerH"], 10)
+        self.assertAlmostEqual(k["mEqPerL"], 20 / (250 + k["mlConc"]) * 1000)
+        mg = self.r["mg"]
+        self.assertAlmostEqual(mg["mlConc"], 4)
+        self.assertAlmostEqual(mg["mEq"], 16.24)
+        self.assertAlmostEqual(mg["mlh"], 104)
+        self.assertEqual(self.r["kb"], ["Hipocalemia grave", "Hipocalemia leve", "K⁺ normal", "Hipercalemia grave"])
+
+
 class HubStructureTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         cls.source = HUB.read_text(encoding="utf-8")
 
     def test_groups_by_system_and_filters(self) -> None:
-        for group in ("drogas", "hemo", "vent", "renal", "neuro", "scores"):
+        for group in ("drogas", "hemo", "vent", "hidro", "renal", "neuro", "scores"):
             self.assertIn(f'data-group="{group}"', self.source)
             self.assertIn(f'data-filter="{group}"', self.source)
         for marker in ('data-filter="fav"', 'data-filter="recent"', 'id="calcSearch"', 'id="globalPeso"'):

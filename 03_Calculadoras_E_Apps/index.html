@@ -105,7 +105,7 @@
 
     /* ===== Grupos e ferramentas ===== */
     .group{margin-top:18px}
-    .group[hidden],.tool[hidden]{display:none}
+    .group[hidden],.tool[hidden],.row[hidden]{display:none}
     .group-title{display:flex;align-items:center;gap:8px;font-size:1.05rem;margin:0 0 10px;color:#dce6f5;letter-spacing:0}
     .tool-list{display:grid;gap:10px;grid-template-columns:1fr}
     .tool{position:relative;border:1px solid var(--border);background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.04));border-radius:18px}
@@ -276,7 +276,8 @@
           <button class="chip" type="button" data-filter="drogas" aria-pressed="false">💉 Drogas & infusões</button>
           <button class="chip" type="button" data-filter="hemo" aria-pressed="false">❤️ Hemodinâmica</button>
           <button class="chip" type="button" data-filter="vent" aria-pressed="false">🫁 Ventilação & gaso</button>
-          <button class="chip" type="button" data-filter="renal" aria-pressed="false">🧫 Renal & eletrólitos</button>
+          <button class="chip" type="button" data-filter="hidro" aria-pressed="false">🧂 Eletrólitos & água</button>
+          <button class="chip" type="button" data-filter="renal" aria-pressed="false">🧫 Renal & ácido-base</button>
           <button class="chip" type="button" data-filter="neuro" aria-pressed="false">🧠 Neuro</button>
           <button class="chip" type="button" data-filter="scores" aria-pressed="false">📊 Scores</button>
         </div>
@@ -512,9 +513,221 @@
         </div>
       </section>
 
-      <!-- ===================== RENAL & ELETRÓLITOS ===================== -->
+      <!-- ===================== ELETRÓLITOS & ÁGUA (HIDROELETROLÍTICO) ===================== -->
+      <section class="group" data-group="hidro" aria-labelledby="g-hidro">
+        <h2 class="group-title" id="g-hidro">🧂 Eletrólitos & água</h2>
+        <p class="small muted" style="margin:-4px 0 10px">Roteiro: <b>1</b> confirme o distúrbio (Na corrigido, osmolaridade) → <b>2</b> calcule a correção segura (água livre, Adrogué-Madias) → <b>3</b> prepare a solução (NaCl, KCl, Mg) e a vazão.</p>
+        <div class="tool-list">
+
+          <div class="tool" id="t-naglic" data-groups="hidro" data-kw="sodio corrigido glicose hiperglicemia pseudohiponatremia hiponatremia translocacional katz hillier cad ehh">
+            <details>
+              <summary><span class="t-ico" aria-hidden="true">🍬</span><span class="t-txt"><b>Na corrigido pela glicose</b><small>Hiperglicemia: Katz (1,6) e Hillier (2,4)</small></span><span class="t-badge" data-badge aria-hidden="true"></span></summary>
+              <div class="t-body">
+                <div class="row">
+                  <div><label for="ngNa">Na⁺ medido (mEq/L)</label><input id="ngNa" type="text" inputmode="decimal" placeholder="Ex.: 128"></div>
+                  <div><label for="ngGlu">Glicose (mg/dL)</label><input id="ngGlu" type="text" inputmode="decimal" placeholder="Ex.: 600"></div>
+                </div>
+                <div class="result" id="ngOut" role="status" aria-live="polite"><div class="small muted">Na corrigido = Na + fator × (glicose − 100) / 100.</div></div>
+                <p class="small muted">Use o Na corrigido para classificar a disnatremia na CAD/EHH. Na corrigido normal ou alto com Na medido baixo = hiponatremia translocacional, não hipotônica.</p>
+              </div>
+            </details>
+            <button class="star" type="button" data-star aria-pressed="false">☆</button>
+          </div>
+
+          <div class="tool" id="t-osm" data-groups="hidro renal" data-kw="osmolaridade osmolalidade calculada efetiva tonicidade gap osmolar alcool metanol etilenoglicol ureia">
+            <details>
+              <summary><span class="t-ico" aria-hidden="true">🧊</span><span class="t-txt"><b>Osmolaridade & gap osmolar</b><small>Calculada, efetiva (tonicidade) e gap</small></span><span class="t-badge" data-badge aria-hidden="true"></span></summary>
+              <div class="t-body">
+                <div class="row three">
+                  <div><label for="osNa">Na⁺ (mEq/L)</label><input id="osNa" type="text" inputmode="decimal" placeholder="Ex.: 140"></div>
+                  <div><label for="osGlu">Glicose (mg/dL)</label><input id="osGlu" type="text" inputmode="decimal" placeholder="Ex.: 100"></div>
+                  <div><label for="osUreia">Ureia (mg/dL)</label><input id="osUreia" type="text" inputmode="decimal" placeholder="Ex.: 40"></div>
+                </div>
+                <label for="osMed">Osmolalidade medida (mOsm/kg) opcional</label><input id="osMed" type="text" inputmode="decimal" placeholder="Ex.: 320">
+                <div class="result" id="osOut" role="status" aria-live="polite"><div class="small muted">Digite Na e glicose; a ureia entra na osmolaridade total.</div></div>
+                <div class="formula">Osm = 2 × Na + glicose/18 + ureia/6 · Efetiva = 2 × Na + glicose/18 · Gap = medida − calculada<br>(ureia/6 ≈ BUN/2,8)</div>
+              </div>
+            </details>
+            <button class="star" type="button" data-star aria-pressed="false">☆</button>
+          </div>
+
+          <div class="tool" id="t-am" data-groups="hidro" data-kw="adrogue madias hiponatremia hipernatremia correcao sodio nacl 3% hipertonica sg 5% act agua corporal total mielinolise desmielinizacao">
+            <details>
+              <summary><span class="t-ico" aria-hidden="true">⚖️</span><span class="t-txt"><b>Adrogué-Madias (hipo/hiperNa)</b><small>Δ[Na] por 1 L, volume e mL/h para o alvo de 24 h</small></span><span class="t-badge" data-badge aria-hidden="true"></span></summary>
+              <div class="t-body">
+                <div class="row">
+                  <div><label for="amNa">Na⁺ atual (mEq/L)</label><input id="amNa" type="text" inputmode="decimal" placeholder="Ex.: 118"></div>
+                  <div><label for="amTarget">Na⁺ alvo em 24 h</label><input id="amTarget" type="text" inputmode="decimal" placeholder="Ex.: 124"></div>
+                </div>
+                <label for="amSol">Solução</label>
+                <select id="amSol">
+                  <option value="513">NaCl 3% — 513 mEq/L</option>
+                  <option value="154">NaCl 0,9% — 154 mEq/L</option>
+                  <option value="130">Ringer lactato — 130 mEq/L</option>
+                  <option value="77">NaCl 0,45% — 77 mEq/L</option>
+                  <option value="34">NaCl 0,2% em SG 5% — 34 mEq/L</option>
+                  <option value="0">SG 5% / água livre — 0 mEq/L</option>
+                  <option value="custom">Personalizar…</option>
+                </select>
+                <div class="row" id="amCustomWrap" hidden>
+                  <div><label for="amSolCustom">Na da solução (mEq/L)</label><input id="amSolCustom" type="text" inputmode="decimal" placeholder="Ex.: 250"></div>
+                  <div><label for="amKsol">K da solução (mEq/L)</label><input id="amKsol" type="text" inputmode="decimal" placeholder="Ex.: 0"></div>
+                </div>
+                <div class="row three">
+                  <div><label for="amSex">Sexo</label><select id="amSex"><option value="M">Masculino</option><option value="F">Feminino</option></select></div>
+                  <div><label for="amStatus">Perfil</label><select id="amStatus"><option value="adulto">Adulto</option><option value="idoso">Idoso</option><option value="crianca">Criança</option></select></div>
+                  <div><label for="amPeso">Peso (kg)</label><input id="amPeso" data-peso type="text" inputmode="decimal" placeholder="Ex.: 70"></div>
+                </div>
+                <label for="amACT">ACT (L) — opcional, substitui a estimada</label><input id="amACT" type="text" inputmode="decimal" placeholder="Calculada pelo peso">
+                <div class="result" id="amOut" role="status" aria-live="polite"><div class="small muted">Resultado aparecerá aqui.</div></div>
+                <div class="formula">Δ[Na] por 1 L = (Na_infusão + K_infusão − Na_sérico) / (ACT + 1)<br>ACT = peso × (♂ 0,6 · ♀ 0,5 · idoso ♂ 0,5 ♀ 0,45 · criança 0,6)</div>
+                <details class="t-ref"><summary>🚦 Alvos seguros e resgate</summary>
+                  <ul class="small muted" style="padding-left:18px;margin:8px 0 0">
+                    <li><b>HipoNa crônica</b> (&gt; 48 h ou desconhecida): Δ ≤ 8 mEq/L em 24 h; limite 10–12.</li>
+                    <li><b>HipoNa sintomática grave</b>: bolus de 100–150 mL de NaCl 3% em 10–20 min, até 3×, conforme protocolo.</li>
+                    <li><b>HiperNa crônica</b>: queda ≤ 10 mEq/L em 24 h (≈ 0,5 mEq/L/h).</li>
+                    <li>Na sérico a cada 2–4 h na fase ativa. Hipercorreção: considerar re-rebaixar com água livre/SG 5% ± desmopressina, com especialista.</li>
+                    <li>Maior risco de desmielinização: Na ≤ 105, alcoolismo, desnutrição, hipocalemia, hepatopatia.</li>
+                  </ul>
+                </details>
+              </div>
+            </details>
+            <button class="star" type="button" data-star aria-pressed="false">☆</button>
+          </div>
+
+          <div class="tool" id="t-dah" data-groups="hidro" data-kw="deficit de agua livre hipernatremia desidratacao act agua corporal total sg 5% reposicao">
+            <details>
+              <summary><span class="t-ico" aria-hidden="true">💧</span><span class="t-txt"><b>Déficit de água livre (hiperNa)</b><small>ACT × (Na/140 − 1) → litros a repor</small></span><span class="t-badge" data-badge aria-hidden="true"></span></summary>
+              <div class="t-body">
+                <label for="dahNa">Na⁺ atual (mEq/L)</label><input id="dahNa" type="text" inputmode="decimal" placeholder="Ex.: 160">
+                <div class="row three">
+                  <div><label for="dahSex">Sexo</label><select id="dahSex"><option value="M">Masculino</option><option value="F">Feminino</option></select></div>
+                  <div><label for="dahStatus">Perfil</label><select id="dahStatus"><option value="adulto">Adulto</option><option value="idoso">Idoso</option><option value="crianca">Criança</option></select></div>
+                  <div><label for="dahPeso">Peso (kg)</label><input id="dahPeso" data-peso type="text" inputmode="decimal" placeholder="Ex.: 70"></div>
+                </div>
+                <div class="result" id="dahOut" role="status" aria-live="polite"><div class="small muted">Estimativa do déficit; some as perdas em curso (urinárias e insensíveis).</div></div>
+                <p class="small muted">Para planejar a vazão com limite de queda em 24 h, use o card <b>Adrogué-Madias</b> com SG 5%.</p>
+              </div>
+            </details>
+            <button class="star" type="button" data-star aria-pressed="false">☆</button>
+          </div>
+
+          <div class="tool" id="t-nacl" data-groups="hidro drogas" data-kw="preparo nacl 3% hipertonica 0,45% hipotonica salina diluicao nacl 20% 10% agua destilada receita">
+            <details>
+              <summary><span class="t-ico" aria-hidden="true">🧂</span><span class="t-txt"><b>Preparo de NaCl 3% / 0,45%</b><small>Receita a partir de NaCl 20%, 10% ou 0,9%</small></span><span class="t-badge" data-badge aria-hidden="true"></span></summary>
+              <div class="t-body">
+                <div class="row">
+                  <div><label for="prepTarget">Solução-alvo</label><select id="prepTarget"><option value="3">NaCl 3% (hipertônica)</option><option value="0.45">NaCl 0,45% (hipotônica)</option></select></div>
+                  <div><label for="prepVol">Volume final (mL)</label><input id="prepVol" type="text" inputmode="decimal" value="250"></div>
+                </div>
+                <div class="row">
+                  <div><label for="prepSource">Fonte</label><select id="prepSource"><option value="20">NaCl 20%</option><option value="10">NaCl 10%</option><option value="09">NaCl 0,9% (só p/ 0,45%)</option></select></div>
+                  <div><label for="prepDiluent">Diluente</label><select id="prepDiluent"><option value="ad">Água destilada</option><option value="sg5">SG 5%</option></select></div>
+                </div>
+                <div class="result" id="prepOut" role="status" aria-live="polite"><div class="small muted">A receita aparece aqui.</div></div>
+                <div class="formula">C₁·V₁ = C₂·V₂ (mg/mL: 20% = 200 · 10% = 100 · 3% = 30 · 0,9% = 9 · 0,45% = 4,5) · 1 g NaCl ≈ 17,1 mEq Na⁺</div>
+                <p class="small dangerText">Salina hipertônica é medicação de alto risco: rótulo, dupla checagem e acesso central preferível.</p>
+              </div>
+            </details>
+            <button class="star" type="button" data-star aria-pressed="false">☆</button>
+          </div>
+
+          <div class="tool" id="t-k" data-groups="hidro drogas" data-kw="potassio hipocalemia hipercalemia kcl 19,1% 10% reposicao diluicao concentracao via periferica central ecg">
+            <details>
+              <summary><span class="t-ico" aria-hidden="true">🍌</span><span class="t-txt"><b>Potássio · KCl EV</b><small>Gravidade do K⁺ + preparo, concentração e mEq/h</small></span><span class="t-badge" data-badge aria-hidden="true"></span></summary>
+              <div class="t-body">
+                <label for="kSer">K⁺ sérico (mEq/L) opcional</label><input id="kSer" type="text" inputmode="decimal" placeholder="Ex.: 2,8">
+                <div class="row">
+                  <div><label for="kMeq">KCl a infundir (mEq)</label><input id="kMeq" type="text" inputmode="decimal" placeholder="Ex.: 20"></div>
+                  <div><label for="kForm">Apresentação</label><select id="kForm"><option value="191">KCl 19,1% (2,56 mEq/mL)</option><option value="10">KCl 10% (1,34 mEq/mL)</option></select></div>
+                </div>
+                <div class="row three">
+                  <div><label for="kDil">Diluente (mL)</label><input id="kDil" type="text" inputmode="decimal" placeholder="Ex.: 250"></div>
+                  <div><label for="kTime">Tempo (h)</label><input id="kTime" type="text" inputmode="decimal" placeholder="Ex.: 2"></div>
+                  <div><label for="kVia">Via</label><select id="kVia"><option value="per">Periférica</option><option value="cen">Central</option></select></div>
+                </div>
+                <div class="result" id="kOut" role="status" aria-live="polite"><div class="small muted">Digite os mEq, o diluente e o tempo.</div></div>
+                <p class="small muted">Limites usuais (variam por protocolo): periférica até ~10 mEq/h e ~40–60 mEq/L; central até ~20 mEq/h com monitor cardíaco. Corrija Mg²⁺ junto. Nunca KCl em bolus.</p>
+              </div>
+            </details>
+            <button class="star" type="button" data-star aria-pressed="false">☆</button>
+          </div>
+
+          <div class="tool" id="t-mg" data-groups="hidro drogas" data-kw="magnesio hipomagnesemia sulfato de magnesio mgso4 50% 10% torsades eclampsia mEq">
+            <details>
+              <summary><span class="t-ico" aria-hidden="true">🧲</span><span class="t-txt"><b>Magnésio · MgSO₄ EV</b><small>Gramas → mL da ampola, mEq e g/h</small></span><span class="t-badge" data-badge aria-hidden="true"></span></summary>
+              <div class="t-body">
+                <div class="row">
+                  <div><label for="mgG">MgSO₄ a infundir (g)</label><input id="mgG" type="text" inputmode="decimal" placeholder="Ex.: 2"></div>
+                  <div><label for="mgForm">Apresentação</label><select id="mgForm"><option value="50">MgSO₄ 50% (0,5 g/mL)</option><option value="10">MgSO₄ 10% (0,1 g/mL)</option></select></div>
+                </div>
+                <div class="row">
+                  <div><label for="mgDil">Diluente (mL)</label><input id="mgDil" type="text" inputmode="decimal" placeholder="Ex.: 100"></div>
+                  <div><label for="mgTime">Tempo (h)</label><input id="mgTime" type="text" inputmode="decimal" placeholder="Ex.: 1"></div>
+                </div>
+                <div class="result" id="mgOut" role="status" aria-live="polite"><div class="small muted">1 g de MgSO₄·7H₂O ≈ 8,1 mEq ≈ 4,1 mmol de Mg²⁺.</div></div>
+                <p class="small muted">Reduzir dose em disfunção renal. Monitorar reflexos, PA e FR. Em torsades/eclâmpsia, seguir o protocolo específico.</p>
+              </div>
+            </details>
+            <button class="star" type="button" data-star aria-pressed="false">☆</button>
+          </div>
+
+          <div class="tool" id="t-ca" data-groups="hidro" data-kw="calcio corrigido albumina hipocalcemia hipercalcemia calcio ionico gluconato cloreto de calcio">
+            <details>
+              <summary><span class="t-ico" aria-hidden="true">🦴</span><span class="t-txt"><b>Cálcio corrigido pela albumina</b><small>Ca total + albumina → mg/dL e mmol/L</small></span><span class="t-badge" data-badge aria-hidden="true"></span></summary>
+              <div class="t-body">
+                <div class="row">
+                  <div><label for="caTot">Ca total (mg/dL)</label><input id="caTot" type="text" inputmode="decimal" placeholder="Ex.: 7,8"></div>
+                  <div><label for="caAlb">Albumina (g/dL)</label><input id="caAlb" type="text" inputmode="decimal" placeholder="Ex.: 2,3"></div>
+                </div>
+                <div class="result" id="caOut" role="status" aria-live="polite"><div class="small muted">Ca corrigido = Ca + 0,8 × (4 − albumina).</div></div>
+                <details class="t-ref"><summary>💊 Ampolas de cálcio (equivalências)</summary>
+                  <div class="drug-table-wrap"><table class="drug-table" style="min-width:0"><thead><tr><th>Apresentação</th><th>Ca elementar</th></tr></thead><tbody>
+                    <tr><td>Gluconato de cálcio 10% — 10 mL (1 g)</td><td>≈ 93 mg · 4,65 mEq · 2,3 mmol</td></tr>
+                    <tr><td>Cloreto de cálcio 10% — 10 mL (1 g)</td><td>≈ 273 mg · 13,6 mEq · 6,8 mmol (≈ 3× o gluconato)</td></tr>
+                  </tbody></table></div>
+                  <p class="small muted">Cloreto é vesicante: preferir acesso central. Não misturar com bicarbonato ou fosfato na mesma via.</p>
+                </details>
+              </div>
+            </details>
+            <button class="star" type="button" data-star aria-pressed="false">☆</button>
+          </div>
+
+          <div class="tool" id="t-eletro" data-groups="hidro drogas" data-source="eletro" data-kw="eletrolitos reposicao potassio kcl magnesio fosfato calcio bicarbonato taxa ml/h">
+            <details>
+              <summary><span class="t-ico" aria-hidden="true">⚡</span><span class="t-txt"><b>Eletrólitos · reposição por taxa</b><small>KCl, Mg, fosfato, Ca, bicarbonato → mL/h</small></span><span class="t-badge" data-badge aria-hidden="true"></span></summary>
+              <div class="t-body">
+                <label for="elSelect">Item</label><select id="elSelect" onchange="loadElectrolyte()"></select>
+                <div class="row">
+                  <div><label for="elTaxa">Taxa desejada</label><input id="elTaxa" type="text" inputmode="decimal"></div>
+                  <div><label for="elUnit">Unidade da taxa</label><select id="elUnit"><option value="mEqh">mEq/h</option><option value="mmolh">mmol/h</option><option value="gh">g/h</option><option value="mgh">mg/h</option></select></div>
+                </div>
+                <div class="row">
+                  <div><label for="elTotal">Qtde total preparada</label><input id="elTotal" type="text" inputmode="decimal"></div>
+                  <div><label for="elMl">Volume final (mL)</label><input id="elMl" type="text" inputmode="decimal"></div>
+                </div>
+                <div class="result" id="elOut" role="status" aria-live="polite"><div class="small muted">Informe a quantidade total na mesma unidade da taxa.</div></div>
+                <div class="result small" id="elInfo">Selecione um item.</div>
+                <p class="small dangerText"><b>Regra:</b> reposição agressiva exige via adequada, ECG quando aplicável, função renal, osmolaridade e controle seriado.</p>
+              </div>
+            </details>
+            <div class="t-matches" data-matches></div>
+            <button class="star" type="button" data-star aria-pressed="false">☆</button>
+          </div>
+          <div class="tool tool-link" id="l-sodio" data-groups="hidro" data-kw="sodio hiponatremia hipernatremia disnatremia nacl 3% adrogue madias agua livre calcio corrigido">
+            <a href="../calculadoras/sodio-disnatremia.html"><span class="t-ico" aria-hidden="true">🧂</span><span class="t-txt"><b>Sódio & disnatremias (página completa)</b><small>Versão anterior com ACT de Watson e tabelas</small></span><span class="t-go" aria-hidden="true">↗</span></a>
+            <button class="star" type="button" data-star aria-pressed="false">☆</button>
+          </div>
+          <div class="tool tool-link" id="l-bicarb" data-groups="hidro renal drogas" data-kw="bicarbonato deficit be base excess albumina reposicao">
+            <a href="../calculadoras/bicarbonato-albumina.html"><span class="t-ico" aria-hidden="true">🧪</span><span class="t-txt"><b>Bicarbonato & albumina</b><small>Déficit/BE com preparo e vazão; albumina completa</small></span><span class="t-go" aria-hidden="true">↗</span></a>
+            <button class="star" type="button" data-star aria-pressed="false">☆</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== RENAL & ÁCIDO-BASE ===================== -->
       <section class="group" data-group="renal" aria-labelledby="g-renal">
-        <h2 class="group-title" id="g-renal">🧫 Renal & eletrólitos</h2>
+        <h2 class="group-title" id="g-renal">🧫 Renal & ácido-base</h2>
         <div class="tool-list">
           <div class="tool" id="t-crcl" data-groups="renal drogas" data-kw="clearance creatinina cockcroft gault crcl funcao renal ajuste de dose tfg">
             <details>
@@ -553,36 +766,7 @@
             <button class="star" type="button" data-star aria-pressed="false">☆</button>
           </div>
 
-          <div class="tool" id="t-eletro" data-groups="renal drogas" data-source="eletro" data-kw="eletrolitos reposicao potassio kcl magnesio fosfato calcio bicarbonato taxa ml/h">
-            <details>
-              <summary><span class="t-ico" aria-hidden="true">⚡</span><span class="t-txt"><b>Eletrólitos · reposição por taxa</b><small>KCl, Mg, fosfato, Ca, bicarbonato → mL/h</small></span><span class="t-badge" data-badge aria-hidden="true"></span></summary>
-              <div class="t-body">
-                <label for="elSelect">Item</label><select id="elSelect" onchange="loadElectrolyte()"></select>
-                <div class="row">
-                  <div><label for="elTaxa">Taxa desejada</label><input id="elTaxa" type="text" inputmode="decimal"></div>
-                  <div><label for="elUnit">Unidade da taxa</label><select id="elUnit"><option value="mEqh">mEq/h</option><option value="mmolh">mmol/h</option><option value="gh">g/h</option><option value="mgh">mg/h</option></select></div>
-                </div>
-                <div class="row">
-                  <div><label for="elTotal">Qtde total preparada</label><input id="elTotal" type="text" inputmode="decimal"></div>
-                  <div><label for="elMl">Volume final (mL)</label><input id="elMl" type="text" inputmode="decimal"></div>
-                </div>
-                <div class="result" id="elOut" role="status" aria-live="polite"><div class="small muted">Informe a quantidade total na mesma unidade da taxa.</div></div>
-                <div class="result small" id="elInfo">Selecione um item.</div>
-                <p class="small dangerText"><b>Regra:</b> reposição agressiva exige via adequada, ECG quando aplicável, função renal, osmolaridade e controle seriado.</p>
-              </div>
-            </details>
-            <div class="t-matches" data-matches></div>
-            <button class="star" type="button" data-star aria-pressed="false">☆</button>
-          </div>
 
-          <div class="tool tool-link" id="l-sodio" data-groups="renal" data-kw="sodio hiponatremia hipernatremia disnatremia nacl 3% adrogue madias agua livre calcio corrigido">
-            <a href="../calculadoras/sodio-disnatremia.html"><span class="t-ico" aria-hidden="true">🧂</span><span class="t-txt"><b>Sódio & disnatremias</b><small>NaCl 3%/0,45%, ACT, Adrogué-Madias, Ca corrigido</small></span><span class="t-go" aria-hidden="true">↗</span></a>
-            <button class="star" type="button" data-star aria-pressed="false">☆</button>
-          </div>
-          <div class="tool tool-link" id="l-bicarb" data-groups="renal drogas" data-kw="bicarbonato deficit be base excess albumina reposicao">
-            <a href="../calculadoras/bicarbonato-albumina.html"><span class="t-ico" aria-hidden="true">🧪</span><span class="t-txt"><b>Bicarbonato & albumina</b><small>Déficit/BE com preparo e vazão; albumina completa</small></span><span class="t-go" aria-hidden="true">↗</span></a>
-            <button class="star" type="button" data-star aria-pressed="false">☆</button>
-          </div>
           <div class="tool tool-link" id="l-renaldose" data-groups="renal drogas" data-kw="renaldose antimicrobiano antibiotico ajuste renal dose hemodialise crrt">
             <a href="../13_RenalDose_Antimicrobianos/index.html"><span class="t-ico" aria-hidden="true">💊</span><span class="t-txt"><b>RenalDose ICU</b><small>Ajuste de antimicrobianos à função renal</small></span><span class="t-go" aria-hidden="true">↗</span></a>
             <button class="star" type="button" data-star aria-pressed="false">☆</button>
@@ -836,7 +1020,35 @@ const CalcMath = (() => {
     const sev=intubated?null:sum<=8?'grave':sum<=12?'moderado':'leve';
     return {sum, intubated, sev, text:intubated?`${sum}T`:String(sum)};
   }
-  return {totalToConcentration, infusion, insulin, pbw, mechanics, fio2Fraction, pfRatio, sfRatio, acidBase, crcl, crclBand, anionGap, deltaBand, electrolyteRate, map, shockIndex, gcs};
+  // ===== Hidroeletrolítico (fórmulas da página Sódio & Disnatremias + novas) =====
+  const NACL={'20':200,'10':100,'09':9,'3':30,'0.45':4.5};
+  function naGlucose(na,glu){const ex=Math.max(glu-100,0)/100; return {katz:na+1.6*ex, hillier:na+2.4*ex};}
+  function osmolarity(na,glu,ureia){const eff=2*na+glu/18; return {eff, total:Number.isFinite(ureia)?eff+ureia/6:NaN};}
+  function actFraction(sex,status){return status==='crianca'?0.6:status==='idoso'?(sex==='M'?0.5:0.45):(sex==='M'?0.6:0.5);}
+  function actClassic(peso,sex,status){return peso*actFraction(sex,status);}
+  function actWatson(sex,idade,alt,peso){return sex==='M'?(2.447-0.09516*idade+0.1074*alt+0.3362*peso):(-2.097+0.1069*alt+0.2466*peso);}
+  function adrogue(na,target,naInf,kInf,act){
+    const delta1L=((naInf+kInf)-na)/(act+1), deltaTarget=target-na, L=deltaTarget/delta1L;
+    const direction=(deltaTarget>0)===((naInf+kInf)>na);
+    return {delta1L, deltaTarget, L, ml:(direction&&L>0)?L*1000:NaN, direction};
+  }
+  function freeWaterDeficit(act,na){return act*(na/140-1);}
+  function waterToLower(act,na,drop){return act*(na/(na-drop)-1);}
+  function naclPrep(target,vol,source){
+    const ct=NACL[target], cs=NACL[source], v1=(ct*vol)/cs;
+    return {v1, vdil:vol-v1, gNaCl:ct*vol/1000, mEq:(ct*vol/1000)*17.1, naPerL:ct*17.1, ok:cs>ct};
+  }
+  function caCorrected(ca,alb){const c=ca+0.8*(4-alb); return {mgdl:c, mmol:c*0.25};}
+  function kcl(meq,form,dil,time){
+    const perMl=form==='191'?191/74.55:100/74.55, mlConc=meq/perMl, vol=dil+mlConc;
+    return {perMl, mlConc, vol, mEqPerL:meq/vol*1000, mEqPerH:meq/time, mlh:vol/time};
+  }
+  function mgso4(g,form,dil,time){
+    const gPerMl=form==='50'?0.5:0.1, mlConc=g/gPerMl, vol=dil+mlConc;
+    return {mlConc, vol, mEq:g*8.12, mmol:g*4.06, gh:g/time, mlh:vol/time};
+  }
+  function kBand(k){return k<2.5?['Hipocalemia grave','danger']:k<3?['Hipocalemia moderada','warn']:k<3.5?['Hipocalemia leve','warn']:k<=5?['K⁺ normal','ok']:k<6?['Hipercalemia leve','warn']:k<6.5?['Hipercalemia moderada','danger']:['Hipercalemia grave','danger'];}
+  return {totalToConcentration, infusion, insulin, pbw, mechanics, fio2Fraction, pfRatio, sfRatio, acidBase, crcl, crclBand, anionGap, deltaBand, electrolyteRate, map, shockIndex, gcs, naGlucose, osmolarity, actFraction, actClassic, actWatson, adrogue, freeWaterDeficit, waterToLower, naclPrep, caCorrected, kcl, mgso4, kBand};
 })();
 /* CALC_MATH_END */
 
@@ -1012,13 +1224,121 @@ function calcGCS(){
   render('gcsOut',`<div class="big">GCS ${r.text}</div><div class="small">${comp}</div>${interp(txt,r.intubated?'warn':r.sev==='grave'?'danger':r.sev==='moderado'?'warn':'ok')}`,`Glasgow ${r.text} (${comp}).`);
 }
 
+/* ===== Hidroeletrolítico: UI ===== */
+function sel(id){return document.getElementById(id).value}
+function calcNaGlic(){
+  const na=num('ngNa'), glu=num('ngGlu');
+  if(!valid([na,glu])){hint('ngOut','Digite Na⁺ e glicose.');return}
+  const r=CalcMath.naGlucose(na,glu);
+  const ref=r.katz;
+  const txt=ref<135?'Mesmo corrigido, Na &lt; 135: hiponatremia hipotônica verdadeira associada.':ref>145?'Na corrigido &gt; 145: déficit de água livre importante (comum na EHH) — atenção à queda rápida da osmolaridade.':'Na corrigido 135–145: hiponatremia medida é translocacional (efeito da glicose).';
+  render('ngOut',`<div class="big">Na ${fmt(r.katz,0)}–${fmt(r.hillier,0)}</div><div class="small">Katz (1,6): <b>${fmt(r.katz,1)}</b> · Hillier (2,4): <b>${fmt(r.hillier,1)}</b> mEq/L</div>${interp(txt,ref<135||ref>145?'warn':'ok')}`,`Na corrigido pela glicose: Katz ${fmt(r.katz,1)}; Hillier ${fmt(r.hillier,1)} mEq/L (Na ${fmt(na,0)}, glicose ${fmt(glu,0)}).`);
+}
+function calcOsm(){
+  const na=num('osNa'), glu=num('osGlu'), ur=num('osUreia'), med=num('osMed');
+  if(!valid([na,glu])){hint('osOut','Digite Na⁺ e glicose (ureia e osmolalidade medida são opcionais).');return}
+  const r=CalcMath.osmolarity(na,glu,valid([ur])?ur:NaN);
+  let html=`<div class="big">${Number.isFinite(r.total)?fmt(r.total,0)+' mOsm':'Efetiva '+fmt(r.eff,0)}</div>`;
+  if(Number.isFinite(r.total)) html+=`<div class="small">Osmolaridade calculada: <b>${fmt(r.total,1)}</b> mOsm/L</div>`;
+  html+=`<div class="small">Efetiva (tonicidade): <b>${fmt(r.eff,1)}</b> mOsm/L</div>`;
+  html+=interp(r.eff<275?'Efetiva &lt; 275: estado hipotônico.':r.eff>320?'Efetiva &gt; 320: hiperosmolaridade importante (critério de EHH quando com hiperglicemia).':r.eff>295?'Efetiva 296–320: hipertonicidade.':'Efetiva 275–295: faixa usual.',r.eff<275||r.eff>295?'warn':'ok');
+  let copy=`Osm efetiva ${fmt(r.eff,1)}${Number.isFinite(r.total)?'; calculada '+fmt(r.total,1):''}`;
+  if(valid([med])&&Number.isFinite(r.total)){
+    const gap=med-r.total;
+    html+=`<div class="small">Gap osmolar: <b>${fmt(gap,1)}</b> mOsm</div>${interp(gap>10?'Gap &gt; 10: suspeitar de osmóis não medidos (metanol, etilenoglicol, etanol, manitol, propilenoglicol).':'Gap ≤ 10: sem sinal de osmol não medido relevante.',gap>10?'danger':'ok')}`;
+    copy+=`; gap ${fmt(gap,1)}`;
+  } else if(valid([med])) html+='<div class="small muted">Digite a ureia para calcular o gap osmolar.</div>';
+  render('osOut',html,copy+'.');
+}
+function amAct(){
+  const manual=num('amACT');
+  if(valid([manual])) return {act:manual, how:'informada'};
+  const peso=num('amPeso');
+  if(!valid([peso])) return {act:NaN};
+  const sex=sel('amSex'), st=sel('amStatus');
+  return {act:CalcMath.actClassic(peso,sex,st), how:`${fmt(CalcMath.actFraction(sex,st),2)} × ${fmt(peso,1)} kg`};
+}
+function calcAM(){
+  document.getElementById('amCustomWrap').hidden=sel('amSol')!=='custom';
+  const na=num('amNa'), target=num('amTarget');
+  let naInf, kInf=0;
+  if(sel('amSol')==='custom'){naInf=num('amSolCustom');kInf=num('amKsol');if(!Number.isFinite(kInf))kInf=0}else naInf=parseFloat(sel('amSol'));
+  const a=amAct();
+  if(!valid([na,target])||!Number.isFinite(naInf)){hint('amOut','Digite Na atual, Na alvo e a solução.');return}
+  if(!valid([a.act])){hint('amOut','⚖️ Digite o <b>peso</b> (ou a ACT em litros) para estimar a água corporal total.');return}
+  const r=CalcMath.adrogue(na,target,naInf,kInf,a.act);
+  const raising=r.deltaTarget>0, lim=raising?8:10, abs=Math.abs(r.deltaTarget);
+  let html=`<div class="big">${Number.isFinite(r.ml)?fmt(r.ml/24,0)+' mL/h':fmt(r.delta1L,2)+' por 1 L'}</div>`;
+  html+=`<div class="small">Δ[Na] por 1 L: <b>${fmt(r.delta1L,2)} mEq/L</b> · ACT ${fmt(a.act,1)} L (${a.how})</div>`;
+  html+=`<div class="small">Δ planejado em 24 h: <b>${fmt(r.deltaTarget,1)} mEq/L</b></div>`;
+  if(Number.isFinite(r.ml)) html+=`<div class="small">Volume em 24 h: <b>${fmt(r.ml,0)} mL</b> → <b>${fmt(r.ml/24,1)} mL/h</b> · Na administrado ≈ ${fmt(r.ml/1000*naInf,0)} mEq</div>`;
+  if(!r.direction) html+=interp(`Direção incompatível: esta solução tende a ${(naInf+kInf)>na?'subir':'baixar'} o Na, mas o alvo pede ${raising?'subir':'baixar'}. Troque a solução.`,'danger');
+  html+=interp(abs>lim?`Δ de ${fmt(abs,1)} mEq/L em 24 h passa o limite usual (${raising?'hipoNa crônica ≤ 8':'hiperNa crônica ≤ 10'}).`:`Δ dentro do limite usual (${raising?'≤ 8 na hipoNa crônica':'≤ 10 na hiperNa crônica'}).`,abs>lim?'danger':'ok');
+  html+='<div class="small warnText">Estimativa: diurese aquosa, DI, perdas e polidipsia desviam o real. Na a cada 2–4 h.</div>';
+  render('amOut',html,`Adrogué-Madias: Δ[Na]/1 L ${fmt(r.delta1L,2)}; ACT ${fmt(a.act,1)} L; Δ alvo ${fmt(r.deltaTarget,1)} mEq/L/24h${Number.isFinite(r.ml)?'; volume '+fmt(r.ml,0)+' mL ('+fmt(r.ml/24,1)+' mL/h)':''}.`);
+}
+function calcDAH(){
+  const na=num('dahNa'), peso=num('dahPeso');
+  if(!valid([na])){hint('dahOut','Digite o Na⁺ atual.');return}
+  if(na<=145){hint('dahOut','Na ≤ 145: sem hipernatremia — déficit de água livre não se aplica.');return}
+  if(!valid([peso])){hint('dahOut','⚖️ Digite o <b>peso</b> para estimar a ACT.');return}
+  const sex=sel('dahSex'), st=sel('dahStatus'), act=CalcMath.actClassic(peso,sex,st);
+  const def=CalcMath.freeWaterDeficit(act,na), w10=CalcMath.waterToLower(act,na,10);
+  render('dahOut',`<div class="big">${fmt(def,1)} L</div><div class="small">ACT: <b>${fmt(act,1)} L</b> (${fmt(CalcMath.actFraction(sex,st),2)} × peso)</div><div class="small">Para baixar 10 mEq/L em 24 h: ≈ <b>${fmt(w10*1000,0)} mL</b> de água livre (${fmt(w10*1000/24,0)} mL/h) <b>+ perdas em curso</b></div>${interp('Corrija o déficit total em 48–72 h na hiperNa crônica (≤ 10 mEq/L em 24 h). Via enteral é opção quando possível.','warn')}`,`Déficit de água livre ${fmt(def,1)} L (ACT ${fmt(act,1)} L; Na ${fmt(na,0)}). Para baixar 10 mEq/L/24h: ~${fmt(w10*1000,0)} mL + perdas.`);
+}
+function calcNaCl(){
+  const target=sel('prepTarget'), vol=num('prepVol'), source=sel('prepSource'), dil=sel('prepDiluent');
+  if(!valid([vol])){hint('prepOut','Informe o volume final (mL).');return}
+  const r=CalcMath.naclPrep(target,vol,source);
+  if(!r.ok){render('prepOut','<span class="dangerText">A fonte é menos concentrada que o alvo: NaCl 0,9% não prepara NaCl 3%. Use NaCl 10% ou 20%.</span>');return}
+  const srcL=source==='20'?'NaCl 20%':source==='10'?'NaCl 10%':'NaCl 0,9%', dilL=dil==='ad'?'água destilada':'SG 5%', tgtL=target==='3'?'NaCl 3%':'NaCl 0,45%';
+  const warn=dil==='sg5'?interp(`Diluente SG 5%: a solução final terá ≈ ${fmt(50*r.vdil/vol,0)} g/L de glicose — confirme se é aceitável (hiperglicemia, DM).`,'warn'):'';
+  render('prepOut',`<div class="big">${fmt(r.v1,1)} + ${fmt(r.vdil,1)} mL</div><div class="small">Aspirar <b>${fmt(r.v1,1)} mL de ${srcL}</b> e completar com <b>${fmt(r.vdil,1)} mL de ${dilL}</b> → ${fmt(vol,0)} mL de <b>${tgtL}</b></div><div class="small">Na ≈ <b>${fmt(r.naPerL,0)} mEq/L</b> · total ≈ <b>${fmt(r.mEq,1)} mEq</b> (${fmt(r.gNaCl,2)} g NaCl)</div>${warn}<div class="small warnText">Rotular: ${tgtL}${target==='3'?' — ALTO RISCO':''}, data/hora, responsável.</div>`,`Preparo ${tgtL} ${fmt(vol,0)} mL: ${fmt(r.v1,1)} mL ${srcL} + ${fmt(r.vdil,1)} mL ${dilL}; Na ${fmt(r.naPerL,0)} mEq/L; total ${fmt(r.mEq,1)} mEq.`);
+}
+function calcK(){
+  const k=num('kSer'), meq=num('kMeq'), dil=num('kDil'), time=num('kTime'), via=sel('kVia'), form=sel('kForm');
+  let band='';
+  if(valid([k])){const b=CalcMath.kBand(k); band=interp(`${b[0]} (K⁺ ${fmt(k,1)}).${k<3?' Monitor cardíaco e reposição EV.':''}${k>5?' Não repor KCl; trate a hipercalemia (ECG, cálcio se alteração, shift, remoção).':''}`,b[1])}
+  if(!valid([meq,dil,time])){document.getElementById('kOut').innerHTML=band+'<div class="small muted">Digite os mEq de KCl, o diluente (mL) e o tempo (h).</div>';updateBadge('kOut');return}
+  const r=CalcMath.kcl(meq,form,dil,time);
+  const flags=[];
+  if(valid([k])&&k>5) flags.push(interp('K⁺ &gt; 5: reposição contraindicada.','danger'));
+  if(via==='per'){
+    if(r.mEqPerH>10) flags.push(interp(`${fmt(r.mEqPerH,1)} mEq/h em veia periférica: acima do limite usual (~10 mEq/h).`,'danger'));
+    if(r.mEqPerL>60) flags.push(interp(`${fmt(r.mEqPerL,0)} mEq/L em veia periférica: concentração alta (flebite/dor) — aumente o diluente.`,'danger'));
+  } else {
+    if(r.mEqPerH>20) flags.push(interp(`${fmt(r.mEqPerH,1)} mEq/h: acima do limite usual mesmo em acesso central (~20 mEq/h).`,'danger'));
+    else if(r.mEqPerH>10) flags.push(interp('&gt; 10 mEq/h: exige monitor cardíaco contínuo.','warn'));
+  }
+  if(!flags.length) flags.push(interp('Concentração e velocidade dentro dos limites usuais para a via escolhida.','ok'));
+  render('kOut',`<div class="big">${fmt(r.mlh,1)} mL/h</div><div class="small">${fmt(r.mlConc,1)} mL de KCl ${form==='191'?'19,1%':'10%'} + ${fmt(dil,0)} mL = <b>${fmt(r.vol,0)} mL</b></div><div class="small">Concentração: <b>${fmt(r.mEqPerL,0)} mEq/L</b> · Velocidade: <b>${fmt(r.mEqPerH,1)} mEq/h</b></div>${band}${flags.join('')}`,`KCl ${fmt(meq,0)} mEq (${fmt(r.mlConc,1)} mL ${form==='191'?'19,1%':'10%'}) em ${fmt(dil,0)} mL: ${fmt(r.mEqPerL,0)} mEq/L, ${fmt(r.mEqPerH,1)} mEq/h, ${fmt(r.mlh,1)} mL/h em ${fmt(time,1)} h.`);
+}
+function calcMg(){
+  const g=num('mgG'), dil=num('mgDil'), time=num('mgTime'), form=sel('mgForm');
+  if(!valid([g])){hint('mgOut','Digite os gramas de MgSO₄.');return}
+  const r=CalcMath.mgso4(g,form,valid([dil])?dil:0,valid([time])?time:NaN);
+  let html=`<div class="big">${fmt(r.mlConc,1)} mL da ampola</div><div class="small">${fmt(g,1)} g MgSO₄ ${form}% ≈ <b>${fmt(r.mEq,1)} mEq</b> · ${fmt(r.mmol,1)} mmol de Mg²⁺</div>`;
+  let copy=`MgSO4 ${fmt(g,1)} g = ${fmt(r.mlConc,1)} mL ${form}% (${fmt(r.mEq,1)} mEq)`;
+  if(valid([dil,time])){html+=`<div class="small">Volume final <b>${fmt(r.vol,0)} mL</b> · <b>${fmt(r.mlh,1)} mL/h</b> · ${fmt(r.gh,2)} g/h</div>`;copy+=` em ${fmt(r.vol,0)} mL, ${fmt(r.mlh,1)} mL/h`}
+  else html+='<div class="small muted">Digite diluente e tempo para obter a vazão.</div>';
+  render('mgOut',html,copy+'.');
+}
+function calcCa(){
+  const ca=num('caTot'), alb=num('caAlb');
+  if(!valid([ca,alb])){hint('caOut','Digite Ca total e albumina.');return}
+  const r=CalcMath.caCorrected(ca,alb);
+  const txt=r.mgdl<8.5?'Ca corrigido &lt; 8,5: hipocalcemia provável — confirme com cálcio iônico.':r.mgdl>10.5?'Ca corrigido &gt; 10,5: hipercalcemia provável — confirme com cálcio iônico.':'Ca corrigido 8,5–10,5: faixa usual.';
+  render('caOut',`<div class="big">${fmt(r.mgdl,2)} mg/dL</div><div class="small">= <b>${fmt(r.mmol,2)} mmol/L</b></div>${interp(txt,r.mgdl<8.5||r.mgdl>10.5?'warn':'ok')}<div class="small warnText">No paciente crítico a correção é pouco acurada: prefira o cálcio iônico da gasometria.</div>`,`Ca corrigido ${fmt(r.mgdl,2)} mg/dL (${fmt(r.mmol,2)} mmol/L); Ca ${fmt(ca,2)}, Alb ${fmt(alb,2)}.`);
+}
+
 /* ===== Hub: busca, filtros, favoritas, recentes, peso global, cálculo ao digitar ===== */
 const LIVE={
   't-dva':()=>calcInfusion('drugPeso','drugDose','doseUnit','drugTotal','drugTotalUnit','drugVol','drugOut'),
   't-sed':()=>calcInfusion('sedPeso','sedDose','sedDoseUnit','sedTotal','sedTotalUnit','sedVol','sedOut'),
   't-bnm':()=>calcInfusion('bnmPeso','bnmDose','bnmDoseUnit','bnmTotal','bnmTotalUnit','bnmVol','bnmOut'),
   't-insulina':calcInsulina,'t-hemo':calcHemo,'t-pbw':calcPBW,'t-mech':calcMechanics,'t-ox':calcOx,
-  't-ab':calcAcidBase,'t-crcl':calcCrCl,'t-ag':calcAG,'t-eletro':calcEletro,'t-gcs':calcGCS
+  't-ab':calcAcidBase,'t-crcl':calcCrCl,'t-ag':calcAG,'t-eletro':calcEletro,'t-gcs':calcGCS,
+  't-naglic':calcNaGlic,'t-osm':calcOsm,'t-am':calcAM,'t-dah':calcDAH,'t-nacl':calcNaCl,'t-k':calcK,'t-mg':calcMg,'t-ca':calcCa
 };
 const STORE_KEY='antigravity:calc-uti:v1';
 const PESO_KEY='antigravity:calc-uti:peso';
@@ -1133,7 +1453,7 @@ function applyGlobalPeso(){
   const v=document.getElementById('globalPeso').value.trim();
   try{v?sessionStorage.setItem(PESO_KEY,v):sessionStorage.removeItem(PESO_KEY)}catch(_){}
   document.querySelectorAll('[data-peso]').forEach(i=>{i.value=v});
-  ['t-dva','t-sed','t-bnm','t-insulina','t-crcl'].forEach(id=>LIVE[id]());
+  ['t-dva','t-sed','t-bnm','t-insulina','t-crcl','t-am','t-dah'].forEach(id=>LIVE[id]());
 }
 
 function init(){
