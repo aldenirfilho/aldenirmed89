@@ -101,6 +101,7 @@ OPTIONAL = (
     "creditos-autor",
     "blog-plantao",
     "instalar",
+    "ciencia-aberta",
     "mensagens-que-importam",
     "biblioteca",
     "updown",
@@ -1615,6 +1616,7 @@ SITE_MAP_HUBS = (
     ("desafios/index.html", "🎯 Desafios"),
     ("mnemonicos/index.html", "🧠 Mnemônicos"),
     ("15_Radar_Cientifico/index.html", "📡 Radar científico"),
+    ("ciencia-aberta/index.html", "🔓 Ciência Aberta 360X"),
     ("jornal-360/index.html", "📰 Jornal 360"),
     ("instalar/index.html", "📲 Instalar o app"),
 )
