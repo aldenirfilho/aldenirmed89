@@ -1,3 +1,5 @@
+> ⛔ **DESATIVADO em 14/12/2026.** Por decisão do autor, o Projeto 360X não cobra do leitor por nenhum material: tudo é gratuito e livre para sempre (Axioma Tostão). Este material fica só como registro histórico e não deve ser publicado nem reativado.
+
 # Servidor de assinaturas — preparação 0.1.0
 
 **03/11/2026 · Não implantado · Nenhuma venda habilitada por este código.**
