@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Ciência Aberta 360X · artigos científicos grátis e legais</title>
+<meta name="description" content="Ache a versão gratuita e legal de um artigo pelo DOI ou PMID e pesquise em SciELO, PubMed Central, Europe PMC, BVS, DOAJ e Portal de Periódicos CAPES."/>
+<meta property="og:title" content="Ciência Aberta 360X"/>
+<meta property="og:description" content="Artigos científicos grátis e legais: busca pelo DOI e diretório de fontes de acesso aberto para medicina."/>
+<meta property="og:url" content="https://aldenirfilho.github.io/aldenirmed89/ciencia-aberta/"/>
+<meta property="og:type" content="website"/>
+<meta name="theme-color" content="#071422"/>
+<meta name="color-scheme" content="dark light"/>
+<link rel="canonical" href="https://aldenirfilho.github.io/aldenirmed89/ciencia-aberta/"/>
+<link rel="manifest" href="../manifest.webmanifest"/>
+<link rel="icon" type="image/x-icon" href="../assets/icons/360x-v1/favicon.ico" sizes="64x64"/>
+<link rel="apple-touch-icon" href="../assets/icons/360x-v1/apple-touch-icon-180.png" sizes="180x180"/>
+<script>(()=>{try{const p=JSON.parse(localStorage.getItem('antigravity:a11y:v1')||'{}');const c=p&&p.contrast===true;const t=p&&p.theme;
+const light=!c&&(t==='light'||(t==='system'&&matchMedia('(prefers-color-scheme: light)').matches)||(!['dark','light','system'].includes(t)&&p&&p.clarity===true));
+const r=document.documentElement;r.classList.toggle('a11y-contrast',c);r.classList.toggle('a11y-light',light);r.style.colorScheme=light?'light':'dark';}catch(_){}})();</script>
+<style>
+:root{--bg:#020b1f;--panel:#0b1530;--line:#1d2a4a;--ink:#e8edf7;--mute:#9aa7c2;--acc:#5ad1ff;--acc2:#ffb347;--ok:#5be3a1;--warn:#ff8a7a;
+--font:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--mono:ui-monospace,'SF Mono',Menlo,monospace}
+html.a11y-light{--bg:#f6f7fb;--panel:#fff;--line:#d9deea;--ink:#121826;--mute:#4f5b75;--acc:#0068a8;--acc2:#a85a00;--ok:#137a48;--warn:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--font);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+a{color:var(--acc)}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--panel);padding:8px 12px;z-index:9}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px 48px}
+.top{display:flex;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.top img{width:44px;height:44px;border-radius:12px}
+.top strong{display:block;font-size:17px}.top small{display:block;font:500 11px var(--mono);letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+.top a.home{margin-left:auto;font-size:14px;white-space:nowrap}
+h1{font-size:clamp(26px,6vw,36px);line-height:1.15;margin:26px 0 8px}
+.lead{color:var(--mute);margin:0 0 20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;margin:16px 0}
+.card h2{font-size:20px;margin:0 0 8px}
+.card p{margin:6px 0}
+.hint{color:var(--mute);font-size:15px}
+form.search{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+form.search label{flex:1 1 100%;font-weight:600;font-size:15px}
+form.search input{flex:1 1 240px;min-width:0;min-height:50px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:0 14px;font:500 16px var(--font)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border:0;border-radius:12px;background:var(--acc);color:#02101f;font:700 16px var(--font);padding:0 18px;cursor:pointer}
+.btn[disabled]{opacity:.6;cursor:progress}
+.status{min-height:1.6em;margin:10px 0 0;font-weight:600}
+.status.ok{color:var(--ok)}.status.warn{color:var(--warn)}
+.results{display:grid;gap:10px;margin-top:8px}
+.result{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.result.best{border-color:var(--ok)}
+.result strong{display:block}
+.result .meta{display:block;color:var(--mute);font-size:14px}
+.result a.go{display:inline-block;margin-top:6px;font-weight:700}
+.article-title{font-size:17px;font-weight:700;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips a{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--bg);color:var(--ink);font:600 14px var(--font);text-decoration:none}
+.chips a[aria-disabled="true"]{opacity:.5;pointer-events:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:10px}
+.source{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg);color:var(--ink);text-decoration:none}
+.source:hover{border-color:var(--acc)}
+.source b{font-size:16px}.source span{color:var(--mute);font-size:14px}.source em{font-style:normal;color:var(--acc);font-size:14px;margin-top:auto}
+ol.steps{margin:6px 0 0;padding-left:22px}ol.steps li{margin:8px 0}
+.nerd{border-color:color-mix(in srgb,var(--acc2) 45%,var(--line))}
+.legal{border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
+footer{margin-top:28px;color:var(--mute);font-size:14px}
+footer nav{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<div class="wrap">
+  <header class="top">
+    <img src="../assets/icons/360x-v1/icon-192.png" alt="" width="44" height="44"/>
+    <div><strong>AldenirMed 360X</strong><small>Ciência Aberta 360X</small></div>
+    <a class="home" href="../index.html">← Página inicial</a>
+  </header>
+
+  <main id="conteudo">
+    <h1>🔓 Ciência Aberta 360X</h1>
+    <p class="lead">Artigos científicos de graça e dentro da lei. Cole o DOI de um artigo e o 360X procura a versão aberta em bases públicas, ou pesquise um tema direto nas fontes de acesso aberto.</p>
+
+    <section class="card" aria-labelledby="doiTitle" id="doi">
+      <h2 id="doiTitle">🔎 Achar artigo grátis pelo DOI</h2>
+      <p class="hint">Aceita DOI (10.xxxx/...), link do DOI, link do artigo com DOI ou PMID do PubMed (só números).</p>
+      <form class="search" id="doiForm" autocomplete="off">
+        <label for="doiInput">DOI, link ou PMID</label>
+        <input id="doiInput" name="doi" type="text" inputmode="url" spellcheck="false" placeholder="ex.: 10.1056/NEJMoa2033130 ou 33567185" required/>
+        <button class="btn" id="doiBtn" type="submit">Procurar versão grátis</button>
+      </form>
+      <p class="status" id="doiStatus" role="status" aria-live="polite"></p>
+      <div id="doiArticle"></div>
+      <div class="results" id="doiResults"></div>
+      <div id="doiFallback" hidden>
+        <p><strong>Outras portas legais para este artigo:</strong></p>
+        <div class="chips" id="doiFallbackLinks"></div>
+      </div>
+      <p class="hint">A busca consulta Crossref, Europe PMC<span id="unpaywallNote" hidden> e Unpaywall</span> direto do seu navegador. Nada é salvo pelo 360X.</p>
+    </section>
+
+    <section class="card" aria-labelledby="temaTitle" id="tema">
+      <h2 id="temaTitle">📚 Pesquisar um tema só em textos abertos</h2>
+      <form class="search" id="topicForm" autocomplete="off">
+        <label for="topicInput">Tema ou palavras-chave (inglês costuma render mais)</label>
+        <input id="topicInput" name="q" type="search" placeholder="ex.: septic shock vasopressin"/>
+      </form>
+      <div class="chips" id="topicLinks" aria-label="Abrir a busca em cada base">
+        <a data-base="pubmed" href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener noreferrer">PubMed · texto completo grátis ↗</a>
+        <a data-base="pmc" href="https://pmc.ncbi.nlm.nih.gov/" target="_blank" rel="noopener noreferrer">PubMed Central ↗</a>
+        <a data-base="europepmc" href="https://europepmc.org/" target="_blank" rel="noopener noreferrer">Europe PMC · acesso aberto ↗</a>
+        <a data-base="scielo" href="https://search.scielo.org/" target="_blank" rel="noopener noreferrer">SciELO ↗</a>
+        <a data-base="bvs" href="https://pesquisa.bvsalud.org/portal/" target="_blank" rel="noopener noreferrer">BVS / LILACS ↗</a>
+      </div>
+      <p class="hint">Digite o tema e toque na base: a busca abre já filtrada para texto gratuito quando a base permite.</p>
+    </section>
+
+    <section class="card" aria-labelledby="fontesTitle" id="fontes">
+      <h2 id="fontesTitle">🌐 Fontes legais de acesso aberto</h2>
+      <div class="grid">
+        <a class="source" href="https://scielo.org/" target="_blank" rel="noopener noreferrer"><b>🇧🇷 SciELO</b><span>Revistas brasileiras e latino-americanas, tudo aberto. Ótimo para dados nacionais.</span><em>Abrir ↗</em></a>
+        <a class="source" href="https://pmc.ncbi.nlm.nih.gov/" target="_blank" rel="noopener noreferrer"><b>📚 PubMed Central</b><span>Arquivo de texto completo gratuito da Biblioteca Nacional de Medicina dos EUA.</span><em>Abrir ↗</em></a>
+        <a class="source" href="https://europepmc.org/" target="_blank" rel="noopener noreferrer"><b>🇪🇺 Europe PMC</b><span>Espelho europeu do PMC, com preprints e diretrizes. Filtro de acesso aberto na busca.</span><em>Abrir ↗</em></a>
+        <a class="source" href="https://unpaywall.org/products/extension" target="_blank" rel="noopener noreferrer"><b>🔓 Unpaywall</b><span>Extensão grátis para Chrome e Firefox: mostra um cadeado verde quando existe versão legal do artigo aberto.</span><em>Instalar a extensão ↗</em></a>
+        <a class="source" href="https://doaj.org/" target="_blank" rel="noopener noreferrer"><b>📰 DOAJ</b><span>Diretório de revistas de acesso aberto revisadas por pares. Ajuda a checar se a revista é séria.</span><em>Abrir ↗</em></a>
+        <a class="source" href="https://www.periodicos.capes.gov.br/" target="_blank" rel="noopener noreferrer"><b>🎓 Portal de Periódicos CAPES</b><span>Revistas pagas liberadas para quem tem vínculo com universidade ou instituição participante. Fora da rede, entre pelo acesso CAFe.</span><em>Abrir ↗</em></a>
+        <a class="source" href="https://bvsalud.org/" target="_blank" rel="noopener noreferrer"><b>🩺 BVS / LILACS</b><span>Biblioteca Virtual em Saúde (BIREME/OPAS): literatura da América Latina e Caribe.</span><em>Abrir ↗</em></a>
+        <a class="source" href="https://www.medrxiv.org/" target="_blank" rel="noopener noreferrer"><b>🧪 medRxiv</b><span>Preprints de medicina. Atenção: ainda não passaram por revisão por pares.</span><em>Abrir ↗</em></a>
+      </div>
+    </section>
+
+    <section class="card legal" aria-labelledby="passosTitle" id="passos">
+      <h2 id="passosTitle">🧭 Não achou aberto? Caminhos legais, em ordem</h2>
+      <ol class="steps">
+        <li><strong>Procure pelo DOI aqui em cima.</strong> Muitas revistas pagas têm o manuscrito aceito depositado em repositório público.</li>
+        <li><strong>Instale a extensão Unpaywall.</strong> Ela avisa sozinha quando você abre a página de um artigo que tem versão aberta.</li>
+        <li><strong>Use o Portal de Periódicos CAPES</strong> pela sua universidade, hospital-escola ou programa de pós-graduação (acesso CAFe).</li>
+        <li><strong>Escreva ao autor correspondente.</strong> O e-mail aparece no próprio artigo. Em geral os autores podem enviar uma cópia para uso acadêmico pessoal, e costumam gostar do pedido.</li>
+        <li><strong>Peça à biblioteca da sua instituição</strong> pelo serviço de comutação bibliográfica (cópia entre bibliotecas).</li>
+        <li><strong>Preprint não é artigo final.</strong> Use para se atualizar, mas confira se já saiu a versão revisada antes de mudar conduta.</li>
+      </ol>
+    </section>
+
+    <section class="card nerd" aria-labelledby="nerdTitle">
+      <h2 id="nerdTitle">🤓 Curiosidades de ciência aberta</h2>
+      <ul>
+        <li>A <strong>Iniciativa de Budapeste</strong> (2002) deu a definição moderna de acesso aberto: ler, baixar, copiar e distribuir sem barreira financeira.</li>
+        <li>O <strong>SciELO</strong> nasceu no Brasil, no fim dos anos 1990, de uma parceria FAPESP e BIREME, e virou modelo para dezenas de países.</li>
+        <li>Nem todo "grátis" é igual: <em>gold</em> (aberto na revista), <em>green</em> (manuscrito em repositório), <em>hybrid</em> (artigo aberto em revista paga) e <em>bronze</em> (grátis para ler, sem licença aberta).</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="porqueTitle">
+      <h2 id="porqueTitle">⚖️ Por que só fontes legais</h2>
+      <p>O 360X é e sempre será gratuito, e só publica conteúdo autoral ou de fontes que permitem o acesso. Indicar apenas caminhos legais protege você, os autores e o projeto. Uma vida vale mais que qualquer tostão; uma informação certa pode salvar milhares.</p>
+    </section>
+  </main>
+
+  <footer>
+    <nav>
+      <a href="../15_Radar_Cientifico/index.html">📡 Estação Radar</a>
+      <a href="../16_Diretorio_Medico/index.html">🌐 Diretório Médico</a>
+      <a href="../blog-plantao/index.html">🩺 Blog de Plantão</a>
+      <a href="../mapa-do-site.html">🗺️ Mapa do site</a>
+    </nav>
+    <p>Conteúdo educacional. Não substitui avaliação médica individual nem o protocolo da sua instituição. Os links levam a serviços de terceiros, com suas próprias regras de privacidade.</p>
+  </footer>
+</div>
+<script>
+(()=>{
+'use strict';
+/* E-mail de contato exigido pela API do Unpaywall (identifica quem consulta).
+   Vazio = o Unpaywall não é consultado e a busca usa só Crossref e Europe PMC.
+   Use um e-mail de contato do projeto, nunca um e-mail pessoal. */
+const UNPAYWALL_EMAIL='';
+
+const $=id=>document.getElementById(id);
+const form=$('doiForm'),input=$('doiInput'),btn=$('doiBtn'),status=$('doiStatus');
+const articleBox=$('doiArticle'),results=$('doiResults'),fallback=$('doiFallback'),fallbackLinks=$('doiFallbackLinks');
+if(UNPAYWALL_EMAIL)$('unpaywallNote').hidden=false;
+
+function el(tag,props,children){
+  const node=document.createElement(tag);
+  if(props)for(const [k,v] of Object.entries(props)){
+    if(k==='text')node.textContent=v;else if(k==='className')node.className=v;else node.setAttribute(k,v);
+  }
+  (children||[]).forEach(c=>c&&node.appendChild(c));
+  return node;
+}
+function safeUrl(raw){
+  try{const u=new URL(String(raw||''));return (u.protocol==='https:'||u.protocol==='http:')?u.href:'';}catch(_){return '';}
+}
+function setStatus(text,kind){status.textContent=text;status.className='status'+(kind?' '+kind:'');}
+
+/* Aceita DOI puro, doi:, links doi.org e links de artigo que contenham o DOI; ou PMID numérico. */
+function parseQuery(raw){
+  let s=String(raw||'').trim();
+  try{s=decodeURIComponent(s);}catch(_){}
+  if(/^\d{1,9}$/.test(s))return {pmid:s};
+  const m=s.match(/10\.\d{4,9}\/[^\s"'<>]+/i);
+  if(!m)return null;
+  const doi=m[0].replace(/[.,;)\]]+$/,'').replace(/\/(full|abstract|pdf|epdf)$/i,'');
+  return {doi:doi.toLowerCase()};
+}
+
+async function getJson(url,timeoutMs){
+  const ctrl=new AbortController();const t=setTimeout(()=>ctrl.abort(),timeoutMs||12000);
+  try{const r=await fetch(url,{signal:ctrl.signal,headers:{Accept:'application/json'}});if(!r.ok)return null;return await r.json();}
+  catch(_){return null;}finally{clearTimeout(t);}
+}
+
+async function fromCrossref(doi){
+  const j=await getJson('https://api.crossref.org/works/'+encodeURIComponent(doi));
+  const m=j&&j.message;if(!m)return null;
+  const year=(m.issued&&m.issued['date-parts']&&m.issued['date-parts'][0]&&m.issued['date-parts'][0][0])||'';
+  const licenses=(m.license||[]).map(l=>l.URL||'');
+  return {title:(m.title||[])[0]||'',journal:(m['container-title']||[])[0]||'',year:String(year),
+    openLicense:licenses.some(u=>/creativecommons\.org/i.test(u)),publisherUrl:safeUrl(m.URL||'')};
+}
+
+async function fromEuropePmc(q){
+  const query=q.doi?'DOI:"'+q.doi+'"':'EXT_ID:'+q.pmid+' AND SRC:MED';
+  const j=await getJson('https://www.ebi.ac.uk/europepmc/webservices/rest/search?resultType=core&format=json&pageSize=1&query='+encodeURIComponent(query));
+  if(!j)return null;
+  const r=j.resultList&&j.resultList.result&&j.resultList.result[0];if(!r)return {links:[],notFound:true};
+  const links=[];
+  if(r.pmcid){
+    links.push({url:'https://pmc.ncbi.nlm.nih.gov/articles/'+r.pmcid+'/',label:'Texto completo no PubMed Central',meta:'Repositório público · '+r.pmcid});
+    links.push({url:'https://europepmc.org/article/PMC/'+r.pmcid,label:'Texto completo no Europe PMC',meta:'Repositório público'});
+  }
+  const ft=(r.fullTextUrlList&&r.fullTextUrlList.fullTextUrl)||[];
+  ft.filter(f=>/open access|free/i.test(f.availability||'')&&!(r.pmcid&&f.site==='Europe_PMC')).forEach(f=>{
+    links.push({url:f.url,label:'Versão '+(f.documentStyle==='pdf'?'PDF':'online')+' gratuita',meta:(f.site||'Fonte')+' · '+(f.availability||'')});
+  });
+  return {title:r.title||'',journal:(r.journalInfo&&r.journalInfo.journal&&r.journalInfo.journal.title)||r.journalTitle||'',
+    year:r.pubYear||'',doi:(r.doi||'').toLowerCase(),pmid:r.pmid||'',links};
+}
+
+async function fromUnpaywall(doi){
+  if(!UNPAYWALL_EMAIL)return null;
+  const j=await getJson('https://api.unpaywall.org/v2/'+encodeURIComponent(doi)+'?email='+encodeURIComponent(UNPAYWALL_EMAIL));
+  if(!j||!j.is_oa)return j?{links:[],status:j.oa_status||'closed'}:null;
+  const versions={publishedVersion:'versão publicada',acceptedVersion:'manuscrito aceito',submittedVersion:'manuscrito submetido'};
+  const links=(j.oa_locations||[]).map(loc=>({
+    url:loc.url_for_pdf||loc.url,
+    label:(loc.host_type==='publisher'?'Grátis no site da revista':'Grátis em repositório')+(loc.url_for_pdf?' (PDF)':''),
+    meta:[loc.repository_institution||'',versions[loc.version]||'',loc.license?('licença '+loc.license):''].filter(Boolean).join(' · ')
+  }));
+  return {links,status:j.oa_status||''};
+}
+
+function render(q,meta,links){
+  articleBox.replaceChildren();results.replaceChildren();fallbackLinks.replaceChildren();
+  if(meta&&meta.title){
+    const sub=[meta.journal,meta.year].filter(Boolean).join(' · ');
+    articleBox.appendChild(el('div',{className:'result'},[el('p',{className:'article-title',text:meta.title}),sub?el('span',{className:'meta',text:sub}):null]));
+  }
+  const seen=new Set();
+  links.filter(l=>{const u=safeUrl(l.url);if(!u||seen.has(u))return false;seen.add(u);l.url=u;return true;})
+    .forEach((l,i)=>{
+      results.appendChild(el('div',{className:'result'+(i===0?' best':'')},[
+        el('strong',{text:(i===0?'✅ ':'')+l.label}),
+        l.meta?el('span',{className:'meta',text:l.meta}):null,
+        el('a',{className:'go',href:l.url,target:'_blank',rel:'noopener noreferrer',text:'Abrir ↗'})
+      ]));
+    });
+  const doi=q.doi||(meta&&meta.doi)||'';
+  const extra=[];
+  if(doi)extra.push(['Página oficial do artigo (doi.org)','https://doi.org/'+doi]);
+  const pmid=q.pmid||(meta&&meta.pmid)||'';
+  if(pmid)extra.push(['Resumo no PubMed','https://pubmed.ncbi.nlm.nih.gov/'+pmid+'/']);
+  if(doi)extra.push(['Europe PMC','https://europepmc.org/search?query='+encodeURIComponent('DOI:"'+doi+'"')]);
+  if(meta&&meta.title)extra.push(['Google Acadêmico (todas as versões)','https://scholar.google.com/scholar?q='+encodeURIComponent('"'+meta.title+'"')]);
+  extra.push(['Portal de Periódicos CAPES','https://www.periodicos.capes.gov.br/']);
+  extra.forEach(([t,u])=>fallbackLinks.appendChild(el('a',{href:u,target:'_blank',rel:'noopener noreferrer',text:t+' ↗'})));
+  fallback.hidden=false;
+  return seen.size;
+}
+
+form.addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  const q=parseQuery(input.value);
+  if(!q){setStatus('Não reconheci um DOI (começa com 10.) nem um PMID (só números).','warn');return;}
+  btn.disabled=true;setStatus('Procurando versão aberta…');
+  try{
+    const [cr,ep]=await Promise.all([q.doi?fromCrossref(q.doi):null,fromEuropePmc(q)]);
+    const doi=q.doi||(ep&&ep.doi)||'';
+    const unp=doi?await fromUnpaywall(doi):null;
+    const meta=Object.assign({},ep&&!ep.notFound?ep:{},cr&&cr.title?cr:{},{doi,pmid:(ep&&ep.pmid)||q.pmid||''});
+    const links=[...((unp&&unp.links)||[]),...((ep&&ep.links)||[])];
+    const found=render(q,meta,links);
+    if(found)setStatus('🔓 Achamos '+found+(found===1?' versão gratuita e legal.':' versões gratuitas e legais.'),'ok');
+    else if(cr&&cr.openLicense&&cr.publisherUrl){
+      results.appendChild(el('div',{className:'result best'},[el('strong',{text:'✅ Artigo com licença aberta na revista'}),el('a',{className:'go',href:cr.publisherUrl,target:'_blank',rel:'noopener noreferrer',text:'Abrir ↗'})]));
+      setStatus('🔓 A revista publica este artigo com licença Creative Commons.','ok');
+    }
+    else if(q.pmid&&ep&&ep.notFound)setStatus('Não encontrei este PMID nas bases abertas. Confira o número no PubMed.','warn');
+    else if(!cr&&!ep)setStatus('Não consegui consultar as bases agora (sem internet ou DOI inexistente). Tente os links abaixo.','warn');
+    else setStatus('Não achamos versão aberta. Veja os caminhos legais abaixo e na seção "Não achou aberto?".','warn');
+  }finally{btn.disabled=false;}
+});
+
+/* Busca por tema: monta os links de cada base com o termo digitado. */
+const topicInput=$('topicInput');
+const builders={
+  pubmed:q=>'https://pubmed.ncbi.nlm.nih.gov/?term='+encodeURIComponent(q)+'&filter=simsearch2.ffrft',
+  pmc:q=>'https://pmc.ncbi.nlm.nih.gov/search/?term='+encodeURIComponent(q),
+  europepmc:q=>'https://europepmc.org/search?query='+encodeURIComponent('('+q+') AND (OPEN_ACCESS:y)'),
+  scielo:q=>'https://search.scielo.org/?lang=pt&q='+encodeURIComponent(q),
+  bvs:q=>'https://pesquisa.bvsalud.org/portal/?lang=pt&q='+encodeURIComponent(q)
+};
+const defaults={};
+document.querySelectorAll('#topicLinks a').forEach(a=>{defaults[a.dataset.base]=a.href;});
+function updateTopic(){
+  const q=topicInput.value.trim();
+  document.querySelectorAll('#topicLinks a').forEach(a=>{a.href=q?builders[a.dataset.base](q):defaults[a.dataset.base];});
+}
+topicInput.addEventListener('input',updateTopic);
+$('topicForm').addEventListener('submit',ev=>{ev.preventDefault();updateTopic();const first=document.querySelector('#topicLinks a');if(topicInput.value.trim()&&first)window.open(first.href,'_blank','noopener');});
+
+const params=new URLSearchParams(location.search);
+if(params.get('doi')){input.value=params.get('doi');form.requestSubmit();}
+
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('../sw.js',{scope:'../',updateViaCache:'none'}).catch(()=>{});
+  });
+}
+})();
+</script>
+</body>
+</html>
