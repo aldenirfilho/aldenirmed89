@@ -48,7 +48,7 @@ form.search input{flex:1 1 240px;min-width:0;min-height:50px;border:1px solid va
 .result{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
 .result.best{border-color:var(--ok)}
 .result strong{display:block}
-.result .meta{color:var(--mute);font-size:14px}
+.result .meta{display:block;color:var(--mute);font-size:14px}
 .result a.go{display:inline-block;margin-top:6px;font-weight:700}
 .article-title{font-size:17px;font-weight:700;margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
@@ -218,14 +218,15 @@ async function fromCrossref(doi){
 async function fromEuropePmc(q){
   const query=q.doi?'DOI:"'+q.doi+'"':'EXT_ID:'+q.pmid+' AND SRC:MED';
   const j=await getJson('https://www.ebi.ac.uk/europepmc/webservices/rest/search?resultType=core&format=json&pageSize=1&query='+encodeURIComponent(query));
-  const r=j&&j.resultList&&j.resultList.result&&j.resultList.result[0];if(!r)return null;
+  if(!j)return null;
+  const r=j.resultList&&j.resultList.result&&j.resultList.result[0];if(!r)return {links:[],notFound:true};
   const links=[];
   if(r.pmcid){
     links.push({url:'https://pmc.ncbi.nlm.nih.gov/articles/'+r.pmcid+'/',label:'Texto completo no PubMed Central',meta:'Repositório público · '+r.pmcid});
     links.push({url:'https://europepmc.org/article/PMC/'+r.pmcid,label:'Texto completo no Europe PMC',meta:'Repositório público'});
   }
   const ft=(r.fullTextUrlList&&r.fullTextUrlList.fullTextUrl)||[];
-  ft.filter(f=>/open access|free/i.test(f.availability||'')).forEach(f=>{
+  ft.filter(f=>/open access|free/i.test(f.availability||'')&&!(r.pmcid&&f.site==='Europe_PMC')).forEach(f=>{
     links.push({url:f.url,label:'Versão '+(f.documentStyle==='pdf'?'PDF':'online')+' gratuita',meta:(f.site||'Fonte')+' · '+(f.availability||'')});
   });
   return {title:r.title||'',journal:(r.journalInfo&&r.journalInfo.journal&&r.journalInfo.journal.title)||r.journalTitle||'',
@@ -282,7 +283,7 @@ form.addEventListener('submit',async ev=>{
     const [cr,ep]=await Promise.all([q.doi?fromCrossref(q.doi):null,fromEuropePmc(q)]);
     const doi=q.doi||(ep&&ep.doi)||'';
     const unp=doi?await fromUnpaywall(doi):null;
-    const meta=Object.assign({},ep||{},cr&&cr.title?cr:{},{doi,pmid:(ep&&ep.pmid)||q.pmid||''});
+    const meta=Object.assign({},ep&&!ep.notFound?ep:{},cr&&cr.title?cr:{},{doi,pmid:(ep&&ep.pmid)||q.pmid||''});
     const links=[...((unp&&unp.links)||[]),...((ep&&ep.links)||[])];
     const found=render(q,meta,links);
     if(found)setStatus('🔓 Achamos '+found+(found===1?' versão gratuita e legal.':' versões gratuitas e legais.'),'ok');
@@ -290,6 +291,7 @@ form.addEventListener('submit',async ev=>{
       results.appendChild(el('div',{className:'result best'},[el('strong',{text:'✅ Artigo com licença aberta na revista'}),el('a',{className:'go',href:cr.publisherUrl,target:'_blank',rel:'noopener noreferrer',text:'Abrir ↗'})]));
       setStatus('🔓 A revista publica este artigo com licença Creative Commons.','ok');
     }
+    else if(q.pmid&&ep&&ep.notFound)setStatus('Não encontrei este PMID nas bases abertas. Confira o número no PubMed.','warn');
     else if(!cr&&!ep)setStatus('Não consegui consultar as bases agora (sem internet ou DOI inexistente). Tente os links abaixo.','warn');
     else setStatus('Não achamos versão aberta. Veja os caminhos legais abaixo e na seção "Não achou aberto?".','warn');
   }finally{btn.disabled=false;}
