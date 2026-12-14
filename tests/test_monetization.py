@@ -31,12 +31,13 @@ class FreeForeverPublicationTests(unittest.TestCase):
         self.assertFalse({'commerce', 'mobile', 'comercializacao'} & allowed)
         self.assertIn('membros/', build_public_site.ANALYTICS_EXCLUDED_PREFIXES)
 
-    def test_home_states_free_forever_at_the_top_and_has_no_account_link(self):
+    def test_author_credits_state_free_forever_and_home_has_no_paid_links(self):
+        credits = (ROOT / 'creditos-autor/index.html').read_text()
+        self.assertIn('id="gratuidade"', credits)
+        self.assertIn(STATEMENT, credits)
+        self.assertIn('Axioma Tostão', credits)
+        self.assertIn('href="../compromisso/"', credits)
         home = (ROOT / 'index.html').read_text()
-        main = home.index('<main id="top"')
-        hero = home.index('<section class="hero"', main)
-        self.assertIn(STATEMENT, home[main:hero])
-        self.assertIn('Axioma Tostão', home[main:hero])
         self.assertNotIn('Planos mensais', home)
         self.assertNotIn('href="membros/"', home)
 
@@ -62,16 +63,12 @@ class FreeForeverPublicationTests(unittest.TestCase):
             with self.subTest(project=project['id']):
                 self.assertTrue(project['valuePath'].startswith('Gratuito e livre para sempre'))
 
-    def test_compromisso_page_is_public_and_linked_from_home(self):
+    def test_compromisso_page_is_public_and_linked(self):
         self.assertIn('compromisso', build_public_site.REQUIRED + build_public_site.OPTIONAL)
         page = (ROOT / 'compromisso/index.html').read_text()
         self.assertIn('Não cobramos pelo acesso. Não exigimos assinaturas.', page)
         self.assertIn('O site passa por revisões e auditorias constantes', page)
-        home = (ROOT / 'index.html').read_text()
-        main = home.index('<main id="top"')
-        hero = home.index('<section class="hero"', main)
-        self.assertIn('href="compromisso/"', home[main:hero])
-
+        self.assertIn('href="compromisso/"', (ROOT / 'index.html').read_text())
 
 if __name__ == '__main__':
     unittest.main()

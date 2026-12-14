@@ -447,6 +447,18 @@ Esta página reúne a coleção autoral de axiomas, com o comentário da ediçã
       {brasao("cr-brasao", "crBrasaoPage")}
     </div>
   </section>
+  <section class="band" id="gratuidade" aria-labelledby="gratuidade-title">
+    <div class="wrap">
+      <h2 class="band-title" id="gratuidade-title">💚 Aberto, livre e gratuito — para sempre</h2>
+      <p class="band-sub"><strong>O site é e sempre será aberto e livre, com informação médica de relevante evidência, sem cobrar e sem quebrar direitos autorais.</strong> Não há planos, assinaturas, áreas pagas ou pedidos de pagamento em nenhum projeto 360X.</p>
+      <p class="band-sub">⚽🩺 Axioma Tostão: o preço de uma vida vale mais do que qualquer tostão, e uma informação pode salvar milhares de vidas.</p>
+      <p class="band-sub">🤖🔎 Todo o material é produzido com auxílio de inteligência artificial, sob orientação e direção de seu idealizador, Dr. Aldenir Rocha. O site passa por revisões e auditorias constantes.</p>
+      <div class="cr-more">
+        <a href="../compromisso/">📜 Ler o Compromisso 360X</a>
+        <a href="../planos/">💚 Gratuito para sempre</a>
+      </div>
+    </div>
+  </section>
   <section class="band" id="ebooks" aria-labelledby="ebooks-title">
     <div class="wrap">
       <h2 class="band-title" id="ebooks-title">📚 E-books gerados com os axiomas</h2>
