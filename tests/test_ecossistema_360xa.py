@@ -71,13 +71,14 @@ class Ecossistema360xATests(unittest.TestCase):
             self.assertNotRegex(public_text, rf"\b{re.escape(forbidden)}\b")
 
     def test_page_exposes_method_filters_privacy_and_responsible_capitalization(self) -> None:
-        positions = [self.html.index(term) for term in ("Raiz", "Tronco", "Ramo", "Fruto", "Oferta", "Resultado")]
+        positions = [self.html.index(term) for term in ("Raiz", "Tronco", "Ramo", "Fruto", "Entrega", "Resultado")]
         self.assertEqual(positions, sorted(positions))
         for element_id in ("searchInput", "rootSelect", "prioritySelect", "clearFilters", "resultsStatus"):
             self.assertIn(f'id="{element_id}"', self.html)
         for fallback_id in ("priorityFallback", "rootFallback", "catalogFallback"):
             self.assertIn(f'id="{fallback_id}"', self.html)
-        self.assertIn("Meta: R$ 30 mil líquidos por mês — combustível da missão, não seu único destino", self.html)
+        self.assertIn("Tudo o que o 360X produz é gratuito — e para sempre será.", self.html)
+        self.assertNotIn("R$ 30 mil", self.html)
         self.assertIn("Inovação não convencional", self.html)
         self.assertIn("DA QUESTÃO À OBRA", self.html)
         self.assertIn("Livros e e-books", self.html)
@@ -88,7 +89,7 @@ class Ecossistema360xATests(unittest.TestCase):
         self.assertIn("CARTA SOCIAL EM INVESTIGAÇÃO", self.html)
         self.assertIn("Humanidade Infinita e Além", self.html)
         self.assertIn("Portão de segurança", self.html)
-        self.assertIn("Meta experimental, não receita atual nem garantia", self.html)
+        self.assertIn("Axioma Tostão", self.html)
         self.assertIn("O catálogo é completo sem transformar privacidade em vitrine", self.html)
 
     def test_catalog_declares_the_problem_solution_knowledge_factory(self) -> None:

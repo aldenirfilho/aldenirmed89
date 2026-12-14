@@ -38,7 +38,7 @@ class Home360xTests(unittest.TestCase):
         end = HOME.index("</div>\n    <div class=\"nav-tools\">", start)
         menu = HOME[start:end]
         for href in (
-            "planos/", "membros/", "#neurodiversidade-tdah", "#auditoria-uti",
+            "planos/", "#neurodiversidade-tdah", "#auditoria-uti",
             "ecossistema/painel.html", "ecossistema/agentes-habilidades/", "ecossistema/mapa.html",
             "24_Semiologia/index.html", "#modulos", "17_Portal_Vivo/index.html",
             "15_Radar_Cientifico/index.html", "16_Diretorio_Medico/index.html",

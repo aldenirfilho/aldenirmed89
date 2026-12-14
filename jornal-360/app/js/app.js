@@ -24,15 +24,7 @@
   document.getElementById("fonteMais").addEventListener("click", function () { tam = Math.min(24, tam + 1); gravar("j360_tam", tam); aplicar(); });
   aplicar();
 
-  // ---------- apoio (links do config.js) ----------
-  // Nas versões de loja (Android/iOS nativos) a área de pagamento fica oculta,
-  // para respeitar as regras de cobrança da Google Play e da App Store.
-  if (nativo) { document.getElementById("apoie").hidden = true; }
-  document.querySelectorAll("[data-link]").forEach(function (a) {
-    var url = (CFG.links || {})[a.getAttribute("data-link")];
-    if (url) { a.href = url; } else { a.setAttribute("aria-disabled", "true"); a.textContent = "Em breve"; }
-  });
-  if (CFG.portalCliente) { document.getElementById("notaPortal").hidden = false; document.getElementById("linkPortal").href = CFG.portalCliente; }
+  // ---------- gratuidade: o jornal não tem área de pagamento (decisão de 14/12/2026) ----------
   if (CFG.contato) { document.getElementById("contato").innerHTML = '<a href="mailto:' + CFG.contato + '">Contato</a>'; }
 
   // ---------- edições ----------

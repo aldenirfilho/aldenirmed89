@@ -272,7 +272,7 @@
     lead.append(detailBlock("Fundamento", project.foundation), detailBlock("Estado documental e validação", project.evidence));
     body.append(lead, detailBlock("Próximo nanomicropasso", project.nextStep, "next-step"));
     if (asArray(project.outputs).length) body.append(listBlock("Frutos possíveis", project.outputs));
-    body.append(detailBlock("Caminho de valor", project.valuePath));
+    body.append(detailBlock("Compromisso de acesso", project.valuePath));
     if (asArray(project.safeguards).length) body.append(listBlock("Limites antes de avançar", project.safeguards));
     // Optional public destinations: text-only labels and HTTPS allowlist.
     const publicLinks = asArray(project.publicLinks).filter((entry) => entry && clean(entry.label) && safeSiteUrl(entry.url));

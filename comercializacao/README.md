@@ -1,3 +1,5 @@
+> ⛔ **DESATIVADO em 14/12/2026.** Por decisão do autor, o Projeto 360X não vende, não cobra e não monetiza seus materiais: tudo é gratuito e livre para sempre (Axioma Tostão). Este material fica só como registro histórico e não deve ser publicado nem reativado.
+
 # Lançamento das assinaturas AldenirMed89
 
 Versão 0.1 · 03/11/2026 · preparação comercial.
