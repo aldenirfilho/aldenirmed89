@@ -105,6 +105,50 @@ Não há número mágico para CRAB. Em PAV com boa resposta clínica e controle 
 
 Polimixina inalatória reduz carga bacteriana, mas **sem benefício claro em desfecho**. Reservar para situações de exceção, **sempre como adjuvante** da terapia sistêmica.
 
+## 🗂️ Quadro de prescrição de rotina · CRAB em adulto de 70 kg, ClCr normal
+
+> ⚠️ Modelo educacional. Diluição, volume e tempo de infusão conforme a farmácia do hospital. Recalcular tudo se a função renal mudar (exceto a polimixina B).
+
+| # | Prescrição | Dose / via / tempo | Observação |
+|---|---|---|---|
+| 1 | **Ampicilina-sulbactam (Unasyn) 3 g/frasco** | **9 g (3 frascos) IV em 4 horas, a cada 8 horas** (06h, 14h, 22h) | 9 g/dia de sulbactam. Bomba de infusão. Confirmar estabilidade com a farmácia |
+| 2 | **Polimixina B, ataque** | **2,5 mg/kg = 175 mg (1.750.000 UI) IV em 1 hora**, dose única | 1 mg = 10.000 UI. Não reduzir pela função renal |
+| 3 | **Polimixina B, manutenção** | **1,5 mg/kg ≈ 100 mg (1.000.000 UI) IV em 1 hora, a cada 12 horas**, iniciar 12 horas após o ataque | Faixa do consenso: 1,25 a 1,5 mg/kg |
+| 4 | Creatinina, ureia, Na, K, Mg | Diário | Nefrotoxicidade da polimixina; hipomagnesemia |
+| 5 | Hemoculturas + cultura do sítio | Antes da troca e em 48 a 72 horas se bacteremia | Pedir CIM de polimixina por microdiluição |
+| 6 | Precaução de contato | Contínua | Avisar a CCIH |
+
+### 🧩 O que o Unasyn em dose alta já cobre (não precisa somar)
+
+- ✅ ***S. aureus* sensível à oxacilina (MSSA)**
+- ✅ ***Enterococcus faecalis*** sensível à ampicilina
+- ✅ **Anaeróbios** (inclusive *Bacteroides*), *H. influenzae*, *Moraxella*
+- ❌ **Não cobre:** MRSA, *Pseudomonas*, Enterobacterales produtoras de ESBL ou KPC, VRE
+
+### ⚠️ Buracos da polimixina B
+
+- ❌ **Resistência intrínseca:** *Proteus*, *Providencia*, *Morganella*, *Serratia*, *Burkholderia*
+- ❌ Gram-positivos e anaeróbios
+- ⚠️ *Pseudomonas* e *Klebsiella* costumam ser sensíveis, mas a polimixina **sozinha** é fraca para elas
+
+### ➕ Associações para ampliar a cobertura (quando houver indicação)
+
+| Cenário que justifica | Associar | Dose adulto (ClCr normal) | Cuidado |
+|---|---|---|---|
+| **Risco de MRSA** (colonização prévia, PAV com cocos Gram-positivos em cachos, prevalência local alta) | **Linezolida** (preferida junto da polimixina) | **600 mg IV a cada 12 horas** | Evita somar a nefrotoxicidade da vancomicina à da polimixina. Plaquetopenia após 10 a 14 dias; interação serotoninérgica |
+| Risco de MRSA, alternativa | **Vancomicina** | Ataque **25 a 30 mg/kg**; manutenção guiada por **AUC** (ou nível) | **Vancomicina + polimixina = mais IRA.** Monitorar creatinina diária |
+| ***Pseudomonas* sensível** coinfectando | **Cefepima** (infusão estendida) | **2 g a cada 8 horas** | Neurotoxicidade na IRA: ajustar dose |
+| ***Pseudomonas* DTR** ou Enterobacterales **KPC** | **Ceftazidima-avibactam** | **2,5 g a cada 8 horas, infusão de 2 horas** | Não cobre CRAB. Na MBL (NDM), associar **aztreonam** |
+| Enterobacterales **ESBL** ou *Pseudomonas* sensível a carbapenêmico | **Meropenem** | **2 g a cada 8 horas, infusão de 3 horas** | Aqui o meropenem entra para **outro germe**, não como sinergia contra o CRAB |
+| **VRE** coexistente | **Linezolida** ou **daptomicina** (bacteremia, 8 a 12 mg/kg/dia) | Conforme sítio | Daptomicina **não** serve para pneumonia |
+| Pneumonia por CRAB **sem** sensibilidade à polimixina | **Tigeciclina** como 2º agente | **200 mg de ataque, 100 mg a cada 12 horas** | Cobre MRSA, VRE e anaeróbios, mas **não** *Pseudomonas* nem *Proteus*. Nunca isolada em bacteremia |
+
+### 🧭 Regra prática do descalonamento
+
+1. Empírico amplo só enquanto as culturas não saem (48 a 72 horas).
+2. Cultura definiu o germe: **retirar** o que não tem alvo (vancomicina ou linezolida sem MRSA, meropenem sem ESBL ou *Pseudomonas*).
+3. Manter o **núcleo do CRAB**: sulbactam em dose alta + 1 agente ativo.
+
 ## 🔁 Fluxograma prático
 
 ```text
