@@ -62,6 +62,16 @@ class FreeForeverPublicationTests(unittest.TestCase):
             with self.subTest(project=project['id']):
                 self.assertTrue(project['valuePath'].startswith('Gratuito e livre para sempre'))
 
+    def test_compromisso_page_is_public_and_linked_from_home(self):
+        self.assertIn('compromisso', build_public_site.REQUIRED + build_public_site.OPTIONAL)
+        page = (ROOT / 'compromisso/index.html').read_text()
+        self.assertIn('Não cobramos pelo acesso. Não exigimos assinaturas.', page)
+        self.assertIn('O site passa por revisões e auditorias constantes', page)
+        home = (ROOT / 'index.html').read_text()
+        main = home.index('<main id="top"')
+        hero = home.index('<section class="hero"', main)
+        self.assertIn('href="compromisso/"', home[main:hero])
+
 
 if __name__ == '__main__':
     unittest.main()
