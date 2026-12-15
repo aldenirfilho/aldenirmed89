@@ -1,6 +1,6 @@
 "use strict";
 // Códice 360X · cache para leitura offline (páginas e aulas já abertas ficam guardadas).
-const CACHE = "codice-360x-v1";
+const CACHE = "codice-360x-v2";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./data/catalogo.json", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon-180.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => {
@@ -15,7 +15,7 @@ self.addEventListener("fetch", e => {
       .catch(() => caches.match(req.mode === "navigate" ? "./index.html" : req)));
     return;
   }
-  // Aulas, páginas (webp), ícones e fontes: cache primeiro.
+  // Aulas, páginas (avif), ícones e fontes: cache primeiro.
   e.respondWith(caches.match(req).then(hit => hit || fetch(req).then(r => {
     if (r.ok && (url.pathname.startsWith(base) || url.hostname.endsWith("gstatic.com") || url.hostname.endsWith("googleapis.com") || url.hostname === "cdnjs.cloudflare.com")) { const c = r.clone(); caches.open(CACHE).then(k => k.put(req, c)); }
     return r;

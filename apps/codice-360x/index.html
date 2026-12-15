@@ -246,7 +246,7 @@ async function abrir(id){
   let a=importadas.find(x=>x.id===id);
   if(!a){const c=catalogo.find(x=>x.id===id);if(!c){location.hash='';return}
     $('#home').classList.add('hid');$('#rd').classList.remove('hid');$('#doc').innerHTML='<p style="text-align:center">Abrindo…</p>';
-    try{a=await (await fetch('data/'+c.id+'.json')).json()}catch(e){$('#doc').innerHTML='<p>Não consegui abrir esta aula.</p>';return}}
+    try{a=await lerAula(c)}catch(e){$('#doc').innerHTML='<p>Não consegui abrir esta aula.</p>';return}}
   prepara(a);aula=a;undo=[];urls.forEach(u=>URL.revokeObjectURL(u));urls=[];
   $('#home').classList.add('hid');$('#rd').classList.remove('hid');
   $('#r-tit').textContent=a.titulo;zoom();
@@ -439,6 +439,9 @@ function icone(){const c=document.createElement('canvas');c.width=c.height=256;c
     if(open||s==='available'){b.classList.remove('hid');b.textContent=open?'💻 Abrir o app no Mac':'💻 Instalar como app no Mac';b.onclick=()=>d.install[open?'open':'request']().then(offer,()=>{})}else b.classList.add('hid')};
   offer(await d.install.state())}catch(e){}})();
 tema();
+async function lerAula(c){const r=await fetch('data/'+c.id+'.json'+(c.z?'.gz':''));if(!c.z)return r.json();
+  const b=new Uint8Array(await r.arrayBuffer());if(b[0]!==0x1f||b[1]!==0x8b)return JSON.parse(new TextDecoder().decode(b));
+  return JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}
 (async()=>{try{catalogo=await (await fetch('data/catalogo.json')).json()}catch(e){catalogo=[]}
   importadas=await idbAll();rota();if(!location.hash)home()})();
 }
