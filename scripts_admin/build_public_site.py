@@ -1521,6 +1521,31 @@ def inject_reading_modes(site: Path) -> int:
     return updated
 
 
+def write_translated_homes(site: Path) -> str:
+    """Regera site/<idioma>/index.html a partir da home PT já montada.
+
+    Roda depois de todas as injeções (atribuição, métricas, modos de leitura),
+    para a versão traduzida herdar exatamente a mesma página publicada; o
+    <base href="../"> faz os caminhos relativos apontarem para os mesmos arquivos.
+    """
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from build_english_home import LANGS, add_alternates_to_portuguese, coverage, translate_home
+
+    home = site / "index.html"
+    source = home.read_text(encoding="utf-8")
+    report = []
+    for lang in sorted(LANGS):
+        html, translator = translate_home(source, lang, public_page=True)
+        target = site / lang / "index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(html, encoding="utf-8")
+        hits, missing = coverage(translator)
+        report.append(f"{lang} ({hits} trechos, {missing} sem tradução)")
+        source = add_alternates_to_portuguese(source, lang)
+    home.write_text(source, encoding="utf-8")
+    return ", ".join(report)
+
+
 def write_search_discovery(root: Path, site: Path) -> tuple[int, int]:
     """Gera sitemap e robots a partir das rotas canônicas homologadas."""
 
@@ -1831,6 +1856,7 @@ def build(root: Path, site: Path) -> int:
     enriched = inject_public_metadata(site, analytics_config)
     indexed_urls, _ = write_search_discovery(root, site)
     reading = inject_reading_modes(site)
+    translated_homes = write_translated_homes(site)
     normalize_permissions(site)
     total = sum(path.stat().st_size for path in site.rglob("*") if path.is_file())
     count = sum(1 for path in site.rglob("*") if path.is_file())
@@ -1840,6 +1866,7 @@ def build(root: Path, site: Path) -> int:
     print(f"🔎 Canonical e métricas preparados em {enriched} página(s) HTML.")
     print(f"📖 Modos de leitura (OpenDyslexic, Códice, Pergaminho) em {reading} página(s) HTML.")
     print(f"🗺️ Sitemap público gerado com {indexed_urls} URL(s) canônicas.")
+    print(f"🌐 Home bilíngue: versão(ões) traduzida(s) gerada(s) a partir da home PT: {translated_homes}.")
     if analytics_config["enabled"]:
         print("📊 Métricas públicas habilitadas com contador de visitas registradas.")
     else:
