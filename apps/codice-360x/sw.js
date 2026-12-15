@@ -1,6 +1,6 @@
 "use strict";
 // Códice 360X · cache para leitura offline (páginas e aulas já abertas ficam guardadas).
-const CACHE = "codice-360x-v3";
+const CACHE = "codice-360x-v4";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./data/catalogo.json", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon-180.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => {
