@@ -72,5 +72,28 @@ class BilingualBlogFeedTests(unittest.TestCase):
                     self.assertTrue(en[post["slug"]].get(key, "").strip())
 
 
+class AuditHonorsBaseHrefTests(unittest.TestCase):
+    def test_relative_base_resolves_assets_like_the_browser(self):
+        import tempfile
+        from audit_public_links import audit
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "assets").mkdir()
+            (root / "assets/app.css").write_text("", encoding="utf-8")
+            (root / "en").mkdir()
+            (root / "en/index.html").write_text(
+                '<html lang="en"><head><title>t</title><base href="../">'
+                '<link rel="stylesheet" href="assets/app.css"></head><body></body></html>',
+                encoding="utf-8",
+            )
+            self.assertEqual([], audit(root)["brokenLocalReferences"])
+            (root / "en/index.html").write_text(
+                '<html lang="en"><head><title>t</title>'
+                '<link rel="stylesheet" href="assets/app.css"></head><body></body></html>',
+                encoding="utf-8",
+            )
+            self.assertEqual(1, len(audit(root)["brokenLocalReferences"]))
+
+
 if __name__ == "__main__":
     unittest.main()
