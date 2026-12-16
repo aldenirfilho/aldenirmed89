@@ -70,8 +70,33 @@ ANCHOR_SCRIPT = (
 )
 
 
+MONTHS_PT = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
+MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+PT_DATE = r"(\d{1,2}) (" + "|".join(MONTHS_PT) + r") (\d{4}) · (\d{1,2})h(\d{2})"
+
+
+def _en_date(match: re.Match) -> str:
+    day, month, year, hour, minute = match.groups()
+    return f"{MONTHS_EN[MONTHS_PT.index(month)]} {int(day)}, {year} · {int(hour):02d}:{minute}"
+
+
 def load_mapping(lang: str) -> dict:
     data = json.loads((ROOT / f"data/i18n/home.{lang}.json").read_text(encoding="utf-8"))
+    # Posts do Blog de Plantão: título, tema e resumo vêm de blog-plantao/data/posts.<lang>.json,
+    # então um post novo só precisa da entrada nesse arquivo para sair traduzido na home.
+    posts_pt = ROOT / "blog-plantao/data/posts.json"
+    posts_tr = ROOT / f"blog-plantao/data/posts.{lang}.json"
+    data.setdefault("text", {})
+    data["blogTemas"] = {}
+    if posts_pt.is_file() and posts_tr.is_file():
+        translated = json.loads(posts_tr.read_text(encoding="utf-8")).get("posts", {})
+        for post in json.loads(posts_pt.read_text(encoding="utf-8")).get("posts", []):
+            entry = translated.get(post.get("slug"), {})
+            for key in ("title", "resumo"):
+                if post.get(key) and entry.get(key):
+                    data["text"].setdefault(post[key], entry[key])
+            if post.get("tema") and entry.get("tema"):
+                data["blogTemas"][post["tema"]] = entry["tema"]
     return data
 
 
@@ -80,6 +105,7 @@ class Translator:
         self.html_map = {**mapping.get("attr", {}), **mapping.get("text", {})}
         self.js_map = mapping.get("js", {})
         self.replacements = mapping.get("scriptReplacements", [])
+        self.blog_temas = mapping.get("blogTemas", {})
         self.hits: set[str] = set()
         self.missing: list[str] = []
 
@@ -87,10 +113,29 @@ class Translator:
     def _needs(value: str) -> bool:
         return bool(re.search(r"[A-Za-zÀ-ÿ]", value))
 
+    def _pattern(self, core: str) -> str | None:
+        """Linhas com data do feed do blog (mudam a cada post)."""
+        match = re.fullmatch(r"Último post: " + PT_DATE + r" · (\d+) posts? publicados?", core)
+        if match:
+            total = int(match.group(6))
+            date = _en_date(re.match(PT_DATE, core[len("Último post: "):]))
+            return f"Latest post: {date} · {total} post{'s' if total != 1 else ''} published"
+        match = re.fullmatch(r"🕒 " + PT_DATE + r" · (.+)", core)
+        if match and match.group(6) in self.blog_temas:
+            date = _en_date(re.match(PT_DATE, core[2:]))
+            return f"🕒 {date} · {self.blog_temas[match.group(6)]}"
+        return None
+
     def text(self, raw: str) -> str:
         core = raw.strip()
         if not core or not self._needs(core):
             return raw
+        if core not in self.html_map:
+            translated = self._pattern(core)
+            if translated is not None:
+                self.hits.add(core)
+                start = raw.index(core)
+                return raw[:start] + translated + raw[start + len(core):]
         if core in self.html_map:
             self.hits.add(core)
             start = raw.index(core)

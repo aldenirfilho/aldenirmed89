@@ -65,6 +65,23 @@ h1,h2{font-family:Cinzel,Georgia,serif}
 #doc{padding:16px 8px 140px;overflow-x:auto}
 .pg{scroll-margin-top:175px;position:relative;width:calc(var(--z)*100%);max-width:calc(var(--z)*860px);margin:0 auto 18px;background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.45);container-type:inline-size;border-radius:2px}
 body.perg .pg{box-shadow:0 4px 16px rgba(90,60,20,.3)}
+/* tela cheia: a página do PDF ocupa a tela e a barra vai para a lateral */
+.fsonly{display:none!important}
+body.fs .fsonly{display:flex!important}
+body.fs .rtop,body.fs .help,body.fs .prog,body.fs .seg .lb{display:none}
+body.fs #rd header{position:static;background:none;border:0;box-shadow:none}
+body.fs .tools{position:fixed;z-index:30;top:0;bottom:0;right:0;width:62px;flex-direction:column;flex-wrap:nowrap;gap:6px;padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom));overflow-x:hidden;overflow-y:auto;background:rgba(30,24,16,.94);border-left:1px solid var(--line);box-shadow:-4px 0 14px rgba(0,0,0,.35);scrollbar-width:none}
+body.fs.fs-l .tools{right:auto;left:0;border-left:0;border-right:1px solid var(--line);box-shadow:4px 0 14px rgba(0,0,0,.35)}
+body.fs .seg{flex-direction:column}
+body.fs .seg button{width:44px;padding:0;font-size:18px}
+body.fs .sep{width:28px;height:1px;flex:none}
+body.fs .fsh{flex-direction:column;align-items:center;gap:4px}
+body.fs .fspn{font-size:11px;color:var(--mut);text-align:center;line-height:1.1}
+body.fs #doc{padding:6px 70px 90px 4px}
+body.fs.fs-l #doc{padding:6px 4px 90px 70px}
+body.fs .pg{scroll-margin-top:6px;max-width:calc(var(--z)*1200px)}
+body.perg.fs .tools{background:rgba(245,236,214,.96)}
+
 .pg>div{position:absolute;inset:0}
 .im{background-repeat:no-repeat;background-color:#fff}
 .mk{pointer-events:none}
@@ -138,12 +155,14 @@ mark.f{background:var(--acc);color:#fff;border-radius:3px}
       <span class="pn" id="r-pn"></span>
       <button id="r-toc" aria-label="Sumário">☰</button>
       <button id="r-mk" aria-label="Minhas marcações">📑 <span id="r-n">0</span></button>
+      <button id="r-fs" aria-label="Tela cheia" title="Tela cheia">⛶</button>
     </div>
     <div class="tools">
+      <div class="fsonly fsh"><button id="fs-x" class="tool n" title="Sair da tela cheia" aria-label="Sair da tela cheia">✕</button><span id="fs-pn" class="fspn"></span></div>
       <div class="seg" role="group" aria-label="Modo de marcação">
-        <button data-m="sel" aria-pressed="true">✋ Seleção</button>
-        <button data-m="frase" aria-pressed="false">💬 Frase</button>
-        <button data-m="par" aria-pressed="false">¶ Parágrafo</button>
+        <button data-m="sel" aria-pressed="true" title="Seleção livre">✋<span class="lb"> Seleção</span></button>
+        <button data-m="frase" aria-pressed="false" title="Frase inteira">💬<span class="lb"> Frase</span></button>
+        <button data-m="par" aria-pressed="false" title="Parágrafo inteiro">¶<span class="lb"> Parágrafo</span></button>
       </div>
       <span class="sep"></span>
       <button class="tool t-y" data-k="y" title="Marca-texto amarelo" aria-label="Marca-texto amarelo">A</button>
@@ -159,6 +178,10 @@ mark.f{background:var(--acc);color:#fff;border-radius:3px}
       <button id="r-zm" class="tool n" title="Diminuir página" aria-label="Diminuir página">−</button>
       <button id="r-zp" class="tool n" title="Ampliar página" aria-label="Ampliar página">+</button>
       <button id="r-tema" class="tool n" title="Moldura escura ou pergaminho" aria-label="Alternar visual">🌓</button>
+      <span class="sep fsonly"></span>
+      <button id="fs-toc" class="tool n fsonly" title="Sumário" aria-label="Sumário">☰</button>
+      <button id="fs-mk" class="tool n fsonly" title="Minhas marcações" aria-label="Minhas marcações">📑</button>
+      <button id="fs-lado" class="tool n fsonly" title="Passar a barra para o outro lado" aria-label="Trocar lado da barra">⇄</button>
     </div>
     <div class="help" id="r-help"></div>
     <div class="prog" id="r-prog"></div>
@@ -280,7 +303,7 @@ function pisca(pi,qi,a,b){const el=$('#pg-'+pi);if(!el)return;const pg=aula.pags
   el.scrollIntoView({block:'start'});setTimeout(()=>{const y=par.bb[1]/pg.h*el.getBoundingClientRect().height;scrollBy(0,y-180);setTimeout(go,150)},60)}
 function conta(){$('#r-n').textContent=nMarcas(aula.id)}
 function fechar(){aula=null;if(io)io.disconnect();$('#rd').classList.add('hid');$('#home').classList.remove('hid');$('#sel').classList.add('hid');fecharPainel();home()}
-$('#r-back').onclick=()=>{location.hash=''};
+$('#r-back').onclick=()=>{location.hash=''};addEventListener('hashchange',()=>{if(!location.hash&&document.body.classList.contains('fs'))telaCheia(false)});
 function rota(){const h=location.hash.slice(1);if(h.startsWith('a-'))abrir(h.slice(2));else if(aula||$('#home').classList.contains('hid'))fechar();else home()}
 addEventListener('hashchange',rota);
 function zoom(){document.documentElement.style.setProperty('--z',pref.z)}
@@ -439,6 +462,21 @@ function icone(){const c=document.createElement('canvas');c.width=c.height=256;c
     if(open||s==='available'){b.classList.remove('hid');b.textContent=open?'💻 Abrir o app no Mac':'💻 Instalar como app no Mac';b.onclick=()=>d.install[open?'open':'request']().then(offer,()=>{})}else b.classList.add('hid')};
   offer(await d.install.state())}catch(e){}})();
 tema();
+
+/* ---------- Tela cheia ---------- */
+function pgAtual(){return $$('#doc .pg').find(e=>e.getBoundingClientRect().bottom>60)}
+function fsPn(){$('#fs-pn').textContent=$('#r-pn').textContent.replace('p. ','')}
+function telaCheia(on){const el=pgAtual();document.body.classList.toggle('fs',on);
+  const d=document.documentElement,req=d.requestFullscreen||d.webkitRequestFullscreen,ex=document.exitFullscreen||document.webkitExitFullscreen,ativo=document.fullscreenElement||document.webkitFullscreenElement;
+  try{if(on&&!ativo&&req)Promise.resolve(req.call(d)).catch(()=>{});if(!on&&ativo&&ex)Promise.resolve(ex.call(document)).catch(()=>{})}catch(e){}
+  fsPn();if(el)requestAnimationFrame(()=>el.scrollIntoView({block:'start'}))}
+$('#r-fs').onclick=()=>telaCheia(true);$('#fs-x').onclick=()=>telaCheia(false);
+$('#fs-toc').onclick=()=>$('#r-toc').click();$('#fs-mk').onclick=()=>$('#r-mk').click();
+$('#fs-lado').onclick=()=>{pref.fsl=!pref.fsl;salvaPref();document.body.classList.toggle('fs-l',!!pref.fsl)};
+document.body.classList.toggle('fs-l',!!pref.fsl);
+['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,()=>{if(!(document.fullscreenElement||document.webkitFullscreenElement)&&document.body.classList.contains('fs'))telaCheia(false)}));
+new MutationObserver(fsPn).observe($('#r-pn'),{childList:true,characterData:true,subtree:true});
+addEventListener('keydown',e=>{if((e.key==='f'||e.key==='F')&&!e.target.closest('input,textarea')&&!$('#rd').classList.contains('hid'))telaCheia(!document.body.classList.contains('fs'))});
 async function lerAula(c){const r=await fetch('data/'+c.id+'.json'+(c.z?'.gz':''));if(!c.z)return r.json();
   const b=new Uint8Array(await r.arrayBuffer());if(b[0]!==0x1f||b[1]!==0x8b)return JSON.parse(new TextDecoder().decode(b));
   return JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}
