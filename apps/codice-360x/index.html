@@ -132,6 +132,7 @@ mark.f{background:var(--acc);color:#fff;border-radius:3px}
     <div class="tabs" role="group" aria-label="Códice">
       <button id="t-temi" aria-pressed="true">📕 Códice TEMI</button>
       <button id="t-r3cm" aria-pressed="false">📗 Códice R3CM</button>
+      <button id="t-art" aria-pressed="false">📘 TEMI · Artigos</button>
     </div>
   </div></header>
   <div class="wrap">
@@ -211,7 +212,7 @@ const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 const KEY='codice360x_marcas_v2', PREF='codice360x_pref_v1', POS='codice360x_pos_v2';
 const NOMES={y:'Amarelo',g:'Verde',p:'Rosa',b:'Azul',d:'Destaque',u:'Sublinhado'};
 const SIM={y:'🟡',g:'🟢',p:'🩷',b:'🔵',d:'⭐',u:'〰️'};
-const CODICES={temi:'📕 Códice TEMI',r3cm:'📗 Códice R3CM'};
+const CODICES={temi:'📕 Códice TEMI',r3cm:'📗 Códice R3CM',artigos:'📘 TEMI · Artigos científicos'};
 const HL=['y','g','p','b'];
 let marcas=LS.get(KEY,{}), pref=Object.assign({codice:'temi',modo:'sel',tool:'y',z:1,perg:false,mover:{},cursos:{}},LS.get(PREF,{}));if(!pref.cursos)pref.cursos={};
 let catalogo=[], importadas=[], aula=null, undo=[], urls=[];
@@ -233,7 +234,7 @@ const codiceDe=a=>pref.mover[a.id]||a.codice;
 const nMarcas=id=>(marcas[id]||[]).length;
 const pos=id=>LS.get(POS,{})[id];
 function home(){
-  $('#t-temi').setAttribute('aria-pressed',pref.codice==='temi');$('#t-r3cm').setAttribute('aria-pressed',pref.codice==='r3cm');
+  $('#t-temi').setAttribute('aria-pressed',pref.codice==='temi');$('#t-r3cm').setAttribute('aria-pressed',pref.codice==='r3cm');$('#t-art').setAttribute('aria-pressed',pref.codice==='artigos');
   const q=$('#q').value.trim().toLowerCase();
   const todas=[...catalogo,...importadas.map(a=>({...a,area:'📥 Importadas'}))].filter(a=>codiceDe(a)===pref.codice&&(!q||(a.titulo+' '+a.area+' '+(pref.cursos[a.id]||a.curso||'')).toLowerCase().includes(q)));
   if(!todas.length){$('#cont').innerHTML=`<p class="sub">Nenhuma aula neste códice${q?' com essa busca':''} ainda.</p>`;return}
@@ -247,6 +248,7 @@ function home(){
 }
 $('#t-temi').onclick=()=>{pref.codice='temi';salvaPref();home()};
 $('#t-r3cm').onclick=()=>{pref.codice='r3cm';salvaPref();home()};
+$('#t-art').onclick=()=>{pref.codice='artigos';salvaPref();home()};
 $('#q').oninput=home;
 $('#b-tema').onclick=$('#r-tema').onclick=()=>{pref.perg=!pref.perg;salvaPref();tema()};
 
@@ -409,8 +411,8 @@ $('#b-bkp').onclick=()=>{const dados=JSON.stringify({v:2,marcas,mover:pref.mover
 
 /* importar PDF: renderiza as páginas como imagem + camada de texto, tudo no aparelho */
 $('#b-imp').onclick=()=>dialogo(`<h2>➕ Importar PDF</h2><p class="help" style="padding:0">O PDF é convertido aqui mesmo, no seu aparelho, mantendo a diagramação.</p><label style="font-size:14px">Curso da aula<input id="d-cu" class="inp" value="MedCOF"></label><p class="help" style="padding:0;margin-top:8px">Escolha o códice:</p>
-  <div class="acts"><button id="d-it">📕 Códice TEMI</button><button id="d-ir">📗 Códice R3CM</button><button data-close>Cancelar</button></div><p id="d-st" class="help" style="padding:0"></p>`);
-$('#d-body').addEventListener('click',e=>{if(e.target.id==='d-it'||e.target.id==='d-ir'){$('#f-pdf').dataset.c=e.target.id==='d-it'?'temi':'r3cm';$('#f-pdf').dataset.cu=($('#d-cu').value||'').trim();$('#f-pdf').click()}
+  <div class="acts"><button id="d-it">📕 Códice TEMI</button><button id="d-ir">📗 Códice R3CM</button><button id="d-ia">📘 TEMI · Artigos</button><button data-close>Cancelar</button></div><p id="d-st" class="help" style="padding:0"></p>`);
+$('#d-body').addEventListener('click',e=>{if(e.target.id==='d-it'||e.target.id==='d-ir'||e.target.id==='d-ia'){$('#f-pdf').dataset.c={'d-it':'temi','d-ir':'r3cm','d-ia':'artigos'}[e.target.id];$('#f-pdf').dataset.cu=($('#d-cu').value||'').trim();$('#f-pdf').click()}
   const mv=e.target.closest('[data-mv]');if(mv){pref.mover[mv.dataset.mv]=mv.dataset.to;salvaPref();$('#dlg').classList.add('hid');home();toast('📦 Aula movida')}
   const cs=e.target.closest('[data-cs]');if(cs){pref.cursos[cs.dataset.cs]=$('#d-cn').value.trim();salvaPref();$('#dlg').classList.add('hid');home();toast('🎓 Curso salvo')}
   const dl=e.target.closest('[data-del]');if(dl){const a=importadas.find(x=>x.id===dl.dataset.del);if(a)idbDel(a).then(async()=>{importadas=await idbAll();$('#dlg').classList.add('hid');home();toast('🗑️ PDF importado removido')})}});
@@ -446,8 +448,8 @@ $('#cont').addEventListener('contextmenu',e=>{const b=e.target.closest('.aula');
 let lp=null,lpx=false;$('#cont').addEventListener('pointerdown',e=>{const b=e.target.closest('.aula');if(!b)return;lpx=false;lp=setTimeout(()=>{lpx=true;gerir(b.dataset.id)},650)});
 ['pointerup','pointerleave','pointercancel','pointermove'].forEach(ev=>$('#cont').addEventListener(ev,()=>clearTimeout(lp)));
 $('#cont').addEventListener('click',e=>{if(lpx){lpx=false;return}const b=e.target.closest('.aula');if(b)location.hash='a-'+b.dataset.id});
-function gerir(id){const a=[...catalogo,...importadas].find(x=>x.id===id);if(!a)return;const outro=codiceDe(a)==='temi'?'r3cm':'temi';
-  dialogo(`<h2>${esc(a.titulo)}</h2><div class="acts"><button data-mv="${esc(id)}" data-to="${outro}">📦 Mover para ${CODICES[outro]}</button>${a.importada?`<button data-del="${esc(id)}">🗑️ Remover PDF importado</button>`:''}<button data-close>Fechar</button></div><label style="font-size:14px;display:block;margin-top:12px">Curso<input id="d-cn" class="inp" value="${esc(pref.cursos[id]||a.curso||'')}"></label><div class="acts"><button data-cs="${esc(id)}">💾 Salvar curso</button></div><p class="help" style="padding:0">${nMarcas(id)} marcações nesta aula. Mover não apaga marcações.</p>`)}
+function gerir(id){const a=[...catalogo,...importadas].find(x=>x.id===id);if(!a)return;const outros=Object.keys(CODICES).filter(k=>k!==codiceDe(a));
+  dialogo(`<h2>${esc(a.titulo)}</h2><div class="acts">${outros.map(o=>`<button data-mv="${esc(id)}" data-to="${o}">📦 Mover para ${CODICES[o]}</button>`).join('')}${a.importada?`<button data-del="${esc(id)}">🗑️ Remover PDF importado</button>`:''}<button data-close>Fechar</button></div><label style="font-size:14px;display:block;margin-top:12px">Curso<input id="d-cn" class="inp" value="${esc(pref.cursos[id]||a.curso||'')}"></label><div class="acts"><button data-cs="${esc(id)}">💾 Salvar curso</button></div><p class="help" style="padding:0">${nMarcas(id)} marcações nesta aula. Mover não apaga marcações.</p>`)}
 
 /* app de desktop (Claude desktop) */
 function icone(){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
