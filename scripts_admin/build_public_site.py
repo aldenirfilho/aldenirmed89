@@ -259,6 +259,38 @@ def canonical_relative(value: str) -> str:
     return unicodedata.normalize("NFC", value)
 
 
+GITHUB_RAW_BASE = "https://github.com/aldenirfilho/aldenirmed89/raw/main/"
+GITHUB_SERVED_DOWNLOADS = (
+    "24_Semiologia/Abdominal/Semiologia_Abdominal_Atlas.zip",
+    "24_Semiologia/Atlas/Semiologia_Cardiovascular_20_Imagens.zip",
+    "24_Semiologia/Atlas/Semiologia_Neurologica_20_Imagens.zip",
+)
+
+
+def point_large_downloads_to_github(site: Path) -> int:
+    """Troca links relativos dos downloads fora do artefato pela URL do GitHub."""
+
+    names = {Path(item).name: item for item in GITHUB_SERVED_DOWNLOADS}
+    pattern = re.compile(r'href="([^"#?]*?(' + "|".join(re.escape(n) for n in names) + r'))"')
+    changed = 0
+    for page in site.rglob("*.html"):
+        html = page.read_text(encoding="utf-8")
+        page_dir = page.parent.relative_to(site)
+
+        def swap(match: re.Match) -> str:
+            target = (page_dir / match.group(1)).as_posix()
+            resolved = posixpath.normpath(target)
+            if resolved not in GITHUB_SERVED_DOWNLOADS:
+                return match.group(0)
+            return f'href="{GITHUB_RAW_BASE}{resolved}"'
+
+        updated = pattern.sub(swap, html)
+        if updated != html:
+            page.write_text(updated, encoding="utf-8")
+            changed += 1
+    return changed
+
+
 def should_skip(root: Path, candidate: Path) -> bool:
     relative = candidate.relative_to(root).as_posix()
     normalized = relative.lower()
@@ -274,6 +306,11 @@ def should_skip(root: Path, candidate: Path) -> bool:
     # (build_jornal_360.PDF_BASE), fora do artefato do Pages, para respeitar o
     # limite de 900 MiB sem apagar nenhuma edição (decisão do proprietário, 30/11/2026).
     if relative.startswith("jornal-360/edicoes/") and name.endswith(".pdf"):
+        return True
+    # ZIPs grandes do Atlas de Semiologia (~115 MiB) também baixam direto do
+    # repositório (GITHUB_RAW_BASE); os links são reescritos no build por
+    # point_large_downloads_to_github. Nada é apagado.
+    if relative in GITHUB_SERVED_DOWNLOADS:
         return True
     # Cópias de conflito criadas por sincronização (ex.: ``index 2.html``)
     # não são fontes canônicas e podem carregar versões obsoletas ou privadas.
@@ -1521,6 +1558,31 @@ def inject_reading_modes(site: Path) -> int:
     return updated
 
 
+def write_translated_homes(site: Path) -> str:
+    """Regera site/<idioma>/index.html a partir da home PT já montada.
+
+    Roda depois de todas as injeções (atribuição, métricas, modos de leitura),
+    para a versão traduzida herdar exatamente a mesma página publicada; o
+    <base href="../"> faz os caminhos relativos apontarem para os mesmos arquivos.
+    """
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from build_english_home import LANGS, add_alternates_to_portuguese, coverage, translate_home
+
+    home = site / "index.html"
+    source = home.read_text(encoding="utf-8")
+    report = []
+    for lang in sorted(LANGS):
+        html, translator = translate_home(source, lang, public_page=True)
+        target = site / lang / "index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(html, encoding="utf-8")
+        hits, missing = coverage(translator)
+        report.append(f"{lang} ({hits} trechos, {missing} sem tradução)")
+        source = add_alternates_to_portuguese(source, lang)
+    home.write_text(source, encoding="utf-8")
+    return ", ".join(report)
+
+
 def write_search_discovery(root: Path, site: Path) -> tuple[int, int]:
     """Gera sitemap e robots a partir das rotas canônicas homologadas."""
 
@@ -1831,6 +1893,8 @@ def build(root: Path, site: Path) -> int:
     enriched = inject_public_metadata(site, analytics_config)
     indexed_urls, _ = write_search_discovery(root, site)
     reading = inject_reading_modes(site)
+    translated_homes = write_translated_homes(site)
+    github_downloads = point_large_downloads_to_github(site)
     normalize_permissions(site)
     total = sum(path.stat().st_size for path in site.rglob("*") if path.is_file())
     count = sum(1 for path in site.rglob("*") if path.is_file())
@@ -1840,6 +1904,8 @@ def build(root: Path, site: Path) -> int:
     print(f"🔎 Canonical e métricas preparados em {enriched} página(s) HTML.")
     print(f"📖 Modos de leitura (OpenDyslexic, Códice, Pergaminho) em {reading} página(s) HTML.")
     print(f"🗺️ Sitemap público gerado com {indexed_urls} URL(s) canônicas.")
+    print(f"🌐 Home bilíngue: versão(ões) traduzida(s) gerada(s) a partir da home PT: {translated_homes}.")
+    print(f"📦 Downloads grandes servidos pelo GitHub: {github_downloads} página(s) com link reescrito.")
     if analytics_config["enabled"]:
         print("📊 Métricas públicas habilitadas com contador de visitas registradas.")
     else:

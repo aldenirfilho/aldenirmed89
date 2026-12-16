@@ -140,7 +140,7 @@ class ThemeCatalogTests(unittest.TestCase):
 
 class EnglishHomeTests(unittest.TestCase):
     def setUp(self):
-        self.path = ROOT / "en/index.html"
+        self.path = ROOT / "en/mission-control/index.html"
         self.page = _parse_html(self.path)
         self.text = " ".join(self.page.text)
 
@@ -152,16 +152,16 @@ class EnglishHomeTests(unittest.TestCase):
 
     def test_home_links_to_core_destinations_and_downloads(self):
         required = {
-            "../index.html",
-            "./radar/",
-            "../15_Radar_Cientifico/",
-            "../16_Diretorio_Medico/",
-            "../17_Portal_Vivo/",
-            "../01_Modulos_Clinicos/Hematologia_Critica/",
-            "../01_Modulos_Clinicos/Reumatologia_Critica/",
-            "../downloads/Antigravity-Consultas-macOS.zip",
-            "../downloads/Antigravity-Consultas-Windows.zip",
-            "../downloads/Antigravity-Consultas-iPhone-Icones.zip",
+            "../../index.html",
+            "../radar/",
+            "../../15_Radar_Cientifico/",
+            "../../16_Diretorio_Medico/",
+            "../../17_Portal_Vivo/",
+            "../../01_Modulos_Clinicos/Hematologia_Critica/",
+            "../../01_Modulos_Clinicos/Reumatologia_Critica/",
+            "../../downloads/Antigravity-Consultas-macOS.zip",
+            "../../downloads/Antigravity-Consultas-Windows.zip",
+            "../../downloads/Antigravity-Consultas-iPhone-Icones.zip",
         }
         self.assertTrue(required.issubset(set(self.page.hrefs)))
         for reference in required:
@@ -171,15 +171,15 @@ class EnglishHomeTests(unittest.TestCase):
             )
 
     def test_home_uses_shared_theme_assets(self):
-        self.assertIn("./assets/theme.css", self.page.styles)
-        self.assertIn("./assets/theme.js", self.page.scripts)
+        self.assertIn("../assets/theme.css", self.page.styles)
+        self.assertIn("../assets/theme.js", self.page.scripts)
         self.assertTrue((ROOT / "en/assets/theme.css").exists())
         self.assertTrue((ROOT / "en/assets/theme.js").exists())
 
     def test_default_theme_and_color_match_catalog(self):
         expected = "<html lang=\"en\" data-theme=\"aerospace\""
         color = "<meta name=\"theme-color\" content=\"#071422\">"
-        for relative in ("en/index.html", "en/radar/index.html"):
+        for relative in ("en/mission-control/index.html", "en/radar/index.html"):
             source = (ROOT / relative).read_text(encoding="utf-8")
             self.assertIn(expected, source)
             self.assertIn('data-visual-profile="aerospace"', source)

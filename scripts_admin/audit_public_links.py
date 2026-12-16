@@ -19,6 +19,7 @@ class Page(HTMLParser):
         super().__init__()
         self.refs, self.ids, self.images_missing_alt = [], [], 0
         self.title, self.has_lang = False, False
+        self.base = None  # <base href> relativo (ex.: home EN gerada com base "../")
         self.feed(text)
 
     def handle_starttag(self, tag, attrs):
@@ -29,6 +30,9 @@ class Page(HTMLParser):
             self.title = True
         if tag == 'html':
             self.has_lang = bool(a.get('lang'))
+        if tag == 'base' and self.base is None and a.get('href') is not None:
+            self.base = a['href']
+            return
         if tag == 'img' and 'alt' not in a:
             self.images_missing_alt += 1
         for key in ('href', 'src', 'poster'):
@@ -42,7 +46,7 @@ def audit(root):
     issues, fragments, accessibility = [], [], []
     checked, external = 0, set()
 
-    def check(source, tag, value):
+    def check(source, tag, value, base=None):
         nonlocal checked
         u = urlsplit(value)
         if u.scheme or u.netloc:
@@ -57,7 +61,16 @@ def audit(root):
         elif path.startswith('/'):
             target = root / path.lstrip('/')
         else:
-            target = source.parent / path
+            folder = source.parent
+            if base and not urlsplit(base).scheme and not urlsplit(base).netloc:
+                base_path = unquote(urlsplit(base).path)
+                if base_path.startswith('/aldenirmed89/'):
+                    folder = root / base_path.removeprefix('/aldenirmed89/')
+                elif base_path.startswith('/'):
+                    folder = root / base_path.lstrip('/')
+                else:
+                    folder = source.parent / base_path
+            target = folder / path
         target = target.resolve()
         if target.is_dir():
             target /= 'index.html'
@@ -70,7 +83,7 @@ def audit(root):
 
     for path, page in pages.items():
         for tag, value in page.refs:
-            check(path, tag, value)
+            check(path, tag, value, page.base)
         duplicate = [key for key, count in Counter(page.ids).items() if count > 1]
         if duplicate or not page.has_lang or not page.title or page.images_missing_alt:
             accessibility.append({'source':path.relative_to(root).as_posix(), 'duplicateIds':duplicate,
