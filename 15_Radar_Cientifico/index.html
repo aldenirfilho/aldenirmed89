@@ -828,7 +828,7 @@
         if(!groups.has(date))groups.set(date,[]);groups.get(date).push(item);
       });
       $("chronologicalFeed").innerHTML=shown.length?[...groups].map(([date,groupItems])=>groupHTML(groupItems,date)).join(""):'<div class="empty"><strong>Nenhuma atualização encontrada.</strong><br/>Tente remover um filtro ou pesquisar outro termo.</div>';
-      $("resultsStatus").textContent=(state.date==="all"?"Todas as datas · ":"")+`${filtered.length} ${filtered.length===1?"resultado":"resultados"} · ${shown.length} exibidos`;
+      $("resultsStatus").textContent=(state.date==="all"?"Todas as datas · ":"")+`${filtered.length} ${filtered.length===1?"resultado":"resultados"} · ${shown.length} ${shown.length===1?"exibido":"exibidos"}`;
       $("loadMore").hidden=shown.length>=filtered.length;
       $("loadMore").textContent=`Carregar mais atualizações (${filtered.length-shown.length} restantes)`;
     }

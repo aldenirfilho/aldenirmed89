@@ -539,7 +539,7 @@ def render_index(posts: list[dict]) -> str:
   </section>
   <div class="tools">
     <label class="skip" for="blogBusca">Buscar nos posts</label>
-    <input id="blogBusca" type="search" placeholder="Buscar por droga, síndrome ou palavra (atalho: /)" autocomplete="off"/>
+    <input id="blogBusca" type="search" placeholder="Buscar tema ou medicamento ( / )" autocomplete="off"/>
     <div class="filters">
       <details><summary>Filtrar por assunto</summary><ul class="tags" aria-label="Filtrar por tag">{chips}</ul></details>
       <button id="clearFilter" type="button" hidden>Limpar filtros</button>
