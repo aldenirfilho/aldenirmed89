@@ -25,7 +25,7 @@ oferece:
 O repositório vem deliberadamente em `mode: "disconnected"`. Portanto:
 
 - nenhuma conta é criada ou simulada;
-- métricas aparecem como `—`, não como números inventados;
+- métricas de membros aparecem como `—`, não como números inventados;
 - protocolos não são gerados localmente;
 - somente preferências não sensíveis ficam no `localStorage`;
 - token de sessão e chave de acompanhamento anônimo ficam apenas em memória;
@@ -39,7 +39,7 @@ O arquivo `data/public-metrics.json` declara explicitamente esse estado.
 |---|---|
 | **Funciona agora** | Navegação entre painéis, visualização clara/escura, perfis visuais, preferências locais, layout responsivo e indicadores honestos `—` no modo desconectado. |
 | **Preparado no código** | Adaptador de autenticação, perfis, assinatura, métricas, diretório, manifestações, Caderno privado, esquema SQL/RLS, gateways de envio identificado/telemetria autenticada com quota e template dry-run do boletim. Esses caminhos ainda precisam de homologação real. |
-| **Bloqueado até infraestrutura segura** | Contas, e-mails, números reais, protocolos, conversas, telemetria, diretório administrativo, documentos owner e verificação de credenciais. Gateways autenticados e quota SQL estão implementados em `supabase/`, mas não implantados. CAPTCHA, proteção anônima e provedor de e-mail permanecem pendentes. |
+| **Bloqueado até infraestrutura segura** | Contas, e-mails, números de membros, protocolos, conversas, telemetria, diretório administrativo, documentos owner e verificação de credenciais. Gateways autenticados e quota SQL estão implementados em `supabase/`, mas não implantados. CAPTCHA, proteção anônima e provedor de e-mail permanecem pendentes. |
 
 Idioma e notificações são preferências preparadas: ainda não traduzem este
 Centro nem enviam alertas. Enquanto `enablePublicProfiles` for `false`, o opt-in
@@ -102,7 +102,9 @@ Leia [ATIVAR_BACKEND.md](./ATIVAR_BACKEND.md) antes de conectar qualquer serviç
 - `scripts_admin/import_goatcounter_daily.py` (na raiz): conversor local de CSV GoatCounter v2. Exclui bots/eventos e rotas fora do manifesto canônico. Deduplica sessões por dia entre páginas, remove identificadores e conserva SHA-256 da fonte. Recusa sobrescrever a saída.
 - O acesso ao site permanece gratuito, sem previsão de cobrança. Nenhuma conta de infraestrutura ou rotina automática foi ativada.
 
-O painel depende de um CSV real com sessões para estimar público diário. Ausência de coleta histórica não pode ser reconstruída. A soma entre dias é visitante-dia, nunca público único no período. O mecanismo Supabase existente continua independente: seu `pageSessionId` identifica carregamentos, não pessoas.
+O painel público lê o [contador GoatCounter](https://www.goatcounter.com/help/visitor-counter) sem credenciais. O ranking consulta as entradas declaradas em `data/site-analytics.json` e, sob demanda, as publicações em `blog-plantao/data/posts.json`. Cada período inclui o dia UTC em curso. O provedor agrega por hora com [limites inclusivos](https://github.com/arp242/goatcounter/blob/main/hit_list.go#L147-L161). Para cada dia encerrado, a série deduz a primeira hora do dia seguinte. As respostas têm cache de até quatro horas. Erro ou inconsistência não é zero. As contagens se referem a páginas e [não identificam pessoas](https://www.goatcounter.com/help/sessions).
+
+O painel depende de um CSV real com sessões para estimar público diário. A importação local aceita CSV v2 e JSON agregado de até 5 MB. A lista de caminhos permitidos usa o manifesto, as páginas do monitor e os posts do blog. A política de scripts do painel permite apenas código do próprio site, sem coleta externa; as consultas ao contador usam parâmetros públicos independentes da importação. Ausência de coleta histórica não pode ser reconstruída. A soma entre dias é visitante-dia, nunca público único no período. O mecanismo Supabase existente continua independente: seu `pageSessionId` identifica carregamentos, não pessoas.
 
 ### Gateways autenticados implementados (ainda não implantados)
 

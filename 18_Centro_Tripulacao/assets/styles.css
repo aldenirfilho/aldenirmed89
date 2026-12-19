@@ -327,3 +327,55 @@ fieldset{border:0;padding:0;margin:0;min-width:0}
 /* Leitura diária e material de divulgação: mesma identidade do Centro. */
 .crew-shortcuts{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.crew-shortcuts a{display:inline-flex;padding:12px 18px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--cyan);font-weight:700;align-items:center}.crew-free{border-left:4px solid var(--green);padding:12px 18px;background:var(--panel);line-height:1.6}.daily-controls{display:flex;flex-wrap:wrap;gap:16px;align-items:end;margin:20px 0}.daily-controls label{display:grid;gap:8px;flex:1;min-width:150px}.daily-controls input{width:100%}.daily-day-button{border:0;background:transparent;color:var(--cyan);text-decoration:underline;padding:8px;font:inherit;cursor:pointer}meter{width:min(200px,100%);height:18px}.daily-details{padding:18px;border:1px solid var(--line);border-radius:12px;margin:18px 0}.daily-details summary{cursor:pointer;font-weight:700}.daily-details p{color:var(--soft);line-height:1.65}.daily-hash{overflow-wrap:anywhere;font-size:.8rem}.daily-shell{max-width:1120px}.daily-shell h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.15;overflow-wrap:anywhere}.daily-shell .metric-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.daily-shell .table-card{margin-top:22px}.daily-shell td{overflow-wrap:anywhere}.daily-shell .responsive-table{max-width:100%}.daily-shell table{min-width:0;width:100%}.daily-shell p{line-height:1.65}.activation-steps li{margin:16px 0;line-height:1.65}.share-text{width:100%;min-height:125px;resize:vertical}.share-cards{display:grid;gap:22px}.share-cards article{min-width:0}.daily-shell a:focus-visible,.daily-shell button:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}.daily-shell button{white-space:normal}.daily-shell .metric-card{min-width:0}.daily-shell .metric-card strong{font-size:clamp(1.8rem,5vw,3rem)}@media(max-width:600px){.daily-shell .metric-grid{grid-template-columns:1fr}.daily-controls>*{width:100%}.daily-shell th,.daily-shell td{padding:10px 7px;font-size:.85rem}.daily-shell td:last-child meter{width:70px}.mission-header .brand{min-width:0}.daily-shell{padding-inline:16px}}
 .daily-shell pre{max-width:100%;overflow-x:auto;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;white-space:pre;font-size:.86rem;line-height:1.6}.daily-shell :is(li,code,a){overflow-wrap:anywhere}.daily-shell pre code{overflow-wrap:normal}
+
+/* Painel de visitas. A consulta pública e os relatórios privados têm escopos distintos. */
+.audience :is(section,details,h2)[id]{scroll-margin-top:92px}
+.audience .crew-shortcuts{gap:8px}
+.audience .crew-shortcuts a{padding:10px 12px;font-size:.88rem}
+.audience h1{font-size:clamp(1.75rem,4vw,2.45rem)}
+.audience-heading,.rank-controls{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.audience-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+.audience .panel-card{min-width:0}
+.audience h3{font-size:1.18rem}
+.audience .metric-card span,.audience label{font-size:.9rem}
+.audience .metric-card small{color:var(--soft);font-size:.8rem}
+.audience .metric-card strong{font-size:clamp(1.8rem,4vw,2.6rem)}
+.audience-note{font-size:.9rem;color:var(--soft);margin:8px 0 14px}
+.audience :is(p a,li a:hover,summary){color:var(--cyan)}
+.audience .rank-controls label{flex:1 1 160px;min-width:0}
+.rank-controls select{margin-top:6px;font-size:1rem}
+.visit-bars{padding:0;list-style:none}
+.visit-bars li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:2px 12px;margin:14px 0}
+.visit-bars li>*{font-size:.94rem}
+.visit-bars a{text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--soft)}
+.visit-bars strong{color:var(--cyan);font-variant-numeric:tabular-nums}
+.visit-bars meter{display:block;width:100%;height:14px;grid-column:1/-1;background:transparent;border:0}
+.visit-bars meter::-webkit-meter-bar{background:var(--panel-2);border:0;border-radius:6px}
+.visit-bars meter::-webkit-meter-optimum-value{background:var(--cyan);border-radius:6px}
+.visit-bars meter::-moz-meter-bar{background:var(--cyan);border-radius:6px}
+.audience #missingRoutes{margin-top:14px;color:var(--soft);line-height:1.6}
+.audience summary{cursor:pointer}
+.audience .table-card :is(h2,p){padding:0 16px}
+.audience .table-card h2{margin-top:16px}
+.audience :is(td,th){font-size:.88rem;letter-spacing:normal}
+.audience #relatorio{padding-top:22px;border-top:1px solid var(--line)}
+.audience #importar{background:var(--panel)}
+.audience #importDaily{margin-bottom:12px}
+.audience [hidden]{display:none!important}
+@media(max-width:760px){
+  .audience-grid{grid-template-columns:minmax(0,1fr)}
+  .audience .crew-shortcuts{display:grid;grid-template-columns:1fr 1fr}
+  .audience .crew-shortcuts a{font-size:.82rem;padding:10px}
+  .audience .panel-card{padding:15px}
+  .audience #audiencia .metric-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .audience #audiencia .metric-card{padding:12px 7px;border-radius:12px;grid-column:auto;overflow-wrap:anywhere}
+  .audience #audiencia .metric-card strong{font-size:clamp(1.1rem,5vw,1.8rem)}
+  .audience #audiencia .metric-card span{font-size:.78rem;line-height:1.35;min-height:2.7em}
+  .audience #audiencia .metric-card small{font-size:.72rem}
+  .audience .responsive-table th{letter-spacing:normal;text-transform:none;font-size:.77rem;overflow-wrap:anywhere}
+  .audience .responsive-table :is(th,td):nth-child(4){display:none}
+  .audience .daily-day-button{white-space:nowrap;padding:6px 0}
+  .audience .responsive-table :is(th,td){font-variant-numeric:tabular-nums}
+  .audience .responsive-table :is(th,td):last-child{width:34%}
+  .audience #importar button{margin:5px 0}
+}

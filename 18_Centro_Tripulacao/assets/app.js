@@ -1764,7 +1764,7 @@
       setServiceStatus(
         "disconnected",
         "Serviço ainda não conectado",
-        "Preferências locais funcionam; login, assinatura, protocolos e métricas reais permanecem indisponíveis."
+        "Preferências locais e painel de visitas são independentes. Login, assinatura, protocolos e métricas de membros ainda estão desconectados."
       );
     }
     setConnectedControls();

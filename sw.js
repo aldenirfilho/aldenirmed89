@@ -1,7 +1,7 @@
 "use strict";
 
 const CACHE_PREFIX = "antigravity-root-";
-const CACHE_NAME = `${CACHE_PREFIX}v63`;
+const CACHE_NAME = `${CACHE_PREFIX}v64`;
 // Índices mutáveis precisam refletir o último acervo, mantendo fallback offline.
 const LIBRARY_MANIFEST_PATHS = new Set([
   "biblioteca_catalogo.json",
@@ -72,6 +72,9 @@ const SHELL_ASSETS = [
   "./favicon.ico"
 ];
 const WARM_ASSETS = [
+  "./data/site-analytics.json",
+  "./blog-plantao/data/posts.json",
+  "./blog-plantao/data/posts.en.json",
   "./01_Modulos_Clinicos/Bacterias_Super_Resistentes/index.html",
   "./01_Modulos_Clinicos/Bacterias_Super_Resistentes/assets/styles.css",
   "./01_Modulos_Clinicos/Bacterias_Super_Resistentes/assets/app.js",
@@ -84,6 +87,9 @@ const WARM_ASSETS = [
   "./18_Centro_Tripulacao/divulgacao.html",
   "./18_Centro_Tripulacao/assets/daily-metrics-core.js",
   "./18_Centro_Tripulacao/assets/daily-metrics.js",
+  "./18_Centro_Tripulacao/assets/visit-counter.js",
+  "./18_Centro_Tripulacao/assets/daily-metrics-core.js?v=20261218",
+  "./18_Centro_Tripulacao/assets/daily-metrics.js?v=20261218",
   "./18_Centro_Tripulacao/assets/share.js",
   "./18_Centro_Tripulacao/data/daily-visits.json",
   "./assets/site-navigation.css",
@@ -455,6 +461,11 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
 
   if (url.pathname.endsWith("/manifest.webmanifest") ||
+      url.pathname.endsWith("/15_Radar_Cientifico/data/radar.js") ||
+      url.pathname.endsWith("/15_Radar_Cientifico/data/radar-history.json") ||
+      url.pathname.endsWith("/data/site-analytics.json") ||
+      url.pathname.endsWith("/blog-plantao/data/posts.json") ||
+      url.pathname.endsWith("/blog-plantao/data/posts.en.json") ||
       url.pathname.endsWith("/18_Centro_Tripulacao/data/daily-visits.json") ||
       url.pathname.endsWith("/18_Centro_Tripulacao/data/public-metrics.json") ||
       (url.pathname.endsWith("/ecossistema/data/catalog.json") ||

@@ -24,7 +24,7 @@ MAX_JSON_BYTES = 5_000_000
 
 def route_allowlist(manifest: object) -> dict[str, str]:
     """Aceita somente páginas canônicas já declaradas no manifesto público."""
-    result = {PREFIX: PREFIX, PREFIX + 'index.html': PREFIX}
+    result = {PREFIX: PREFIX, PREFIX.rstrip('/'): PREFIX, PREFIX + 'index.html': PREFIX}
 
     def walk(value: object):
         if isinstance(value, dict):
@@ -39,9 +39,11 @@ def route_allowlist(manifest: object) -> dict[str, str]:
                 return
             value = value.removeprefix('./').lstrip('/')
             path = PREFIX + value
-            canonical = path[:-10] if path.endswith('index.html') else path
+            canonical = path[:-10] if path.endswith('/index.html') else path
             result[path] = canonical
             result[canonical] = canonical
+            if canonical.endswith('/'):
+                result[canonical.rstrip('/')] = canonical
 
     walk(manifest)
     return result
@@ -154,7 +156,14 @@ def convert_file(csv_path: Path, output_path: Path | None = None, time_zone: str
     if len(raw) > MAX_CSV_BYTES:
         raise ValueError('CSV acima de 200 MB; exporte um período menor fora do repositório.')
     manifest = json.loads((ROOT / 'data/site_manifest.json').read_text(encoding='utf-8'))
-    result = aggregate(raw, route_allowlist(manifest), time_zone)
+    paths = [manifest]
+    for relative, key, field in [('data/site-analytics.json', 'routes', 'path'),
+                                 ('blog-plantao/data/posts.json', 'posts', 'url')]:
+        file = ROOT / relative
+        if file.is_file():
+            rows = json.loads(file.read_text(encoding='utf-8'))[key]
+            paths.extend(row[field] for row in rows)
+    result = aggregate(raw, route_allowlist(paths), time_zone)
     if len(result['days']) > 3660 or any(len(day['pages']) > 10000 for day in result['days']):
         raise ValueError('Relatório excede os limites do painel. Exporte um período menor.')
     payload = (json.dumps(result, ensure_ascii=False, indent=2) + '\n').encode('utf-8')

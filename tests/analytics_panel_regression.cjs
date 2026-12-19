@@ -161,6 +161,17 @@ const finished = env => {
   assert.equal(env.clock.tasks.size, 0, 'all timeout handles must be released');
 };
 
+test('formatted thousands, distinct aliases and missing data from the public provider', async () => {
+  const env = createPanel({counters: route => route === 'TOTAL' ? response({count:'1\u202f422'})
+    : route.endsWith('/questoes/index.html') ? response({count:'52'}) : response({},404)});
+  await idle();
+  assert.equal(env.total.textContent,'1\u202f422');
+  assert.equal(links(env).length,1);
+  assert.equal(links(env)[0].href, 'questoes/');
+  assert.match(env.status.textContent,/parcial/i);
+  finished(env);
+});
+
 test('TOTAL unavailable preserves successful section counts and reports a partial query', async () => {
   const env = createPanel({counters: key => key === 'TOTAL' ? response({}, 403) : response({count: '31'})});
   await idle();
