@@ -40,15 +40,15 @@
       const response = await fetch(url, {
         credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer', signal: controller.signal,
       });
-      if (!response.ok) throw new Error(`source-${response.status}`);
+      if (!response.ok) throw Object.assign(new Error('counter-unavailable'), {status: response.status});
       return await response.json();
     } finally { clearTimeout(timer); }
   };
   const readCount = async path => {
     const payload = await json(`${endpoint}/counter/${encodeURIComponent(path)}.json`);
     const display = String(payload.count ?? '').trim();
-    if (!/^[0-9][0-9., \u00a0]*$/.test(display)) throw new Error('counter-invalid');
-    const numeric = Number(display.replace(/[., \u00a0]/g, ''));
+    if (!/^(?:[0-9]+|[0-9]{1,3}(?:[., \u00a0\u202f][0-9]{3})+)$/.test(display)) throw new Error('counter-invalid');
+    const numeric = Number(display.replace(/[., \u00a0\u202f]/g, ''));
     if (!Number.isSafeInteger(numeric) || numeric < 0) throw new Error('counter-invalid');
     return {display, numeric};
   };
@@ -74,9 +74,19 @@
       if (typeof prefix !== 'string' || !/^\/[a-zA-Z0-9_-]+\/$/.test(prefix)) throw new Error('prefix-invalid');
       const routes = config.routes.filter(route => route && typeof route === 'object' && typeof route.label === 'string' && typeof route.path === 'string' && /^(?:[a-zA-Z0-9_-]+\/)*[a-zA-Z0-9_-]+\.html$/.test(route.path)).slice(0, 30);
       const path = route => route.path === 'index.html' ? prefix : prefix + route.path.replace(/(^|\/)index\.html$/i, '$1');
+      // Historical pages were sometimes counted under the explicit index file.
+      // Never sum aliases or treat an absent route as a zero.
+      const readRoute = async route => {
+        const canonical = path(route);
+        try { return await readCount(canonical); }
+        catch (err) {
+          if (err.status !== 404 || !canonical.endsWith('/')) throw err;
+          return readCount(prefix + route.path);
+        }
+      };
       // Failure of TOTAL must not discard successful section observations.
       const [total, ...results] = await Promise.allSettled([
-        readCount('TOTAL'), ...routes.map(async route => ({...route, count: await readCount(path(route))})),
+        readCount('TOTAL'), ...routes.map(async route => ({...route, count: await readRoute(route)})),
       ]);
       const available = results.filter(result => result.status === 'fulfilled').map(result => result.value);
       if (total.status === 'fulfilled') totalNode.textContent = total.value.display;
@@ -93,7 +103,7 @@
       if (total.status !== 'fulfilled' && !available.length) {
         message('Métricas indisponíveis: a fonte não autorizou ou não respondeu. Isso não significa zero visitantes. Use o protocolo de ativação para liberar o contador público ou consulte um relatório agregado no painel diário.');
       } else {
-        message(`Fonte: GoatCounter. Contagens acumuladas por página/sessão; não representam pessoas únicas no site nem visitas do dia. Ranking limitado às seções acompanhadas. A origem pode levar até 4 horas para atualizar.${total.status !== 'fulfilled' || available.length < routes.length ? ' Consulta parcial: algumas contagens estão indisponíveis.' : ''}`);
+        message(`Fonte: GoatCounter. Contagens acumuladas por página/sessão; não representam pessoas únicas no site nem visitas do dia. Ranking das páginas de entrada monitoradas, sem somar subpáginas. A origem pode levar até 4 horas para atualizar.${total.status !== 'fulfilled' || available.length < routes.length ? ' Consulta parcial: algumas contagens estão indisponíveis.' : ''}`);
       }
     } catch (_) {
       empty('Aguardando uma fonte de audiência disponível.');

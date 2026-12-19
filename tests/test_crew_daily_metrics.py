@@ -68,8 +68,50 @@ const empty=core.validate(require('./18_Centro_Tripulacao/data/daily-visits.json
         outcome=subprocess.run(['node','-e',js,json.dumps(result)],cwd=ROOT,capture_output=True,text=True)
         self.assertEqual(outcome.returncode,0,outcome.stderr)
 
+    def test_public_counter_utc_overlap_and_private_browser_import(self):
+        routes = [{'path':'index.html','label':'Home'},{'path':'blog-plantao/a/index.html','label':'Post'}]
+        raw = data([
+            ['/aldenirmed89?campaign=private','false','s1','0','2026-09-12T01:59:59Z'],
+            ['/aldenirmed89/blog-plantao/a','false','s1','0','2026-09-12T02:59:59Z'],
+            ['/aldenirmed89/blog-plantao/a/index.html','false','s2','0','2026-09-12T03:00:00Z'],
+            ['/aldenirmed89/','false','','0','2026-09-12T03:01:00Z'],
+            ['/aldenirmed89/','true','s3','0','2026-09-12T01:59:00Z'],
+            ['/aldenirmed89/','false','s3','1','2026-09-12T01:59:00Z'],
+            ['/aldenirmed89/secret/','false','s3','0','2026-09-12T03:00:00Z']
+        ])
+        model = module.aggregate(raw,module.route_allowlist([row['path'] for row in routes]))
+        js = r'''
+const assert = require('node:assert/strict');
+const core = require('./18_Centro_Tripulacao/assets/daily-metrics-core.js');
+const routes = JSON.parse(process.argv[1]), csv = process.argv[2];
+const report = core.aggregateCSV(csv, routes);
+assert.deepEqual(report.days, JSON.parse(process.argv[3]));
+assert.equal(report.source.excludedRows, 3);
+assert(!/private|s1|s2|s3|secret/.test(JSON.stringify(report)));
+assert.throws(()=>core.aggregateCSV(csv.replace('2Path','Path'), routes));
+assert.throws(()=>core.aggregateCSV(csv.replace('2026-09-12','2026-02-31'), routes));
+const quoted = '2Path,Title,Event,Session,Bot,Date\n/aldenirmed89/,"A, ""B""\nC",false,s,0,2026-09-12T05:00:00Z';
+assert.equal(core.aggregateCSV(quoted, routes).days[0].views,1);
+assert.throws(()=>core.aggregateCSV(quoted+'"', routes));
+assert.equal(core.parseCount({count:'1\u202f422'}),1422);
+assert.equal(core.parseCount({count:'0'}),0);
+for(const bad of ['2,4','-1','3.14','1 a','',null,[1],1.234])assert.equal(core.parseCount({count:bad,count_unique:14}),null);
+assert.equal(core.utcDate('2026-01-01',-1),'2025-12-31');
+assert.equal(core.utcDate('2025-12-31T23:30:00-03:00'),'2026-01-01');
+(async()=>{
+  const calls = [];
+  assert.equal(await core.dayVisits('2026-12-31',(...args)=>{calls.push(args);return calls.length === 1?24:1}),23);
+  assert.deepEqual(calls,[['TOTAL','2026-12-31','2027-01-01'],['TOTAL','2027-01-01','2027-01-01']]);
+  assert.equal(await core.dayVisits('2026-01-01',()=>null),null);
+  assert.equal(await core.dayVisits('2026-01-01',(_,a,b)=>a===b?2:1),null);
+})().catch(e=>{console.error(e);process.exitCode=1});
+'''
+        result = subprocess.run(['node','-e',js,json.dumps(routes),raw.decode(),json.dumps(model['days'])],
+                                cwd=ROOT,capture_output=True,text=True)
+        self.assertEqual(result.returncode,0,result.stderr)
+
     def test_javascript_syntax(self):
-        for path in ['daily-metrics-core.js','daily-metrics.js','share.js']:
+        for path in ['daily-metrics-core.js','daily-metrics.js','visit-counter.js','share.js']:
             result=subprocess.run(['node','--check',str(ROOT/'18_Centro_Tripulacao/assets'/path)],capture_output=True,text=True)
             self.assertEqual(result.returncode,0,result.stderr)
 

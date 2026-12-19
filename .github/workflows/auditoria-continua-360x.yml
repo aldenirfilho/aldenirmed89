@@ -1,0 +1,68 @@
+name: Auditoria contínua do AldenirMed 360X
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '43 9 * * *'
+  workflow_dispatch:
+    inputs:
+      agente:
+        description: Escolha o agente
+        type: choice
+        default: todos
+        options: [todos, rotas, capas, ecossistema, acessibilidade, visitas]
+      prioridade:
+        description: Filtrar ações sem ocultar os totais
+        type: choice
+        default: todas
+        options: [todas, P1, P2, P3]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: auditoria-360x-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Analisar fontes e priorizar ações
+        shell: bash
+        env:
+          AGENTE: ${{ inputs.agente || 'todos' }}
+          PRIORIDADE: ${{ inputs.prioridade || 'todas' }}
+        run: |
+          args=()
+          if [[ "$AGENTE" != todos ]]; then
+            args+=(--agent "$AGENTE")
+          fi
+          if [[ "$PRIORIDADE" != todas ]]; then
+            args+=(--priority "$PRIORIDADE")
+          fi
+          if [[ "$GITHUB_REF" == refs/heads/main && ( "$GITHUB_EVENT_NAME" == schedule || "$GITHUB_EVENT_NAME" == workflow_dispatch ) ]]; then
+            args+=(--online)
+          fi
+          python3 scripts_admin/audit_360x.py "${args[@]}" > "$RUNNER_TEMP/auditoria-360x.md"
+
+      - name: Exibir relatório na execução
+        if: always()
+        run: cat "$RUNNER_TEMP/auditoria-360x.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Guardar relatório por 30 dias
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: auditoria-360x-${{ github.run_id }}
+          path: ${{ runner.temp }}/auditoria-360x.md
+          if-no-files-found: error
+          retention-days: 30

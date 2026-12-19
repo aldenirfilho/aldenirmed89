@@ -570,6 +570,10 @@ button.linha:hover { background: color-mix(in srgb, var(--nevoa) 80%, transparen
 .dpost[open] { border-color: var(--ouro); }
 .dpost-tipo { font-family: var(--f-tec); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ciano); }
 .dpost-corpo { padding: 0.2rem 0.95rem 1rem; max-width: 50rem; }
+.estudo-capa{display:block;width:min(100%,36rem);height:auto;margin:0 0 1rem;border-radius:12px}
+.filtros-estudos{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin:1.5rem 0 0}
+.filtros-estudos input[type=search]{background:var(--nevoa-funda);color:inherit;border:1px solid var(--ouro);padding:.7rem;min-width:0;max-width:100%;font:inherit}
+#lista-diario{scroll-margin-top:6rem}
 .dpost-corpo p { margin: 0 0 0.85rem; line-height: 1.6; }
 .dpost-corpo strong { font-weight: 700; color: var(--ouro-vivo); text-decoration: underline; text-decoration-color: var(--ouro); text-decoration-thickness: 2px; text-underline-offset: 0.16em; }
 .dpost-sub { margin: 1.2rem 0 0.55rem; font-family: var(--f-tec); font-size: 0.76rem; font-weight: 600; letter-spacing: 0.11em; text-transform: uppercase; color: var(--ciano); }
@@ -1333,6 +1337,14 @@ h2 { font-size: clamp(1.9rem, 4.6vw, 3rem); line-height: 1.05; }
         <span class="sec-linha" aria-hidden="true"></span>
         <p class="sec-sub">📖 As “Mensagens de Hoje” escritas no projeto entram aqui no mesmo dia: passagem, tema e âncora. Os estudos trazem também o texto para ler, as questões e o gabarito: toque em “Ler o estudo”.</p>
       </div>
+      <div class="filtros-estudos">
+        <label for="estudoBusca">Pesquisar no diário</label>
+        <input type="search" id="estudoBusca" placeholder="Tema, referência ou data" aria-controls="lista-diario">
+        <label><input type="checkbox" id="comEstudo"> Só com estudo completo</label>
+        <button class="btn" type="button" id="estudoLimpar">Limpar</button>
+        <a class="btn" href="#lista-diario">Ver resultados ↓</a>
+      </div>
+      <p id="estudoTotal" role="status"></p>
       <div id="cards-diario"></div>
       <div id="anexos-diario"></div>
       <div id="lista-diario"></div>
@@ -1494,6 +1506,88 @@ h2 { font-size: clamp(1.9rem, 4.6vw, 3rem); line-height: 1.05; }
 {"d": "2026-11-25", "ref": "Realmetaverso · Concórdia das Tradições", "tema": "Diário Oficial nº 020 · Ato nº 50: o rótulo não pontua, pontua o ato; humildade de errar, limites do corpo, natureza animal e respeito a todas as tradições (seção nova)", "ancora": "Muitas casas, uma só mesa."},
 {"d": "2026-11-25", "ref": "Mensagens que Importam · site", "tema": "O blog virou site no GitHub: cada fólio e cada estudo ganhou página e link próprios, com busca, biblioteca de PDFs e feed", "ancora": ""},
 {"d": "2026-12-09", "ref": "Tiago 2:17", "tema": "Cifra do dia · I01 · A medida é o ato: a fé que consola é a que vira gesto (Cifra Tríplice do Realmetaverso)", "ancora": "O rótulo não pontua. O ato, sim."}]</script>
+<script type="application/json" id="capas-estudos">{
+  "2026-10-24|Marcos 2:27–3:5": {
+    "src": "./capas/sabado.svg",
+    "alt": "Espiga de cereal sob o céu do entardecer."
+  },
+  "2026-10-24|Rute 1": {
+    "src": "./capas/lealdade.svg",
+    "alt": "Duas trilhas atravessam as montanhas e seguem juntas."
+  },
+  "2026-10-24|Rute 2": {
+    "src": "./capas/colheita.svg",
+    "alt": "Feixe de espigas maduras."
+  },
+  "2026-10-26|Rute 3": {
+    "src": "./capas/descanso.svg",
+    "alt": "Lua sobre um campo em repouso."
+  },
+  "2026-10-27|Livro de Mórmon · S01 (Portal)": {
+    "src": "./capas/entrada.svg",
+    "alt": "Livro aberto sob uma estrela."
+  },
+  "2026-10-27|Rute 4": {
+    "src": "./capas/resgate.svg",
+    "alt": "Porta de pedra diante de uma praça."
+  },
+  "2026-10-28|Livro de Mórmon · S02 (1 Néfi 1–2)": {
+    "src": "./capas/deserto.svg",
+    "alt": "Caminho entre dunas e sol alto."
+  },
+  "2026-11-02|1 Samuel 1": {
+    "src": "./capas/oracao.svg",
+    "alt": "Pequena lamparina acesa em silêncio."
+  },
+  "2026-11-03|1 Samuel 3": {
+    "src": "./capas/chamado.svg",
+    "alt": "Ondas sonoras em torno de um ponto de luz."
+  },
+  "2026-11-04|Livro de Mórmon · S03 (1 Néfi 3–5)": {
+    "src": "./capas/placas.svg",
+    "alt": "Três placas de metal sobrepostas."
+  },
+  "2026-11-04|Torá · Chayei Sará (Gênesis 23–25)": {
+    "src": "./capas/poco.svg",
+    "alt": "Poço com cobertura e balde suspenso."
+  },
+  "2026-11-04|Alcorão 2:124-129 · Ibrahim e Ismail": {
+    "src": "./capas/casa.svg",
+    "alt": "Construção em pedra e uma nascente."
+  },
+  "2026-11-04|Kama Sutra · sessão 1": {
+    "src": "./capas/manuscrito.svg",
+    "alt": "Rolo de manuscrito aberto."
+  },
+  "2026-11-05|MP1 · Vozes do Oriente": {
+    "src": "./capas/oriente.svg",
+    "alt": "Flor de lótus aberta."
+  },
+  "2026-11-08|1 Samuel 4–7": {
+    "src": "./capas/memoria.svg",
+    "alt": "Arca simbólica sobre pedras."
+  },
+  "2026-11-10|1 Néfi 6–9": {
+    "src": "./capas/arvore.svg",
+    "alt": "Uma árvore junto a uma barra de apoio."
+  },
+  "2026-11-11|Alcorão 3:103 · 14:24 · 12:92": {
+    "src": "./capas/corda.svg",
+    "alt": "Três fios entrelaçados."
+  },
+  "2026-11-17|1 Samuel 8": {
+    "src": "./capas/rei.svg",
+    "alt": "Coroa sobre a linha do horizonte."
+  },
+  "2026-11-17|Alcorão 2:246-251": {
+    "src": "./capas/rio.svg",
+    "alt": "Ondas diante das montanhas."
+  },
+  "2026-12-09|Tiago 2:17": {
+    "src": "./capas/gesto.svg",
+    "alt": "Um coração e duas mãos abertas."
+  }
+}</script>
 <script type="application/json" id="dados-posts">{"2026-10-24|Marcos 2:27–3:5":{"tipo":"Estudo de 5 min","leitura":["**Contexto.** Marcos 2:1–3:6 reúne 5 controvérsias na Galileia. Esta é a última e termina com fariseus e herodianos tramando a morte de Jesus (3:6), a primeira vez que o complô aparece no Evangelho. A estrutura é simples: um princípio (2:27-28) e um caso (3:1-5). O médico Lucas anota que era a mão direita e que foi em outro sábado (Lc 6:6).","**O princípio:** **“O sábado foi feito por causa do homem, e não o homem, por causa do sábado”** (2:27).","**O caso:** na sinagoga, um homem com a mão mirrada e uma plateia **“observando-o se curaria no sábado, para o acusarem”** (3:2). Jesus o chama para o meio e pergunta: **“É lícito no sábado fazer bem ou fazer mal? Salvar a vida ou matar?”** (3:4). Eles se calam. Não há opção neutra: deixar de fazer o bem já é escolher.","Então, **“olhando para eles em redor com indignação, condoendo-se da dureza do seu coração”**, diz ao homem: **“Estende a mão”** (3:5). E a mão foi restituída, sã como a outra. ✋","🔤 **Palavras originais.** **pṓrōsis** (“dureza”, v.5) é, literalmente, calo; para os médicos gregos, o calo ósseo que solda a fratura. Coração duro é tecido que endurece por repetição e perde a sensibilidade. **syllypoúmenos** (“condoendo-se”, v.5) aparece só aqui no Novo Testamento: indignação e dor no mesmo verso.","🤓 **O paralelo judaico.** O rabino Shimon ben Menasya (fim do século II) ensinou: **“o sábado foi dado a vós, e não vós ao sábado”** (Mekhilta, sobre Êx 31:14). A Mishná registra que toda dúvida de risco de vida afasta o sábado (Yomá 8:6), e o Talmude completa que se profana um sábado por alguém para que ele guarde muitos sábados (Yomá 85b)."],"fontes":"Bíblia: ARC (bibliaonline.com.br). Grego: Vincent’s Word Studies, Strong e Thayer. Paralelo judaico: Jewish Encyclopedia (Simeon b. Menasya), Posen Library (Yomá 8:6) e intertextual.bible (Yomá 85b)."},
 "2026-10-24|Rute 1":{"tipo":"Estudo de 20 min","leitura":["**Tudo começa com uma fuga.** Era o tempo dos juízes, e **“houve uma fome na terra”** (v.1). Um homem de Belém, cujo nome significa “casa do pão”, sai de lá por falta de pão. Elimeleque leva a mulher, Noemi, e os dois filhos para Moabe, terra de um povo com quem Israel tinha uma relação difícil (Dt 23:3). Foi uma migração por sobrevivência, e não uma rebeldia declarada. 🧳","**Depois vem a sequência de perdas.** Elimeleque morre. Os filhos se casam com duas moabitas, Orfa e Rute, e passam cerca de dez anos ali. Então os dois filhos também morrem. Noemi fica sem marido, sem filhos e sem pátria, e as duas noras, viúvas, são o que lhe resta. Na sociedade da época, três viúvas sem homem de família estavam entre as pessoas mais vulneráveis que existiam. 💔","**Aí chega uma notícia boa:** Noemi ouve que o Senhor **“tinha visitado o seu povo, dando-lhe pão”** (v.6). Ela decide voltar, e as noras vão junto. No caminho, Noemi para e faz algo que parece duro, mas é generoso: manda as duas voltarem, cada uma **“à casa de sua mãe”** (v.8). Ela abre mão da companhia que tinha, porque sabe que as duas teriam mais futuro em Moabe, onde poderiam casar de novo. Ao mesmo tempo, abençoa as noras com uma palavra forte: que o Senhor use com elas de **benevolência** (v.8). No hebraico é **chesed**, o amor leal que persiste mesmo quando ninguém é obrigado a manter. 🤍","Orfa chora, beija a sogra e volta. **Essa escolha não é condenada** pelo texto, e ela fez o que a própria Noemi aconselhou. A narrativa só deixa claro que Rute fez algo diferente.","**O momento central (v.16-17).** Rute **“se apegou”** à sogra (v.14). O verbo é o mesmo de Gênesis 2:24, quando o homem “se une” à mulher. E ela diz: **“aonde quer que tu fores, irei eu”**, **“o teu povo é o meu povo, o teu Deus é o meu Deus”** (v.16). Depois acrescenta que o único limite dessa lealdade será a morte (v.17). Rute é estrangeira, viúva e pobre, e não tem nada a ganhar. Ela escolhe dar a Noemi o que Noemi não podia exigir. 🔥","**Noemi, enquanto isso, está quebrada.** Quando chegam a Belém, a cidade inteira se agita. As mulheres perguntam: **“Não é esta Noemi?”** (v.19). Ela responde: **“Não me chameis Noemi; chamai-me Mara”** (v.20). Noemi significa “agradável” e Mara significa “amarga”. E continua: **“Cheia parti, porém vazia o Senhor me fez tornar”** (v.21). Ela não esconde a dor e não finge fé bonita, não nega Deus, e diz “vazia” com Rute ao lado. 🌑","**O capítulo termina com um sinal.** **“Chegaram a Belém no princípio da sega das cevadas”** (v.22). Parece um detalhe de calendário, mas é o fio da esperança: a colheita começa justamente quando as duas mulheres chegam. Noemi saiu por causa da fome e volta quando há pão. 🌾","**Em 3 camadas.** 🏥 **Cuidado:** quem sustenta alguém na pior fase muitas vezes não é quem tem mais recursos, é quem **decide ficar**. 🧠 **Honestidade:** dizer “estou amarga” não é falta de fé; o texto registra o lamento sem corrigi-lo. 🌱 **Esperança:** a virada não vem em Rute 1; o capítulo só planta a cevada."],"questoes":[{"q":"Qual era o motivo inicial da ida da família de Elimeleque para Moabe?","o":["Uma guerra contra os filisteus","Uma fome em Judá","Uma ordem dos juízes","Uma promessa de herança"],"r":1,"c":"A fome em Judá (v.1)."},{"q":"Quando Noemi manda as noras voltarem, que palavra hebraica descreve o desejo de benevolência que ela pede ao Senhor para elas?","o":["Shalom","Chesed","Tsedaqah","Hallel"],"r":1,"c":"Chesed (v.8): lealdade que ultrapassa o dever."},{"q":"Qual é a atitude do texto em relação a Orfa?","o":["Condena-a por abandonar Noemi","Elogia-a como exemplo supremo","Registra a volta dela sem condená-la","Ignora-a completamente"],"r":2,"c":"Orfa seguiu o conselho da sogra, e o texto não a julga."},{"q":"O que Noemi pede para ser chamada ao chegar em Belém, e o que significa?","o":["Noemi (“agradável”)","Mara (“amarga”)","Raquel (“ovelha”)","Débora (“abelha”)"],"r":1,"c":"Mara, “amarga” (v.20)."},{"q":"Qual é o sinal de esperança que fecha o capítulo?","o":["O nascimento de um neto","Um novo casamento de Noemi","A chegada no início da colheita das cevadas","A volta do exército de Israel"],"r":2,"c":"A colheita das cevadas começando (v.22)."}],"curiosidades":["🤓 **Linhagem:** Rute é a bisavó de Davi (Rt 4:17) e aparece na genealogia de Jesus em Mateus 1:5. O capítulo 1 mostra a origem de uma linhagem real: **uma estrangeira pobre que escolheu ficar**."],"fontes":"Bíblia: ARC (bibliaonline.com.br), versículo a versículo."},
 "2026-10-24|Rute 2":{"tipo":"Estudo de 20 min","leitura":["**Rute 1 terminou com Noemi “vazia” e a cevada começando. Rute 2 mostra a cevada chegando à mão de alguém.** O capítulo apresenta Boaz, parente de Elimeleque, **“homem valente e poderoso”** (v.1). Rute, a moabita, toma a iniciativa: **“Deixa-me ir ao campo, e apanharei espigas atrás daquele em cujos olhos eu achar graça”** (v.2). Ela não pede esmola. Usa um direito da Lei, a **respiga**: o que sobrava nos cantos e nas rebuscas do campo ficava para o pobre, o estrangeiro, o órfão e a viúva (Lv 19:9-10; Dt 24:19-21). Rute é pobre, estrangeira e viúva, e esse direito foi escrito para ela. 🌾","**Aí entra o “acaso”.** O texto diz que **“caiu-lhe em sorte uma parte do campo de Boaz”** (v.3). No hebraico é wayyiqer miqrehā, algo como “o seu acaso aconteceu”. O narrador fala como se fosse sorte, e quem leu o capítulo 1 desconfia do fio por trás. É a leitura clássica dos comentaristas: **providência que age sem aparecer**. 🧵","**Boaz protege primeiro e ajuda depois.** Ele a convida a ficar: **“Não vás colher a outro campo”** (v.8), e garante segurança: **“não dei ordem aos moços, que te não toquem?”** (v.9). Rute reage com a pergunta de quem é de fora: **“Por que achei graça em teus olhos”**, **“sendo eu uma estrangeira”** (v.10). A “graça” que ela pediu no v.2 volta aqui. Boaz já sabia do que ela deixou para trás (pai, mãe e terra natal, v.11) e a abençoa: **“sob cujas asas te vieste abrigar”** (v.12). 🪽","**O centro do capítulo é a ajuda sem humilhação.** Na hora da refeição: **“Achega-te aqui, e come do pão”** (v.14). Ela se senta **“ao lado dos segadores”**, come, se farta e **“ainda lhe sobejou”** (v.14). Depois vêm as ordens à equipe: **“deixai-a colher e não lhe embaraceis”** (v.15), **“deixai cair alguns punhados”** para ela, **“e não a repreendais”** (v.16). Boaz não entrega um saco pronto. Ele preserva o trabalho dela, arruma o campo para render mais e protege-a da vergonha. Vai além do que a Lei exigia. 🤝","**O resultado do dia:** **“foi quase um efa de cevada”** (v.17), cerca de 22 litros (as estimativas de peso falam em 12 a 13 kg), uns 10 dias de comida para uma pessoa, segundo a Tyndale House. E ela divide: **“deu-lhe o que lhe sobejara depois de fartar-se”** (v.18). A sobra da mesa de Boaz vira o jantar de Noemi. 🌙","**Noemi muda de voz.** Em Rute 1 ela era “Mara”, amarga. Agora diz: **“Bendito seja do Senhor”**, que não deixou a beneficência **“nem para com os vivos nem para com os mortos”** (v.20). É o chesed de Rute 1 (a ARC usa “benevolência” em 1:8 e “beneficência” aqui). Depois ela nomeia Boaz: **“um dentre os nossos remidores”** (v.20). É o go’el, o parente com o dever de resgatar a família (Lv 25:25). A palavra vai crescer nos capítulos 3 e 4. 🔑","**O capítulo fecha sem milagre.** Rute fica com as moças de Boaz **“até que a sega das cevadas e dos trigos se acabou”**, **“e ficou com a sua sogra”** (v.23). Semanas de trabalho comum. A virada vem de dias repetidos, não de um dia só.","**Em 3 camadas.** 🏥 **Cuidado:** ajuda boa tem quatro partes: **segurança** (v.9), **mesa** (v.14), **trabalho preservado** (v.15) e **dignidade** (v.16). 🧠 **Constância:** nada heroico, **uma espiga de cada vez** até o fim da colheita (v.23). 🏠 **Casa:** quem recebe, reparte (v.14 → v.18).","✅ **Ação (5 min):** escolha uma pessoa e **abra uma porta** em vez de resolver por ela: uma informação, um contato, uma tarefa que ela possa fazer de pé."],"questoes":[{"q":"Que direito previsto na Lei Rute usou para conseguir comida no campo?","o":["Ano sabático","Primícias","Respiga: colher o que sobra nos cantos e rebuscas do campo","Cidade de refúgio"],"r":2,"c":"Respiga. A Lei deixava os cantos e as rebuscas do campo para o pobre, o estrangeiro, o órfão e a viúva (Lv 19:9-10; Dt 24:19-21)."},{"q":"Em 2:3, “caiu-lhe em sorte uma parte do campo de Boaz”. Como a leitura clássica entende esse “acaso”?","o":["Rute escolheu o campo mais rico da região","Acaso aparente: o narrador fala de sorte e o leitor percebe a providência por trás","Foi um erro de Rute, corrigido por Noemi depois","Foi uma ordem direta de Boaz aos seus moços"],"r":1,"c":"Wayyiqer miqrehā, “o seu acaso aconteceu”. Comentaristas clássicos (Spurgeon, Clarke, Wesley) leem como providência discreta. É leitura de comentário, não afirmação explícita do texto."},{"q":"Que imagem Boaz usa para dizer onde Rute encontrou refúgio?","o":["Rocha","Escudo","Torre forte","Asas"],"r":3,"c":"“Sob cujas asas te vieste abrigar” (v.12). Em hebraico, kanaf é “asa” e também “ponta do manto”; em 3:9 Rute pede a Boaz a mesma kanaf."},{"q":"O que Boaz mandou os moços fazerem para ajudar Rute sem humilhá-la?","o":["Deixar cair de propósito alguns punhados para ela colher","Entregar-lhe um saco de cevada já pronto","Pagar-lhe um salário em prata","Mandá-la embora do campo antes da tarde"],"r":0,"c":"“Deixai cair alguns punhados [...] e não a repreendais” (v.16): trabalho preservado e dignidade protegida. Boaz vai além do que a Lei exigia."},{"q":"Quando Noemi chama Boaz de “um dentre os nossos remidores” (v.20), o que ela quer dizer?","o":["Que ele era sacerdote em Belém","Que era parente próximo, com o dever de resgatar e amparar a família","Que era o juiz da cidade","Que era o chefe dos segadores"],"r":1,"c":"“Remidor” traduz go’el: o parente com o dever de resgatar a família (Lv 25:25). A palavra cresce em Rute 3 e 4."}],"curiosidades":["🌾 **Shavuot:** “a sega das cevadas e dos trigos” é o intervalo entre as duas colheitas. Na tradição judaica, o livro de Rute é lido em Shavuot, a festa do fim da colheita do trigo.","🪽 **O fio das asas:** kanaf é “asa” e também “ponta do manto”. Em 2:12 Boaz diz que o refúgio está em Deus; em 3:9 Rute pede que ele estenda sobre ela essa mesma kanaf. É a mesma palavra de “à sombra das tuas asas” (Sl 63:7).","🧵 **Fio com este blog:** o fólio 018, “Plante mesmo sem ver a sombra”, fala da mesma constância."],"fontes":"Bíblia: ARC (bibliaonline.com.br), versículo a versículo. Hebraico: SIL Translator’s Notes e kjvstudy.org (Rt 2:3); Maimônides, Guia dos Perplexos I.43 (kanaf). Medida do efa: ebible.org e Tyndale House."},
@@ -1535,6 +1629,7 @@ h2 { font-size: clamp(1.9rem, 4.6vw, 3rem); line-height: 1.05; }
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
   const CODICE = JSON.parse($("#dados-codice").textContent);
   const DIARIO = JSON.parse($("#dados-diario").textContent);
+  const CAPAS = JSON.parse($("#capas-estudos").textContent);
   const POSTS = JSON.parse($("#dados-posts").textContent);
   const CARDS = JSON.parse($("#dados-cards").textContent).filter(x => !x._fim);
   const ANEXOS = JSON.parse($("#dados-anexos").textContent).filter(x => !x._fim);
@@ -1990,8 +2085,9 @@ h2 { font-size: clamp(1.9rem, 4.6vw, 3rem); line-height: 1.05; }
     }
   } catch (e) { /* sem downloads nesta visualização */ }
   /* ---------- Postagem do estudo (dentro do Diário) ---------- */
-  function postDiario(p) {
+  function postDiario(p, capa) {
     let h = '<details class="dpost"><summary>📖 Ler o estudo <span class="dpost-tipo">' + esc(p.tipo || "Estudo") + "</span></summary><div class=\"dpost-corpo\">";
+    if (capa) h += '<img class="estudo-capa" width="1200" height="675" src="' + esc(capa.src) + '" alt="' + esc(capa.alt) + '" decoding="async" loading="lazy">';
     h += (p.leitura || []).map(t => "<p>" + rico(t) + "</p>").join("");
     if (p.questoes && p.questoes.length) {
       h += '<h4 class="dpost-sub">✅ ' + p.questoes.length + ' questões</h4><ol class="dq">' + p.questoes.map(q =>
@@ -2006,13 +2102,22 @@ h2 { font-size: clamp(1.9rem, 4.6vw, 3rem); line-height: 1.05; }
     return h + "</div></details>";
   }
   /* ---------- Diário ---------- */
+  const normalizarDiario = valor => valor.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   function renderDiario() {
-    const itens = DIARIO.map((x, i) => Object.assign({ i: i }, x)).sort((a, b) => (a.d < b.d ? 1 : a.d > b.d ? -1 : b.i - a.i));
-    if (!itens.length) { $("#lista-diario").innerHTML = '<p class="vazio">🗓️ Ainda sem mensagens no diário.</p>'; return; }
+    const termos=normalizarDiario($("#estudoBusca").value.trim()).split(/\s+/);
+    const completos=$("#comEstudo").checked;
+    const itens = DIARIO.map((x, i) => Object.assign({ i: i }, x)).filter(x => {
+      const estudo=POSTS[x.d + "|" + x.ref];
+      if(completos && !estudo) return false;
+      const busca=normalizarDiario([x.d,dataCurta(x.d),x.ref,x.tema,x.ancora,estudo?.tipo].join(" "));
+      return termos.every(t=>busca.includes(t));
+    }).sort((a, b) => (a.d < b.d ? 1 : a.d > b.d ? -1 : b.i - a.i));
+    $("#estudoTotal").textContent=itens.length + (itens.length===1 ? " resultado" : " resultados");
+    if (!itens.length) { $("#lista-diario").innerHTML = '<p class="vazio">Sem resultados. Tente outra palavra ou limpe os filtros.</p>'; return; }
     const vis = diarioAberto ? itens : itens.slice(0, 12);
     const linhas = vis.map(x =>
       '<li class="dlinha"><span class="d-data">🗓️ ' + dataCurta(x.d) + '</span><span class="d-ref">📖 ' + esc(x.ref) + '</span><span class="d-tema">' + esc(x.tema) +
-      (x.ancora ? '<span class="d-ancora">⚓ ' + esc(x.ancora) + "</span>" : "") + "</span>" + (POSTS[x.d + "|" + x.ref] ? postDiario(POSTS[x.d + "|" + x.ref]) : "") + "</li>").join("");
+      (x.ancora ? '<span class="d-ancora">⚓ ' + esc(x.ancora) + "</span>" : "") + "</span>" + (POSTS[x.d + "|" + x.ref] ? postDiario(POSTS[x.d + "|" + x.ref], CAPAS[x.d + "|" + x.ref]) : "") + "</li>").join("");
     const botao = itens.length > 12
       ? '<div class="pe"><button type="button" class="btn" id="btn-diario">' + (diarioAberto ? "🔼 Mostrar só as 12 mais recentes" : "📚 Ver as " + itens.length + " mensagens") + "</button></div>"
       : "";
@@ -2020,6 +2125,11 @@ h2 { font-size: clamp(1.9rem, 4.6vw, 3rem); line-height: 1.05; }
       '<p class="status">📊 ' + itens.length + " mensagens desde " + dataCurta(itens[itens.length - 1].d) + ". 🆕 Última: " + dataCurta(itens[0].d) + ".</p>" +
       '<ul class="lista">' + linhas + "</ul>" + botao;
   }
+  $("#estudoBusca").addEventListener("input",renderDiario);
+  $("#comEstudo").addEventListener("change",renderDiario);
+  $("#estudoLimpar").addEventListener("click",()=>{
+    $("#estudoBusca").value="";$("#comEstudo").checked=false;diarioAberto=false;renderDiario();$("#estudoBusca").focus();
+  });
   $("#lista-diario").addEventListener("click", ev => {
     if (!ev.target.closest("#btn-diario")) return;
     diarioAberto = !diarioAberto;

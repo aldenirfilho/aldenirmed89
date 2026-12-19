@@ -36,6 +36,7 @@ SOURCE_DIR = ROOT / "25_Blog_Plantao/posts"
 OUT_DIR = ROOT / "blog-plantao"
 INDEX = OUT_DIR / "index.html"
 FEED = OUT_DIR / "data/posts.json"
+COVERS = json.loads((OUT_DIR / "data/capas.json").read_text(encoding="utf-8"))
 REGISTRY = ROOT / "data/editorial/registry.json"
 HOME = ROOT / "index.html"
 HOME_START = "<!-- BLOGPLANTAO:INICIO (gerado por scripts_admin/build_blog_plantao.py) -->"
@@ -292,7 +293,16 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 40px;colo
 .crumbs ol{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:16px 0 0;padding:0;font:500 13px var(--mono);color:var(--mute)}
 .crumbs li+li::before{content:"›";margin-right:6px;color:var(--mute)}.crumbs a{text-decoration:none}
 .atalhos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 14px;padding-left:18px}
-@media print{.top,.tools,.nav-posts,.crumbs{display:none}body{background:#fff;color:#000}}"""
+html{scroll-padding-top:100px}.wrap,.tools,.card-text,.filters,.filters details,.card,.tags li{min-width:0;overflow-wrap:anywhere}
+.card[hidden]{display:none}.card{display:grid;position:relative;grid-template-columns:minmax(160px,31%) minmax(0,1fr);gap:18px;align-items:start}
+.bp-thumb{display:block;width:100%;height:auto;border-radius:10px}.card h2 a:after{content:"";position:absolute;inset:0;border-radius:14px}
+.card:focus-within,.card:hover{border-color:var(--acc)}.card .tag{cursor:default;display:inline-block}
+.tools input{min-width:0}.filters{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.filters summary,.filters button{cursor:pointer;color:var(--acc);font:600 15px var(--font);padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--panel);width:fit-content}
+.filters .tag{font-size:14px;max-width:100%}.filters .tag[aria-pressed=true]{background:var(--acc)}
+.count{margin:0}.editorial-cover{margin:16px 0}.editorial-cover figcaption{font-size:13px}.top nav a{padding:5px 0}
+@media(max-width:660px){.top{position:static}.top nav{margin-left:0;gap:5px 15px}.top .wrap{gap:6px}html{scroll-padding-top:12px}.card{grid-template-columns:minmax(0,1fr);padding:12px;gap:10px}.hero{padding-top:18px}.meta li{max-width:100%}.wrap{padding-inline:14px}}
+@media print{.editorial-cover,.top,.tools,.nav-posts,.crumbs{display:none}body{background:#fff;color:#000}}"""
 
 PREFS = """(()=>{try{const p=JSON.parse(localStorage.getItem('antigravity:a11y:v1')||'{}');const c=p&&p.contrast===true;const t=p&&p.theme;
 const light=!c&&(t==='light'||(t==='system'&&matchMedia('(prefers-color-scheme: light)').matches)||(!['dark','light','system'].includes(t)&&p&&p.clarity===true));
@@ -301,17 +311,40 @@ const r=document.documentElement;r.classList.toggle('a11y-contrast',c);r.classLi
 INDEX_JS = """(()=>{const q=document.getElementById('blogBusca');const cards=[...document.querySelectorAll('.card')];
 const chips=[...document.querySelectorAll('button.tag')];const out=document.getElementById('blogContagem');const empty=document.getElementById('blogVazio');
 const norm=s=>s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();const idx=cards.map(c=>norm(c.textContent));
+const clear=document.getElementById('clearFilter');
 let tag=new URLSearchParams(location.search).get('tag')||'';
-function apply(){const term=norm(q.value.trim());let n=0;cards.forEach((c,i)=>{const okTag=!tag||(' '+c.dataset.tags+' ').includes(' '+tag+' ');
-const ok=okTag&&(!term||idx[i].includes(term));c.hidden=!ok;if(ok)n++;});
+if(!chips.some(b=>b.dataset.tag===tag))tag='';
+function apply(){const term=norm(q.value.trim()).split(/\\s+/);clear.hidden=!tag&&!q.value;let n=0;cards.forEach((c,i)=>{const okTag=!tag||(' '+c.dataset.tags+' ').includes(' '+tag+' ');
+const ok=okTag&&term.every(t=>idx[i].includes(t));c.hidden=!ok;if(ok)n++;});
 chips.forEach(b=>b.setAttribute('aria-pressed',b.dataset.tag===tag?'true':'false'));
 out.textContent=n+(n===1?' post':' posts')+(tag?' · tag: '+tag:'');empty.hidden=n>0;
 const u=new URL(location.href);if(tag)u.searchParams.set('tag',tag);else u.searchParams.delete('tag');history.replaceState(null,'',u);}
-chips.forEach(b=>b.addEventListener('click',()=>{tag=tag===b.dataset.tag?'':b.dataset.tag;apply();}));
-q.addEventListener('input',apply);document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus();}});apply();})();"""
+chips.forEach(b=>b.addEventListener('click',()=>{tag=tag===b.dataset.tag?'':b.dataset.tag;apply();b.closest("details").open=false;q.focus({preventScroll:true});q.scrollIntoView({block:"center"});}));
+clear.addEventListener('click',()=>{q.value='';tag='';apply();q.focus();});
+q.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();clear.click();}});
+q.addEventListener('input',apply);document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest('input,textarea,select,[contenteditable]')){e.preventDefault();q.focus();}});apply();})();"""
 
 
-def head(title: str, description: str, url: str, prefix: str) -> str:
+def cover(slug: str, *, small=False, home=False) -> str:
+    alt = COVERS.get(slug, "").strip()
+    if not alt or not SLUG_RE.fullmatch(slug):
+        raise ValueError(f"Falta capa com descrição em blog-plantao/data/capas.json para {slug}")
+    for filename in ("capa.webp", "mini.webp"):
+        if not (OUT_DIR / slug / "img" / filename).is_file():
+            raise ValueError(f"Imagem ausente: {slug}/img/{filename}")
+    if small:
+        src = ("blog-plantao/" if home else "") + slug + "/img/mini.webp"
+        return f'<img class="bp-thumb" src="{src}" alt="" width="448" height="252" loading="lazy" decoding="async"/>'
+    return (f'<figure class="editorial-cover"><img class="post-cover" src="./img/capa.webp" '
+            f'srcset="./img/mini.webp 448w, ./img/capa.webp 1200w" sizes="(max-width: 860px) 94vw, 824px" '
+            f'alt="{esc(alt)}" width="1200" height="675" decoding="async"/>'
+            '<figcaption>Ilustração editorial gerada com IA para identificar o tema.</figcaption></figure>')
+
+
+def head(title: str, description: str, url: str, prefix: str, slug: str = "") -> str:
+    share = (f'<meta property="og:image" content="{BASE_URL}{esc(slug)}/img/capa.webp"/>'
+             f'<meta property="og:image:alt" content="{esc(COVERS[slug])}"/>'
+             '<meta name="twitter:card" content="summary_large_image"/>') if slug else ""
     return f"""<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -323,6 +356,7 @@ def head(title: str, description: str, url: str, prefix: str) -> str:
 <meta property="og:description" content="{esc(description)}"/>
 <meta property="og:url" content="{esc(url)}"/>
 <meta property="og:type" content="article"/>
+{share}
 <meta name="theme-color" content="#05070d"/>
 <meta name="color-scheme" content="dark light"/>
 <link rel="canonical" href="{esc(url)}"/>
@@ -344,6 +378,7 @@ def head(title: str, description: str, url: str, prefix: str) -> str:
     <nav aria-label="Navegação do blog">
       <a href="{prefix}blog-plantao/index.html">🩺 Todos os posts</a>
       <a href="{prefix}calculadoras/index.html">🧮 Calculadoras</a>
+      <a href="{prefix}ecossistema/index.html#sites-publicos">Projetos 360X</a>
       <a href="{prefix}index.html#blog-plantao">↩ Início</a>
     </nav>
   </div>
@@ -421,7 +456,7 @@ def render_post(post: dict, newer: dict | None, older: dict | None, posts: list[
     nav += "</nav>"
     revisao = meta.get("revisao", "revisão médica do autor pendente")
     url = BASE_URL + meta["slug"] + "/"
-    return head(f"{meta['title']} · Blog de Plantão UTI · AldenirMed 360X", meta["resumo"], url, prefix) + f"""<main id="conteudo" tabindex="-1">
+    return head(f"{meta['title']} · Blog de Plantão UTI · AldenirMed 360X", meta["resumo"], url, prefix, meta["slug"]) + f"""<main id="conteudo" tabindex="-1">
 <article class="wrap">
   {crumbs}
   <script type="application/ld+json">{crumbs_ld}</script>
@@ -429,6 +464,8 @@ def render_post(post: dict, newer: dict | None, older: dict | None, posts: list[
     <span class="kicker">Dúvida de plantão · {esc(meta['tema'])}</span>
     <h1>{esc(meta['title'])}</h1>
     <p class="lead">{esc(meta['resumo'])}</p>
+    <a class="quick-read" href="#leitura">Ir à leitura ↓</a> · <a href="#fontes-titulo">Fontes</a>
+    {cover(meta["slug"])}
     <ul class="meta" aria-label="Dados do post">
       <li><time datetime="{esc(meta['date'])}">🕒 {esc(when(meta['date']))}</time></li>
       <li>🎯 Nível {esc(meta['nivel'])}</li>
@@ -436,7 +473,7 @@ def render_post(post: dict, newer: dict | None, older: dict | None, posts: list[
     </ul>
     <ul class="tags" aria-label="Tags">{tags}</ul>
   </header>
-  <p class="aviso" role="note">⚠️ Texto educacional para discussão entre profissionais. Doses e critérios citados reproduzem protocolos e normas publicados e
+  <p class="aviso" role="note" id="leitura" tabindex="-1">⚠️ Texto educacional para discussão entre profissionais. Doses e critérios citados reproduzem protocolos e normas publicados e
   <strong>dependem do protocolo local</strong>, do contexto do paciente e do julgamento da equipe assistente.</p>
   {toc_html}
   {body}
@@ -481,10 +518,11 @@ def render_index(posts: list[dict]) -> str:
         keys = " ".join(tag_key(t) for t in m["tags"])
         tags = "".join(f'<li><span class="tag">#{esc(t)}</span></li>' for t in m["tags"])
         cards.append(f"""<li class="card" data-tags="{esc(keys)}">
-      <time class="when" datetime="{esc(m['date'])}">🕒 {esc(when(m['date']))}</time> <span class="when">· {esc(m['tema'])} · {esc(m['nivel'])}</span>
+      <div class="card-visual">{cover(m["slug"], small=True)}</div>
+      <div class="card-text"><time class="when" datetime="{esc(m['date'])}">🕒 {esc(when(m['date']))}</time> <span class="when">· {esc(m['tema'])} · {esc(m['nivel'])}</span>
       <h2><a href="{esc(m['slug'])}/index.html">{esc(m['title'])}</a></h2>
       <p>{esc(m['resumo'])}</p>
-      <ul class="tags" aria-label="Tags">{tags}</ul>
+      <ul class="tags" aria-label="Tags">{tags}</ul></div>
     </li>""")
     total = len(posts)
     updated = when(posts[0]["meta"]["date"]) if posts else "—"
@@ -502,7 +540,10 @@ def render_index(posts: list[dict]) -> str:
   <div class="tools">
     <label class="skip" for="blogBusca">Buscar nos posts</label>
     <input id="blogBusca" type="search" placeholder="Buscar por droga, síndrome ou palavra (atalho: /)" autocomplete="off"/>
-    <ul class="tags" aria-label="Filtrar por tag">{chips}</ul>
+    <div class="filters">
+      <details><summary>Filtrar por assunto</summary><ul class="tags" aria-label="Filtrar por tag">{chips}</ul></details>
+      <button id="clearFilter" type="button" hidden>Limpar filtros</button>
+    </div>
     <p class="count" id="blogContagem" aria-live="polite">{total} posts</p>
   </div>
   <ol class="cards" reversed>
@@ -529,6 +570,7 @@ def render_home_block(posts: list[dict]) -> str:
         badge = ' <span class="bp360-new">NOVO</span>' if fresh else ""
         items.append(
             f'<li><a href="blog-plantao/{esc(m["slug"])}/index.html">'
+            + cover(m["slug"], small=True, home=True) +
             f'<time datetime="{esc(m["date"])}">🕒 {esc(when(m["date"]))} · {esc(m["tema"])}</time>'
             f'<b>{esc(m["title"])}{badge}</b><small>{esc(m["resumo"])}</small></a></li>')
     total = len(posts)
@@ -577,6 +619,7 @@ def outputs(posts: list[dict]) -> dict[Path, str]:
             "tags": p["meta"]["tags"], "tema": p["meta"]["tema"], "nivel": p["meta"]["nivel"],
             "resumo": p["meta"]["resumo"], "url": f"blog-plantao/{p['meta']['slug']}/index.html",
             "source": p["source"],
+            "thumbnail": f"blog-plantao/{p['meta']['slug']}/img/mini.webp",
         } for p in posts],
     }
     files[FEED] = json.dumps(feed, ensure_ascii=False, indent=2) + "\n"

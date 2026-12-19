@@ -208,6 +208,8 @@ PUBLIC_DOCUMENT_TRANSFORM_EXCLUSIONS = frozenset(
     }
 )
 ANALYTICS_EXCLUDED_PREFIXES = (
+    # Consulta e importação local do relatório sem contador de terceiros.
+    "18_Centro_Tripulacao/painel-visitas.html",
     # Conta e assinatura: sem injeção de métricas nas telas autenticadas.
     "membros/",
     "02_Biblioteca_IA_Engine/previews/",
