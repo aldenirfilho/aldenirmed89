@@ -314,6 +314,19 @@
     </section>
   </div>
 
+  <script type="application/json" id="capas-portal">{
+  "upgrade-navegacao-biblioteca-radar-tripulacao-2026-09-11": "pesquisa",
+  "2026-08-21-almanaque-ecg-chega-a-60-modelos-com-decisao-em-30-s-264177be": "sinais",
+  "2026-08-21-almanaque-ecg-ganha-30-modelos-visuais-pesquisaveis-02511484": "ecg",
+  "2026-08-21-nova-secao-interativa-organiza-a-sindrome-coronarian-953e278e": "coracao",
+  "2026-07-30-cronograma-ganha-sextas-de-expansao-e-fila-de-novos--c8db1083": "grade",
+  "2026-07-29-rotina-diaria-cresce-para-60-minutos-com-pulso-conti-f862a546": "rotina",
+  "2026-07-29-rotina-diaria-escolhe-tres-secoes-em-29-minutos-ec8e5655": "trilhas",
+  "upgrade-integridade-canais-2026-07-25": "privacidade",
+  "upgrade-portal-vivo-2026-07-25": "portal",
+  "upgrade-radar-referenciado-2026-07-25": "radar",
+  "upgrade-diretorio-medico-2026-07-25": "diretorio"
+}</script>
   <script src="./data/posts.js"></script>
   <script>
   "use strict";
@@ -383,19 +396,7 @@
       if(status==="confirmed")return "Revisão clínica confirmada";
       return "Fonte conferida";
     }
-    const upgradeArt=new Map(Object.entries({
-  "upgrade-navegacao-biblioteca-radar-tripulacao-2026-09-11": "pesquisa",
-  "2026-08-21-almanaque-ecg-chega-a-60-modelos-com-decisao-em-30-s-264177be": "sinais",
-  "2026-08-21-almanaque-ecg-ganha-30-modelos-visuais-pesquisaveis-02511484": "ecg",
-  "2026-08-21-nova-secao-interativa-organiza-a-sindrome-coronarian-953e278e": "coracao",
-  "2026-07-30-cronograma-ganha-sextas-de-expansao-e-fila-de-novos--c8db1083": "grade",
-  "2026-07-29-rotina-diaria-cresce-para-60-minutos-com-pulso-conti-f862a546": "rotina",
-  "2026-07-29-rotina-diaria-escolhe-tres-secoes-em-29-minutos-ec8e5655": "trilhas",
-  "upgrade-integridade-canais-2026-07-25": "privacidade",
-  "upgrade-portal-vivo-2026-07-25": "portal",
-  "upgrade-radar-referenciado-2026-07-25": "radar",
-  "upgrade-diretorio-medico-2026-07-25": "diretorio"
-}));
+    const upgradeArt=new Map(Object.entries(JSON.parse(document.getElementById("capas-portal").textContent)));
     function postHTML(item){
       const art=upgradeArt.get(item.id);
       const sourceUrl=safeUrl(item.source?.url||"#"),isUpgrade=item.type==="system-upgrade";

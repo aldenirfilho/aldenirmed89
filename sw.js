@@ -461,6 +461,8 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
 
   if (url.pathname.endsWith("/manifest.webmanifest") ||
+      url.pathname.endsWith("/15_Radar_Cientifico/data/radar.js") ||
+      url.pathname.endsWith("/15_Radar_Cientifico/data/radar-history.json") ||
       url.pathname.endsWith("/data/site-analytics.json") ||
       url.pathname.endsWith("/blog-plantao/data/posts.json") ||
       url.pathname.endsWith("/blog-plantao/data/posts.en.json") ||

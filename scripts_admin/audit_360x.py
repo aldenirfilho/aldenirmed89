@@ -142,7 +142,7 @@ class Audit:
         for item in self.read("data/editorial/registry.json")["items"]:
             for asset in item.get("assetEvidence", []):
                 name = asset.get("path", "")
-                if not name.startswith(("blog-plantao/", "mensagens-que-importam/", "ecossistema/assets/previews/")):
+                if not name.startswith(("blog-plantao/", "mensagens-que-importam/", "17_Portal_Vivo/capas/", "ecossistema/assets/previews/")):
                     continue
                 target = (self.root / name).resolve()
                 checked += 1
@@ -217,6 +217,19 @@ class Audit:
         self.summary["estudos publicados"] = len(entries)
         self.summary["capas distintas dos estudos"] = len(seen)
 
+        portal = "17_Portal_Vivo/index.html"
+        banners = json.loads(self.document(portal).catalogs.get("capas-portal", "{}"))
+        updates = {post["id"] for post in self.read("17_Portal_Vivo/data/posts.json")["posts"]}
+        if not updates or updates != set(banners):
+            self.flag(portal, "Conferir as ilustrações das atualizações em capas-portal.")
+        seen = {}
+        for key, name in banners.items():
+            if not re.fullmatch(r"[a-z0-9-]+", name):
+                self.flag(portal, "Revisar identificador da ilustração do Portal Vivo.")
+                continue
+            self.image(portal, {"src": f"capas/{name}.svg"}, key, seen, ".svg", thumbnail=True)
+        self.summary["ilustrações distintas do Portal Vivo"] = len(seen)
+
     def network(self):
         self.check("build_360x_panel", "--check")
         projects = self.read(SITES)["projects"]
@@ -227,9 +240,18 @@ class Audit:
             self.flag(SITES, "Revisar diretório vazio, IDs ou URLs duplicados.")
         edges = self.read("ecossistema/data/mapa-conexoes.json")["connections"]
         self.summary["conexões 360X"] = len(edges)
+        connected = set()
+        pairs = set()
         for edge in edges:
-            if not {edge["source"], edge["target"]} <= ids:
+            pair = frozenset((edge["source"], edge["target"]))
+            if len(pair) != 2 or pair in pairs:
+                self.flag("ecossistema/data/mapa-conexoes.json", "Revisar ligação com o próprio destino ou conexão duplicada.")
+            pairs.add(pair)
+            connected.update(pair)
+            if not pair <= ids:
                 self.flag("ecossistema/data/mapa-conexoes.json", "Corrigir conexão com destino ausente.")
+        for project in sorted(ids - connected):
+            self.flag(project, "Sugerir uma ligação temática para o destino isolado no mapa.", "P3")
         for name in ("index.html", "mapa.html", "painel.html"):
             page = "ecossistema/" + name
             links = {url for tag, url in self.document(page).refs if tag == "a"}

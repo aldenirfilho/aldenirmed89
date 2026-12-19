@@ -40,8 +40,12 @@ class AuditTests(unittest.TestCase):
         self.put("blog-plantao/c/truncada.webp", cover[:-4])
         self.put(MESSAGES, '<script type="application/json" id="dados-posts">{"um": {}, "_fim": 0}</script>'
                            '<script type="application/json" id="capas-estudos">{"dois":{}}</script>')
+        self.put("17_Portal_Vivo/index.html", '<script type="application/json" id="capas-portal">{"a":"arte"}</script>')
+        self.put("17_Portal_Vivo/data/posts.json", {"posts": [{"id":"a"}]})
+        self.put("17_Portal_Vivo/capas/arte.svg", (ROOT / "17_Portal_Vivo/capas/ecg.svg").read_bytes())
         with patch.object(Audit, "check"):
             report = Audit(self.root).run(["capas"], "P2")
+        self.assertEqual(report["summary"]["ilustrações distintas do Portal Vivo"], 1)
         self.assertEqual(report["summary"]["capas distintas de plantão"], 1)
         self.assertEqual(report["totals"]["P1"], 3)  # alt, truncamento e estudo sem capa
         self.assertEqual(report["summary"]["miniaturas distintas de plantão"], 3)

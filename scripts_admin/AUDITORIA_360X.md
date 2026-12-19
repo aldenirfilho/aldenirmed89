@@ -7,8 +7,8 @@ O GitHub Actions verifica o código em cada pull request para `main` e a cada at
 | Agente | O que verifica |
 |---|---|
 | `rotas` | Rotas, aliases, manifests e consistência do registro editorial com os validadores do site. Confere também os hashes SHA-256 registrados para os dois blogs e as capas do ecossistema. |
-| `capas` | Blog gerado em dia, capa WebP com texto alternativo e miniatura por post. Cada estudo em Mensagens que Importam deve ter uma entrada em `capas-estudos`, texto alternativo e SVG local aceito pelo validador. Identifica cópias pelos bytes e revisa o peso das imagens. |
-| `ecossistema` | Destinos 360X, ligações do mapa, painel em dia, rotas internas e presença dos links no HTML mesmo sem JavaScript. |
+| `capas` | Blog gerado em dia, capa WebP com texto alternativo e miniatura por post. Cada estudo em Mensagens que Importam deve ter uma entrada em `capas-estudos`, texto alternativo e SVG local aceito pelo validador. Verifica também as capas de cada atualização no Portal Vivo. Identifica cópias pelos bytes e revisa o peso das imagens. |
+| `ecossistema` | Destinos 360X, ligações duplicadas ou ausentes no mapa, painel em dia, rotas internas e presença dos links no HTML mesmo sem JavaScript. |
 | `acessibilidade` | Idioma, título, viewport para celular, IDs repetidos e atributo alt no HTML das páginas canônicas, posts e monitor. |
 | `visitas` | Seleção de páginas, configuração e validade do arquivo diário agregado pelo mesmo código do monitor. A consulta pública verifica resposta, formato e permissão de leitura do navegador, sem incluir as contagens no relatório. |
 

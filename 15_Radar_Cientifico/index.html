@@ -342,7 +342,7 @@
   <main>
     <section class="hero" id="briefing" aria-labelledby="pageTitle">
       <div>
-        <div class="eyebrow">Estação independente · atualização diária e contínua</div>
+        <div class="eyebrow">Estação Radar Diário · curadoria por edição</div>
         <h1 id="pageTitle">O que importa, organizado no tempo.</h1>
         <p class="lead">Portal cronológico de Medicina Intensiva, Clínica Médica, POCUS, IA, tecnologia, TEMI, SUS, Brasil, Ceará e saúde global — agora com um terceiro canal de produtividade e compras auditadas. Data da fonte, entrada editorial, preço e conferência permanecem separados e visíveis.</p>
         <div class="edition">
@@ -370,7 +370,7 @@
       <div class="control-top">
         <div class="search-field">
           <label for="search">Pesquisar no arquivo do Radar</label>
-          <input id="search" type="search" autocomplete="off" placeholder="Ex.: choque, POCUS, IA, TEMI, delirium, notebook…"/>
+          <input id="search" type="search" autocomplete="off" placeholder="Tema, DOI ou PMID"/>
         </div>
         <div class="quick-filters" role="toolbar" aria-label="Editorias">
           <button class="filter-button" type="button" data-section="all" aria-pressed="true">Tudo</button>
@@ -394,7 +394,8 @@
           <button class="date-button" id="todayButton" type="button">Hoje</button>
           <button class="date-button" id="previousButton" type="button">← Anterior</button>
           <button class="date-button" id="nextButton" type="button">Próximo →</button>
-          <button class="date-button" id="allDatesButton" type="button">Todas</button>
+          <button class="date-button" id="allDatesButton" type="button">Todas as datas</button>
+          <button class="date-button" id="clearRadar" type="button">Limpar filtros</button>
           <button class="date-button" id="sourceWindowButton" type="button">Recorte de 5 dias</button>
         </nav>
         <div class="select-field">
@@ -462,7 +463,7 @@
     <section class="section" id="referencias-biblioteca" aria-labelledby="libraryReferencesTitle">
       <div class="section-head">
         <div><div class="eyebrow">Biblioteca IA · revisão de fontes</div><h2 id="libraryReferencesTitle">Referências para os 7 documentos</h2></div>
-        <p>Fontes anteriores consultadas nesta atualização. Os anos originais estão preservados; estes materiais não são novidades dos últimos cinco dias.</p>
+        <p>Referências de edições anteriores e documentos da Biblioteca IA. Consulte o ano de publicação de cada fonte.</p>
       </div>
       <p class="small-note">Os documentos da Biblioteca são prévias educacionais em revisão médica. Estas referências ajudam a conferir o conteúdo; não certificam cada afirmação dos arquivos.</p>
       <div class="reference-grid" id="libraryReferences"></div>
@@ -564,7 +565,7 @@
     const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
     const safeUrl=value=>{try{const url=new URL(value);return url.protocol==="https:"?url.href:"#"}catch(_){return "#"}};
     const asDate=value=>{
-      const normalized=/^\d{4}-\d{2}-\d{2}$/.test(String(value))?`${value}T12:00:00`:value;
+      const normalized=/^\d{4}-\d{2}-\d{2}$/.test(String(value))?`${value}T12:00:00-03:00`:value;
       const parsed=new Date(normalized);return Number.isNaN(parsed.valueOf())?new Date(0):parsed;
     };
     const dateKey=value=>String(value||"").slice(0,10);
@@ -600,8 +601,12 @@
 
     $("editionDate").textContent=`Edição atual · ${dateShort(radar.editionDate)}`;
     $("lastScan").textContent=`Conferido ${dateShort(radar.lastScanAt||radar.generatedAt)} às ${timeShort(radar.lastScanAt||radar.generatedAt)}`;
-    $("sourceWindowNote").textContent=sourceWindow?`${sourceWindow.label} · ${items.filter(inSourceWindow).length} leituras selecionadas. Publicação científica, divulgação de recurso e notícia institucional estão identificadas em cada card. Prévia educacional em revisão médica.`:"Consulte a data original e o tipo de fonte em cada leitura.";
+    $("sourceWindowNote").textContent=sourceWindow?`${sourceWindow.label} · ${items.filter(inSourceWindow).length} leituras selecionadas. Confira a data e as limitações de cada fonte. Revisão médica pendente.`:"Consulte a data original e o tipo de fonte em cada leitura.";
     $("sourceWindowButton").hidden=!sourceWindow;
+    if(sourceWindow){
+      const days=Math.round((Date.parse(sourceWindow.end)-Date.parse(sourceWindow.start))/86400000)+1;
+      if(days>0)$("sourceWindowButton").textContent="Recorte de "+days+" dias";
+    }
     $("libraryReferences").innerHTML=(radar.libraryReferences||[]).map(reference=>`<article class="reference-card"><h3>${esc(reference.topic)}</h3><p><a href="${esc(safeUrl(reference.url))}" target="_blank" rel="noopener noreferrer">${esc(reference.title)} ↗</a></p><p><strong>Data original:</strong> ${esc(reference.date)}</p><p>${esc(reference.note)}</p>${reference.secondaryUrl?`<a href="${esc(safeUrl(reference.secondaryUrl))}" target="_blank" rel="noopener noreferrer">Abrir adendo ↗</a>`:""}${reference.relatedSource?`<p><a href="${esc(safeUrl(reference.relatedSource.url))}" target="_blank" rel="noopener noreferrer">${esc(reference.relatedSource.title)} ↗</a><br/>${esc(reference.relatedSource.date)}</p>`:""}${reference.documentId?`<p><a class="button" href="../02_Biblioteca_IA_Engine/index.html?doc=${esc(encodeURIComponent(reference.documentId))}">📖 Ler documento na Biblioteca</a></p>`:""}</article>`).join("");
     $("methodText").textContent=radar.editorialNote||"Curadoria por relevância, recência e nível de evidência.";
     $("freshnessPolicy").textContent=radar.freshnessPolicy||"A data da fonte nunca é alterada para simular novidade.";
@@ -654,7 +659,7 @@
     function searchableText(item){
       const visual=visualsByItem.get(item.id),didactic=item.didactic||{},transcript=visual?.transcript||{};
       return normalize([
-        item.title,item.summary,item.source,item.topic,item.kind,item.evidenceLevel,item.why,item.caveat,item.routineImpact,
+        item.title,item.doi,item.pmid,item.id,item.summary,item.source,item.topic,item.kind,item.evidenceLevel,item.why,item.caveat,item.routineImpact,
         ...Object.values(didactic).flat(),...Object.values(item.price||{}).flat(),
         ...Object.values(item.commerce||{}).flat(),visual?.title,visual?.caption,...Object.values(transcript)
       ].flat().join(" "));
@@ -667,7 +672,9 @@
       if(state.section==="commercial"&&item.section!=="commercial")return false;
       if(state.section==="visual"&&!visualsByItem.has(item.id))return false;
       if(state.topic!=="all"&&item.topic!==state.topic)return false;
-      return !state.query||searchableText(item).includes(state.query);
+      if(!state.query)return true;
+      const text=searchableText(item);
+      return state.query.split(/\s+/).every(term=>text.includes(term));
     }
     function sortedItems(){
       return items.filter(matches).sort((a,b)=>{
@@ -821,7 +828,7 @@
         if(!groups.has(date))groups.set(date,[]);groups.get(date).push(item);
       });
       $("chronologicalFeed").innerHTML=shown.length?[...groups].map(([date,groupItems])=>groupHTML(groupItems,date)).join(""):'<div class="empty"><strong>Nenhuma atualização encontrada.</strong><br/>Tente remover um filtro ou pesquisar outro termo.</div>';
-      $("resultsStatus").textContent=`${filtered.length} ${filtered.length===1?"resultado":"resultados"} · ${shown.length} exibidos`;
+      $("resultsStatus").textContent=(state.date==="all"?"Todas as datas · ":"")+`${filtered.length} ${filtered.length===1?"resultado":"resultados"} · ${shown.length} exibidos`;
       $("loadMore").hidden=shown.length>=filtered.length;
       $("loadMore").textContent=`Carregar mais atualizações (${filtered.length-shown.length} restantes)`;
     }
@@ -837,7 +844,20 @@
       renderFeed();
     }));
     $("topicSelect").addEventListener("change",event=>{state.topic=event.target.value;state.limit=state.date==="all"?12:20;renderFeed()});
-    $("search").addEventListener("input",event=>{state.query=normalize(event.target.value.trim());state.limit=state.date==="all"?12:20;renderFeed()});
+    $("clearRadar").addEventListener("click",()=>{
+      state.query=$("search").value="";
+      state.topic=$("topicSelect").value="all";
+      state.section="all";
+      document.querySelectorAll("[data-section]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.section==="all")));
+      selectDate("all");
+      $("search").focus();
+    });
+    $("search").addEventListener("input",event=>{
+      state.query=normalize(event.target.value.trim());
+      state.limit=state.date==="all"?12:20;
+      if(state.query && state.date!=="all" && !items.some(matches))selectDate("all");
+      else renderFeed();
+    });
     $("chronologicalFeed").addEventListener("click",event=>{
       const button=event.target.closest("[data-gpt]");if(!button)return;
       const item=itemById.get(button.dataset.gpt);if(!item)return;
