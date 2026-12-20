@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-theme="dark" data-visual-profile="aerospace">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://aldenirrochadeoliveirafilho1989.goatcounter.com; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://raw.githubusercontent.com/aldenirfilho/aldenirmed89/audiencia-diaria/ https://aldenirrochadeoliveirafilho1989.goatcounter.com; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="color-scheme" content="dark light"><title>Painel diário de visitantes · AldenirMed89</title>
 <meta name="description" content="Painel público de visitas registradas e disponibilidade de métricas agregadas da plataforma educacional AldenirMed89.">
 <link rel="icon" type="image/png" sizes="64x64" href="../assets/icons/360x-v1/icon-64.png"><link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/360x-v1/apple-touch-icon-180.png"><link rel="stylesheet" href="./assets/styles.css">
@@ -12,13 +12,41 @@
 <header class="mission-header"><a class="brand" href="./"><img src="../assets/brand-360x/aldenirmed-360x-mark.svg" alt="" width="44" height="44"><span><strong>ALDENIRMED 360X</strong><small>Centro da Tripulação</small></span></a><a class="home-link" href="../">← Site</a></header>
 <main id="main" class="page-shell daily-shell audience">
 <h1>Visitas ao AldenirMed 360X</h1>
-<nav class="crew-shortcuts" aria-label="Atalhos do Centro"><a href="#importar">Estimativa de visitantes</a><a href="./conectar.html#visitas">Como importar</a><a href="./">Centro da Tripulação</a><a href="./divulgacao.html">Divulgação</a></nav>
+<nav class="crew-shortcuts" aria-label="Atalhos do Centro"><a href="#automatico">Fechamento diário</a><a href="#audiencia">Hoje e histórico</a><a href="./#associacao">Associação gratuita</a><a href="./">Centro da Tripulação</a><a href="./divulgacao.html">Divulgação</a></nav>
+<section id="automatico" aria-labelledby="autoTitle" class="panel-card">
+  <div class="audience-heading">
+    <div><p class="eyebrow">RELATÓRIO AUTOMÁTICO · UTC</p><h2 id="autoTitle">Último dia completo</h2></div>
+    <div class="date-switch">
+      <label for="reportDay">Consultar dia</label>
+      <input type="date" id="reportDay" min="2026-12-19">
+      <button type="button" class="secondary-button" id="reportLatest">Ontem</button>
+    </div>
+  </div>
+  <p id="autoStatus" class="audience-note" role="status">Procurando o fechamento mais recente…</p>
+  <div class="metric-grid">
+    <article class="metric-card"><span>Visitantes estimados</span><strong id="autoVisitors">—</strong><small id="visitorExplanation">Navegadores distintos no dia</small></article>
+    <article class="metric-card"><span>Visitas no site</span><strong id="autoVisits">—</strong><small>Uma pessoa pode visitar várias páginas.</small></article>
+    <article class="metric-card"><span>Páginas com visitas</span><strong id="autoCoverage">—</strong><small>Entre as páginas acompanhadas</small></article>
+  </div>
+  <h3>Seções mais visitadas no dia</h3>
+  <ol id="autoRanking" class="visit-bars"></ol>
+  <button type="button" id="autoMore" class="secondary-button" aria-controls="autoRanking" aria-expanded="false" hidden>Mostrar todas</button>
+  <p class="audience-note">O Blog de Plantão inclui os artigos. As demais seções usam suas páginas de entrada. O total inclui páginas fora da lista. Um traço indica que faltam dados.</p>
+  <details id="privacidade" class="daily-details"><summary>Como contamos visitantes e como desativar</summary>
+    <p>O fechamento usa o dia UTC, das 21h da véspera às 20h59 em Fortaleza. A atualização automática está prevista para 07h17 de Fortaleza do dia seguinte. O dia 21/12/2026 é o primeiro dia completo com a nova medição.</p>
+    <p>O site salva neste navegador apenas a data UTC do último acesso medido para enviar ao GoatCounter um único evento de alcance no dia, igual para todos. Esse sinal não inclui identificador do leitor, e-mail, pesquisa ou página. O ranking usa as visitas por página, separadas do evento de alcance. Apenas os totais e o ranking são publicados no relatório.</p>
+    <p>Mais de um aparelho, limpeza de dados ou navegação privada podem contar uma pessoa várias vezes. Um navegador compartilhado pode reunir várias pessoas. Bloqueios e páginas sem medição reduzem a cobertura. Os números são estimativas.</p>
+    <button type="button" id="privacyChoice" class="secondary-button">Desativar contagem neste navegador</button>
+    <p class="audience-note" id="privacyState" role="status"></p>
+    <a href="https://www.goatcounter.com/help/sessions" target="_blank" rel="noreferrer">Sessões do GoatCounter</a>
+  </details>
+</section>
 <section id="audiencia" aria-labelledby="publicTitle">
   <div class="audience-heading">
-    <h2 id="publicTitle">Visitas registradas</h2>
+    <h2 id="publicTitle">Hoje e histórico de visitas</h2>
     <button class="secondary-button" type="button" id="refreshCounter">Atualizar contagens</button>
   </div>
-  <p class="audience-note">Uma pessoa pode visitar várias páginas. Para estimar visitantes por dia, <a href="#importar">abra o relatório de sessões</a>.</p>
+  <p class="audience-note">O dia de hoje ainda está em andamento. A estimativa de navegadores aparece no <a href="#automatico">fechamento diário</a>.</p>
   <div class="metric-grid">
     <article class="metric-card"><span>Hoje · UTC</span><strong id="visitsToday">—</strong><small id="todayLabel">Dia em andamento</small></article>
     <article class="metric-card"><span>Últimos 7 dias · UTC</span><strong id="visitsWeek">—</strong><small id="weekLabel">Inclui hoje</small></article>
@@ -51,9 +79,9 @@
   </details>
 </section>
 <section aria-labelledby="reportTitle" id="relatorio">
-<h2 id="reportTitle">Visitantes estimados por dia</h2>
-<p class="audience-note">Os dados de sessões e visualizações abaixo vêm de um arquivo, separado do contador público.</p>
-<details class="daily-details" id="importar" open>
+<h2 id="reportTitle">Consulta opcional por sessões</h2>
+<p class="audience-note">Para comparar com uma exportação anterior do GoatCounter, use esta ferramenta. O relatório automático acima funciona sem arquivos.</p>
+<details class="daily-details" id="importar">
   <summary>Importar relatório privado</summary>
   <p id="importDailyHelp">Escolha um CSV v2 descompactado do <a href="https://aldenirrochadeoliveirafilho1989.goatcounter.com/" target="_blank" rel="noreferrer">GoatCounter</a> ou o JSON agregado do <a href="./conectar.html#visitas">conversor</a>. O arquivo fica apenas na memória desta aba. Recarregue ou descarte para limpar os dados.</p>
   <label for="importDaily">CSV ou JSON de até 5 MB</label>
@@ -73,6 +101,7 @@
 <noscript><p>Ative JavaScript para consultar e importar relatórios.</p></noscript>
 </main>
 <script src="./assets/daily-metrics-core.js?v=20261218"></script>
+<script src="./assets/automatic-report.js"></script>
 <script src="./assets/visit-counter.js"></script>
 <script src="./assets/daily-metrics.js?v=20261218"></script>
 </body></html>

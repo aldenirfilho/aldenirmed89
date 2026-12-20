@@ -1,0 +1,61 @@
+/* A área de avisos usa os mesmos perfis de leitura do Centro. */
+:is(#associacao,#novidades,#avisos,#visitas){scroll-margin-top:90px}
+.membership:focus-visible,.membership article:focus-visible{outline:2px solid var(--cyan);outline-offset:5px}
+.membership #feedURL{font-size:1rem;line-height:1.35;overflow-wrap:anywhere;word-break:break-all}
+.membership{font-size:.96rem;line-height:1.55;overflow-wrap:anywhere}
+.membership :is(article,fieldset,select,button,input){min-width:0;max-width:100%}
+.membership .section-heading{align-items:baseline;flex-wrap:wrap;gap:10px}
+.membership :is(.section-heading>div,.member-toolbar h3){min-width:0}
+.membership .section-heading>div{flex:1 1 480px}
+.membership :is(h2,h3){line-height:1.2;text-wrap:balance}
+.membership h3{font-size:clamp(1.1rem,2vw,1.32rem)}
+.member-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.membership p:not(.eyebrow),.membership ol{color:var(--soft);margin:12px 0;font-size:.93rem}
+.membership ol{padding-inline-start:21px}
+.membership ol li{margin-block:5px}
+.membership b{color:var(--text)}
+.membership :is(a:not(.primary-button),summary){color:var(--cyan);text-underline-offset:.18em}
+.membership details{margin-top:15px;border-top:1px solid var(--line)}
+.membership summary{cursor:pointer;font-weight:700;padding-block:12px}
+.membership summary:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.membership :is(select,input){font-size:1rem}
+.membership :is(.button-row,fieldset){margin-top:15px}
+.membership :is(legend,label){font-size:.93rem;color:var(--text);font-weight:700}
+.membership .member-status:not(:empty){border-left:3px solid var(--cyan);padding-left:12px}
+.membership .member-status:empty{display:none}
+.membership .member-status[data-error]{border-color:var(--amber);color:var(--amber)}
+.member-options{display:grid;gap:6px;margin:7px 0 0}
+.member-options label{
+  display:flex;align-items:center;gap:10px;padding:9px 12px;margin:0;line-height:1.3;
+  border-radius:11px;border:1px solid var(--line);min-height:44px;cursor:pointer;font-weight:500
+}
+.member-options input{flex:none;margin:0;width:19px;height:19px;accent-color:var(--cyan)}
+.member-options label:has(input:checked){background:var(--panel-2)}
+.member-options label:hover{border-color:var(--cyan)}
+.crew-join,.membership .primary-button{
+  background:linear-gradient(120deg,#4ee8ef,#85efc7);color:#03161d;text-decoration:none;
+  display:inline-flex;align-items:center;justify-content:center
+}
+#novidades{margin-top:16px}
+.member-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+#newsList{list-style:none;padding:0;margin:0}
+#newsList li{padding:12px 0;border-top:1px solid var(--line)}
+#newsList span{display:block;color:var(--soft);font-size:.86rem}
+#newsList a{display:inline-block;font-weight:650;margin-top:3px}
+#newsList a:hover{color:var(--text)}
+@media(max-width:900px){
+  .member-columns{grid-template-columns:minmax(0,1fr)}
+  :is(#associacao,#novidades,#avisos,#visitas){scroll-margin-top:140px}
+  .membership .section-heading>div{flex:auto}
+}
+@media(max-width:560px){
+  :is(#associacao,#novidades,#avisos,#visitas){scroll-margin-top:185px}
+  .membership .panel-card{padding:16px}
+  .membership #feedURL{height:calc(4.05rem + 24px)}
+  .membership .section-heading nav{gap:6px 12px}
+  .membership .button-row>*{width:100%}
+}
+@media(max-height:500px){
+  .mission-header{position:static}
+  :is(#associacao,#novidades,#avisos,#visitas){scroll-margin-top:15px}
+}

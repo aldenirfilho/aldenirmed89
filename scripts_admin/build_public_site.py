@@ -1444,6 +1444,8 @@ def inject_public_metadata(site: Path, analytics: dict) -> int:
         if analytics_allowed:
             head_lines.append(f'<link rel="stylesheet" href="{identity_css_href}">')
             head_lines.append(f'<link rel="stylesheet" href="{css_href}">')
+        if analytics_allowed:
+            head_lines.append(f'<link rel="alternate" type="application/atom+xml" title="AldenirMed 360X" href="{root_prefix}18_Centro_Tripulacao/feeds/todos.xml">')
         head_block = "\n".join(head_lines)
         closing_head = closing_document_tag(html, "head")
         if closing_head is not None:
@@ -1461,8 +1463,13 @@ def inject_public_metadata(site: Path, analytics: dict) -> int:
                 f'data-counter-enabled="{str(counter_enabled).lower()}" '
                 f'data-site-code="{html_lib.escape(site_code, quote=True)}" '
                 f'data-public-host="{PUBLIC_HOST}" '
+                f'data-daily-event="am360x-navegador-dia-v1" '
                 f'data-config="{config_href}"></script>'
             )
+            if enabled and relative.as_posix() != "404.html":
+                body_blocks.append(f'<script defer src="{root_prefix}assets/daily-reach.js"></script>')
+            if relative.as_posix() != "18_Centro_Tripulacao/index.html":
+                body_blocks.append(f'<script defer src="{root_prefix}18_Centro_Tripulacao/assets/associacao.js"></script>')
             body_block = "\n".join(body_blocks)
             closing_body = closing_document_tag(html, "body")
             if closing_body is not None:
@@ -1889,6 +1896,12 @@ def build(root: Path, site: Path) -> int:
         )
 
     write_public_library_metadata(root, site, library_plan)
+    if (site / "18_Centro_Tripulacao/index.html").is_file():
+        try:
+            from community_updates import build_updates
+        except ModuleNotFoundError:
+            from scripts_admin.community_updates import build_updates
+        build_updates(root, site)
     (site / ".nojekyll").touch(exist_ok=True)
     rebranded = migrate_public_identity(site)
     attributed = inject_editorial_attribution(site)

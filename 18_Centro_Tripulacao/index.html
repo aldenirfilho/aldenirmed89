@@ -5,12 +5,14 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
   <meta name="color-scheme" content="dark light"/>
   <meta name="theme-color" content="#071422"/>
-  <title>Centro da Tripulação · Antigravity</title>
-  <meta name="description" content="Portal de tripulantes, assinatura consentida, preferências e métricas agregadas da missão Antigravity."/>
+  <title>Centro da Tripulação · AldenirMed 360X</title>
+  <meta name="description" content="Associação gratuita ao AldenirMed 360X. Escolha seções, acompanhe novas publicações por e-mail ou ative avisos neste navegador."/>
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://aldenirrochadeoliveirafilho1989.goatcounter.com; img-src 'self' data: https://aldenirrochadeoliveirafilho1989.goatcounter.com; style-src 'self'; script-src 'self' https://gc.zgo.at; base-uri 'self'; form-action 'self'; object-src 'none'"/>
   <link rel="icon" type="image/png" sizes="64x64" href="../assets/icons/360x-v1/icon-64.png"/>
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/360x-v1/apple-touch-icon-180.png"/>
   <link rel="stylesheet" href="./assets/styles.css"/>
+  <link rel="stylesheet" href="./assets/associacao.css"/>
+  <link rel="alternate" type="application/atom+xml" title="Novidades do AldenirMed 360X" href="./feeds/todos.xml"/>
 </head>
 <body>
   <a class="skip-link" href="#main">Ir ao conteúdo principal</a>
@@ -48,14 +50,15 @@
         <article class="hero-copy">
           <p class="eyebrow">MISSÃO AEROESPACIAL · APRENDIZADO CONTÍNUO</p>
           <h1 id="crewTitle">Tripulantes em busca de conhecimento científico</h1>
-          <p class="hero-lead">Um ponto de encontro para acompanhar o alcance da plataforma, escolher como receber atualizações e manter sua identidade de tripulante — com privacidade desde o projeto.</p>
+          <p class="hero-lead">Escolha os assuntos do seu plantão e acompanhe novos conteúdos por e-mail ou pelo navegador. Você pode cancelar quando quiser.</p>
           <div class="hero-actions">
-            <button type="button" id="joinMission" class="primary-button">Entrar ou criar conta</button>
+            <a class="primary-button crew-join" href="#associacao">Associar-se grátis</a>
+            <button type="button" id="joinMission" class="secondary-button">Conta do portal</button>
             <button type="button" class="secondary-button" data-view="settings">Personalizar experiência</button>
           </div>
           <ul class="trust-list" aria-label="Compromissos de privacidade">
-            <li>🔐 Senha enviada somente por TLS ao provedor de autenticação</li>
-            <li>✉️ E-mail diário somente após consentimento explícito</li>
+            <li>🔐 Os canais gratuitos dispensam senha no portal</li>
+            <li>✉️ Você confirma a assinatura no serviço escolhido</li>
             <li>👤 Perfil público separado e sempre opcional</li>
           </ul>
         </article>
@@ -68,13 +71,85 @@
         </aside>
       </div>
 
-      <p class="crew-free"><strong>💚 Acesso gratuito, sem previsão de cobrança.</strong> Você pode estudar e navegar sem criar conta. A associação serve para preferências, participação e boletim voluntário; não cria uma assinatura paga.</p>
-      <nav id="visitas" class="crew-shortcuts" aria-label="Comece pelo que precisa">
+      <p class="crew-free"><strong>💚 Acesso gratuito, sem previsão de cobrança.</strong> Você pode estudar e navegar sem criar conta. A associação é voluntária.</p>
+      <nav id="visitas" tabindex="-1" class="crew-shortcuts" aria-label="Comece pelo que precisa">
         <a href="./painel-visitas.html">📊 Visitas e seções mais acessadas</a>
         <a href="./conectar.html">🔌 Como participar e conectar</a>
         <a href="./divulgacao.html">📣 Divulgação gratuita</a>
         <a href="../02_Biblioteca_IA_Engine/">📚 Ir direto à biblioteca</a>
       </nav>
+      <section class="section-block membership" id="associacao" aria-labelledby="membershipTitle" tabindex="-1">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ASSOCIAÇÃO GRATUITA</p>
+            <h2 id="membershipTitle">Como você quer receber as novidades?</h2>
+          </div>
+          <nav class="member-toolbar" aria-label="Atalhos de associação">
+            <a href="#avisos">Configurar avisos ↓</a>
+            <a href="#novidades">Ver publicações recentes ↓</a>
+          </nav>
+        </div>
+        <div class="member-columns">
+          <article class="panel-card" aria-labelledby="mailTitle">
+            <h3 id="mailTitle"><span aria-hidden="true">✉️</span> E-mail por assunto</h3>
+            <p>O Blogtrottr envia as novidades mesmo com o site fechado. O plano gratuito desse serviço externo inclui anúncios.</p>
+            <label for="feedTopic">Escolha o que receber</label>
+            <select id="feedTopic" disabled>
+              <option value="todos">Todas as seções</option>
+              <option value="blog">Blog de Plantão</option>
+              <option value="radar">Radar Científico</option>
+              <option value="clinica">Clínica e UTI</option>
+              <option value="temi">Estudo e TEMI</option>
+              <option value="biblioteca">Biblioteca IA</option>
+              <option value="ferramentas">Calculadoras e ferramentas</option>
+              <option value="comunidade">Comunidade e 360X</option>
+            </select>
+            <label for="feedURL">Endereço para assinatura</label>
+            <textarea id="feedURL" lang="en" rows="2" readonly spellcheck="false">https://aldenirfilho.github.io/aldenirmed89/18_Centro_Tripulacao/feeds/todos.xml</textarea>
+            <div class="button-row">
+              <button class="secondary-button" id="copyFeed" type="button" disabled>1. Copiar endereço</button>
+              <a class="primary-button" href="https://blogtrottr.com/" target="_blank" rel="noopener noreferrer">2. Abrir Blogtrottr ↗</a>
+            </div>
+            <p class="member-status" role="status" id="copyResult"></p>
+            <ol>
+              <li>No Blogtrottr, cole o endereço em <b lang="en">Feed URL</b> e informe seu e-mail lá.</li>
+              <li>Escolha <b lang="en">Daily digest</b> para o resumo diário ou <b lang="en">As soon as possible</b> para um aviso por publicação.</li>
+              <li>Toque em <b lang="en">Feed Me</b> e confirme pelo e-mail que receber.</li>
+            </ol>
+            <p>Para sair, use o link no rodapé do e-mail. O Blogtrottr recebe seu endereço e o assunto escolhido. O portal não recebe a lista de assinantes. <a href="https://blogtrottr.com/help" target="_blank" rel="noopener noreferrer">Ajuda ↗</a></p>
+            <details>
+              <summary>Outras opções com Atom ou GitHub</summary>
+              <p>Cole o endereço acima no seu leitor de notícias ou <a id="openFeed" href="./feeds/todos.xml">abra o canal Atom</a>. Para acompanhar várias seções específicas, repita a assinatura para cada uma.</p>
+              <p>Para o boletim geral, entre no <a href="https://github.com/aldenirfilho/aldenirmed89" target="_blank" rel="noopener noreferrer">GitHub do projeto ↗</a>. Em <b lang="en">Watch → Custom</b>, marque <b lang="en">Releases</b> e confirme. Em <a href="https://github.com/settings/notifications" target="_blank" rel="noopener noreferrer">notificações do GitHub ↗</a>, habilite o e-mail para os projetos acompanhados. Essa opção pode afetar outros projetos.</p>
+              <p>O GitHub gerencia os avisos e pode mostrar publicamente seu usuário como seguidor. Para cancelar, desmarque <b lang="en">Releases</b> no menu de acompanhamento.</p>
+            </details>
+          </article>
+          <article class="panel-card" id="avisos" aria-labelledby="bellTitle" tabindex="-1">
+            <h3 id="bellTitle"><span aria-hidden="true">🔔</span> Avisos neste navegador</h3>
+            <p>Receba um alerta discreto quando houver novidades e uma página compatível do AldenirMed estiver aberta. O aviso não exibe seus assuntos.</p>
+            <fieldset id="memberTopics">
+              <legend>Quais seções acompanhar?</legend>
+              <div class="member-options" id="topicList"></div>
+            </fieldset>
+            <div class="button-row">
+              <button class="primary-button" id="enableBell" type="button" disabled>Ativar avisos</button>
+              <button class="secondary-button" id="disableBell" type="button" hidden>Desativar avisos</button>
+            </div>
+            <p class="member-status" id="bellStatus" role="status"></p>
+            <p>Essas escolhas ficam neste navegador e são independentes do e-mail. Desative os avisos para apagar as preferências locais deste canal. A permissão pode ser revogada nas configurações do navegador.</p>
+          </article>
+        </div>
+        <noscript>Ative o JavaScript para filtrar por seção, copiar ou ativar avisos. O endereço acima reúne todas as seções.</noscript>
+        <article class="panel-card" id="novidades" aria-labelledby="latestTitle" tabindex="-1">
+          <div class="member-toolbar">
+            <h3 id="latestTitle">Publicações recentes</h3>
+            <button type="button" class="secondary-button" id="refreshNews">Atualizar</button>
+          </div>
+          <p class="member-status" id="newsStatus" role="status"></p>
+          <ul id="newsList"></ul>
+          <button type="button" class="secondary-button" id="moreNews" hidden>Mostrar mais</button>
+        </article>
+      </section>
       <section class="section-block" aria-labelledby="metricsTitle">
         <div class="section-heading">
           <div>
@@ -123,18 +198,18 @@
             <div><p class="eyebrow">CANAL DE ACESSO</p><h2 id="authTitle">Conta de tripulante</h2></div>
           </div>
           <div id="signedOutContent">
-            <p class="card-copy">Entre com e-mail e senha ou solicite seu cadastro. No modo desconectado, o portal não simula uma conta.</p>
+            <p class="card-copy">A conta interna exige conexão ao serviço de cadastro. Você já pode <a href="#associacao">acompanhar os assuntos gratuitamente</a> sem essa conta.</p>
             <div class="auth-tabs" role="tablist" aria-label="Tipo de acesso">
-              <button type="button" id="signInTab" role="tab" aria-selected="true" data-auth-mode="signin">Entrar</button>
-              <button type="button" id="signUpTab" role="tab" aria-selected="false" data-auth-mode="signup">Criar conta</button>
+              <button type="button" id="signInTab" disabled role="tab" aria-selected="true" data-auth-mode="signin">Entrar</button>
+              <button type="button" id="signUpTab" disabled role="tab" aria-selected="false" data-auth-mode="signup">Criar conta</button>
             </div>
             <form id="authForm" novalidate>
               <label for="authEmail">E-mail</label>
-              <input id="authEmail" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required/>
+              <input id="authEmail" disabled name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required/>
               <label for="authPassword">Senha</label>
-              <input id="authPassword" name="password" type="password" autocomplete="current-password" minlength="10" maxlength="128" required/>
+              <input id="authPassword" disabled name="password" type="password" autocomplete="current-password" minlength="10" maxlength="128" required/>
               <p class="field-help">A senha não é gravada por esta página nem incluída em registros.</p>
-              <button id="authSubmit" class="primary-button full-width" type="submit">Entrar com segurança</button>
+              <button id="authSubmit" disabled class="primary-button full-width" type="submit">Entrar com segurança</button>
             </form>
           </div>
           <div id="signedInContent" hidden>
@@ -148,21 +223,21 @@
         <section class="panel-card" aria-labelledby="newsletterTitle">
           <div class="card-heading">
             <span class="card-icon" aria-hidden="true">📡</span>
-            <div><p class="eyebrow">BOLETIM DA MISSÃO</p><h2 id="newsletterTitle">Atualizações por e-mail</h2></div>
+            <div><p class="eyebrow">CONTA DO PORTAL</p><h2 id="newsletterTitle">Boletim da conta interna</h2></div>
           </div>
-          <p class="card-copy">Receba o resumo diário somente se autorizar. Cancelamento disponível a qualquer momento, sem afetar sua conta.</p>
+          <p class="card-copy">Este canal exige login e consentimento. Para receber novidades sem conta interna, use a <a href="#associacao">associação gratuita</a>.</p>
           <form id="newsletterForm">
             <label class="consent-row">
-              <input id="newsletterConsent" type="checkbox" required/>
+              <input id="newsletterConsent" disabled type="checkbox" required/>
               <span>Autorizo o envio de atualizações científicas e operacionais para o e-mail da minha conta.</span>
             </label>
             <label for="newsletterFrequency">Frequência</label>
-            <select id="newsletterFrequency" name="frequency">
+            <select id="newsletterFrequency" disabled name="frequency">
               <option value="daily">Diária</option>
             </select>
             <div class="button-row">
-              <button type="submit" id="subscribeButton" class="primary-button">Assinar boletim</button>
-              <button type="button" id="unsubscribeButton" class="danger-button">Cancelar assinatura</button>
+              <button type="submit" id="subscribeButton" disabled class="primary-button">Assinar boletim</button>
+              <button type="button" id="unsubscribeButton" disabled class="danger-button">Cancelar assinatura</button>
             </div>
           </form>
           <p id="newsletterMessage" class="form-message" role="status" aria-live="polite"></p>
@@ -321,7 +396,7 @@
             <input id="notificationPreference" type="checkbox"/>
             <span>Quero receber avisos no portal sobre atualizações relevantes.</span>
           </label>
-          <p class="field-help">Preferência preparada: marcar esta opção ainda não envia alertas nem e-mails.</p>
+          <p class="field-help">Preferência preparada: marcar esta opção ainda não envia alertas nem e-mails. Para configurar os canais disponíveis, <a href="#associacao">escolha como receber avisos</a>.</p>
           <label class="consent-row">
             <input id="publicProfilePreference" type="checkbox"/>
             <span>Permito um perfil público básico no mural da tripulação.</span>
@@ -486,5 +561,6 @@
 
   <script src="./config.example.js"></script>
   <script src="./assets/app.js" defer></script>
+  <script src="./assets/associacao.js" defer></script>
 </body>
 </html>

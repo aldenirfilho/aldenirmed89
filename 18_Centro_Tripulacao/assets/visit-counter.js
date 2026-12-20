@@ -18,7 +18,10 @@
     const timer = setTimeout(() => controller.abort(), 7000);
     try {
       const res = await fetch(url, {signal:controller.signal, credentials:'omit', referrerPolicy:'no-referrer', redirect:'error'});
-      if (!res.ok) throw Object.assign(Error(), {status:res.status});
+      if (!res.ok) {
+        const empty = res.status === 404 && core.parseCount(await res.json().catch(()=>null)) === 0;
+        throw Object.assign(Error(), {status:res.status, noRows:empty});
+      }
       return await res.json();
     } finally { clearTimeout(timer); }
   }
@@ -35,11 +38,20 @@
       if (value !== null) cache.set(key, {value, at:Date.now()});
       return value;
     } catch (error) {
+      if (path === event && error.status === 404 && error.noRows) return 0;
       if (error.status === 403 || error.status === 429 || (error.status !== 404 && ++failures >= 4)) limited = true;
       // Some routes are recorded only as /index.html. Never sum both aliases.
       if (error.status === 404 && fallback && fallback !== path) return read(fallback, start, end);
       return null;
     }
+  }
+
+  // O GoatCounter inclui eventos no TOTAL. Deduzir só o evento diário
+  // do mesmo intervalo. Uma ausência explícita do evento não é falha de rede.
+  const event = 'am360x-navegador-dia-v1';
+  async function visits(_, start, end) {
+    const [all, markers] = await Promise.all([read('TOTAL',start,end),read(event,start,end)]);
+    return all !== null && markers !== null && all >= markers ? all - markers : null;
   }
 
   function bars(id, rows) {
@@ -131,7 +143,7 @@
     const rows = [];
     for (let offset = -6; offset < 0; ++offset) {
       const date = core.utcDate(day, offset);
-      rows.push({label:shortDate(date), count:await core.dayVisits(date, read)});
+      rows.push({label:shortDate(date), count:await core.dayVisits(date, visits)});
     }
     rows.push({label:'Hoje · parcial',count:today});
     bars('trendRows', rows);
@@ -162,7 +174,7 @@
       if (!(config.enabled === true && config.visitorCounterEnabled === true && config.siteCode === site &&
             config.publicHost === host && config.publicPathPrefix === '/aldenirmed89/')) throw Error();
       sections = core.routeList(config.routes).slice(0,30);
-      const [today, week, total] = await Promise.all([read('TOTAL',day), read('TOTAL',start), read('TOTAL')]);
+      const [today, week, total] = await Promise.all([visits('TOTAL',day), visits('TOTAL',start), visits('TOTAL')]);
       byId('visitsToday').textContent = fmt(today);
       byId('visitsWeek').textContent = fmt(week);
       byId('visitsTotal').textContent = fmt(total);

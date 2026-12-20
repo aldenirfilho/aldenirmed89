@@ -17,6 +17,7 @@
     ['ecossistema/index.html#sites-publicos', t('Universo 360X · sites e projetos', '360X universe · sites and projects')]
   ]);
   const aliases = new Map([
+    ['18_Centro_Tripulacao/index.html#associacao', 'sócio associar associação gratuita cadastro assinatura alertas avisos notificações email e-mail receber novidades atualizações postagens seguir newsletter boletim feed atom subscribe membership notifications'],
     ['18_Centro_Tripulacao/painel-visitas.html', 'monitor painel visitas visitantes audiência acessos visualizações estatísticas métricas analytics views tráfego ranking páginas'],
     ['ecossistema/index.html#sites-publicos', 'ecossistema complexo rede diretório universo 360x'],
     ['blog-plantao/index.html', 'blog artigos posts atualização plantão uti'],

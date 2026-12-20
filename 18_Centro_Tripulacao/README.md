@@ -20,7 +20,16 @@ oferece:
   confirma `role=owner`, com responsabilidade editorial e verificação de
   credenciais em fluxo separado.
 
-## Estado entregue
+## Associação e audiência pública · 20/12/2026
+
+- A associação em `#associacao` oferece um Atom geral e sete canais temáticos. O assinante escolhe o leitor ou o Blogtrottr, que administra a confirmação e o cancelamento fora do portal. O GitHub também permite acompanhar o boletim geral por Releases. Não se importam contatos. Não existe lista local de e-mails dos assinantes externos.
+- A preferência de avisos do navegador é opcional. Requer permissão e uma página compatível aberta. Ao retornar, o site confere os itens publicados. As notificações exibem um aviso genérico. Não se envia a seleção de temas a um servidor de membros.
+- A compilação gera os canais a partir do histórico em `main`. O boletim das 19h17 de Fortaleza verifica a versão pública e só publica novidades editoriais. O disparo manual do workflow é uma simulação.
+- O fechamento das 07h17 de Fortaleza usa o dia UTC anterior. O ramo `audiencia-diaria` contém somente agregados públicos por data. O monitor consulta esses dados automaticamente. O JSON de sessões e a ferramenta de CSV continuam separados, para consulta opcional.
+- A métrica aproximada de alcance guarda apenas a data UTC mais recente em `aldenirmed360x:ultimo-dia-utc`, sem identificador. O evento comum é descontado do TOTAL do GoatCounter e inclui no máximo um sinal por navegador e dia em condições normais. Aba privada, vários dispositivos, bloqueios, conexões interrompidas e armazenamento compartilhado afetam a medida. A preferência de exclusão usa o sinal `skipgc` no domínio. O primeiro dia completo é 21/12/2026. Ausência do evento significa estimativa indisponível.
+- A automação requer GitHub Actions com permissão de gravação nos dois fluxos específicos. Se a agenda atrasar, a próxima execução procura até duas datas sem resultado nos últimos 30 dias. A conferência manual de audiência atualiza as datas solicitadas sem alterar o site. Os feeds e o painel independem da criação de contas internas.
+
+## Estado do serviço interno
 
 O repositório vem deliberadamente em `mode: "disconnected"`. Portanto:
 

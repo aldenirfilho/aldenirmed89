@@ -11,9 +11,11 @@
 
   // Optional collection and public reporting are independent: blocked storage
   // must not hide the panel or prevent a read-only metrics query.
-  if (enabled && isPublicSite && validCode) {
+  const event = loader?.dataset.dailyEvent;
+  if (enabled && isPublicSite && validCode && !window.navigator?.globalPrivacyControl &&
+      window.navigator?.doNotTrack !== '1' && !window.navigator?.webdriver) {
     try {
-      window.localStorage.getItem('antigravity:analytics:storage-check');
+      if (window.localStorage.getItem('skipgc') === 't') throw Error('opt-out');
       const counterScript = document.createElement('script');
       counterScript.async = true;
       counterScript.src = 'https://gc.zgo.at/count.js';
@@ -86,7 +88,18 @@
       };
       // Failure of TOTAL must not discard successful section observations.
       const [total, ...results] = await Promise.allSettled([
-        readCount('TOTAL'), ...routes.map(async route => ({...route, count: await readRoute(route)})),
+        (async () => {
+          const value = await readCount('TOTAL');
+          if (event !== 'am360x-navegador-dia-v1') return value;
+          // O TOTAL do GoatCounter também inclui eventos.
+          const events = await readCount(event).catch(err => {
+            if (err.status === 404) return {numeric:0};
+            throw err;
+          });
+          const numeric = value.numeric - events.numeric;
+          if (numeric < 0) throw Error('counter-delay');
+          return {numeric,display:numeric.toLocaleString('pt-BR')};
+        })(), ...routes.map(async route => ({...route, count: await readRoute(route)})),
       ]);
       const available = results.filter(result => result.status === 'fulfilled').map(result => result.value);
       if (total.status === 'fulfilled') totalNode.textContent = total.value.display;

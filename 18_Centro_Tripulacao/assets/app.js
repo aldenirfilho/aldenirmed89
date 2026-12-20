@@ -51,6 +51,10 @@
   const VIEW_ALIASES = Object.freeze({
     public: "public",
     mission: "public",
+    associacao: "public",
+    novidades: "public",
+    avisos: "public",
+    visitas: "public",
     listening: "listening",
     listeningPanel: "listening",
     manifestacao: "listening",
@@ -623,7 +627,7 @@
   function requestedViewFromLocation() {
     const hashView = window.location.hash.replace(/^#/, "");
     if (hashView && VIEW_ALIASES[cleanText(hashView, 40)]) {
-      return normalizeViewName(hashView);
+      return hashView;
     }
     let channel = "";
     try {
@@ -684,18 +688,26 @@
     } else if (validView === "listening" && state.session) {
       loadOwnManifestations();
     }
-    const hash = validView === "public" ? "" : `#${validView}`;
+    const anchor = ["associacao", "novidades", "avisos", "visitas"].includes(viewName) ? byId(viewName) : null;
+    const hash = anchor ? `#${viewName}` : validView === "public" ? "" : `#${validView}`;
     if (window.location.hash !== hash) {
       history.replaceState(null, "", `${window.location.pathname}${window.location.search}${hash}`);
     }
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (anchor) {
+      anchor.focus({ preventScroll: true });
+      anchor.scrollIntoView({ block: "start" });
+    } else {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
   }
 
   function setConnectedControls() {
     const connected = state.connected;
     const manifestationReady =
       connected && state.adapter && state.adapter.hasManifestationGateway();
-    byId("authSubmit").disabled = !connected;
+    ["authEmail", "authPassword", "authSubmit", "signInTab", "signUpTab", "newsletterConsent", "newsletterFrequency"].forEach(id => {
+      byId(id).disabled = !connected;
+    });
     byId("submitManifestation").disabled = !manifestationReady;
     byId("subscribeButton").disabled = !connected || !state.session;
     byId("unsubscribeButton").disabled = !connected || !state.session;
@@ -705,7 +717,7 @@
         byId("manifestationMessageStatus"),
         "Canal ainda não conectado. Você pode preparar o texto, mas não é possível enviar nem gerar protocolo."
       );
-      setMessage(byId("newsletterMessage"), "Assinatura indisponível até a conexão segura do serviço.");
+      setMessage(byId("newsletterMessage"), "O boletim da conta interna aguarda conexão.");
     } else if (!manifestationReady) {
       setMessage(
         byId("manifestationMessageStatus"),
@@ -1763,13 +1775,13 @@
     } else {
       setServiceStatus(
         "disconnected",
-        "Serviço ainda não conectado",
-        "Preferências locais e painel de visitas são independentes. Login, assinatura, protocolos e métricas de membros ainda estão desconectados."
+        "Associação aberta sem conta do portal",
+        "Escolha os canais gratuitos abaixo. A conta interna, o boletim próprio, os protocolos e as métricas de membros aguardam conexão."
       );
     }
     setConnectedControls();
-    await loadPublicMetrics();
     showView(requestedViewFromLocation());
+    await loadPublicMetrics();
     const colorSchemeMedia = window.matchMedia("(prefers-color-scheme: light)");
     const syncSystemTheme = () => {
       const preferences = getPreferencesFromForm();

@@ -23,7 +23,7 @@
     byId('visitorDaysLabel').textContent=scope.days.length===1?'Visitantes estimados no dia':'Soma de visitantes diários';
     const available=snapshot.status==='ready';
     byId('reportDetails').hidden=!available;
-    message(available?(scope.days.length?`${local?'Arquivo privado validado e visível somente nesta aba.':'Relatório público agregado carregado.'} Escolha um dia para ver as páginas.`:'Sem observações neste intervalo.'):'Nenhum relatório de sessões publicado. Importe um arquivo para ver as estimativas.');
+    message(available?(scope.days.length?`${local?'Arquivo privado validado e visível somente nesta aba.':'Relatório público agregado carregado.'} Escolha um dia para ver as páginas.`:'Sem observações neste intervalo.'):'Consulta de arquivo opcional. Os fechamentos diários ficam no topo da página.');
     const src=snapshot.source;
     byId('dailySource').textContent=`${local?'Arquivo local (somente nesta aba)':'Relatório publicado'} · ${src.provider} · Fuso ${src.timezone}. ${src.coverage}`;
     const stamp=src.generatedAt?new Date(src.generatedAt):null;
