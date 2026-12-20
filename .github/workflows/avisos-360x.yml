@@ -1,0 +1,89 @@
+name: Avisos do AldenirMed 360X com o site fechado
+
+on:
+  schedule:
+    - cron: '11,41 * * * *'
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['Deploy GitHub Pages (Seguro v2)']
+    types: [completed]
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: avisos-360x
+  cancel-in-progress: false
+
+jobs:
+  avisar:
+    if: >-
+      github.repository == 'aldenirfilho/aldenirmed89' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' ||
+       (github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.event == 'push' &&
+        github.event.workflow_run.head_branch == 'main' &&
+        github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Encaminhar apenas o canal publicado e conferir os totais
+        env:
+          DISPATCH: ${{ secrets.ALDENIRMED_PUSH_DISPATCH }}
+        run: |
+          python3 -I - <<'PY'
+          import http.client
+          import json
+          import os
+          import re
+
+          # HTTPSConnection não segue redirecionamentos. Não usar URLs de eventos ou do feed.
+          def exchange(host, path, limit, payload=None, token=None):
+              client = http.client.HTTPSConnection(host, timeout=40)
+              try:
+                  headers = {"Accept": "application/json", "Cache-Control": "no-cache"}
+                  if token:
+                      headers["Authorization"] = "Bearer " + token
+                      headers["Content-Type"] = "application/json"
+                  client.request("POST" if payload else "GET", path, body=payload, headers=headers)
+                  response = client.getresponse()
+                  if response.status != 200:
+                      raise ValueError
+                  raw = response.read(limit + 1)
+                  if len(raw) > limit:
+                      raise ValueError
+                  return raw
+              finally:
+                  client.close()
+
+          def dispatch():
+              token = os.environ.pop("DISPATCH", "")
+              if not token:
+                  raise SystemExit("Falta configurar a autorização de envio.")
+              raw = exchange("aldenirfilho.github.io",
+                             "/aldenirmed89/18_Centro_Tripulacao/feeds/atualizacoes.json",
+                             256 * 1024)
+              feed = json.loads(raw)
+              if (feed.get("schemaVersion") != 1 or not re.fullmatch("[a-f0-9]{40}", feed["revision"])
+                      or not feed["generatedAt"] or not isinstance(feed["items"], list)):
+                  raise ValueError
+              accepted = failed = 0
+              for batch in range(1, 9):
+                  summary = json.loads(exchange("associados-aldenirmed-360x.aldenirmed.chatgpt.site",
+                                                "/api/entregar", 4096, raw, token))
+                  if (summary.get("ok") is not True or type(summary.get("remaining")) is not bool
+                          or not all(type(summary.get(k)) is int and summary[k] >= 0
+                                     for k in ("accepted", "failed"))):
+                      raise ValueError
+                  accepted += summary["accepted"]
+                  failed += summary["failed"]
+                  if not summary["remaining"]:
+                      break
+              print(f"Lotes {batch} · Aceitos {accepted} · Falhas {failed} · Há mais lotes {int(summary['remaining'])}")
+
+          try:
+              dispatch()
+          except Exception:
+              raise SystemExit("Não foi possível validar a edição publicada ou concluir os avisos.") from None
+          PY

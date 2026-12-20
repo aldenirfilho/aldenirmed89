@@ -46,9 +46,14 @@ async function check(width){
   await p.selectOption("#feedTopic",topic)
   const feed=base+crew+"feeds/"+topic+".xml"
   assert.equal(await p.inputValue("#feedURL"),feed)
-  assert.equal(await p.getAttribute("#joinMember","href"),"https://associados-aldenirmed-360x.aldenirmed.chatgpt.site/?canal="+topic)
+  const join="https://associados-aldenirmed-360x.aldenirmed.chatgpt.site/?canal="+topic
+  assert.equal(await p.getAttribute("#joinMember","href"),join)
+  assert.equal(await p.getAttribute("#pushMember","href"),join+"#aparelho")
+  assert.equal(await p.getAttribute("#pushMember","rel"),"noreferrer")
   assert.equal(await p.getAttribute("#emailOnly","href"),"https://simple-newsletter.com/?feed="+encodeURIComponent(feed)+"#subscribe")
  }
+ assert.equal(await p.getAttribute("#membersAdmin","href"),"https://associados-aldenirmed-360x.aldenirmed.chatgpt.site/admin")
+ assert.equal(await p.locator("#membersAdmin").isHidden(),true)
  assert.equal(await p.locator("#copyFeed").isHidden(),true)
  await p.click("#otherFeeds summary")
  await p.click("#copyFeed")
@@ -91,6 +96,9 @@ async function check(width){
  assert.deepEqual(await p.evaluate(()=>JSON.parse(localStorage.getItem("aldenirmed360x:associacao:v1")).topics),savedTopics)
  await p.click("#disableBell")
  await p.waitForFunction(()=>!localStorage.getItem('aldenirmed360x:associacao:v1'))
+ await p.click("button[data-view=admin]")
+ await p.waitForSelector("#membersAdmin")
+ assert.equal(await p.locator("#adminContent").isHidden(),true)
  await p.click("button[data-view=settings]")
  await p.locator("#settingsPanel a[href='#associacao']").click()
  await p.waitForSelector("#associacao")
