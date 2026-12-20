@@ -455,6 +455,11 @@ html.a11y-contrast :where(a,button,input,select,[tabindex]):focus-visible{
   .nav-actions{width:100%;justify-content:flex-end}
 }
 
+@media(max-width:620px){
+  .hero{grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
+  h1.title{font-family:var(--font-body);font-size:clamp(1.6rem,8vw,2rem);font-weight:600;line-height:1.16;text-wrap:balance}
+}
+
 @media print{
   @page{margin:13mm}
   html,html.a11y-light,html.a11y-contrast{

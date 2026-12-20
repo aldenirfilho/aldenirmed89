@@ -444,11 +444,15 @@ html.a11y-contrast :where(a,button,input,select,[tabindex]):focus-visible{
   .brand-text span{display:none}
   .clarity-label{display:none}
 }
+@media(max-width:620px){
+  .drugs-grid{grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
+  .drug-name{font-family:var(--font-body);font-weight:600;font-size:1.2rem}
+  .hero h1{font-family:var(--font-body);font-size:clamp(1.6rem,8vw,2rem);font-weight:600;line-height:1.16;overflow-wrap:anywhere;text-wrap:balance}
+}
 @media(max-width:520px){
   .calc-grid{grid-template-columns:minmax(0,1fr);padding:16px;overflow-wrap:anywhere}
   .calc-fields{grid-template-columns:minmax(0,1fr)}
   .field input,.field select,.search-box input{min-width:0;width:100%}
-  .drugs-grid{grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
   .drug-card{padding:16px}
   .search-box{min-width:min(240px,100%)}
   .result-value{font-size:2.2rem}
