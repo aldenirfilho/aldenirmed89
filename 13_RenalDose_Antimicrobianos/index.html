@@ -445,7 +445,12 @@ html.a11y-contrast :where(a,button,input,select,[tabindex]):focus-visible{
   .clarity-label{display:none}
 }
 @media(max-width:520px){
-  .calc-fields{grid-template-columns:1fr}
+  .calc-grid{grid-template-columns:minmax(0,1fr);padding:16px;overflow-wrap:anywhere}
+  .calc-fields{grid-template-columns:minmax(0,1fr)}
+  .field input,.field select,.search-box input{min-width:0;width:100%}
+  .drugs-grid{grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
+  .drug-card{padding:16px}
+  .search-box{min-width:min(240px,100%)}
   .result-value{font-size:2.2rem}
   .nav-actions{flex:1 1 100%;justify-content:space-between;margin-left:0}
   .nav-back{min-width:0;padding:8px 10px;font-size:.7rem}

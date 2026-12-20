@@ -155,6 +155,13 @@
     .date-heading h2{font-size:clamp(1.45rem,3vw,2.2rem);letter-spacing:-.035em;margin:0}
     .date-heading p{font:.67rem var(--mono);color:var(--soft);margin:0;text-align:right}
     .story-list{display:grid;gap:17px}
+    .study-chart{margin:1rem 0 .25rem;max-width:640px}
+    .study-chart img{display:block;max-width:100%;height:auto;border-radius:12px}
+    .study-chart figcaption{margin-top:.45rem;font-size:.875rem;color:var(--soft);line-height:1.45}
+    .study-chart a{color:var(--cyan)}
+    .story-content p,.story-content summary{overflow-wrap:anywhere}
+    .story-content .didactic-block p,.story-content .detail-copy p{font-size:.9rem;line-height:1.55}
+    .story-content .didactic-block strong{font-size:.72rem}
     .story{
       border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,var(--panel2),var(--panel));
       overflow:hidden;box-shadow:var(--shadow);
@@ -553,6 +560,7 @@
     const inSourceWindow=item=>Boolean(sourceWindow&&dateKey(item.sourcePublishedAt)>=sourceWindow.start&&dateKey(item.sourcePublishedAt)<=sourceWindow.end);
     const allVisuals=[...(radar.visuals||[]),...(radar.productVisuals||[])];
     const visualsByItem=new Map(allVisuals.map(item=>[item.itemId,item]));
+    const chartFor=item=>radar.chartsByPmid?.[item.pmid];
     const itemById=new Map(items.map(item=>[item.id,item]));
     const visualModeKey="antigravity:radar-visual-mode:v1";
     let storedVisualMode="auto";
@@ -581,7 +589,7 @@
     const editorialDates=[...new Set(items.map(item=>dateKey(item.editorialPublishedAt||radar.editionDate)).filter(Boolean))].sort().reverse();
     const today=localDateKey();
     const params=new URLSearchParams(location.search);
-    state.date=params.get("date")==="window"&&sourceWindow?"window":params.get("date")==="all"?"all":editorialDates.includes(params.get("date"))?params.get("date"):(editorialDates.includes(today)?today:(editorialDates[0]||"all"));
+    state.date=params.get("date")==="window"&&sourceWindow?"window":params.get("date")==="all"?"all":editorialDates.includes(params.get("date"))?params.get("date"):(sourceWindow?"window":(editorialDates[0]||"all"));
 
     try{clarityPrefs={...clarityPrefs,...JSON.parse(localStorage.getItem(clarityKey)||"{}")}}catch(_){}
     function drawClarity(){
@@ -670,7 +678,7 @@
       if(state.section==="scientific"&&item.section!=="scientific")return false;
       if(state.section==="context"&&item.section!=="context")return false;
       if(state.section==="commercial"&&item.section!=="commercial")return false;
-      if(state.section==="visual"&&!visualsByItem.has(item.id))return false;
+      if(state.section==="visual"&&!visualsByItem.has(item.id)&&!chartFor(item))return false;
       if(state.topic!=="all"&&item.topic!==state.topic)return false;
       if(!state.query)return true;
       const text=searchableText(item);
@@ -679,7 +687,7 @@
     function sortedItems(){
       return items.filter(matches).sort((a,b)=>{
         const day=String(b.editorialPublishedAt).localeCompare(String(a.editorialPublishedAt));
-        if(state.date==="all"&&dateKey(a.editorialPublishedAt)!==dateKey(b.editorialPublishedAt))return day;
+        if((state.date==="all"||state.date==="window")&&dateKey(a.editorialPublishedAt)!==dateKey(b.editorialPublishedAt))return day;
         return a.priority-b.priority||day||String(b.sourcePublishedAt).localeCompare(String(a.sourcePublishedAt));
       });
     }
@@ -762,7 +770,8 @@
       const visual=visualsByItem.get(item.id),didactic=item.didactic||{},sourceUrl=safeUrl(item.url);
       const caveats=Array.isArray(didactic.caveats)?didactic.caveats.join(" "):item.caveat;
       const sectionLabels={scientific:"Ciência clínica",context:"Saúde e sistemas",commercial:"Produtividade & compras"};
-      const questionLabel=item.section==="commercial"?"Decisão de compra":"Pergunta clínica";
+      const chart=chartFor(item);
+      const questionLabel=item.section==="commercial"?"Decisão de compra":item.section==="context"?"Pergunta de pesquisa":"Pergunta clínica";
       const resultLabel=item.section==="commercial"?"O que foi verificado":"Achado principal";
       return `<article class="story ${visual?`with-visual visual-${state.visualMode}`:""}" id="item-${esc(item.id)}" data-item-id="${esc(item.id)}" data-section="${esc(item.section)}">
         ${visualHTML(visual)}
@@ -777,6 +786,7 @@
           <h3>${esc(item.title)}</h3>
           <p class="story-summary">${esc(item.summary)}</p>
           ${item.audit?.reviewStatus==="pending"?'<p class="review-status">📖 Prévia educacional · revisão médica pendente</p>':""}
+          ${chart?`<figure class="study-chart"><a href="${esc(chart.src)}" target="_blank" rel="noopener noreferrer"><img src="${esc(chart.src)}" width="800" height="420" loading="lazy" decoding="async" alt="${esc(chart.alt)}"></a><figcaption>${esc(chart.caption)} <a href="${esc(chart.src)}" target="_blank" rel="noopener noreferrer">Ampliar gráfico ↗</a></figcaption></figure>`:""}
           <div class="memory-anchor">⚡ ${esc(didactic.memoryAnchor||item.topic)}</div>
           <div class="didactic-grid">
             <div class="didactic-block"><strong>${esc(questionLabel)}</strong><p>${esc(didactic.clinicalQuestion)}</p></div>
@@ -812,7 +822,7 @@
       </article>`;
     }
     function groupHTML(groupItems,date){
-      const visualCount=groupItems.filter(item=>visualsByItem.has(item.id)).length;
+      const visualCount=groupItems.filter(item=>visualsByItem.has(item.id)||chartFor(item)).length;
       return `<section class="date-group" id="edicao-${esc(date)}" aria-labelledby="date-${esc(date)}">
         <header class="date-heading">
           <h2 id="date-${esc(date)}"><time datetime="${esc(date)}">${esc(dateLong(date))}</time></h2>
@@ -841,9 +851,12 @@
     document.querySelectorAll("[data-section]").forEach(button=>button.addEventListener("click",()=>{
       state.section=button.dataset.section;state.limit=state.date==="all"?12:20;
       document.querySelectorAll("[data-section]").forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
-      renderFeed();
+      if(state.date!=="all"&&!items.some(matches))selectDate("all");else renderFeed();
     }));
-    $("topicSelect").addEventListener("change",event=>{state.topic=event.target.value;state.limit=state.date==="all"?12:20;renderFeed()});
+    $("topicSelect").addEventListener("change",event=>{
+      state.topic=event.target.value;state.limit=state.date==="all"?12:20;
+      if(state.date!=="all"&&!items.some(matches))selectDate("all");else renderFeed();
+    });
     $("clearRadar").addEventListener("click",()=>{
       state.query=$("search").value="";
       state.topic=$("topicSelect").value="all";
