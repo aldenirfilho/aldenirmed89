@@ -168,8 +168,10 @@
       const topic = names.includes(panel.value) ? panel.value : "todos";
       const target = new URL("feeds/" + topic + ".xml", "https://aldenirfilho.github.io/aldenirmed89/18_Centro_Tripulacao/");
       // O HTML anterior pode permanecer no cache até a atualização do site.
-      const join = by("joinMember"), newsletter = by("emailOnly");
-      if (join) join.search = new URLSearchParams({canal:topic}).toString();
+      const newsletter = by("emailOnly");
+      for (const link of [by("joinMember"), by("pushMember")]) {
+        if (link) link.search = new URLSearchParams({canal:topic}).toString();
+      }
       if (newsletter) newsletter.search = new URLSearchParams({feed:target.href}).toString();
       by("feedURL").value = target.href;
       by("openFeed").href = target.href;
