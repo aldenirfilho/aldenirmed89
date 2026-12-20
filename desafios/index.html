@@ -89,7 +89,7 @@ h1.page-title{font-family:var(--font-head);font-size:clamp(2rem,5vw,3.2rem);font
 .chip:hover{color:var(--text);border-color:var(--brd-h)}
 .chip.active{color:var(--dsf-c);border-color:var(--dsf-c);background:color-mix(in srgb,var(--dsf-c) 14%,transparent)}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding-bottom:80px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:18px;padding-bottom:80px}
 .card{display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:var(--r-lg);
   border:1px solid var(--brd);background:var(--surf);cursor:pointer;transition:.18s;position:relative;overflow:hidden}
 .card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--dsf-c);opacity:.0;transition:.18s}
@@ -178,7 +178,13 @@ h1.art-title{font-family:var(--font-head);font-size:clamp(1.9rem,4.6vw,2.9rem);f
 
 @media(max-width:600px){
   .shell{padding:0 18px}
-  .topbar{padding:12px 18px}
+  .topbar{padding:10px 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px}
+  .topbar .back{white-space:normal;overflow-wrap:anywhere;text-align:center;justify-content:center;padding:5px 8px;min-height:44px}
+  .topbar .spacer{display:none}
+  .topbar .crumb{grid-column:1/-1;grid-row:2;text-align:center}
+  .shell{overflow-wrap:anywhere}
+  .search-tools label{min-width:0}
+  .search-tools input,.search-tools select{width:100%}
   .article{padding:32px 0 90px}
   .prose{font-size:1.0rem}
 }

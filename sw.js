@@ -1,7 +1,7 @@
 "use strict";
 
 const CACHE_PREFIX = "antigravity-root-";
-const CACHE_NAME = `${CACHE_PREFIX}v64`;
+const CACHE_NAME = `${CACHE_PREFIX}v65`;
 // Índices mutáveis precisam refletir o último acervo, mantendo fallback offline.
 const LIBRARY_MANIFEST_PATHS = new Set([
   "biblioteca_catalogo.json",
@@ -338,7 +338,7 @@ const WARM_ASSETS = [
   "./mnemonicos/styles.css",
   "./mnemonicos/app.js",
   "./mnemonicos/app.js?v=15c088af9f9bedc8",
-  "./mnemonicos/styles.css?v=82851d2d78f8434c",
+  "./mnemonicos/styles.css?v=1c3ed9280a087243",
   "./data/mnemonicos.json?v=20261102",
   "./assets/js/study-search-core.mjs",
   "./data/study-search.json",

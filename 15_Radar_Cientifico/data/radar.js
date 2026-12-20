@@ -1706,26 +1706,118 @@ const decemberItems=[
   routineImpact:item.routineImpact
 }));
 
+const traumaDecember={
+  "id": "pmid:43080077",
+  "pmid": "43080077",
+  "section": "context",
+  "priority": 1,
+  "date": "2026-12-20",
+  "sourcePublishedAt": "2026-12-20T00:00:00-03:00",
+  "sourceDatePrecision": "day",
+  "sourceDateKind": "publicação da edição",
+  "sourceDateNote": "PMID 43080077. O resumo do PubMed informa o dia, sem horário. Leitura limitada ao resumo.",
+  "editorialPublishedAt": "2026-12-20T11:49:16-03:00",
+  "checkedAt": "2026-12-20T11:49:16-03:00",
+  "windowId": "2026-12-16_2026-12-20",
+  "target": "radar-diario",
+  "kind": "Estudo ecológico",
+  "evidenceLevel": "Associação sem ajuste",
+  "access": "semiaberto",
+  "topic": "Trauma e urgência",
+  "title": "Distância até o centro de cuidados críticos e acidentes fatais no Japão",
+  "source": "Iizuka e colaboradores · Tokai Journal of Experimental and Clinical Medicine",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43080077/",
+  "summary": "No Japão, a proporção de acidentes fatais foi de 0,50% a menos de 5 km do centro mais próximo, 0,92% na faixa intermediária e 2,29% a partir de 15 km. Os tipos de colisão também variaram entre as faixas.",
+  "why": "Em regiões mais distantes houve maior proporção de acidentes com um só veículo e em trechos retos. As diferenças entre os acidentes podem influenciar as taxas.",
+  "caveat": "Análise ecológica sem ajuste. A distância geográfica foi usada como aproximação do tempo de transporte. A fonte não informa no resumo a duração real do atendimento ou o número de vítimas por faixa.",
+  "didactic": {
+    "clinicalQuestion": "A frequência de acidentes fatais varia conforme a distância até um centro de cuidados críticos?",
+    "design": "Estudo ecológico retrospectivo",
+    "population": "Registros policiais japoneses de 2022 a 2024 e distância de cada acidente ao centro mais próximo entre 312 centros de cuidados críticos.",
+    "mainResult": "A diferença bruta entre as faixas extremas foi de 1,79 ponto percentual. Os autores também identificaram diferenças na configuração da via e no tipo de colisão.",
+    "clinicalMeaning": "Em regiões mais distantes houve maior proporção de acidentes com um só veículo e em trechos retos. As diferenças entre os acidentes podem influenciar as taxas.",
+    "practiceToday": "Ao avaliar a rede local, separe os tempos de acionamento, chegada à cena e transporte. Compare ocorrências com gravidade e mecanismos semelhantes.",
+    "doNotInfer": "A comparação não estima o efeito causal do tempo de transporte e não define um limite de distância para encaminhar pacientes.",
+    "temiHook": "Em análises ecológicas, o risco médio de uma região não determina o prognóstico individual.",
+    "memoryAnchor": "Quilômetros e minutos medem coisas diferentes.",
+    "caveats": [
+      "Análise ecológica sem ajuste. A distância geográfica foi usada como aproximação do tempo de transporte. A fonte não informa no resumo a duração real do atendimento ou o número de vítimas por faixa."
+    ]
+  },
+  "routineImpact": "Ao discutir acesso ao trauma, procure dados sobre a trajetória real entre a cena e o hospital.",
+  "audit": {
+    "reviewStatus": "pending",
+    "editorialReviewer": "Codex",
+    "clinicalReviewer": null,
+    "reviewedAt": null,
+    "dataClass": "none",
+    "riskNotes": "Material educacional. Revisão médica pendente."
+  }
+};
+
 window.ANTIGRAVITY_RADAR={
   schemaVersion:"radar-v2",
-  editionId:"2026-12-18",
-  editionDate:"2026-12-18",
-  generatedAt:decemberItems[0].checkedAt,
-  updatedAt:decemberItems[0].checkedAt,
-  lastScanAt:decemberItems[0].checkedAt,
-  sourceWindow:{id:"2026-12-14_2026-12-18",start:"2026-12-14",end:"2026-12-18",label:"Publicações online de 14 a 18 de dezembro de 2026",itemCount:decemberItems.length,exhaustive:false},
+  editionId:traumaDecember.date,
+  editionDate:traumaDecember.date,
+  generatedAt:traumaDecember.checkedAt,
+  updatedAt:traumaDecember.checkedAt,
+  lastScanAt:traumaDecember.checkedAt,
+  sourceWindow:{id:"2026-12-16_2026-12-20",start:"2026-12-16",end:"2026-12-20",label:"Publicações de 16 a 20 de dezembro de 2026",itemCount:3,exhaustive:false},
   libraryReferences,
   timezone:"America/Fortaleza",
-  freshnessPolicy:"Seleção de quatro publicações eletrônicas de 14 a 18/12/2026 a partir do Europe PMC, com foco em adultos na UTI. Pesquisa temática, sem pretensão de esgotar a literatura. As sínteses identificam quando a leitura ficou restrita ao resumo. O horário de publicação da fonte não foi informado. Revisão médica pendente.",
+  chartsByPmid:{
+  "43080077": {
+    "src": "./assets/cards/trauma-distancia-20261220.svg",
+    "alt": "Acidentes fatais e distância. Japão · 2022 a 2024 · taxas brutas. < 5 km com 0,50%. 5 a 15 km com 0,92%. ≥ 15 km com 2,29%. Distância ao centro mais próximo, sem medir o tempo de transporte.",
+    "caption": "Distância ao centro mais próximo, sem medir o tempo de transporte."
+  },
+  "43187040": {
+    "src": "./assets/cards/sepse-nutricao-20261220.svg",
+    "alt": "Mortalidade até 90 dias. Oferta enteral registrada · taxas brutas. Menor com 31,76%. Intermediária com 38,81%. Maior com 54,60%. Amostra restrita a pacientes vivos e na UTI no quinto dia.",
+    "caption": "Amostra restrita a pacientes vivos e na UTI no quinto dia."
+  },
+  "43192860": {
+    "src": "./assets/cards/sepse-medicamentos-20261220.svg",
+    "alt": "Mortalidade hospitalar. Medicamentos prévios · taxas brutas. 0 a 4 com 18,4%. 5 a 9 com 26,2%. 10 ou mais com 27,5%. Após ajuste, o intervalo de confiança da razão de chances inclui 1.",
+    "caption": "Após ajuste, o intervalo de confiança da razão de chances inclui 1."
+  }
+},
+  freshnessPolicy:"Seleção não exaustiva de 16 a 20/12/2026 por data de publicação. A edição de 20/12 acrescenta o estudo sobre trauma. O recorte de cinco dias também inclui as leituras de 16 e 17/12 da edição anterior. As fontes e as limitações de acesso constam em cada leitura. Revisão médica pendente.",
   editorialNote:"Prioridade combina gravidade, aplicabilidade em UTI/Clínica, recência e qualidade da fonte. Ciência, contexto e comércio permanecem separados. Conteúdo comercial não é afiliado, não promete resultado e exige conferência de preço, vendedor, garantia e necessidade real.",
   commercialPolicy:"Sem links afiliados. Preço é snapshot, nunca promessa. Produto só entra com problema de uso, especificações conferíveis, limite, segurança e alternativa de não comprar.",
   priorities:[
+    "Trauma. Distância ao centro e tempo de transporte precisam ser medidos separadamente.",
+    "Sepse. Compare o desempenho de um modelo de risco dentro e fora da UTI onde ele foi desenvolvido.",
+    "SDRA. Procure distinguir recrutamento e distensão ao interpretar mudanças no volume pulmonar."
+  ],
+  editions:[
+    {
+  "id": "2026-12-20",
+  "date": "2026-12-20",
+  "label": "Trauma e acesso aos centros de cuidados críticos",
+  "editionType": "incremental",
+  "sourceWindowStart": "2026-12-16",
+  "sourceWindowEnd": "2026-12-20",
+  "generatedAt": "2026-12-20T11:49:16-03:00",
+  "lastUpdatedAt": "2026-12-20T11:49:16-03:00",
+  "itemIds": [
+    "pmid:43080077"
+  ],
+  "visualIds": [],
+  "visualPairCount": 0,
+  "visualAssetCount": 0,
+  "commercialIds": [],
+  "productVisualIds": [],
+  "productVisualPairCount": 0,
+  "productVisualAssetCount": 0
+},
+    {
+  "priorities":[
   "Em SDRA, relacione a mudança de volume com recrutamento e distensão antes de interpretar o índice global.",
   "Na sepse, verifique quais pacientes entraram na análise nutricional e como a gravidade afetou as comparações de polifarmácia.",
   "Nos modelos de risco, compare a validação interna e a externa. Procure também dados de calibração."
 ],
-  editions:[
-    {
+  "freshnessPolicy":"Seleção de quatro publicações eletrônicas de 14 a 18/12/2026 a partir do Europe PMC, com foco em adultos na UTI. Pesquisa temática, sem pretensão de esgotar a literatura. As sínteses identificam quando a leitura ficou restrita ao resumo. O horário de publicação da fonte não foi informado. Revisão médica pendente.",
   "id": "2026-12-18",
   "date": "2026-12-18",
   "label": "Quatro leituras de 14 a 18 de dezembro de 2026",
@@ -1783,7 +1875,7 @@ window.ANTIGRAVITY_RADAR={
     }
   ],
   scientific:[...decemberItems,...octoberItems,...septemberItems.filter(item=>item.section==="scientific"),...scientific],
-  geopolitics:[...septemberItems.filter(item=>item.section==="context"),...geopolitics],
+  geopolitics:[traumaDecember,...septemberItems.filter(item=>item.section==="context"),...geopolitics],
   commercial,
   visuals,
   productVisuals,
