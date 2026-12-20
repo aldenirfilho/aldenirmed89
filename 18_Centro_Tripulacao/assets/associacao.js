@@ -39,7 +39,7 @@
   };
   const choices = () => [...by("topicList").querySelectorAll("input:checked")].map(input => input.value);
   const date = new Intl.DateTimeFormat("pt-BR", {dateStyle:"short", timeZone:"America/Fortaleza"});
-  let latest, pending = false, limit = 5, stopped = false;
+  let latest, pending = false, limit = 5, stopped = false, focusBell = false;
   function valid(item) {
     if (!itemID(item?.id) || !names.includes(item.section) || typeof item.title !== "string" ||
         !item.title.trim() || !Number.isFinite(Date.parse(item.publishedAt))) return false;
@@ -74,6 +74,12 @@
     by("disableBell").hidden = !saved;
     by("enableBell").textContent = active ? "Salvar seções" : "Ativar avisos";
     by("enableBell").disabled = !latest || !choices().length || !supported || blocked;
+    if (focusBell && latest) {
+      focusBell = false;
+      if (!by("enableBell").disabled && document.activeElement === by("avisos")) {
+        by("enableBell").focus();
+      }
+    }
     if (!supported || blocked) {
       status("bellStatus", blocked ? "O navegador bloqueou avisos. Para permitir, ajuste as permissões do site ou use o e-mail." :
         "Avisos do sistema indisponíveis neste navegador. Você pode ler a lista ou assinar por e-mail.");
@@ -85,9 +91,8 @@
       status("bellStatus", "Avisos desativados. Marque as seções, toque em Ativar e permita o envio quando solicitado.");
     }
   }
-  function restore() {
+  function restore(topics = read()?.topics || names) {
     if (!panel) return;
-    const topics = read()?.topics || names;
     for (const input of by("topicList").querySelectorAll("input")) input.checked = topics.includes(input.value);
     controls();
     list();
@@ -160,12 +165,29 @@
       by("topicList").append(label);
     }
     const updateURL = () => {
-      const target = new URL("feeds/" + panel.value + ".xml", center);
+      const topic = names.includes(panel.value) ? panel.value : "todos";
+      const target = new URL("feeds/" + topic + ".xml", "https://aldenirfilho.github.io/aldenirmed89/18_Centro_Tripulacao/");
+      // O HTML anterior pode permanecer no cache até a atualização do site.
+      const join = by("joinMember"), newsletter = by("emailOnly");
+      if (join) join.search = new URLSearchParams({canal:topic}).toString();
+      if (newsletter) newsletter.search = new URLSearchParams({feed:target.href}).toString();
       by("feedURL").value = target.href;
       by("openFeed").href = target.href;
       status("copyResult", "");
     };
-    updateURL();
+    const preselect = () => {
+      const topic = panel.dataset.requestedTopic;
+      if (!topic) return;
+      delete panel.dataset.requestedTopic;
+      if (topic !== "todos" && !names.includes(topic)) return;
+      // Pré-selecionar nunca altera a preferência salva nem solicita permissão.
+      panel.value = topic;
+      updateURL();
+      limit = 5;
+      focusBell = true;
+      restore(topic === "todos" ? names : [topic]);
+    };
+    window.addEventListener("hashchange", preselect);
     panel.addEventListener("change", updateURL);
     by("copyFeed").addEventListener("click", async () => {
       const box = by("feedURL");
@@ -213,6 +235,8 @@
       if (e.key === key || e.key === null) { stopped = false; restore(); }
     });
     restore();
+    updateURL();
+    preselect();
   }
   // Sem adesão, nenhuma outra página solicita o canal.
   if (!panel && !read()) return;

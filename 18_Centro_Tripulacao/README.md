@@ -22,7 +22,9 @@ oferece:
 
 ## Associação e audiência pública · 20/12/2026
 
-- A associação em `#associacao` oferece um Atom geral e sete canais temáticos. O assinante escolhe o leitor ou o Blogtrottr, que administra a confirmação e o cancelamento fora do portal. O GitHub também permite acompanhar o boletim geral por Releases. Não se importam contatos. Não existe lista local de e-mails dos assinantes externos.
+- A associação em `#associacao` abre a área privada de associados com entrada pelo ChatGPT. A página estática envia apenas o canal como parâmetro `canal` ao abrir a área de associados. A conta com senha do Supabase é outro sistema e não gerencia esses cadastros.
+- Para receber apenas o boletim, o link do Simple Newsletter já leva o endereço Atom de produção do canal escolhido. A confirmação do e-mail e o cancelamento do boletim são independentes da associação. Os oito canais também aceitam leitores Atom e Blogtrottr. O GitHub permite acompanhar o boletim geral por Releases. Não se importam contatos. Não existe lista local de e-mails dos assinantes externos.
+- O retorno da área de associados com `#avisos-blog`, `#avisos-todos` ou outro identificador válido pré-seleciona os assuntos sem gravar dados. É necessário tocar em Ativar avisos ou Salvar seções para aplicar a escolha.
 - A preferência de avisos do navegador é opcional. Requer permissão e uma página compatível aberta. Ao retornar, o site confere os itens publicados. As notificações exibem um aviso genérico. Não se envia a seleção de temas a um servidor de membros.
 - A compilação gera os canais a partir do histórico em `main`. O boletim das 19h17 de Fortaleza verifica a versão pública e só publica novidades editoriais. O disparo manual do workflow é uma simulação.
 - O fechamento das 07h17 de Fortaleza usa o dia UTC anterior. O ramo `audiencia-diaria` contém somente agregados públicos por data. O monitor consulta esses dados automaticamente. O JSON de sessões e a ferramenta de CSV continuam separados, para consulta opcional.
@@ -31,11 +33,11 @@ oferece:
 
 O fechamento usa as entradas de `routes` e `dailyRoutes` em `data/site-analytics.json`. Em `dailyGroups`, cada endereço adicional pertence a uma só seção. Os posts vêm do índice do blog. O comparativo ao vivo mantém sua lista curta de entradas. A ferramenta opcional de importação continua independente.
 
-## Estado do serviço interno
+## Estado do sistema legado com senha (Supabase)
 
 O repositório vem deliberadamente em `mode: "disconnected"`. Portanto:
 
-- nenhuma conta é criada ou simulada;
+- nenhuma conta com senha é criada ou simulada neste sistema;
 - métricas de membros aparecem como `—`, não como números inventados;
 - protocolos não são gerados localmente;
 - somente preferências não sensíveis ficam no `localStorage`;

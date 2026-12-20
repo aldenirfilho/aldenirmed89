@@ -11,7 +11,7 @@
   <link rel="icon" type="image/png" sizes="64x64" href="../assets/icons/360x-v1/icon-64.png"/>
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/360x-v1/apple-touch-icon-180.png"/>
   <link rel="stylesheet" href="./assets/styles.css"/>
-  <link rel="stylesheet" href="./assets/associacao.css"/>
+  <link rel="stylesheet" href="./assets/associacao.css?v=68"/>
   <link rel="alternate" type="application/atom+xml" title="Novidades do AldenirMed 360X" href="./feeds/todos.xml"/>
 </head>
 <body>
@@ -53,7 +53,7 @@
           <p class="hero-lead">Escolha os assuntos do seu plantão e acompanhe novos conteúdos por e-mail ou pelo navegador. Você pode cancelar quando quiser.</p>
           <div class="hero-actions">
             <a class="primary-button crew-join" href="#associacao">Associar-se grátis</a>
-            <button type="button" id="joinMission" class="secondary-button">Conta do portal</button>
+            <button type="button" id="joinMission" class="secondary-button">Acesso com senha (legado)</button>
             <button type="button" class="secondary-button" data-view="settings">Personalizar experiência</button>
           </div>
           <ul class="trust-list" aria-label="Compromissos de privacidade">
@@ -91,8 +91,8 @@
         </div>
         <div class="member-columns">
           <article class="panel-card" aria-labelledby="mailTitle">
-            <h3 id="mailTitle"><span aria-hidden="true">✉️</span> E-mail por assunto</h3>
-            <p>O Blogtrottr envia as novidades mesmo com o site fechado. O plano gratuito desse serviço externo inclui anúncios.</p>
+            <h3 id="mailTitle"><span aria-hidden="true">✉️</span> Cadastro e boletim</h3>
+            <p>Entre com o ChatGPT para se associar gratuitamente, guardar o canal escolhido e gerenciar seu cadastro privado.</p>
             <label for="feedTopic">Escolha o que receber</label>
             <select id="feedTopic" disabled>
               <option value="todos">Todas as seções</option>
@@ -104,21 +104,28 @@
               <option value="ferramentas">Calculadoras e ferramentas</option>
               <option value="comunidade">Comunidade e 360X</option>
             </select>
-            <label for="feedURL">Endereço para assinatura</label>
-            <textarea id="feedURL" lang="en" rows="2" readonly spellcheck="false">https://aldenirfilho.github.io/aldenirmed89/18_Centro_Tripulacao/feeds/todos.xml</textarea>
-            <div class="button-row">
-              <button class="secondary-button" id="copyFeed" type="button" disabled>1. Copiar endereço</button>
-              <a class="primary-button" href="https://blogtrottr.com/" target="_blank" rel="noopener noreferrer">2. Abrir Blogtrottr ↗</a>
+            <div class="button-row member-actions">
+              <a id="joinMember" class="primary-button" rel="noreferrer" href="https://associados-aldenirmed-360x.aldenirmed.chatgpt.site/?canal=todos">Área de associados →</a>
+              <a id="emailOnly" class="secondary-button" rel="noopener noreferrer" target="_blank" href="https://simple-newsletter.com/?feed=https%3A%2F%2Faldenirfilho.github.io%2Faldenirmed89%2F18_Centro_Tripulacao%2Ffeeds%2Ftodos.xml#subscribe">Só receber o boletim, sem conta ↗</a>
             </div>
-            <p class="member-status" role="status" id="copyResult"></p>
-            <ol>
-              <li>No Blogtrottr, cole o endereço em <b lang="en">Feed URL</b> e informe seu e-mail lá.</li>
-              <li>Escolha <b lang="en">Daily digest</b> para o resumo diário ou <b lang="en">As soon as possible</b> para um aviso por publicação.</li>
-              <li>Toque em <b lang="en">Feed Me</b> e confirme pelo e-mail que receber.</li>
-            </ol>
-            <p>Para sair, use o link no rodapé do e-mail. O Blogtrottr recebe seu endereço e o assunto escolhido. O portal não recebe a lista de assinantes. <a href="https://blogtrottr.com/help" target="_blank" rel="noopener noreferrer">Ajuda ↗</a></p>
-            <details>
-              <summary>Outras opções com Atom ou GitHub</summary>
+            <p><b>Para receber e-mails,</b> solicite o boletim e confirme a mensagem que chegar à sua caixa de entrada. O Simple Newsletter recebe seu e-mail e o canal escolhido. Envia o resumo diário quando há novidades, mesmo com o site fechado.</p>
+            <p>Para sair do boletim, use o link no rodapé das mensagens. A assinatura é independente do cadastro e dos avisos no navegador.</p>
+            <details id="otherFeeds">
+              <summary>Outras opções com Blogtrottr, Atom ou GitHub</summary>
+              <p>O plano gratuito do Blogtrottr inclui anúncios. Para usar esse serviço, siga as etapas abaixo.</p>
+              <label for="feedURL">Endereço para assinatura</label>
+              <textarea id="feedURL" lang="en" rows="2" readonly spellcheck="false">https://aldenirfilho.github.io/aldenirmed89/18_Centro_Tripulacao/feeds/todos.xml</textarea>
+              <div class="button-row">
+                <button class="secondary-button" id="copyFeed" type="button" disabled>1. Copiar endereço</button>
+                <a class="primary-button" href="https://blogtrottr.com/" target="_blank" rel="noopener noreferrer">2. Abrir Blogtrottr ↗</a>
+              </div>
+              <p class="member-status" role="status" id="copyResult"></p>
+              <ol>
+                <li>No Blogtrottr, cole o endereço em <b lang="en">Feed URL</b> e informe seu e-mail lá.</li>
+                <li>Escolha <b lang="en">Daily digest</b> para o resumo diário ou <b lang="en">As soon as possible</b> para um aviso por publicação.</li>
+                <li>Toque em <b lang="en">Feed Me</b> e confirme pelo e-mail que receber.</li>
+              </ol>
+              <p>Para sair, use o link no rodapé do e-mail. O Blogtrottr recebe seu endereço e o assunto escolhido. O portal não recebe a lista de assinantes. <a href="https://blogtrottr.com/help" target="_blank" rel="noopener noreferrer">Ajuda ↗</a></p>
               <p>Cole o endereço acima no seu leitor de notícias ou <a id="openFeed" href="./feeds/todos.xml">abra o canal Atom</a>. Para acompanhar várias seções específicas, repita a assinatura para cada uma.</p>
               <p>Para o boletim geral, entre no <a href="https://github.com/aldenirfilho/aldenirmed89" target="_blank" rel="noopener noreferrer">GitHub do projeto ↗</a>. Em <b lang="en">Watch → Custom</b>, marque <b lang="en">Releases</b> e confirme. Em <a href="https://github.com/settings/notifications" target="_blank" rel="noopener noreferrer">notificações do GitHub ↗</a>, habilite o e-mail para os projetos acompanhados. Essa opção pode afetar outros projetos.</p>
               <p>O GitHub gerencia os avisos e pode mostrar publicamente seu usuário como seguidor. Para cancelar, desmarque <b lang="en">Releases</b> no menu de acompanhamento.</p>
@@ -139,7 +146,7 @@
             <p>Essas escolhas ficam neste navegador e são independentes do e-mail. Desative os avisos para apagar as preferências locais deste canal. A permissão pode ser revogada nas configurações do navegador.</p>
           </article>
         </div>
-        <noscript>Ative o JavaScript para filtrar por seção, copiar ou ativar avisos. O endereço acima reúne todas as seções.</noscript>
+        <noscript>Os links acima abrangem todas as seções. Ative o JavaScript para escolher um assunto ou configurar avisos.</noscript>
         <article class="panel-card" id="novidades" aria-labelledby="latestTitle" tabindex="-1">
           <div class="member-toolbar">
             <h3 id="latestTitle">Publicações recentes</h3>
@@ -153,8 +160,8 @@
       <section class="section-block" aria-labelledby="metricsTitle">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">CONTAS E PARTICIPAÇÃO</p>
-            <h2 id="metricsTitle">Atividade de membros no Centro</h2>
+            <p class="eyebrow">ACESSO COM SENHA · LEGADO</p>
+            <h2 id="metricsTitle">Atividade das contas com senha</h2>
           </div>
           <p id="metricsCheckedAt" class="checked-at">Fonte ainda não verificada</p>
         </div>
@@ -162,7 +169,7 @@
           <article class="metric-card">
             <span>Assinantes ativos</span>
             <strong id="subscriberCount" aria-live="polite">—</strong>
-            <small>Somente consentimentos ativos</small>
+            <small>Somente assinaturas do sistema legado</small>
           </article>
           <article class="metric-card">
             <span>Visualizações da comunidade</span>
@@ -195,10 +202,10 @@
         <section id="authCard" class="panel-card" aria-labelledby="authTitle">
           <div class="card-heading">
             <span class="card-icon" aria-hidden="true">🛰️</span>
-            <div><p class="eyebrow">CANAL DE ACESSO</p><h2 id="authTitle">Conta de tripulante</h2></div>
+            <div><p class="eyebrow">SISTEMA LEGADO</p><h2 id="authTitle">Conta de tripulante com senha</h2></div>
           </div>
           <div id="signedOutContent">
-            <p class="card-copy">A conta interna exige conexão ao serviço de cadastro. Você já pode <a href="#associacao">acompanhar os assuntos gratuitamente</a> sem essa conta.</p>
+            <p class="card-copy">Este acesso à Escuta e ao Comando depende de conexão própria. Para se cadastrar como associado, vá à <a href="#associacao">associação gratuita</a>.</p>
             <div class="auth-tabs" role="tablist" aria-label="Tipo de acesso">
               <button type="button" id="signInTab" disabled role="tab" aria-selected="true" data-auth-mode="signin">Entrar</button>
               <button type="button" id="signUpTab" disabled role="tab" aria-selected="false" data-auth-mode="signup">Criar conta</button>
@@ -223,9 +230,9 @@
         <section class="panel-card" aria-labelledby="newsletterTitle">
           <div class="card-heading">
             <span class="card-icon" aria-hidden="true">📡</span>
-            <div><p class="eyebrow">CONTA DO PORTAL</p><h2 id="newsletterTitle">Boletim da conta interna</h2></div>
+            <div><p class="eyebrow">SISTEMA LEGADO</p><h2 id="newsletterTitle">Boletim da conta com senha</h2></div>
           </div>
-          <p class="card-copy">Este canal exige login e consentimento. Para receber novidades sem conta interna, use a <a href="#associacao">associação gratuita</a>.</p>
+          <p class="card-copy">Este canal exige login com senha e consentimento. Para assinar o boletim por assunto, use a <a href="#associacao">associação gratuita</a>.</p>
           <form id="newsletterForm">
             <label class="consent-row">
               <input id="newsletterConsent" disabled type="checkbox" required/>
@@ -560,7 +567,7 @@
   </footer>
 
   <script src="./config.example.js"></script>
-  <script src="./assets/app.js" defer></script>
-  <script src="./assets/associacao.js" defer></script>
+  <script src="./assets/app.js?v=68" defer></script>
+  <script src="./assets/associacao.js?v=68" defer></script>
 </body>
 </html>

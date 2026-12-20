@@ -626,6 +626,15 @@
 
   function requestedViewFromLocation() {
     const hashView = window.location.hash.replace(/^#/, "");
+    if (hashView.startsWith("avisos-")) {
+      const topic = hashView.slice("avisos-".length);
+      const select = byId("feedTopic");
+      if (select && [...select.options].some(option => option.value === topic)) {
+        // A seleção é consumida após o roteador normalizar a âncora para #avisos.
+        select.dataset.requestedTopic = topic;
+        return "avisos";
+      }
+    }
     if (hashView && VIEW_ALIASES[cleanText(hashView, 40)]) {
       return hashView;
     }
@@ -717,7 +726,7 @@
         byId("manifestationMessageStatus"),
         "Canal ainda não conectado. Você pode preparar o texto, mas não é possível enviar nem gerar protocolo."
       );
-      setMessage(byId("newsletterMessage"), "O boletim da conta interna aguarda conexão.");
+      setMessage(byId("newsletterMessage"), "O boletim da conta com senha aguarda conexão.");
     } else if (!manifestationReady) {
       setMessage(
         byId("manifestationMessageStatus"),
@@ -1775,8 +1784,8 @@
     } else {
       setServiceStatus(
         "disconnected",
-        "Associação aberta sem conta do portal",
-        "Escolha os canais gratuitos abaixo. A conta interna, o boletim próprio, os protocolos e as métricas de membros aguardam conexão."
+        "Associação gratuita ao AldenirMed 360X",
+        "Escolha seu canal e entre com o ChatGPT ou receba só o boletim. O acesso com senha, a Escuta e as métricas do sistema legado aguardam conexão."
       );
     }
     setConnectedControls();
