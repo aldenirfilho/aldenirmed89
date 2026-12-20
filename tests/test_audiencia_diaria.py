@@ -34,6 +34,25 @@ class DailyAudienceTests(unittest.TestCase):
         self.assertTrue(any(path.startswith("blog-plantao/") and path != monitor.BLOG for path in routes))
         self.assertTrue(all(routes[path] == BLOG for path in routes if path.startswith("blog-plantao/")))
 
+    def test_daily_groups_use_existing_public_pages_without_repeating_sections(self):
+        from scripts_admin.build_public_site import ANALYTICS_EXCLUDED_PREFIXES
+        routes = monitor.catalog()
+        for path, (dest, label) in routes.items():
+            self.assertTrue((monitor.ROOT / path).is_file(), path)
+            self.assertFalse(path.startswith(tuple(ANALYTICS_EXCLUDED_PREFIXES)), path)
+            self.assertEqual(routes[dest], (dest, label))
+        self.assertIn("01_Modulos_Clinicos/TCE_Grave_CRASH/index.html", routes)
+        self.assertEqual(routes["questoes/temi_simulado_2026.html"], routes["questoes/index.html"])
+        self.assertEqual(routes["jornal-360/leitura/2026-12-08/index.html"], routes["jornal-360/index.html"])
+        self.assertEqual(routes["24_Semiologia/Atlas/index.html"], routes["24_Semiologia/index.html"])
+
+    def test_duplicate_group_membership_is_rejected(self):
+        config = json.loads((monitor.ROOT / "data/site-analytics.json").read_text())
+        config["dailyGroups"]["index.html"] = ["questoes/temi_simulado_2026.html"]
+        with patch.object(monitor.Path, "read_text", return_value=json.dumps(config)):
+            with self.assertRaisesRegex(ValueError, "repetida"):
+                monitor.catalog()
+
     def test_boundaries_404_and_lag(self):
         read = Mock(side_effect=[55, 2])
         self.assertEqual(monitor.day_count(read, DAY, "TOTAL"), 53)

@@ -50,13 +50,23 @@ def catalog(root=ROOT):
             and config["publicHost"] == "aldenirfilho.github.io"):
         raise ValueError("Monitor desativado ou origem alterada.")
     routes = {}
-    for row in config["routes"]:
+    for row in config["routes"] + config.get("dailyRoutes", []):
         path, label = row["path"], row["label"]
         if not re.fullmatch(r"(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.html", path) or path in routes:
             raise ValueError("Rota repetida ou inválida.")
         if not re.fullmatch(r"[\w À-ÿ()&,./+-]{1,100}", label):
             raise ValueError("Rótulo inválido.")
         routes[path] = (path, label)
+    # O fechamento roda no GitHub. As páginas complementares não geram
+    # consultas ao contador para cada pessoa que abre o site.
+    sections = dict(routes)
+    for parent, pages in config.get("dailyGroups", {}).items():
+        if parent not in sections or not isinstance(pages, list):
+            raise ValueError("Seção de audiência diária inválida.")
+        for path in pages:
+            if not re.fullmatch(r"(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.html", path) or path in routes:
+                raise ValueError("Página agrupada repetida ou inválida.")
+            routes[path] = sections[parent]
     blog = json.loads((root / "blog-plantao/data/posts.json").read_text(encoding="utf-8"))
     for post in blog["posts"]:
         path = post["url"]
@@ -156,7 +166,7 @@ def summary(data):
         f"- Páginas com registro · {coverage['observed']} de {coverage['monitored']} monitoradas",
         "", "| Seção | Visitas |", "|---|---:|",
         *[f"| {row['label']} | {row['visits']} |" for row in data["sections"]],
-        "", "As visitas do Blog de Plantão incluem os posts. O ranking usa as rotas monitoradas.",
+        "", "O ranking reúne as páginas monitoradas por seção, incluindo artigos do blog e edições do jornal.",
         "Uma pessoa pode usar vários navegadores. Um navegador pode ser compartilhado.",
         "A contagem por navegador começa com o primeiro dia completo em 21/12/2026 UTC.",
         "A ausência do evento não estabelece zero visitantes. A fonte pode ter atraso de até quatro horas.",

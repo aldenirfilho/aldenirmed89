@@ -29,6 +29,8 @@ oferece:
 - A métrica aproximada de alcance guarda apenas a data UTC mais recente em `aldenirmed360x:ultimo-dia-utc`, sem identificador. O evento comum é descontado do TOTAL do GoatCounter e inclui no máximo um sinal por navegador e dia em condições normais. Aba privada, vários dispositivos, bloqueios, conexões interrompidas e armazenamento compartilhado afetam a medida. A preferência de exclusão usa o sinal `skipgc` no domínio. O primeiro dia completo é 21/12/2026. Ausência do evento significa estimativa indisponível.
 - A automação requer GitHub Actions com permissão de gravação nos dois fluxos específicos. Se a agenda atrasar, a próxima execução procura até duas datas sem resultado nos últimos 30 dias. A conferência manual de audiência atualiza as datas solicitadas sem alterar o site. Os feeds e o painel independem da criação de contas internas.
 
+O fechamento usa as entradas de `routes` e `dailyRoutes` em `data/site-analytics.json`. Em `dailyGroups`, cada endereço adicional pertence a uma só seção. Os posts vêm do índice do blog. O comparativo ao vivo mantém sua lista curta de entradas. A ferramenta opcional de importação continua independente.
+
 ## Estado do serviço interno
 
 O repositório vem deliberadamente em `mode: "disconnected"`. Portanto:
