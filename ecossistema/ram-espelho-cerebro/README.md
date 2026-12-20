@@ -6,8 +6,8 @@ Ensaio visual interativo do Projeto 360X, de Aldenir Rocha de Oliveira Filho.
 
 ## Conteúdo
 
-- Mercado de DRAM e HBM, com quatro preços de varejo no Brasil, modelos e lojas na consulta de 25 de novembro de 2026.
-
+- Mercado de DRAM e HBM em 2027, com quatro anúncios comparados em 25 de novembro e 20 de dezembro de 2026. Dois anúncios tinham preço no Pix nas duas datas. Os demais estavam indisponíveis na segunda consulta.
+- [Crises tecnológicas 2027–2030 no Realmetaverso](https://aldenirfilho.github.io/realmetaverso/paradoxos/crises-tecnologicas/) e [simulação de atendimento da biblioteca](https://aldenirfilho.github.io/realmetaverso/paradoxos/crises-tecnologicas/#simulacao).
 - Silício e fabricação da RAM: estrutura dos materiais, transistor, capacitor, refresh, etapas de fabricação e empilhamento HBM.
 - RAM e espelho: silício e sílica, armazenamento elétrico e reflexão óptica.
 - Cérebro e IA: visão humana e computacional, memória associativa, parâmetros, contexto, recuperação de documentos e criatividade.
@@ -30,4 +30,4 @@ Fortalece as iniciativas existentes Cursos de IA aplicada e Humanização tecnol
 
 [Edição original com acesso pela conta do ChatGPT](https://ram-espelho-cerebro-360x.aldenirmed.chatgpt.site). A versão original conserva suas próprias permissões; esta pasta publica uma versão estática independente.
 
-Última atualização: 25 de novembro de 2026. Finalidade educacional, com distinção entre mecanismo físico, metáfora e experiência subjetiva.
+Última atualização: 20 de dezembro de 2026. Finalidade educacional, com distinção entre mecanismo físico, metáfora e experiência subjetiva.
