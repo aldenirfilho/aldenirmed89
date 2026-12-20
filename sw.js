@@ -1,7 +1,7 @@
 "use strict";
 
 const CACHE_PREFIX = "antigravity-root-";
-const CACHE_NAME = `${CACHE_PREFIX}v65`;
+const CACHE_NAME = `${CACHE_PREFIX}v66`;
 // Índices mutáveis precisam refletir o último acervo, mantendo fallback offline.
 const LIBRARY_MANIFEST_PATHS = new Set([
   "biblioteca_catalogo.json",
@@ -59,6 +59,10 @@ const SHELL_ASSETS = [
   "./ecossistema/data/catalog.json",
   "./assets/site-analytics.css",
   "./assets/site-analytics.js",
+  "./assets/daily-reach.js",
+  "./18_Centro_Tripulacao/assets/associacao.css",
+  "./18_Centro_Tripulacao/assets/associacao.js",
+  "./18_Centro_Tripulacao/assets/automatic-report.js",
   "./assets/reading-modes/reading-modes.css",
   "./assets/reading-modes/reading-modes.js",
   "./assets/fonts/opendyslexic/OpenDyslexic-Regular.woff2",
@@ -453,6 +457,13 @@ async function freshManifest(request) {
   }
 }
 
+self.addEventListener("notificationclick", (event) => {
+  if (event.notification.tag !== "aldenirmed360x-novidades") return;
+  event.notification.close();
+  const destination = new URL("18_Centro_Tripulacao/#associacao", self.registration.scope);
+  event.waitUntil(self.clients.openWindow(destination.href));
+});
+
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.method !== "GET") return;
@@ -464,6 +475,7 @@ self.addEventListener("fetch", (event) => {
       url.pathname.endsWith("/15_Radar_Cientifico/data/radar.js") ||
       url.pathname.endsWith("/15_Radar_Cientifico/data/radar-history.json") ||
       url.pathname.endsWith("/data/site-analytics.json") ||
+      url.pathname.startsWith(new URL("18_Centro_Tripulacao/feeds/", self.registration.scope).pathname) ||
       url.pathname.endsWith("/blog-plantao/data/posts.json") ||
       url.pathname.endsWith("/blog-plantao/data/posts.en.json") ||
       url.pathname.endsWith("/18_Centro_Tripulacao/data/daily-visits.json") ||
