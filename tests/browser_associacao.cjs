@@ -47,11 +47,17 @@ async function check(width){
   const feed=base+crew+"feeds/"+topic+".xml"
   assert.equal(await p.inputValue("#feedURL"),feed)
   const join="https://associados-aldenirmed-360x.aldenirmed.chatgpt.site/?canal="+topic
-  assert.equal(await p.getAttribute("#joinMember","href"),join)
+  assert.equal(await p.getAttribute("#joinMember","href"),join+"#boletim")
   assert.equal(await p.getAttribute("#pushMember","href"),join+"#aparelho")
   assert.equal(await p.getAttribute("#pushMember","rel"),"noreferrer")
   assert.equal(await p.getAttribute("#emailOnly","href"),"https://simple-newsletter.com/?feed="+encodeURIComponent(feed)+"#subscribe")
  }
+ assert.equal(await p.getAttribute("#joinMember","rel"),"noreferrer")
+ assert.equal(await p.locator("#joinMember").isVisible(),true)
+ assert.equal(await p.locator("#emailOnly").isHidden(),true)
+ await p.click("#externalNewsletter summary")
+ assert.equal(await p.locator("#emailOnly").isVisible(),true)
+ await p.click("#externalNewsletter summary")
  assert.equal(await p.getAttribute("#membersAdmin","href"),"https://associados-aldenirmed-360x.aldenirmed.chatgpt.site/admin")
  assert.equal(await p.locator("#membersAdmin").isHidden(),true)
  assert.equal(await p.locator("#copyFeed").isHidden(),true)
@@ -91,6 +97,7 @@ async function check(width){
  await p.waitForFunction(()=>document.activeElement.id==="enableBell")
  assert.equal(new URL(p.url()).hash,"#avisos")
  assert.equal(await p.inputValue("#feedTopic"),"blog")
+ assert.equal(await p.getAttribute("#joinMember","href"),"https://associados-aldenirmed-360x.aldenirmed.chatgpt.site/?canal=blog#boletim")
  assert.equal(await p.locator("#topicList input:checked").count(),1)
  assert.equal(await p.locator("#topicList input[value=blog]").isChecked(),true)
  assert.deepEqual(await p.evaluate(()=>JSON.parse(localStorage.getItem("aldenirmed360x:associacao:v1")).topics),savedTopics)
