@@ -35,11 +35,12 @@ class DailyAudienceTests(unittest.TestCase):
         self.assertTrue(all(routes[path] == BLOG for path in routes if path.startswith("blog-plantao/")))
 
     def test_daily_groups_use_existing_public_pages_without_repeating_sections(self):
-        from scripts_admin.build_public_site import ANALYTICS_EXCLUDED_PREFIXES
+        from scripts_admin.build_public_site import ANALYTICS_EXCLUDED_PREFIXES, PUBLIC_DOCUMENT_TRANSFORM_EXCLUSIONS
         routes = monitor.catalog()
         for path, (dest, label) in routes.items():
             self.assertTrue((monitor.ROOT / path).is_file(), path)
             self.assertFalse(path.startswith(tuple(ANALYTICS_EXCLUDED_PREFIXES)), path)
+            self.assertNotIn(path, PUBLIC_DOCUMENT_TRANSFORM_EXCLUSIONS)
             self.assertEqual(routes[dest], (dest, label))
         self.assertIn("01_Modulos_Clinicos/TCE_Grave_CRASH/index.html", routes)
         self.assertEqual(routes["questoes/temi_simulado_2026.html"], routes["questoes/index.html"])
