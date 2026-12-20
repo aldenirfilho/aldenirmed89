@@ -1,0 +1,62 @@
+.amr-brand-icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: var(--teal-soft); color: var(--teal); font-size: 1.7rem; flex-shrink: 0; }
+.amr-pathway, .amr-stat-grid, .amr-calc-results { display: grid; gap: 16px; margin: 24px 0; }
+.amr-pathway { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.amr-pathway article, .amr-panel, .amr-stat-grid article { padding: 22px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); min-width: 0; }
+.amr-pathway article > span { font-size: 1.6rem; display: block; margin-bottom: 12px; }
+.amr-pathway p, .amr-panel p:last-child { margin-bottom: 0; }
+.amr-two-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin: 24px 0; }
+.amr-source { color: var(--muted); font-size: .82rem; }
+.amr-update h3 { margin-top: 25px; }
+.amr-pathway h3, .amr-panel h3 { margin-top: 0; }
+.amr-update > .notice { margin-top: 24px; }
+.amr-stat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.amr-stat-grid article { border-top: 4px solid var(--teal); }
+.amr-stat-grid span, .amr-stat-grid small { display: block; color: var(--muted); }
+.amr-stat-grid strong { display: block; color: var(--ink-strong); font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1.4; margin: 10px 0; }
+.amr-table { width: 100%; border-collapse: collapse; font-size: .92rem; background: var(--paper); }
+.amr-table caption { color: var(--muted); text-align: left; padding: 10px 0; font-size: .82rem; }
+.amr-table th, .amr-table td { padding: 15px 18px; text-align: left; vertical-align: top; border: 1px solid var(--line); }
+.amr-table thead th { background: var(--teal-soft); color: var(--ink-strong); }
+.amr-table tbody th { font-weight: 650; width: 32%; }
+.table-scroll { overflow-x: auto; margin: 16px 0; }
+.amr-checklist { display: grid; gap: 10px; }
+.amr-checklist label { display: flex; align-items: flex-start; gap: 12px; border: 1px solid var(--line); background: var(--paper); border-radius: 12px; padding: 16px 20px; cursor: pointer; }
+.amr-checklist input { width: 20px; height: 20px; margin: 4px 0 0; accent-color: var(--teal); flex-shrink: 0; }
+.amr-checklist label:has(input:checked) { border-color: var(--teal); background: var(--teal-soft); }
+.amr-calculator { margin-block: 30px; padding: 30px; border: 2px solid var(--teal); border-radius: var(--radius); background: var(--paper); }
+.amr-calculator h3 { margin-top: 0; font-size: 1.3rem; }
+.amr-calc-fields { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 20px; margin-bottom: 20px; }
+.amr-calc-results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.amr-calc-results article { padding: 22px; border-radius: 12px; border: 1px solid var(--line); background: var(--canvas); min-width: 0; }
+.amr-calc-results h4 { margin: 0 0 10px; color: var(--muted); font-size: .9rem; }
+.amr-calc-results .amount { color: var(--ink-strong); display: block; font-size: 1.8rem; font-weight: 800; line-height: 1.4; }
+.amr-calc-results p { margin: 8px 0 0; }
+#amr-calc-error { padding: 12px 16px; background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber); border-radius: 10px; }
+.amr-references li { margin-bottom: 12px; scroll-margin-top: 120px; }
+.amr-footer { padding-block: 35px; color: var(--muted); font-size: .85rem; }
+@media (max-width: 800px) {
+  .amr-pathway, .amr-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .amr-stat-grid article:last-child { grid-column: 1 / -1; }
+  .amr-two-columns { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .amr-pathway, .amr-stat-grid, .amr-calc-fields, .amr-calc-results { grid-template-columns: 1fr; }
+  .amr-calculator { padding: 20px 16px; }
+  .amr-table { min-width: 590px; }
+  .amr-pathway article { padding: 18px; }
+  .amr-pathway article > span { float: left; margin-right: 14px; margin-bottom: 0; }
+  .amr-pathway p { font-size: .9rem; }
+  .section-nav .shell { gap: 0; }
+  .section-nav a { font-size: .75rem; padding: 8px; }
+  html { scroll-padding-top: 120px; }
+  .amr-update { scroll-margin-top: 120px; }
+}
+@media print {
+  .section-nav, .header-actions, .amr-calc-fields, .amr-checklist input { display: none; }
+  .amr-pathway { grid-template-columns: repeat(4, 1fr); }
+  .amr-stat-grid { grid-template-columns: repeat(3, 1fr); }
+  .amr-stat-grid article:last-child { grid-column: auto; }
+  .amr-table { min-width: 0; font-size: 9pt; }
+  .table-scroll { overflow: visible; }
+  .amr-calculator, .amr-panel { break-inside: avoid; }
+}
