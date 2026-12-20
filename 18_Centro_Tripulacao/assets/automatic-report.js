@@ -23,7 +23,7 @@
         !(data.visitors === null || (valid(data.visitors) && date >= '2026-12-21')) ||
         !valid(data.coverage?.observed) || !valid(data.coverage.monitored) ||
         data.coverage.observed > data.coverage.monitored || data.sections.length > data.coverage.observed) throw Error();
-    const labels = new Map(config.routes.map(r=>[r.path,r.label]));
+    const labels = new Map([...config.routes,...(config.dailyRoutes || [])].map(r=>[r.path,r.label]));
     let sum = 0;
     for (const row of data.sections) {
       if (!/^(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.html$/.test(row.path) ||
