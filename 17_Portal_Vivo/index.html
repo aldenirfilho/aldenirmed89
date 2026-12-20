@@ -198,6 +198,9 @@
       .portal-shell{display:block;max-width:900px}.post,.welcome{box-shadow:none;break-inside:avoid;background:#fff;color:#111}
       .summary,.turbo-block p,.takeaways li,.caveat{color:#222}
     }
+    .upgrade-art{float:right;margin:0 0 12px 16px;width:min(36%,210px);height:auto;border-radius:12px}
+    .post-body .memory-anchor{clear:both}
+    @media(max-width:560px){.upgrade-art{display:block;float:none;width:100%;margin:0 0 12px}}
   </style>
 </head>
 <body>
@@ -311,6 +314,19 @@
     </section>
   </div>
 
+  <script type="application/json" id="capas-portal">{
+  "upgrade-navegacao-biblioteca-radar-tripulacao-2026-09-11": "pesquisa",
+  "2026-08-21-almanaque-ecg-chega-a-60-modelos-com-decisao-em-30-s-264177be": "sinais",
+  "2026-08-21-almanaque-ecg-ganha-30-modelos-visuais-pesquisaveis-02511484": "ecg",
+  "2026-08-21-nova-secao-interativa-organiza-a-sindrome-coronarian-953e278e": "coracao",
+  "2026-07-30-cronograma-ganha-sextas-de-expansao-e-fila-de-novos--c8db1083": "grade",
+  "2026-07-29-rotina-diaria-cresce-para-60-minutos-com-pulso-conti-f862a546": "rotina",
+  "2026-07-29-rotina-diaria-escolhe-tres-secoes-em-29-minutos-ec8e5655": "trilhas",
+  "upgrade-integridade-canais-2026-07-25": "privacidade",
+  "upgrade-portal-vivo-2026-07-25": "portal",
+  "upgrade-radar-referenciado-2026-07-25": "radar",
+  "upgrade-diretorio-medico-2026-07-25": "diretorio"
+}</script>
   <script src="./data/posts.js"></script>
   <script>
   "use strict";
@@ -380,7 +396,9 @@
       if(status==="confirmed")return "Revisão clínica confirmada";
       return "Fonte conferida";
     }
+    const upgradeArt=new Map(Object.entries(JSON.parse(document.getElementById("capas-portal").textContent)));
     function postHTML(item){
+      const art=upgradeArt.get(item.id);
       const sourceUrl=safeUrl(item.source?.url||"#"),isUpgrade=item.type==="system-upgrade";
       const savedClass=saved.has(item.id)?"is-active":"",reviewedClass=reviewed.has(item.id)?"is-active":"";
       const takeaway=(item.turbo?.takeaways||[]).map(point=>`<li>${esc(point)}</li>`).join("");
@@ -391,6 +409,7 @@
           <div class="badges"><span class="badge priority-${esc(item.priority)}">P${esc(item.priority)}</span>${isUpgrade?'<span class="badge upgrade">UPGRADE</span>':`<span class="badge">${esc(item.category)}</span>`}</div>
         </header>
         <div class="post-body">
+          ${art?'<img class="upgrade-art" alt="" src="./capas/'+art+'.svg" width="1200" height="675" loading="lazy" decoding="async"/>':''}
           <h2>${esc(item.title)}</h2><p class="summary">${esc(item.summary)}</p>
           <div class="memory-anchor">⚡ ${esc(item.turbo?.memoryAnchor||"RETER O ESSENCIAL")}</div>
           <div class="turbo-grid">

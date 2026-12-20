@@ -100,17 +100,20 @@
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     link.setAttribute("aria-label", `Abrir site ${project.title} em nova aba`);
-    body.append(link);
+    const mapLink = make("a", "Ver conexões no mapa", "site-link");
+    mapLink.href = "./mapa.html#projeto=" + project.id;
+    mapLink.setAttribute("aria-label", "Ver conexões de " + project.title + " no mapa");
+    body.append(link, mapLink);
     card.append(image, body);
     return card;
   }
 
   function renderSites() {
     const holder = byId("sitesGrid");
-    const query = fold(state.siteQuery);
+    const terms = fold(state.siteQuery).split(/\s+/).filter(Boolean);
     const projects = state.sites.filter((project) =>
       (state.siteCategory === "all" || project.category === state.siteCategory) &&
-      (!query || fold([project.title, project.description, project.category].join(" ")).includes(query))
+      terms.every(term => fold([project.title, project.description, project.category].join(" ")).includes(term))
     );
     holder.replaceChildren();
     projects.forEach((project) => holder.append(siteCard(project)));
@@ -149,10 +152,18 @@
       });
       renderSites();
       byId("sitesFallback").hidden = true;
-      if (window.location.hash === "#sites-publicos" || window.location.hash.startsWith("#site-")) {
-        const target = byId(window.location.hash.slice(1));
-        if (target) target.scrollIntoView({ behavior: "auto", block: "start" });
+      function showDestination() {
+        const hash = window.location.hash;
+        if (hash !== "#sites-publicos" && !hash.startsWith("#site-")) return;
+        if (hash.startsWith("#site-") && !byId(hash.slice(1)) && seen.has(hash.slice(6))) {
+          state.siteQuery = byId("sitesSearch").value = "";
+          state.siteCategory = byId("sitesCategory").value = "all";
+          renderSites();
+        }
+        byId(hash.slice(1))?.scrollIntoView({ behavior: "auto", block: "start" });
       }
+      window.addEventListener("hashchange", showDestination);
+      showDestination();
     } catch (_error) {
       byId("sitesStatus").textContent = "As imagens e os filtros estão indisponíveis agora. Use os links abaixo para visitar os projetos.";
       byId("sitesGrid").setAttribute("aria-busy", "false");

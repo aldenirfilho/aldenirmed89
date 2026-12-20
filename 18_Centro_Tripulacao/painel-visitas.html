@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-theme="dark" data-visual-profile="aerospace">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://aldenirrochadeoliveirafilho1989.goatcounter.com; img-src 'self' data: https://aldenirrochadeoliveirafilho1989.goatcounter.com; style-src 'self'; script-src 'self' https://gc.zgo.at; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://aldenirrochadeoliveirafilho1989.goatcounter.com; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
 <meta name="color-scheme" content="dark light"><title>Painel diário de visitantes · AldenirMed89</title>
 <meta name="description" content="Painel público de visitas registradas e disponibilidade de métricas agregadas da plataforma educacional AldenirMed89.">
 <link rel="icon" type="image/png" sizes="64x64" href="../assets/icons/360x-v1/icon-64.png"><link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/360x-v1/apple-touch-icon-180.png"><link rel="stylesheet" href="./assets/styles.css">
@@ -10,18 +10,69 @@
 <body>
 <a class="skip-link" href="#main">Ir ao conteúdo</a>
 <header class="mission-header"><a class="brand" href="./"><img src="../assets/brand-360x/aldenirmed-360x-mark.svg" alt="" width="44" height="44"><span><strong>ALDENIRMED 360X</strong><small>Centro da Tripulação</small></span></a><a class="home-link" href="../">← Site</a></header>
-<main id="main" class="page-shell daily-shell">
-<h1>📊 Visitas por dia e páginas acessadas</h1>
-<p>Explore o alcance agregado do site. Os números dependem de um relatório real; não há identificação de pessoas nem histórico individual nesta página.</p>
-<nav class="crew-shortcuts" aria-label="Atalhos do Centro"><a href="./">👥 Centro da Tripulação</a><a href="./conectar.html#visitas">🔌 Como importar os dados</a><a href="#importar">📁 Abrir relatório privado</a><a href="./divulgacao.html">📣 Divulgar o site</a></nav>
+<main id="main" class="page-shell daily-shell audience">
+<h1>Visitas ao AldenirMed 360X</h1>
+<nav class="crew-shortcuts" aria-label="Atalhos do Centro"><a href="#importar">Estimativa de visitantes</a><a href="./conectar.html#visitas">Como importar</a><a href="./">Centro da Tripulação</a><a href="./divulgacao.html">Divulgação</a></nav>
+<section id="audiencia" aria-labelledby="publicTitle">
+  <div class="audience-heading">
+    <h2 id="publicTitle">Visitas registradas</h2>
+    <button class="secondary-button" type="button" id="refreshCounter">Atualizar contagens</button>
+  </div>
+  <p class="audience-note">Uma pessoa pode visitar várias páginas. Para estimar visitantes por dia, <a href="#importar">abra o relatório de sessões</a>.</p>
+  <div class="metric-grid">
+    <article class="metric-card"><span>Hoje · UTC</span><strong id="visitsToday">—</strong><small id="todayLabel">Dia em andamento</small></article>
+    <article class="metric-card"><span>Últimos 7 dias · UTC</span><strong id="visitsWeek">—</strong><small id="weekLabel">Inclui hoje</small></article>
+    <article class="metric-card"><span>Acumulado</span><strong id="visitsTotal">—</strong><small>Todo o histórico disponível</small></article>
+  </div>
+  <p id="counterStatus" role="status" class="audience-note">Consultando o GoatCounter…</p>
+  <div class="audience-grid">
+    <section class="panel-card" aria-labelledby="rankTitle">
+      <h3 id="rankTitle">Páginas mais visitadas</h3>
+      <div class="rank-controls">
+        <label>Comparar<select id="rankGroup"><option value="sections">Seções</option><option value="blog">Posts do plantão</option></select></label>
+        <label>Período<select id="rankPeriod"><option value="0">Todo o histórico</option><option value="30">30 dias</option><option value="7">7 dias</option><option value="1">Hoje</option></select></label>
+      </div>
+      <p class="audience-note" id="rankStatus" role="status">Consultando as páginas acompanhadas…</p>
+      <ol id="rankRows" class="visit-bars"></ol>
+      <button class="secondary-button" id="rankMore" type="button" hidden aria-expanded="false" aria-controls="rankRows">Mostrar todas</button>
+      <details id="missingRoutes" hidden><summary>Sem resposta da fonte</summary><ul id="missingRows"></ul></details>
+    </section>
+    <section class="panel-card" aria-labelledby="visitsTrendTitle">
+      <h3 id="visitsTrendTitle">Visitas por dia</h3>
+      <p class="audience-note">Todo o site · 7 dias em UTC</p>
+      <ol id="trendRows" class="visit-bars"></ol>
+      <p id="trendStatus" role="status" class="audience-note"></p>
+    </section>
+  </div>
+  <details class="daily-details"><summary>O que o contador mede</summary>
+    <p>O <a href="https://www.goatcounter.com/help/sessions" rel="noreferrer" target="_blank">GoatCounter</a> normalmente conta a primeira visita a cada página em uma sessão. Com sessões desativadas, recargas também contam. O total do site inclui páginas fora da lista acompanhada. O ranking de seções compara suas páginas de entrada.</p>
+    <p>O dia público começa às 00h UTC, ou 21h do dia anterior em Fortaleza. Os períodos incluem o dia atual, ainda incompleto. Cada consulta pode demorar até quatro horas para refletir novas visitas. Por isso, a soma dos dias pode diferir temporariamente do total.</p>
+    <p><a href="https://aldenirrochadeoliveirafilho1989.goatcounter.com/" rel="noreferrer" target="_blank">Entrar no GoatCounter</a> · <a href="./conectar.html#visitas">Guia do monitor</a></p>
+  </details>
+</section>
+<section aria-labelledby="reportTitle" id="relatorio">
+<h2 id="reportTitle">Visitantes estimados por dia</h2>
+<p class="audience-note">Os dados de sessões e visualizações abaixo vêm de um arquivo, separado do contador público.</p>
+<details class="daily-details" id="importar" open>
+  <summary>Importar relatório privado</summary>
+  <p id="importDailyHelp">Escolha um CSV v2 descompactado do <a href="https://aldenirrochadeoliveirafilho1989.goatcounter.com/" target="_blank" rel="noreferrer">GoatCounter</a> ou o JSON agregado do <a href="./conectar.html#visitas">conversor</a>. O arquivo fica apenas na memória desta aba. Recarregue ou descarte para limpar os dados.</p>
+  <label for="importDaily">CSV ou JSON de até 5 MB</label>
+  <input type="file" id="importDaily" accept="application/json,.json,.csv,text/csv" aria-describedby="importDailyHelp">
+  <button type="button" id="discardDaily" class="secondary-button" disabled>Descartar arquivo privado</button>
+  <button type="button" id="dailyRefresh" class="secondary-button">Reabrir relatório publicado</button>
+</details>
 <p id="dailyStatus" class="notice" role="status" aria-live="polite">Carregando relatório agregado…</p>
-<div class="daily-controls"><label for="dailyStart">De<input type="date" id="dailyStart"></label><label for="dailyEnd">Até<input type="date" id="dailyEnd"></label><button type="button" id="dailyReset" class="secondary-button">Todos os dias</button><button type="button" id="dailyRefresh" class="secondary-button">Recarregar fonte pública</button></div>
-<div class="metric-grid"><article class="metric-card"><span id="visitorDaysLabel">Soma de visitantes diários</span><strong id="dailyVisitorDays">—</strong><small>Estimativa por sessões; a mesma pessoa pode aparecer em vários dias.</small></article><article class="metric-card"><span>Visualizações no intervalo</span><strong id="dailyViews">—</strong><small>Carregamentos das páginas presentes no relatório.</small></article><article class="metric-card"><span>Dias com observações</span><strong id="dailyCoverage">—</strong><small>Ausência de registro não significa zero visitantes.</small></article></div>
+<div id="reportDetails" hidden>
+<div class="daily-controls"><label for="dailyStart">De<input type="date" id="dailyStart"></label><label for="dailyEnd">Até<input type="date" id="dailyEnd"></label><button type="button" id="dailyReset" class="secondary-button">Todos os dias</button><button type="button" id="exportDaily" class="secondary-button" disabled>Baixar intervalo agregado</button></div>
+<div class="metric-grid"><article class="metric-card"><span id="visitorDaysLabel">Soma de visitantes diários</span><strong id="dailyVisitorDays">—</strong><small>Estimativa por sessões. A mesma pessoa pode aparecer em vários dias.</small></article><article class="metric-card"><span>Visualizações no intervalo</span><strong id="dailyViews">—</strong><small>Carregamentos das páginas presentes no relatório.</small></article><article class="metric-card"><span>Dias com observações</span><strong id="dailyCoverage">—</strong><small>Ausência de registro não significa zero visitantes.</small></article></div>
 <div class="table-card"><h2>Movimento diário</h2><p>Selecione uma data na tabela para detalhar as páginas daquele dia.</p><div class="responsive-table"><table><thead><tr><th scope="col">Dia</th><th scope="col">Visitantes estimados</th><th scope="col">Visualizações</th><th scope="col">Volume</th></tr></thead><tbody id="dailyRows"><tr><td colspan="4">Aguardando fonte</td></tr></tbody></table></div></div>
 <div class="table-card"><h2 id="pagesHeading" tabindex="-1">O que foi acessado</h2><p>Totais por página no mesmo intervalo selecionado acima.</p><div class="responsive-table"><table><thead><tr><th scope="col">Página</th><th scope="col">Visualizações</th></tr></thead><tbody id="dailyPages"><tr><td colspan="2">Aguardando fonte</td></tr></tbody></table></div></div>
-<details class="daily-details" open><summary>Origem, atualização e limites</summary><p id="dailySource"></p><p id="dailyFreshness"></p><p id="dailyMethod"></p><p>Uma sessão pode terminar e reiniciar; vários dispositivos podem representar a mesma pessoa. Não some visitantes de páginas diferentes para calcular o público do site. Visualização registrada não comprova leitura, compreensão ou tempo de estudo.</p><p id="dailyHash" class="daily-hash"></p></details>
-<details class="daily-details" id="importar" open><summary>Importar relatório agregado privado</summary><p id="importDailyHelp">Primeiro converta o CSV real seguindo o <a href="./conectar.html#visitas">guia de visitas com seletor de arquivo no Mac</a>. Aqui, escolha somente o JSON agregado. O arquivo fica em memória nesta aba, sem envio, sem armazenamento persistente e sem alterar o relatório público. Uma recarga descarta a importação.</p><label for="importDaily">Relatório JSON (até 5 MB)</label><input type="file" id="importDaily" accept="application/json,.json" aria-describedby="importDailyHelp"><button type="button" id="exportDaily" class="secondary-button" disabled>Baixar intervalo agregado</button><button type="button" id="discardDaily" class="secondary-button" disabled>Descartar arquivo privado</button><p>“Descartar arquivo privado” limpa o relatório desta aba e tenta abrir a fonte pública. Não exclui arquivos do computador. Se um novo arquivo for recusado, o relatório anterior permanece identificado pela origem acima.</p></details>
-<noscript><p>Ative JavaScript para filtrar e importar relatórios. Os dados não são simulados.</p></noscript>
+<details class="daily-details" open><summary>Origem, atualização e limites</summary><p id="dailySource"></p><p id="dailyFreshness"></p><p id="dailyMethod"></p><p>Uma sessão pode terminar e reiniciar. Vários dispositivos podem representar a mesma pessoa. Não some visitantes de páginas diferentes para calcular o público do site. Visualização registrada não comprova leitura, compreensão ou tempo de estudo.</p><p id="dailyHash" class="daily-hash"></p></details>
+</div>
+</section>
+<noscript><p>Ative JavaScript para consultar e importar relatórios.</p></noscript>
 </main>
-<script src="./assets/daily-metrics-core.js"></script><script src="./assets/daily-metrics.js?v=20260912-1"></script>
+<script src="./assets/daily-metrics-core.js?v=20261218"></script>
+<script src="./assets/visit-counter.js"></script>
+<script src="./assets/daily-metrics.js?v=20261218"></script>
 </body></html>

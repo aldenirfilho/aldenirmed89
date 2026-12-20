@@ -3,17 +3,20 @@
 Cada post é um arquivo Markdown em `posts/`, com frontmatter. O HTML público
 (`blog-plantao/`) é gerado por `scripts_admin/build_blog_plantao.py`.
 
-## Publicar um post novo (2 minutos)
+## Publicar um post novo
 
 1. Copie `MODELO_POST.md` para `posts/AAAA-MM-DD-HHMM-slug.md`
    (a data/hora no nome só organiza a pasta; quem manda é o campo `date`).
 2. Preencha o frontmatter e escreva o texto (sem dados de pacientes).
-3. Rode:
+3. Salve a ilustração sem dados de pacientes em `blog-plantao/<slug>/img/capa.webp` (1200 × 675) e uma versão leve em `mini.webp` (448 × 252). Associe o slug ao texto alternativo em `blog-plantao/data/capas.json`.
+4. Gere e confira as páginas.
    ```bash
    python3 scripts_admin/build_blog_plantao.py
+   python3 scripts_admin/build_english_home.py
    python3 scripts_admin/build_blog_plantao.py --check
+   python3 scripts_admin/build_english_home.py --check
    ```
-4. Faça commit de `25_Blog_Plantao/`, `blog-plantao/` e `data/editorial/registry.json`.
+5. Faça commit de `25_Blog_Plantao/`, `blog-plantao/` `en/index.html` e `data/editorial/registry.json`.
 
 O gerador:
 - ordena os posts do mais recente para o mais antigo;

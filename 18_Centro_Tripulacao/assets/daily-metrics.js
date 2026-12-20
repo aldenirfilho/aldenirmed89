@@ -22,7 +22,8 @@
     byId('dailyCoverage').textContent=snapshot.status==='ready'?fmt(scope.days.length):'—';
     byId('visitorDaysLabel').textContent=scope.days.length===1?'Visitantes estimados no dia':'Soma de visitantes diários';
     const available=snapshot.status==='ready';
-    message(available?(scope.days.length?`${local?'Arquivo privado validado; visível somente nesta aba.':'Relatório público agregado carregado.'} Escolha um dia para ver o que foi acessado.`:'Nenhuma observação nesse intervalo; isso não comprova zero acessos.'):'Dados diários ainda indisponíveis. Não há observações diárias nesta fonte; consulte a origem e o guia de conexão.');
+    byId('reportDetails').hidden=!available;
+    message(available?(scope.days.length?`${local?'Arquivo privado validado e visível somente nesta aba.':'Relatório público agregado carregado.'} Escolha um dia para ver as páginas.`:'Sem observações neste intervalo.'):'Nenhum relatório de sessões publicado. Importe um arquivo para ver as estimativas.');
     const src=snapshot.source;
     byId('dailySource').textContent=`${local?'Arquivo local (somente nesta aba)':'Relatório publicado'} · ${src.provider} · Fuso ${src.timezone}. ${src.coverage}`;
     const stamp=src.generatedAt?new Date(src.generatedAt):null;
@@ -31,7 +32,7 @@
     byId('dailyHash').textContent=src.sourceSha256?`SHA-256 do arquivo-fonte: ${src.sourceSha256}`:'';
     const body=byId('dailyRows');body.replaceChildren();
     const max=Math.max(1,...scope.days.map(d=>d.views));
-    scope.days.forEach(d=>{
+    scope.days.slice().reverse().forEach(d=>{
       const row=document.createElement('tr');
       const td=document.createElement('td'),button=el('button',date(d.date));
       button.type='button';button.className='daily-day-button';button.setAttribute('aria-label',`Ver páginas de ${date(d.date)}`);
@@ -72,26 +73,53 @@
   byId('dailyStart').addEventListener('change',render);byId('dailyEnd').addEventListener('change',render);
   byId('dailyReset').addEventListener('click',()=>{byId('dailyStart').value='';byId('dailyEnd').value='';render();});
   byId('dailyRefresh').addEventListener('click',load);
+  async function convertCSV(text){
+    const controller=new AbortController();
+    request=controller;
+    const timer=setTimeout(()=>controller.abort(),10000);
+    const localJSON=async url=>{
+      const response=await fetch(url,{credentials:'omit',redirect:'error',signal:controller.signal});
+      if(!response.ok)throw Error('Catálogo de páginas indisponível.');
+      return response.json();
+    };
+    try {
+      // Only request static public catalogues. No URL or field is derived from the file.
+      const [manifest,config,blog]=await Promise.all([
+        localJSON('../data/site_manifest.json'),localJSON('../data/site-analytics.json'),localJSON('../blog-plantao/data/posts.json')
+      ]);
+      const paths=[...Object.values(manifest.hubs),...Object.values(manifest.canonicalRoutes),
+        ...config.routes.map(route=>route.path),...blog.posts.map(post=>post.url)];
+      return core.aggregateCSV(text,paths.map(path=>({path,label:path})));
+    }finally{clearTimeout(timer);}
+  }
   byId('importDaily').addEventListener('change',async e=>{
     const file=e.target.files[0];if(!file)return;
     const ticket=begin();
     message('Validando o arquivo privado nesta aba. Nenhum dado do arquivo é enviado.');
     try{
-      if(file.size>5000000)throw Error('O relatório agregado deve ter até 5 MB.');
-      const data=JSON.parse(await file.text());
-      if(ticket===operation)use(data,true);
+      if(file.size>5000000)throw Error('O arquivo deve ter até 5 MB. Use o conversor do guia para CSV maior.');
+      const text=await file.text();
+      if(ticket!==operation)return;
+      const data=/\.csv$/i.test(file.name || '') ? await convertCSV(text) : JSON.parse(text);
+      if(ticket===operation){
+        use(data,true);
+        byId('dailyStatus').scrollIntoView?.({block:'center'});
+      }
     }catch(error){
-      if(ticket===operation)message(`Arquivo recusado: ${error.message} ${snapshot?'O relatório anterior foi mantido; confira a origem abaixo.':'Nenhum relatório foi carregado. Consulte o guia de conexão.'}`);
+      const cause=error instanceof SyntaxError?'Confira se o arquivo é CSV v2 ou JSON válido.':error.message;
+      if(ticket===operation)message(`Arquivo recusado: ${cause} ${snapshot?'O relatório anterior foi mantido; confira a origem abaixo.':'Nenhum relatório foi carregado. Consulte o guia de conexão.'}`);
     }finally{
-      if(ticket===operation){e.target.value='';busy(false);}
+      if(ticket===operation){request=null;e.target.value='';busy(false);}
     }
   });
   byId('discardDaily')?.addEventListener('click',()=>{
     snapshot=null;local=false;
+    byId('reportDetails').hidden=true;
     ['dailyStart','dailyEnd','importDaily'].forEach(id=>byId(id).value='');
     ['dailyViews','dailyVisitorDays','dailyCoverage'].forEach(id=>byId(id).textContent='—');
     ['dailySource','dailyFreshness','dailyMethod','dailyHash'].forEach(id=>byId(id).textContent='');
     byId('dailyRows').replaceChildren();byId('dailyPages').replaceChildren();
+    byId('visitorDaysLabel').textContent='Soma de visitantes diários';
     byId('exportDaily').disabled=true;byId('discardDaily').disabled=true;
     load();
   });
