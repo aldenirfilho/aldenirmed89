@@ -1,0 +1,27 @@
+.px-method { color: var(--muted); font-size: .95rem; }
+.px-triptych { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; margin: 26px 0; }
+.px-triptych article { background: var(--paper); border: 1px solid var(--line); border-top: 4px solid var(--teal); border-radius: var(--radius); padding: 24px; }
+.px-triptych article:last-child { border-top-color: var(--amber); }
+.px-triptych h3 { margin-top: 18px; }
+.px-triptych p { margin-bottom: 0; }
+.px-badge { display: inline-block; color: var(--ink-strong); border: 1px solid var(--line-strong); background: var(--canvas); border-radius: 6px; padding: 4px 9px; font-size: .875rem; font-weight: 700; }
+.px-matrix tbody th { width: 28%; }
+.px-matrix td { width: 36%; }
+.px-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; margin: 24px 0 14px; }
+.px-fields label { font-size: .9rem; }
+.px-scenarios { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0; }
+.px-results { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+.px-results article { border: 1px solid var(--line); background: var(--canvas); border-radius: 12px; padding: 20px; min-width: 0; }
+.px-results h4 { margin: 0 0 12px; font-size: .95rem; color: var(--muted); }
+.px-results .px-amount { display: block; font-size: clamp(1.45rem,2.5vw,2rem); color: var(--ink-strong); font-weight: 800; }
+.px-results p { margin: 8px 0 0; font-size: .92rem; }
+.px-results .px-net { border: 2px solid var(--teal); }
+.px-results .px-negative { border-color: var(--amber); }
+.px-results .px-break-even { grid-column: 1/-1; border: 0; padding: 14px 0; }
+.px-rule { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.px-review-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin: 24px 0; }
+.px-review-grid h4 { font-size: 1.05rem; color: var(--ink-strong); margin: 0 0 12px; }
+#px-error { border: 1px solid var(--amber); color: var(--amber); background: var(--amber-bg); border-radius: 10px; padding: 15px; }
+@media (max-width: 800px) { .px-triptych { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .px-fields, .px-results, .px-review-grid { grid-template-columns: 1fr; } }
+@media print { .px-fields, .px-scenarios { display: none; } .px-triptych { grid-template-columns: repeat(3,1fr); } .px-results, .px-review-grid { grid-template-columns: repeat(2,1fr); } }
