@@ -455,13 +455,20 @@ def render_post(post: dict, newer: dict | None, older: dict | None, posts: list[
     nav += f'<a href="../{esc(newer["meta"]["slug"])}/index.html">{esc(newer["meta"]["title"])} →</a>' if newer else "<span></span>"
     nav += "</nav>"
     revisao = meta.get("revisao", "revisão médica do autor pendente")
+    ensaio = meta.get("formato") == "ensaio"
+    aviso = (
+        "Ensaio sobre trabalho e formação profissional. O exercício é fictício e não contém dados de pacientes."
+        if ensaio else
+        """⚠️ Texto educacional para discussão entre profissionais. Doses e critérios citados reproduzem protocolos e normas publicados e
+  <strong>dependem do protocolo local</strong>, do contexto do paciente e do julgamento da equipe assistente."""
+    )
     url = BASE_URL + meta["slug"] + "/"
     return head(f"{meta['title']} · Blog de Plantão UTI · AldenirMed 360X", meta["resumo"], url, prefix, meta["slug"]) + f"""<main id="conteudo" tabindex="-1">
 <article class="wrap">
   {crumbs}
   <script type="application/ld+json">{crumbs_ld}</script>
   <header class="hero">
-    <span class="kicker">Dúvida de plantão · {esc(meta['tema'])}</span>
+    <span class="kicker">{"Ensaio" if ensaio else "Dúvida de plantão"} · {esc(meta['tema'])}</span>
     <h1>{esc(meta['title'])}</h1>
     <p class="lead">{esc(meta['resumo'])}</p>
     <a class="quick-read" href="#leitura">Ir à leitura ↓</a> · <a href="#fontes-titulo">Fontes</a>
@@ -473,16 +480,15 @@ def render_post(post: dict, newer: dict | None, older: dict | None, posts: list[
     </ul>
     <ul class="tags" aria-label="Tags">{tags}</ul>
   </header>
-  <p class="aviso" role="note" id="leitura" tabindex="-1">⚠️ Texto educacional para discussão entre profissionais. Doses e critérios citados reproduzem protocolos e normas publicados e
-  <strong>dependem do protocolo local</strong>, do contexto do paciente e do julgamento da equipe assistente.</p>
+  <p class="aviso" role="note" id="leitura" tabindex="-1">{aviso}</p>
   {toc_html}
   {body}
   <section class="side" aria-labelledby="fontes-titulo">
-    <h2 id="fontes-titulo">🔎 Fontes a verificar</h2>
+    <h2 id="fontes-titulo">🔎 {"Fontes consultadas" if ensaio else "Fontes a verificar"}</h2>
     <ul>{fontes}</ul>
   </section>
   <section class="side" aria-labelledby="links-titulo">
-    <h2 id="links-titulo">🔗 Temas relacionados no site</h2>
+    <h2 id="links-titulo">🔗 {"Para explorar" if ensaio else "Temas relacionados no site"}</h2>
     <ul>{''.join(links)}</ul>
   </section>
   {related_html}
