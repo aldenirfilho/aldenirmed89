@@ -62,3 +62,11 @@
   .mission-header{position:static}
   :is(#associacao,#novidades,#avisos,#visitas){scroll-margin-top:15px}
 }
+
+.news-search:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;margin-top:14px}
+.news-search label{grid-column:1/-1}
+.news-search input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--panel-2);color:var(--text)}
+.news-search input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.news-search input::placeholder{color:var(--soft);opacity:1}
+#clearNews[hidden],#blogWelcome[hidden],#newsFilters[hidden]{display:none}
+@media(max-width:560px){.news-search:not([hidden]){grid-template-columns:minmax(0,1fr)}}

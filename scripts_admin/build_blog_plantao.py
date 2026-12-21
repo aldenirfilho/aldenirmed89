@@ -302,7 +302,13 @@ html{scroll-padding-top:100px}.wrap,.tools,.card-text,.filters,.filters details,
 .filters .tag{font-size:14px;max-width:100%}.filters .tag[aria-pressed=true]{background:var(--acc)}
 .count{margin:0}.editorial-cover{margin:16px 0}.editorial-cover figcaption{font-size:13px}.top nav a{padding:5px 0}
 @media(max-width:660px){.top{position:static}.top nav{margin-left:0;gap:5px 15px}.top .wrap{gap:6px}html{scroll-padding-top:12px}.card{grid-template-columns:minmax(0,1fr);padding:12px;gap:10px}.hero{padding-top:18px}.meta li{max-width:100%}.wrap{padding-inline:14px}}
-@media print{.editorial-cover,.top,.tools,.nav-posts,.crumbs{display:none}body{background:#fff;color:#000}}"""
+.boletim-blog{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin:18px 0;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(115deg,color-mix(in srgb,var(--acc) 9%,var(--panel)),var(--panel))}
+.boletim-blog>div{flex:1 1 310px;min-width:0}.boletim-blog strong{display:block;color:var(--ink);font-size:18px;line-height:1.35}
+.boletim-blog p{margin:5px 0 0;font-size:15px;line-height:1.5;color:var(--mute)}
+.boletim-blog a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;line-height:1.35;padding:10px 16px;border-radius:10px;background:var(--acc);color:var(--bg);font-weight:700;text-decoration:none;font-size:16px}
+.boletim-blog a:hover{text-decoration:underline}
+@media(max-width:520px){.boletim-blog a{width:100%}}
+@media print{.boletim-blog,.editorial-cover,.top,.tools,.nav-posts,.crumbs{display:none}body{background:#fff;color:#000}}"""
 
 PREFS = """(()=>{try{const p=JSON.parse(localStorage.getItem('antigravity:a11y:v1')||'{}');const c=p&&p.contrast===true;const t=p&&p.theme;
 const light=!c&&(t==='light'||(t==='system'&&matchMedia('(prefers-color-scheme: light)').matches)||(!['dark','light','system'].includes(t)&&p&&p.clarity===true));
@@ -310,14 +316,15 @@ const r=document.documentElement;r.classList.toggle('a11y-contrast',c);r.classLi
 
 INDEX_JS = """(()=>{const q=document.getElementById('blogBusca');const cards=[...document.querySelectorAll('.card')];
 const chips=[...document.querySelectorAll('button.tag')];const out=document.getElementById('blogContagem');const empty=document.getElementById('blogVazio');
-const norm=s=>s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();const idx=cards.map(c=>norm(c.textContent));
+const norm=s=>s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();const idx=cards.map(c=>norm(c.textContent+' '+c.dataset.tags.replace(/-/g,' ')));
 const clear=document.getElementById('clearFilter');
 let tag=new URLSearchParams(location.search).get('tag')||'';
 if(!chips.some(b=>b.dataset.tag===tag))tag='';
+const tagNames=new Map(chips.map(b=>[b.dataset.tag,b.textContent]));
 function apply(){const term=norm(q.value.trim()).split(/\\s+/);clear.hidden=!tag&&!q.value;let n=0;cards.forEach((c,i)=>{const okTag=!tag||(' '+c.dataset.tags+' ').includes(' '+tag+' ');
 const ok=okTag&&term.every(t=>idx[i].includes(t));c.hidden=!ok;if(ok)n++;});
 chips.forEach(b=>b.setAttribute('aria-pressed',b.dataset.tag===tag?'true':'false'));
-out.textContent=n+(n===1?' post':' posts')+(tag?' · tag: '+tag:'');empty.hidden=n>0;
+out.textContent=n+(n===1?' post':' posts')+(tag?' · '+tagNames.get(tag):'');empty.hidden=n>0;
 const u=new URL(location.href);if(tag)u.searchParams.set('tag',tag);else u.searchParams.delete('tag');history.replaceState(null,'',u);}
 chips.forEach(b=>b.addEventListener('click',()=>{tag=tag===b.dataset.tag?'':b.dataset.tag;apply();b.closest("details").open=false;q.focus({preventScroll:true});q.scrollIntoView({block:"center"});}));
 clear.addEventListener('click',()=>{q.value='';tag='';apply();q.focus();});
@@ -384,6 +391,14 @@ def head(title: str, description: str, url: str, prefix: str, slug: str = "") ->
   </div>
 </header>
 """
+
+
+BULLETIN = """<aside class="boletim-blog" aria-label="Boletim do Blog de Plantão">
+  <div><strong>Receba o Blog de Plantão por e-mail</strong>
+    <p>Assinatura gratuita. Até um resumo por dia, se houver novidades. Você pode cancelar pelo e-mail.</p>
+  </div>
+  <a href="https://associados-aldenirmed-360x.aldenirmed.chatgpt.site/?canal=blog#boletim" rel="noreferrer">Assinar ou gerenciar</a>
+</aside>"""
 
 
 FOOTER = """<footer>
@@ -493,6 +508,7 @@ def render_post(post: dict, newer: dict | None, older: dict | None, posts: list[
     <ul>{''.join(links)}</ul>
   </section>
   {related_html}
+  {BULLETIN}
   <section class="side" aria-labelledby="atalhos-titulo">
     <h2 id="atalhos-titulo">🧰 Continue estudando</h2>
     <ul class="atalhos">
@@ -544,6 +560,7 @@ def render_index(posts: list[dict]) -> str:
     Cada post nasce de uma pergunta real, sem dados de pacientes.</p>
     <ul class="meta" aria-label="Números do blog"><li>📝 {total} {'post' if total == 1 else 'posts'}</li><li>🕒 Último: {esc(updated)}</li><li>🔁 Mais recentes primeiro</li></ul>
   </section>
+  {BULLETIN}
   <div class="tools">
     <label class="skip" for="blogBusca">Buscar nos posts</label>
     <input id="blogBusca" type="search" placeholder="Buscar tema ou medicamento ( / )" autocomplete="off"/>
@@ -551,7 +568,7 @@ def render_index(posts: list[dict]) -> str:
       <details><summary>Filtrar por assunto</summary><ul class="tags" aria-label="Filtrar por tag">{chips}</ul></details>
       <button id="clearFilter" type="button" hidden>Limpar filtros</button>
     </div>
-    <p class="count" id="blogContagem" aria-live="polite">{total} posts</p>
+    <p class="count" id="blogContagem" role="status" aria-live="polite">{total} posts</p>
   </div>
   <ol class="cards" reversed>
     {''.join(cards)}

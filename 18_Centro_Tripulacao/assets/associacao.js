@@ -47,10 +47,17 @@
     return link.origin === "https://aldenirfilho.github.io" && !link.username && !link.password &&
       link.pathname.startsWith("/aldenirmed89/") && !link.search;
   }
+  const query = by("newsQuery");
+  const normalize = value => value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("pt-BR");
   function list() {
     if (!panel || !latest) return;
     const topics = choices();
-    const all = latest.items.filter(item => topics.includes(item.section));
+    const words = normalize(query?.value || "").trim().split(/\s+/).filter(Boolean);
+    const all = latest.items.filter(item => {
+      if (!topics.includes(item.section)) return false;
+      const text = normalize(item.title + " " + panel.querySelector('option[value="' + item.section + '"]').textContent);
+      return words.every(word => text.includes(word));
+    });
     by("newsList").replaceChildren(...all.slice(0,limit).map(item => {
       const li = document.createElement("li"), link = document.createElement("a"), meta = document.createElement("span");
       meta.textContent = panel.querySelector('option[value="' + item.section + '"]').textContent +
@@ -63,6 +70,7 @@
     by("moreNews").hidden = all.length <= limit;
     status("newsStatus", !topics.length ? "Marque uma ou mais seções para ver as publicações." :
       all.length ? "Exibindo " + Math.min(limit,all.length) + " de " + all.length + " nas seções marcadas." :
+      words.length ? "Nenhum resultado nas seções marcadas. Limpe a busca ou mude as seções." :
       "Ainda não há novidades recentes para essa seleção.");
   }
   function controls() {
@@ -173,6 +181,7 @@
         if (link) link.search = new URLSearchParams({canal:topic}).toString();
       }
       if (newsletter) newsletter.search = new URLSearchParams({feed:target.href}).toString();
+      if (by("blogWelcome")) by("blogWelcome").hidden = topic !== "blog";
       by("feedURL").value = target.href;
       by("openFeed").href = target.href;
       status("copyResult", "");
@@ -202,6 +211,20 @@
         status("copyResult", "Copie o endereço selecionado e cole no Blogtrottr.");
       }
     });
+    if (query && by("clearNews") && by("newsFilters")) {
+      by("newsFilters").hidden = false;
+      const search = () => {
+        limit = 5;
+        by("clearNews").hidden = !query.value;
+        list();
+      };
+      query.addEventListener("input", search);
+      by("clearNews").addEventListener("click", () => {
+        query.value = "";
+        search();
+        query.focus();
+      });
+    }
     by("topicList").addEventListener("change", () => { limit = 5; controls(); list(); });
     by("moreNews").addEventListener("click", () => { limit += 10; list(); });
     by("refreshNews").addEventListener("click", refresh);

@@ -101,6 +101,15 @@ jobs:
               );
             }
 
+      # As prévias e seu índice são ignorados pelo Git. O build por allowlist
+      # precisa deles mesmo em uma revisão que não publica o site.
+      - name: Preparar testes de PDF e prévias temporárias da Biblioteca
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-por
+          python3 scripts_admin/build_library_previews.py
+
       - name: Executar revisão sem corrigir ou publicar
         id: audit
         shell: bash

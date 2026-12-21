@@ -44,6 +44,7 @@ async function check(width){
  assert.equal(await p.locator("#topicList input:checked").count(),7)
  for(const topic of ["todos","radar","clinica","temi","biblioteca","ferramentas","comunidade","blog"]){
   await p.selectOption("#feedTopic",topic)
+  assert.equal(await p.locator("#blogWelcome").isVisible(),topic==="blog")
   const feed=base+crew+"feeds/"+topic+".xml"
   assert.equal(await p.inputValue("#feedURL"),feed)
   const join="https://associados-aldenirmed-360x.aldenirmed.chatgpt.site/?canal="+topic
@@ -81,6 +82,15 @@ async function check(width){
  await p.click("#refreshNews")
  await p.locator("#refreshNews:enabled").waitFor()
  assert.equal(await p.evaluate(()=>alerts.length),1)
+ await p.fill("#newsQuery","cientifico radar")
+ assert.equal(await p.locator("#newsList li").count(),1)
+ await p.fill("#newsQuery","termo inexistente")
+ assert.equal(await p.locator("#newsList li").count(),0)
+ assert.match(await p.innerText("#newsStatus"),/Nenhum resultado/)
+ await p.click("#clearNews")
+ assert.equal(await p.locator("#newsList li").count(),2)
+ assert.equal(await p.locator("#topicList input[value=blog]").isChecked(),false)
+ assert.equal(await p.evaluate(()=>requests),1)
  const other=await c.newPage()
  current={...initial,generatedAt:"2026-12-20T22:40:00Z",items:[fake("c","radar"),...current.items]}
  await other.goto(base+"standalone")

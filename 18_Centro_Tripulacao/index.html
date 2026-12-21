@@ -11,7 +11,7 @@
   <link rel="icon" type="image/png" sizes="64x64" href="../assets/icons/360x-v1/icon-64.png"/>
   <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/360x-v1/apple-touch-icon-180.png"/>
   <link rel="stylesheet" href="./assets/styles.css"/>
-  <link rel="stylesheet" href="./assets/associacao.css?v=70"/>
+  <link rel="stylesheet" href="./assets/associacao.css?v=71"/>
   <link rel="alternate" type="application/atom+xml" title="Novidades do AldenirMed 360X" href="./feeds/todos.xml"/>
 </head>
 <body>
@@ -92,7 +92,7 @@
         <div class="member-columns">
           <article class="panel-card" aria-labelledby="mailTitle">
             <h3 id="mailTitle"><span aria-hidden="true">✉️</span> Boletim AldenirMed 360X</h3>
-            <p>O AldenirMed 360X envia pelo Outlook <b>um resumo por dia</b>, apenas quando houver novidades no canal escolhido.</p>
+            <p>Receba pelo Outlook até <b>um resumo por dia</b>. A rotina das <b>19h45 de Fortaleza</b> reúne as novidades do canal escolhido.</p>
             <label for="feedTopic">Escolha o que receber</label>
             <select id="feedTopic" disabled>
               <option value="todos">Todas as seções</option>
@@ -108,6 +108,7 @@
               <a id="joinMember" class="primary-button" rel="noreferrer" href="https://associados-aldenirmed-360x.aldenirmed.chatgpt.site/?canal=todos#boletim">Abrir área de associados →</a>
             </div>
             <p>Entre com o ChatGPT e conclua a associação gratuita. Para receber e-mails, <b>autorize a assinatura separadamente</b> na área de associados.</p>
+            <p id="blogWelcome" hidden>No Blog de Plantão, você pode pedir uma primeira edição com leituras do acervo. Se houver uma publicação nova, o resumo atualizado tem prioridade.</p>
             <p>Cancele o boletim no site ou pelo link de cada e-mail. Você mantém a associação e os avisos do navegador.</p>
             <details id="externalNewsletter">
               <summary>Sem cadastro no portal · Simple Newsletter</summary>
@@ -164,6 +165,11 @@
           <div class="member-toolbar">
             <h3 id="latestTitle">Publicações recentes</h3>
             <button type="button" class="secondary-button" id="refreshNews">Atualizar</button>
+          </div>
+          <div class="news-search" id="newsFilters" hidden>
+            <label for="newsQuery">Buscar nas publicações recentes</label>
+            <input type="search" id="newsQuery" placeholder="Buscar por assunto ou seção" maxlength="100" autocomplete="off" aria-controls="newsList"/>
+            <button type="button" id="clearNews" class="secondary-button" hidden>Limpar busca</button>
           </div>
           <p class="member-status" id="newsStatus" role="status"></p>
           <ul id="newsList"></ul>
@@ -583,7 +589,7 @@
   </footer>
 
   <script src="./config.example.js"></script>
-  <script src="./assets/app.js?v=70" defer></script>
-  <script src="./assets/associacao.js?v=70" defer></script>
+  <script src="./assets/app.js?v=71" defer></script>
+  <script src="./assets/associacao.js?v=71" defer></script>
 </body>
 </html>

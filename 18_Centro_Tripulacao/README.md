@@ -20,7 +20,10 @@ oferece:
   confirma `role=owner`, com responsabilidade editorial e verificação de
   credenciais em fluxo separado.
 
-## Associação e audiência pública · 20/12/2026
+## Associação e audiência pública · 21/12/2026
+
+- A primeira edição do Blog de Plantão pode ser solicitada na área de associados após a assinatura. A rotina das 19h45 de Fortaleza dá prioridade a uma postagem nova do canal. A confirmação de recebimento é voluntária.
+- A busca em publicações recentes filtra títulos e seções marcadas neste dispositivo. Não altera a assinatura, a permissão de notificação nem o canal salvo.
 
 - A associação em `#associacao` abre a área privada de associados com entrada pelo ChatGPT. A página estática envia apenas o canal como parâmetro `canal` ao abrir a área de associados. A conta com senha do Supabase é outro sistema e não gerencia esses cadastros.
 - O [boletim próprio do AldenirMed 360X](https://associados-aldenirmed-360x.aldenirmed.chatgpt.site/?canal=todos#boletim) usa o Outlook e exige autorização específica após a associação. O botão do Centro abre o canal escolhido com a âncora `#boletim`. A assinatura acompanha o canal salvo e oferece um resumo diário apenas se houver novidades. Cancelar pelo site ou pelo link de cada e-mail preserva a associação. Encerrar a associação encerra também a assinatura própria. O site estático não registra e-mails nem confirma o consentimento.

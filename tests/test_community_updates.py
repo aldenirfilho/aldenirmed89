@@ -84,6 +84,19 @@ class CommunityFeedTest(unittest.TestCase):
             self.assertNotIn("example.com", xml.read_text())
         self.assertEqual(3, len({item["id"] for item in public["items"]}))
 
+    def test_new_essay_uses_verified_label_and_stable_identity(self):
+        slug = "ia-e-a-primeira-vaga"
+        source = "25_Blog_Plantao/posts/2026-12-21-0738-" + slug + ".md"
+        path = "blog-plantao/" + slug + "/index.html"
+        self.write(path, "<html></html>")
+        self.write("blog-plantao/data/posts.json", json.dumps({"posts": [
+            {"slug":slug, "source":source, "title":"texto livre", "tema":"tema livre"}
+        ]}))
+        with patch.object(updates, "revisions", return_value=(SHA, DATE, [(SHA, DATE, [("A", source)]), CHANNEL])):
+            article = updates.feed(self.site, self.site)["items"][0]
+        self.assertEqual(article["title"], "Novo artigo · IA, primeira vaga e formação médica")
+        self.assertEqual(article["id"], updates.notice(SHA, DATE, "blog", "Blog de Plantão", path)["id"])
+
     def test_all_section_feeds_open_with_stable_links_and_no_bulk_email(self):
         for path in updates.LANDING.values():
             self.write(path.split("#")[0], "<html></html>")

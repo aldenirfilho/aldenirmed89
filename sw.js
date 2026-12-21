@@ -1,7 +1,7 @@
 "use strict";
 
 const CACHE_PREFIX = "antigravity-root-";
-const CACHE_NAME = `${CACHE_PREFIX}v70`;
+const CACHE_NAME = `${CACHE_PREFIX}v71`;
 // Índices mutáveis precisam refletir o último acervo, mantendo fallback offline.
 const LIBRARY_MANIFEST_PATHS = new Set([
   "biblioteca_catalogo.json",
@@ -61,9 +61,9 @@ const SHELL_ASSETS = [
   "./assets/site-analytics.js",
   "./assets/daily-reach.js",
   "./18_Centro_Tripulacao/assets/associacao.css",
-  "./18_Centro_Tripulacao/assets/associacao.css?v=70",
+  "./18_Centro_Tripulacao/assets/associacao.css?v=71",
   "./18_Centro_Tripulacao/assets/associacao.js",
-  "./18_Centro_Tripulacao/assets/associacao.js?v=70",
+  "./18_Centro_Tripulacao/assets/associacao.js?v=71",
   "./18_Centro_Tripulacao/assets/automatic-report.js",
   "./assets/reading-modes/reading-modes.css",
   "./assets/reading-modes/reading-modes.js",
@@ -153,7 +153,7 @@ const WARM_ASSETS = [
   "./18_Centro_Tripulacao/index.html",
   "./18_Centro_Tripulacao/config.example.js",
   "./18_Centro_Tripulacao/assets/app.js",
-  "./18_Centro_Tripulacao/assets/app.js?v=70",
+  "./18_Centro_Tripulacao/assets/app.js?v=71",
   "./18_Centro_Tripulacao/assets/styles.css",
   "./18_Centro_Tripulacao/data/public-metrics.json",
   "./19_Integridade_Editorial/index.html",

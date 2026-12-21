@@ -156,6 +156,7 @@
   "Atualização contínua · plantão": "Continuous updates · on shift",
   "Blog de Plantão UTI 🩺": "ICU Shift Blog 🩺",
   "As dúvidas que surgem nos plantões de UTI e enfermaria, publicadas ao longo do dia em formato curto: racional, evidência, conduta prática e pérolas de prova TEMI. Sem dados de pacientes.": "Questions that come up during ICU and ward shifts, published throughout the day in a short format: rationale, evidence, practical management and TEMI exam pearls. No patient data.",
+  "Boletim gratuito do blog": "Free blog newsletter",
   "🩺 Todos os posts →": "🩺 All posts →",
   "Último post: 13 dez 2026 · 23h55 · 14 posts publicados": "Latest post: Dec 13, 2026 · 11:55 pm · 14 posts published",
   "🕒 13 dez 2026 · 23h55 · Gastroenterologia crítica": "🕒 Dec 13, 2026 · 11:55 pm · Critical care gastroenterology",
@@ -1291,12 +1292,12 @@
    "data-blog-feed=\"blog-plantao/data/posts.json\" data-blog-feed-lang=\"blog-plantao/data/posts.en.json\""
   ],
   [
-   "const m=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];",
-   "const m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];"
+   "const clock=new Intl.DateTimeFormat('pt-BR',",
+   "const clock=new Intl.DateTimeFormat('en-US',"
   ],
   [
-   "' · '+p(d.getHours())+'h'+p(d.getMinutes())",
-   "' · '+p(d.getHours())+':'+p(d.getMinutes())"
+   "return p.day+' '+p.month.replace('.','')+' '+p.year+' · '+p.hour+'h'+p.minute;",
+   "return p.month+' '+Number(p.day)+', '+p.year+' · '+p.hour+':'+p.minute;"
   ],
   [
    "<span class=\"bp360-new\">NOVO</span>':''",
