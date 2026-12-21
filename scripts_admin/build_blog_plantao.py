@@ -457,7 +457,8 @@ def render_post(post: dict, newer: dict | None, older: dict | None, posts: list[
     revisao = meta.get("revisao", "revisão médica do autor pendente")
     ensaio = meta.get("formato") == "ensaio"
     aviso = (
-        "Ensaio sobre trabalho e formação profissional. O exercício é fictício e não contém dados de pacientes."
+        "Exercício fictício, sem dados de pacientes. O uso de IA em prontuários e a revisão dos registros "
+        "<strong>dependem do protocolo local</strong> e da supervisão da equipe responsável."
         if ensaio else
         """⚠️ Texto educacional para discussão entre profissionais. Doses e critérios citados reproduzem protocolos e normas publicados e
   <strong>dependem do protocolo local</strong>, do contexto do paciente e do julgamento da equipe assistente."""
@@ -484,7 +485,7 @@ def render_post(post: dict, newer: dict | None, older: dict | None, posts: list[
   {toc_html}
   {body}
   <section class="side" aria-labelledby="fontes-titulo">
-    <h2 id="fontes-titulo">🔎 {"Fontes consultadas" if ensaio else "Fontes a verificar"}</h2>
+    <h2 id="fontes-titulo">🔎 Fontes a verificar</h2>
     <ul>{fontes}</ul>
   </section>
   <section class="side" aria-labelledby="links-titulo">
