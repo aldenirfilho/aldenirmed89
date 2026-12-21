@@ -2967,6 +2967,10 @@ html.a11y-reduce-motion :is(.reveal,.reveal-l,.phase,.pipeline-step){opacity:1!i
     .bp360-live::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 0 0 currentColor;animation:bp360pulse 1.8s infinite}
     @keyframes bp360pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,currentColor 60%,transparent)}70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
     @media (prefers-reduced-motion:reduce){.bp360-live::before{animation:none}}
+    .bp360-actions{display:flex;flex-wrap:wrap;gap:9px;max-width:100%}
+    .bp360-actions .s360-link{white-space:normal;line-height:1.4;justify-content:center}
+    .bp360-actions .s360-link:last-child{color:var(--cyan);border-color:currentColor}
+    .bp360-actions .s360-link:focus-visible{outline:3px solid currentColor;outline-offset:3px}
     .bp360-updated{margin:6px 0 0;font:500 13px var(--font-mono,monospace);opacity:.8}
     .bp360-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
     .bp360-list a{display:block;height:100%;padding:16px 18px;border:1px solid var(--border,rgba(255,255,255,.12));border-radius:14px;background:var(--bg2,rgba(255,255,255,.03));color:inherit;text-decoration:none}
@@ -2984,7 +2988,10 @@ html.a11y-reduce-motion :is(.reveal,.reveal-l,.phase,.pipeline-step){opacity:1!i
         <h2 class="section-title" id="blog-plantao-heading">Blog de Plantão UTI 🩺</h2>
         <p class="section-sub">As dúvidas que surgem nos plantões de UTI e enfermaria, publicadas ao longo do dia em formato curto: racional, evidência, conduta prática e pérolas de prova TEMI. Sem dados de pacientes.</p>
       </div>
-      <a class="s360-link" href="blog-plantao/index.html">🩺 Todos os posts →</a>
+      <div class="bp360-actions">
+        <a class="s360-link" href="blog-plantao/index.html">🩺 Todos os posts →</a>
+        <a class="s360-link" href="https://associados-aldenirmed-360x.aldenirmed.chatgpt.site/?canal=blog#boletim" rel="noreferrer"><span aria-hidden="true">✉</span> Boletim gratuito do blog</a>
+      </div>
     </div>
     <!-- BLOGPLANTAO:INICIO (gerado por scripts_admin/build_blog_plantao.py) -->
     <p class="bp360-updated">Último post: 21 dez 2026 · 07h38 · 17 posts publicados</p>
@@ -2994,8 +3001,8 @@ html.a11y-reduce-motion :is(.reveal,.reveal-l,.phase,.pipeline-step){opacity:1!i
   <script>
   (()=>{const sec=document.getElementById('blog-plantao');if(!sec||!window.fetch)return;
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const m=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
-  const when=iso=>{const d=new Date(iso);if(isNaN(d))return iso;const p=n=>String(n).padStart(2,'0');return p(d.getDate())+' '+m[d.getMonth()]+' '+d.getFullYear()+' · '+p(d.getHours())+'h'+p(d.getMinutes());};
+  const clock=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Fortaleza',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  const when=iso=>{const d=new Date(iso);if(isNaN(d))return iso;const p=Object.fromEntries(clock.formatToParts(d).map(x=>[x.type,x.value]));return p.day+' '+p.month.replace('.','')+' '+p.year+' · '+p.hour+'h'+p.minute;};
   function render(posts){const list=sec.querySelector('.bp360-list');if(!list||!posts.length)return;
   sec.searchPosts=posts;
   sec.dispatchEvent(new Event('posts-ready'));

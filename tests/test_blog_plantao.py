@@ -46,6 +46,13 @@ class BlogPlantaoTest(unittest.TestCase):
             self.assertIn("Fontes a verificar", html)
             self.assertIn("dependem do protocolo local", html)
 
+    def test_blog_subscription_continues_from_every_post(self):
+        target = 'href="https://associados-aldenirmed-360x.aldenirmed.chatgpt.site/?canal=blog#boletim" rel="noreferrer"'
+        self.assertIn(target, HOME)
+        self.assertIn(target, INDEX)
+        for row in FEED["posts"]:
+            self.assertEqual((ROOT / row["url"]).read_text(encoding="utf-8").count(target), 1)
+
     def test_index_is_newest_first_with_tag_filter(self) -> None:
         dates = [p["date"] for p in FEED["posts"]]
         self.assertEqual(dates, sorted(dates, reverse=True))

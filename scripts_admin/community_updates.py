@@ -42,8 +42,10 @@ BLOG_TOPICS = {
     "Terapia nutricional", "Gastroenterologia crítica", "Infectologia crítica",
     "Hematologia crítica e hemoterapia", "Clínica médica", "Semiologia neurológica",
     "Infectologia e neurologia", "Via aérea e sedoanalgesia", "Via aérea",
-    "Hemodinâmica", "Ventilação mecânica", "Neurointensivismo",
+    "Hemodinâmica", "Ventilação mecânica", "Neurointensivismo", "Trabalho e educação médica",
 }
+# Rótulos editoriais curtos, sem copiar o texto dos posts para os avisos.
+BLOG_LABELS = {"ia-e-a-primeira-vaga": "IA, primeira vaga e formação médica"}
 # Não replicar textos livres, nomes de arquivos de acervo, mensagens de commit
 # ou instruções clínicas no feed, nas notificações ou em notas de publicação.
 SOURCES = {
@@ -161,8 +163,8 @@ def blog_routes(site):
         source = row.get("source", "")
         if re.fullmatch(r"25_Blog_Plantao/posts/\d{4}-\d{2}-\d{2}-\d{4}-" + slug + r"\.md", source):
             topic = row.get("tema")
-            result[source] = ("blog-plantao/" + slug + "/index.html",
-                              topic if isinstance(topic, str) and topic in BLOG_TOPICS else "Blog de Plantão")
+            label = topic if isinstance(topic, str) and topic in BLOG_TOPICS else "Blog de Plantão"
+            result[source] = ("blog-plantao/" + slug + "/index.html", BLOG_LABELS.get(slug, label))
     return result
 
 

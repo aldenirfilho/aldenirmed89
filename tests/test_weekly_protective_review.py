@@ -300,6 +300,18 @@ class WeeklyProtectiveReviewTests(unittest.TestCase):
             )
         )
 
+    def test_pdf_tools_and_generated_previews_are_ready_before_review(self) -> None:
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        prepare, audit = workflow.split("python3 scripts_admin/weekly_protective_review.py", 1)
+        commands = [line.strip() for line in prepare.splitlines()]
+        build = commands.index("python3 scripts_admin/build_library_previews.py")
+        packages = next(
+            line.split() for line in commands[:build]
+            if line.startswith("sudo apt-get install ")
+        )
+        self.assertTrue({"poppler-utils", "tesseract-ocr", "tesseract-ocr-por"} <= set(packages))
+        self.assertNotIn("--skip-full-tests", audit)
+
     def test_workflow_is_weekly_read_only_and_archives_one_issue_per_week(self) -> None:
         workflow = WORKFLOW.read_text(encoding="utf-8")
         self.assertIn("cron: '0 11 * * 1'", workflow)
