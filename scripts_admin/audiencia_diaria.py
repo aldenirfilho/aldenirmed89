@@ -191,7 +191,7 @@ def github(route, payload=None, *, method=None):
 
 
 def scheduled_days(today, api=github):
-    """Ontem e até duas lacunas por execução, olhando os últimos 30 dias."""
+    """Se ontem ainda faltar, coletar também até duas lacunas dos últimos 30 dias."""
     previous = api("ref/heads/" + BRANCH)
     history = set()
     if previous:
@@ -199,8 +199,11 @@ def scheduled_days(today, api=github):
         listing = api("trees/" + tree)
         if listing.get("truncated"):
             raise ValueError("Histórico incompleto.")
-        history = {entry["path"] for entry in listing["tree"]}
-    days = [today - timedelta(days=1)]
+        history = {entry["path"] for entry in listing["tree"] if entry["type"] == "blob"}
+    yesterday = today - timedelta(days=1)
+    if yesterday.isoformat() + ".json" in history:
+        return []
+    days = [yesterday]
     for offset in range(2, 31):
         day = today - timedelta(days=offset)
         if day < INSTALL - timedelta(days=1) or len(days) == 3:
@@ -244,11 +247,15 @@ def main():
                              and os.getenv("GITHUB_TOKEN")):
         raise RuntimeError("Publicação exclusiva do agendamento ou fluxo manual na versão principal.")
     today = datetime.now(timezone.utc).date()
-    routes, read = catalog(), Counter()
     if args.publish and os.environ["GITHUB_EVENT_NAME"] == "schedule":
         days = scheduled_days(today)
+        if not days:
+            with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as stream:
+                stream.write(f"Fechamento de {today - timedelta(days=1)} UTC já publicado. Nenhuma nova coleta.\n")
+            return
     else:
         days = [today - timedelta(days=n) for n in range(1, args.days + 1)]
+    routes, read = catalog(), Counter()
     data = [report(day, read, routes) for day in days]
     if args.publish:
         save(data)

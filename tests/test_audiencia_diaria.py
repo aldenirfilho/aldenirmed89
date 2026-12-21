@@ -118,9 +118,44 @@ class DailyAudienceTests(unittest.TestCase):
 
     def test_missing_files_are_retried(self):
         api = Mock(side_effect=[{"object": {"sha": "previous"}}, {"tree": {"sha": "root"}},
-                                {"tree": [{"path": "2026-12-20.json"}]}])
+                                {"tree": [{"path": "2026-12-20.json", "type": "blob"}]}])
         self.assertEqual(monitor.scheduled_days(END, api), [DAY, date(2026, 12, 19)])
         self.assertEqual(monitor.scheduled_days(monitor.INSTALL, Mock(return_value=None)), [date(2026, 12, 19)])
+
+    def test_second_schedule_stops_when_yesterday_is_published(self):
+        workflow = (monitor.ROOT / ".github/workflows/audiencia-diaria.yml").read_text()
+        for cron in ("17 10 * * *", "37 12 * * *"):
+            self.assertIn(f"cron: '{cron}'", workflow)
+        self.assertIn("cancel-in-progress: false", workflow)
+        for previous in ([], [{"path": "2026-12-20.json", "type": "blob"}]):
+            api = Mock(side_effect=[{"object": {"sha": "previous"}}, {"tree": {"sha": "root"}},
+                                    {"tree": previous + [{"path": "2026-12-21.json", "type": "blob"}]}])
+            self.assertEqual(monitor.scheduled_days(END, api), [])
+        api = Mock(side_effect=[{"object": {"sha": "previous"}}, {"tree": {"sha": "root"}},
+                                {"truncated": True, "tree": []}])
+        with self.assertRaisesRegex(ValueError, "incompleto"):
+            monitor.scheduled_days(END, api)
+
+    def test_scheduled_skip_collects_nothing_but_manual_refresh_still_works(self):
+        env = dict(GITHUB_REPOSITORY=monitor.REPO, GITHUB_REF="refs/heads/main",
+                   GITHUB_TOKEN="offline-test", GITHUB_STEP_SUMMARY="summary.md")
+        for event in ("schedule", "workflow_dispatch"):
+            with patch.dict(monitor.os.environ, dict(env, GITHUB_EVENT_NAME=event), clear=True), \
+                 patch.object(monitor.sys, "argv", ["test", "--publish"]), \
+                 patch.object(monitor, "scheduled_days", return_value=[]) as select, \
+                 patch.object(monitor, "Counter") as counter, patch.object(monitor, "catalog") as routes, \
+                 patch.object(monitor, "report") as read, patch.object(monitor, "save") as save, \
+                 patch.object(monitor, "summary", return_value="OK"), patch("builtins.open") as stream:
+                monitor.main()
+                if event == "schedule":
+                    select.assert_called_once()
+                    self.assertIn("já publicado", stream.return_value.__enter__.return_value.write.call_args.args[0])
+                    for step in (counter, routes, read, save):
+                        step.assert_not_called()
+                else:
+                    select.assert_not_called()
+                    read.assert_called_once()
+                    save.assert_called_once_with([read.return_value])
 
     def test_no_repository_token_outside_publish(self):
         with patch.dict(monitor.os.environ, {}, clear=True), patch.object(monitor.sys, "argv", ["test", "--publish"]):
