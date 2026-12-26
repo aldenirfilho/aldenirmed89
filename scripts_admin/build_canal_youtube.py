@@ -3,9 +3,12 @@
 
 Fonte única: ``canal/data/aulas.json``. Para publicar uma aula nova:
 
-  1. Copie os arquivos para ``canal/downloads/<slug>-apostila.pdf``,
-     ``canal/downloads/<slug>-slides.pdf`` e ``canal/capas/<slug>.webp`` (640x360).
-  2. Acrescente a aula em ``canal/data/aulas.json``.
+  1. Envie ``<slug>-apostila.pdf`` e ``<slug>-slides.pdf`` para a pasta pública do
+     Google Drive (``canal.pastaDrive``) e copie a capa para ``canal/capas/<slug>.webp``
+     (640x360). Os PDFs novos não entram no repositório, que tem limite de tamanho.
+  2. Acrescente a aula em ``canal/data/aulas.json`` com o campo ``drive``:
+     ``{"apostila": {"id": "...", "bytes": 0}, "slides": {"id": "...", "bytes": 0}}``.
+     As aulas sem ``drive`` usam ``canal/downloads/<slug>-*.pdf``.
   3. Rode ``python3 scripts_admin/build_canal_youtube.py``. O script gera a página e
      atualiza caminhos e hashes do item ``release-canal-youtube`` no registro
      editorial. Ele não muda autorização nem revisão.
@@ -34,6 +37,8 @@ PAGE_URL = "https://aldenirfilho.github.io/aldenirmed89/canal/"
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 VIDEO_RE = re.compile(r"^[A-Za-z0-9_-]{11}$")
 PLAYLIST_RE = re.compile(r"^https://www\.youtube\.com/playlist\?list=[A-Za-z0-9_-]+$")
+DRIVE_FOLDER_RE = re.compile(r"^https://drive\.google\.com/drive/folders/[A-Za-z0-9_-]+$")
+DRIVE_ID_RE = re.compile(r"^[A-Za-z0-9_-]{20,}$")
 EXTERNAL = 'target="_blank" rel="noopener noreferrer"'
 
 STYLE = """
@@ -71,18 +76,31 @@ def digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def size_label(path: Path) -> str:
-    return f"{path.stat().st_size / 1_000_000:.1f} MB".replace(".", ",")
+def size_label(size: int) -> str:
+    return f"{size / 1_000_000:.1f} MB".replace(".", ",")
 
 
-def lesson_files(lesson: dict) -> list[tuple[str, str]]:
+def drive_url(file_id: str) -> str:
+    return f"https://drive.google.com/file/d/{file_id}/view"
+
+
+def local_files(lesson: dict) -> list[tuple[str, str]]:
+    """PDFs guardados no repositório: rótulo e caminho relativo a ``canal/``."""
     slug = lesson["slug"]
-    files = [
-        ("Apostila", f"downloads/{slug}-apostila.pdf"),
-        ("Slides", f"downloads/{slug}-slides.pdf"),
-    ]
-    files += [(extra["rotulo"], f"downloads/{extra['arquivo']}") for extra in lesson.get("extras", [])]
-    return files
+    files = []
+    if "drive" not in lesson:
+        files = [
+            ("Apostila", f"downloads/{slug}-apostila.pdf"),
+            ("Slides", f"downloads/{slug}-slides.pdf"),
+        ]
+    return files + [(extra["rotulo"], f"downloads/{extra['arquivo']}") for extra in lesson.get("extras", [])]
+
+
+def drive_files(lesson: dict) -> list[tuple[str, dict]]:
+    """PDFs guardados no Google Drive: rótulo e ``{"id", "bytes"}``."""
+    if "drive" not in lesson:
+        return []
+    return [("Apostila", lesson["drive"]["apostila"]), ("Slides", lesson["drive"]["slides"])]
 
 
 def load() -> dict:
@@ -91,6 +109,8 @@ def load() -> dict:
     for track in data["trilhas"]:
         if track["playlist"] and not PLAYLIST_RE.match(track["playlist"]):
             raise ValueError(f"Playlist inválida: {track['id']}")
+    if not DRIVE_FOLDER_RE.match(data["canal"]["pastaDrive"]):
+        raise ValueError("Pasta do Google Drive inválida")
     seen: set[str] = set()
     for lesson in data["aulas"]:
         slug = lesson["slug"]
@@ -101,9 +121,12 @@ def load() -> dict:
         seen |= {slug, lesson["videoId"]}
         if lesson["trilha"] not in tracks:
             raise ValueError(f"Trilha desconhecida em {slug}: {lesson['trilha']}")
-        for relative in [path for _, path in lesson_files(lesson)] + [f"capas/{slug}.webp"]:
+        for relative in [path for _, path in local_files(lesson)] + [f"capas/{slug}.webp"]:
             if not (CANAL / relative).is_file():
                 raise ValueError(f"Arquivo ausente: canal/{relative}")
+        for label, item in drive_files(lesson):
+            if not DRIVE_ID_RE.match(item["id"]) or not isinstance(item["bytes"], int) or item["bytes"] <= 0:
+                raise ValueError(f"{label} do Google Drive inválida em {slug}")
     return data
 
 
@@ -111,9 +134,13 @@ def render_lesson(lesson: dict) -> str:
     title = esc(lesson["titulo"])
     video = f"https://www.youtube.com/watch?v={lesson['videoId']}"
     links = "".join(
+        f'<a href="{drive_url(item["id"])}" {EXTERNAL} aria-label="{esc(label)} em PDF no Google Drive: {title}">'
+        f"<span>{esc(label)} ↗</span><small>PDF · {size_label(item['bytes'])}</small></a>"
+        for label, item in drive_files(lesson)
+    ) + "".join(
         f'<a href="{esc(path)}" aria-label="{esc(label)} em PDF: {title}"><span>{esc(label)}</span>'
-        f"<small>PDF · {size_label(CANAL / path)}</small></a>"
-        for label, path in lesson_files(lesson)
+        f"<small>PDF · {size_label((CANAL / path).stat().st_size)}</small></a>"
+        for label, path in local_files(lesson)
     )
     return (
         f'        <li class="aula" id="{esc(lesson["slug"])}">'
@@ -168,7 +195,7 @@ def render(data: dict) -> str:
     <section class="hero" aria-labelledby="titulo">
       <h1 id="titulo">Assista à aula. Leve a apostila e os slides.</h1>
       <p class="lead">Todas as aulas do canal {esc(data["canal"]["nome"])} no YouTube, com o material em PDF. É gratuito e não pede cadastro.</p>
-      <div class="actions"><a class="button primary" href="{esc(channel)}?sub_confirmation=1" {EXTERNAL}>Inscrever-se no canal ↗</a><a class="button" href="#trilha-uti">Ir para UTI e Clínica Médica</a></div>
+      <div class="actions"><a class="button primary" href="{esc(channel)}?sub_confirmation=1" {EXTERNAL}>Inscrever-se no canal ↗</a><a class="button" href="#trilha-uti">Ir para UTI e Clínica Médica</a><a class="button" href="{esc(data["canal"]["pastaDrive"])}" {EXTERNAL}>Todos os PDFs no Google Drive ↗</a></div>
     </section>
 {chr(10).join(sections)}
     <section class="aviso wrap" aria-labelledby="aviso">
@@ -187,7 +214,7 @@ def public_paths(data: dict) -> list[str]:
     paths = ["canal/index.html", "canal/data/aulas.json"]
     for lesson in data["aulas"]:
         paths.append(f"canal/capas/{lesson['slug']}.webp")
-        paths += [f"canal/{path}" for _, path in lesson_files(lesson)]
+        paths += [f"canal/{path}" for _, path in local_files(lesson)]
     return paths
 
 
