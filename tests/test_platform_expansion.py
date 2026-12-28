@@ -119,7 +119,7 @@ class AccessiblePwaTests(unittest.TestCase):
         self.assertIn('name="apple-mobile-web-app-capable" content="yes"', home)
         # Marca visível atualizada para AldenirMed 360X em 16/11/2026 (pedido do autor).
         self.assertIn('name="apple-mobile-web-app-title" content="AldenirMed 360X"', home)
-        self.assertIn('const CACHE_NAME = `${CACHE_PREFIX}v73`', worker)
+        self.assertIn('const CACHE_NAME = `${CACHE_PREFIX}v74`', worker)
         self.assertIn("await self.skipWaiting()", worker)
         self.assertIn("await self.clients.claim()", worker)
         range_guard = 'if (request.headers.has("range")) return fetch(request);'
@@ -335,7 +335,7 @@ class AccessiblePwaTests(unittest.TestCase):
             home[modules_start:home.index("<!-- ── DECK DE MISSÕES CRÍTICAS")].count(
                 'class="module-card'
             ),
-            34,  # 32 módulos/apps (inclui Emergências Cardiopulmonares e RCP) + Formação Humana + Mapa Vivo
+            35,  # 33 módulos/apps (inclui Emergências Cardiopulmonares, RCP e VG70) + Formação Humana + Mapa Vivo
         )
 
         for marker in (

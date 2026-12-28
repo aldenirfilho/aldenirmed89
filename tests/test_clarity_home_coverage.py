@@ -12,6 +12,7 @@ EXPECTED_MODULE_ENTRYPOINTS = {
     "03_Calculadoras_E_Apps/index.html",
     "01_Modulos_Clinicos/Ventilacao_Mecanica/respirasense/index.html",
     "01_Modulos_Clinicos/Ventilacao_Mecanica/respiracrit.html",
+    "01_Modulos_Clinicos/Ventilacao_Mecanica/vg70/index.html",
     "questoes/index.html",
     "05_Midia_E_Feed/index.html",
     "04_Ebooks_Intensiva_Clinica/index.html",
@@ -61,7 +62,7 @@ class ClarityHomeCoverageTests(unittest.TestCase):
 
     def test_all_home_module_entrypoints_are_covered(self):
         self.assertEqual(self.entrypoints, EXPECTED_MODULE_ENTRYPOINTS)
-        self.assertEqual(len(self.entrypoints), 37)
+        self.assertEqual(len(self.entrypoints), 38)
 
     @staticmethod
     def _linked_local_sources(entrypoint, html, attribute, suffix):

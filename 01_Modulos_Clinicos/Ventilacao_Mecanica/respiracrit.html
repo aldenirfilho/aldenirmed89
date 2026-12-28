@@ -310,6 +310,14 @@ html.print-light{
   .card-body{overflow-x:auto}
   .btn-row .btn{flex:1 1 140px;min-height:44px}
 }
+/* Ficha VG70 embutida, desmame e estados sem dado */
+.metric-status.info{color:var(--muted);border:1px solid var(--border)}
+#async-guide{overflow-x:auto}#panel-assincronias .g2>div{min-width:0}
+.vgm-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-bottom:12px}
+.vgm-form label{display:grid;gap:4px;color:var(--text);font-size:13px}
+.vgm-form select{background:var(--s3);color:var(--text);border:1px solid var(--border2);border-radius:var(--r);padding:8px;font:inherit;font-size:16px;min-height:44px}
+#vg70-mini{font-size:14px;line-height:1.6}#vg70-mini table{margin:10px 0}#vg70-mini ol{padding-left:20px;margin:10px 0}#vg70-mini a{color:var(--acc)}#vg70-mini th,#vg70-mini td{font-size:14px;text-transform:none;letter-spacing:0;color:var(--text)}
+.tre-check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:13px;cursor:pointer}.tre-check input{flex:none;width:20px;height:20px}
 </style>
 </head>
 <body>
@@ -337,6 +345,8 @@ html.print-light{
   <button class="nav-tab" onclick="showPanel('sara')">🔴 SARA/SDRA</button>
   <button class="nav-tab" onclick="showPanel('formulas')">📐 Fórmulas</button>
   <button class="nav-tab" onclick="showPanel('referencia')">📋 Referência Rápida</button>
+  <button class="nav-tab" onclick="showPanel('desmame')">🌤️ Desmame / TRE</button>
+  <button class="nav-tab" onclick="showPanel('vg70')">🖥️ Ajustar no VG70</button>
   <a href="respirasense/index.html" class="nav-tab" style="text-decoration:none; color:var(--acc4); font-weight:bold; border-left: 1px solid var(--border); padding-left: 15px; display:inline-flex; align-items:center;">🔌 Plugin RespiraSense ↗</a>
 </div>
 
@@ -407,12 +417,17 @@ html.print-light{
 
       <!-- CONDUCT -->
       <div id="gas-conduct"></div>
+      <div class="btn-row" style="margin:0 0 12px">
+        <button class="btn btn-acc" type="button" onclick="useGasEverywhere()">↪ Usar estes dados nas outras abas</button>
+        <button class="btn btn-acc" type="button" onclick="copySummary('gas')">📋 Copiar resumo</button>
+      </div>
+      <p id="gas-msg" role="status" style="font-size:12px;margin-bottom:10px"></p>
 
       <!-- AI: integration intentionally disabled until a protected backend exists -->
       <div class="ai-box">
         <div class="ai-box-head">🔒 Assistente de IA — integração protegida</div>
         <div class="ai-box-body">
-          <div class="ai-out" id="gas-ai-out">Recurso temporariamente desativado: dados clínicos não serão enviados diretamente do navegador. Use a interpretação determinística acima e confirme a conduta no contexto clínico.</div>
+          <div class="ai-out" id="gas-ai-out">Recurso temporariamente desativado: Nenhum dado clínico foi transmitido por esta página. Use a interpretação determinística acima e confirme a conduta no contexto clínico.</div>
           <div class="btn-row" style="margin-top:10px">
             <button class="btn btn-acc" type="button" disabled title="Requer backend autenticado e política de privacidade">Análise IA indisponível</button>
             <button class="btn btn-purple" type="button" disabled title="Requer backend autenticado e política de privacidade">Conduta IA indisponível</button>
@@ -430,6 +445,16 @@ html.print-light{
       <div class="card">
         <div class="card-head"><span class="icon">📊</span><span class="htitle">Parâmetros do Paciente</span></div>
         <div class="card-body">
+          <div class="inp-row">
+            <div class="inp-group"><label class="inp-label" for="s-sup">Suporte atual</label>
+              <select class="inp" id="s-sup" onchange="evalSupport()">
+                <option value="aa">Ar ambiente</option><option value="cn">Cateter nasal O₂</option><option value="mn">Máscara simples</option><option value="mr">Máscara Venturi</option><option value="mnr">Máscara com reservatório</option><option value="cnaf">CNAF</option><option value="vni">VNI</option><option value="vm">VM invasiva</option>
+              </select>
+            </div>
+            <div class="inp-group"><label class="inp-label" for="s-hc">Risco de hipercapnia</label>
+              <select class="inp" id="s-hc" onchange="evalSupport()"><option value="0">Não: SpO₂ 94–98%</option><option value="1">Sim (DPOC etc.): 88–92%</option></select>
+            </div>
+          </div>
           <div class="inp-row">
             <div class="inp-group"><div class="inp-label">SpO₂ / SaO₂ <span class="unit">%</span></div><input class="inp" id="s-spo2" type="number" value="94" oninput="evalSupport()"/></div>
             <div class="inp-group"><div class="inp-label">FiO₂ atual <span class="unit">%</span></div><input class="inp" id="s-fio2p" type="number" value="21" oninput="evalSupport()"/></div>
@@ -531,8 +556,8 @@ html.print-light{
             <div class="inp-group"><div class="inp-label">P Suporte <span class="unit">cmH₂O</span></div><input class="inp" id="vm-ps" type="number" value="10" oninput="calcVM()"/></div>
           </div>
           <div class="inp-row">
-            <div class="inp-group"><div class="inp-label">P Platô real <span class="unit">cmH₂O</span></div><input class="inp" id="vm-pexp" type="number" value="24" oninput="calcVM()"/></div>
-            <div class="inp-group"><div class="inp-label">P Insp Total <span class="unit">cmH₂O</span></div><input class="inp" id="vm-pinsp" type="number" value="28" oninput="calcVM()"/></div>
+            <div class="inp-group"><label class="inp-label" for="vm-autopeep">Auto-PEEP medida <span class="unit">cmH₂O</span></label><input class="inp" id="vm-autopeep" type="number" placeholder="não medida" oninput="calcVM()"/></div>
+            <div class="inp-group"><label class="inp-label" for="vm-pinsp">Pinsp acima da PEEP <span class="unit">PCV</span></label><input class="inp" id="vm-pinsp" type="number" value="16" oninput="calcVM()"/></div>
           </div>
         </div>
       </div>
@@ -555,6 +580,19 @@ html.print-light{
       </div>
 
       <div id="vm-conduct"></div>
+
+      <div class="card" style="margin-top:12px">
+        <div class="card-head"><span class="icon">🧮</span><span class="htitle">Qual FR leva à PaCO₂ alvo?</span></div>
+        <div class="card-body">
+          <div class="inp-row">
+            <div class="inp-group"><label class="inp-label" for="vm-co2">PaCO₂ atual <span class="unit">mmHg</span></label><input class="inp" id="vm-co2" type="number" oninput="calcRate()"/></div>
+            <div class="inp-group"><label class="inp-label" for="vm-co2t">PaCO₂ alvo <span class="unit">mmHg</span></label><input class="inp" id="vm-co2t" type="number" oninput="calcRate()"/></div>
+          </div>
+          <div id="vm-rate" role="status" style="font-size:13px"></div>
+        </div>
+      </div>
+      <div class="btn-row" style="margin-top:12px"><button class="btn btn-acc" type="button" onclick="copySummary('vm')">📋 Copiar resumo da VM</button><button class="btn btn-acc" type="button" onclick="showPanel('vg70')">🖥️ Ver como ajustar no VG70</button></div>
+      <p id="vm-msg" role="status" style="font-size:12px"></p>
     </div>
 
     <div>
@@ -616,7 +654,7 @@ html.print-light{
             <div class="inp-label" style="margin-bottom:6px">Achados observados na curva</div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
               <label style="display:flex;align-items:center;gap:6px;font-size:11px;cursor:pointer"><input type="checkbox" id="a-duplo" onchange="diagAsync()"> Duplo disparo</label>
-              <label style="display:flex;align-items:center;gap:6px;font-size:11px;cursor:pointer"><input type="checkbox" id="a-reverso" onchange="diagAsync()"> Fluxo reverso exp</label>
+              <label style="display:flex;align-items:center;gap:6px;font-size:11px;cursor:pointer"><input type="checkbox" id="a-reverso" onchange="diagAsync()"> Fluxo exp. não zera</label>
               <label style="display:flex;align-items:center;gap:6px;font-size:11px;cursor:pointer"><input type="checkbox" id="a-tardio" onchange="diagAsync()"> Ciclagem tardia</label>
               <label style="display:flex;align-items:center;gap:6px;font-size:11px;cursor:pointer"><input type="checkbox" id="a-precoce" onchange="diagAsync()"> Ciclagem precoce</label>
               <label style="display:flex;align-items:center;gap:6px;font-size:11px;cursor:pointer"><input type="checkbox" id="a-falha" onchange="diagAsync()"> Falha de gatilho</label>
@@ -659,21 +697,21 @@ html.print-light{
         <div class="card-body">
           <div class="inp-group">
             <div class="inp-label">Instalação</div>
-            <select class="inp" id="b-inst">
+            <select class="inp" id="b-inst" onchange="evalSARA()">
               <option value="1">Aguda (&lt;7 dias de evento clínico)</option>
               <option value="0">Crônica / incerta</option>
             </select>
           </div>
           <div class="inp-group">
             <div class="inp-label">Radiografia / TC</div>
-            <select class="inp" id="b-rx">
+            <select class="inp" id="b-rx" onchange="evalSARA()">
               <option value="1">Infiltrado bilateral não explicado</option>
               <option value="0">Unilateral ou explicável</option>
             </select>
           </div>
           <div class="inp-group">
             <div class="inp-label">Origem</div>
-            <select class="inp" id="b-orig">
+            <select class="inp" id="b-orig" onchange="evalSARA()">
               <option value="1">Não cardiogênica (sem IC / PAWP &lt;18)</option>
               <option value="0">Cardiogênica / causa hídrica</option>
             </select>
@@ -717,6 +755,51 @@ html.print-light{
   </div>
 </div>
 
+<!-- ======= PANEL: DESMAME ======= -->
+<div class="panel" id="panel-desmame">
+  <div class="g2">
+    <div class="card">
+      <div class="card-head"><span class="icon">✅</span><span class="htitle">Pronto para o teste?</span></div>
+      <div class="card-body" id="tre-ready"></div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:12px">
+        <div class="card-head"><span class="icon">🧮</span><span class="htitle">Índice de respiração rápida e superficial (FR/VC)</span></div>
+        <div class="card-body">
+          <div class="inp-row">
+            <div class="inp-group"><label class="inp-label" for="t-fr">FR espontânea <span class="unit">rpm</span></label><input class="inp" id="t-fr" type="number" oninput="evalTRE()"/></div>
+            <div class="inp-group"><label class="inp-label" for="t-vc">VC espontâneo <span class="unit">mL</span></label><input class="inp" id="t-vc" type="number" oninput="evalTRE()"/></div>
+          </div>
+          <div id="tre-rsbi"></div>
+        </div>
+      </div>
+      <div id="tre-result"></div>
+      <div class="conduct-box conduct-maintain">
+        <div class="conduct-title">Como fazer o teste</div>
+        <ul class="conduct-items">
+          <li>PSV com suporte de 5–7 e PEEP de 0–5 cmH₂O, por 30–60 min (AMIB/SBPT 2025)</li>
+          <li>Interromper se FR &gt;35, SpO₂ &lt;90%, FC &gt;140, PAS &gt;180 ou &lt;90, agitação, sudorese ou rebaixamento</li>
+          <li>Passou: voltar aos parâmetros anteriores por cerca de 1 h antes de extubar</li>
+          <li>Alto risco de falha: planejar VNI ou CNAF logo após a extubação</li>
+          <li>Falhou: repouso em modo confortável, tratar a causa e repetir no dia seguinte</li>
+          <li>No VG70: Main Menu → SPONT/CPAP+PSV → Psupp e PEEP → Accept, com apneia e PCV de backup ajustados</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= PANEL: VG70 ======= -->
+<div class="panel" id="panel-vg70">
+  <div class="card">
+    <div class="card-head"><span class="icon">🖥️</span><span class="htitle">Do cálculo ao botão: ventilador VG70</span></div>
+    <div class="card-body">
+      <p style="margin-bottom:12px">Usa a altura, o sexo, a FiO₂ e a complacência da aba VM Protetora.</p>
+      <div id="vg70-mini"></div>
+    </div>
+  </div>
+</div>
+
 <!-- ======= PANEL 6: FÓRMULAS ======= -->
 <div class="panel" id="panel-formulas">
   <div class="g3" id="formulas-content"></div>
@@ -727,6 +810,8 @@ html.print-light{
   <div class="g2" id="ref-content"></div>
 </div>
 
+<script src="vg70/vg70-core.js"></script>
+<script src="vg70/vg70-mini.js"></script>
 <script>
 const A11Y_PREFERENCES_KEY = 'antigravity:a11y:v1';
 const DARK_THEME_COLOR = '#060a0f';
@@ -840,7 +925,9 @@ function showPanel(id) {
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
   document.getElementById('panel-' + id).classList.add('active');
-  event.target.classList.add('active');
+  document.querySelector(`.nav-tab[onclick*="'${id}'"]`)?.classList.add('active');
+  if(id==='desmame') evalTRE();
+  if(id==='vg70') renderVG70();
   if(id==='vm') calcVM();
   if(id==='assincronias') {diagAsync(); buildAsyncGuide();}
   if(id==='formulas') buildFormulas();
@@ -849,6 +936,10 @@ function showPanel(id) {
   if(id==='sara') evalSARA();
 }
 
+// Campo vazio vira NaN: nenhuma comparação com NaN dispara alerta e a tela mostra "—"
+function num(id) { return parseFloat(document.getElementById(id).value); }
+function show(v, d = 0) { return Number.isFinite(v) ? v.toFixed(d) : '—'; }
+
 function statusClass(val, ok_low, ok_high, warn_low, warn_high) {
   if(val>=ok_low && val<=ok_high) return 'ok';
   if(val>=warn_low && val<=warn_high) return 'warn';
@@ -856,27 +947,31 @@ function statusClass(val, ok_low, ok_high, warn_low, warn_high) {
 }
 
 function metricCard(val, lbl, status, unit) {
+  if(val==='—' && unit!=='revisar dados') return `<div class="metric"><div class="metric-val" style="color:var(--muted)">—</div><div class="metric-lbl">${lbl}</div><span class="metric-status info">Sem dado</span></div>`;
   return `<div class="metric"><div class="metric-val" style="color:${status==='ok'?'var(--acc2)':status==='warn'?'var(--warn)':'var(--danger)'}">${val}<span style="font-size:11px;color:var(--muted);margin-left:3px">${unit||''}</span></div><div class="metric-lbl">${lbl}</div><span class="metric-status ${status}">${status==='ok'?'Normal':status==='warn'?'Atenção':'Crítico'}</span></div>`;
 }
 
 // ============ GASOMETRIA ============
 function analyzeGas() {
-  const pH = parseFloat(document.getElementById('g-ph').value)||7.4;
-  const pco2 = parseFloat(document.getElementById('g-pco2').value)||40;
-  const po2 = parseFloat(document.getElementById('g-po2').value)||95;
-  const hco3 = parseFloat(document.getElementById('g-hco3').value)||24;
-  const be = parseFloat(document.getElementById('g-be').value)||0;
-  const lac = parseFloat(document.getElementById('g-lac').value)||1.0;
-  const sao2 = parseFloat(document.getElementById('g-sao2').value)||97;
-  const fio2 = parseFloat(document.getElementById('g-fio2').value)||0.21;
-  const hgb = parseFloat(document.getElementById('g-hgb').value)||13;
+  const pH = num('g-ph'), pco2 = num('g-pco2'), po2 = num('g-po2'), hco3 = num('g-hco3');
+  const be = num('g-be'), lac = num('g-lac'), sao2 = num('g-sao2'), fio2 = num('g-fio2'), hgb = num('g-hgb');
   const modo = document.getElementById('g-modo').value;
-  const peso = parseFloat(document.getElementById('g-peso').value)||70;
+  const emVM = modo==='vm';
 
   // Show/hide VM mini params
   const showVM = modo==='vm';
   document.getElementById('vm-params-mini').style.display = showVM?'grid':'none';
   document.getElementById('vm-params-mini2').style.display = showVM?'grid':'none';
+
+  // Sem os cinco dados essenciais não há interpretação: nunca completar com valor "normal"
+  const faltam = [['pH',pH],['PaCO₂',pco2],['PaO₂',po2],['HCO₃',hco3],['FiO₂',fio2]].filter(x=>!(x[1]>0)).map(x=>x[0]);
+  const fio2Invalida = fio2>1 || fio2<0.21;
+  if(faltam.length || fio2Invalida) {
+    document.getElementById('gaso-metrics').innerHTML='';
+    document.getElementById('gas-conduct').innerHTML='';
+    document.getElementById('gas-interpretation').innerHTML=`<div class="alert alert-warn">${faltam.length?`Preencha para interpretar: ${faltam.join(', ')}.`:'FiO₂ em fração, de 0,21 a 1,0. Exemplo: 50% = 0,50.'}</div>`;
+    return;
+  }
 
   // CALCULATED VALUES
   const pf = Math.round(po2 / fio2);
@@ -884,8 +979,7 @@ function analyzeGas() {
   const aa_grad = Math.round(pao2_expected - po2);
   // Gradiente negativo é fisiologicamente impossível: os dados informados não combinam
   const aaInvalid = aa_grad < 0;
-  const do2 = Math.round((1.34 * hgb * (sao2/100) + 0.003 * po2) * 5 * 10); // approx
-  const cao2 = ((1.34 * hgb * (sao2/100)) + (0.003 * po2)).toFixed(2);
+  const cao2 = ((1.34 * hgb * (sao2/100)) + (0.003 * po2)); // NaN se faltar Hb ou SaO₂
   const calculatedPH = 6.1 + Math.log10(hco3 / (0.03 * pco2));
   const gasInconsistent = !Number.isFinite(calculatedPH) || Math.abs(calculatedPH - pH) > 0.05;
 
@@ -911,26 +1005,31 @@ function analyzeGas() {
     else if(pco2<35) ab_diag = 'Alcalose Respiratória';
     else if(hco3>26) ab_diag = 'Alcalose Metabólica';
     else ab_diag = 'Alcalemia com causa não definida — revisar dados';
+  } else if(pco2>45 || pco2<35 || hco3<22 || hco3>26) {
+    ab_color='var(--warn)';
+    ab_diag = 'pH normal com PaCO₂ ou HCO₃ alterados — distúrbio misto ou compensado';
+    comp_note = 'Conferir ânion gap, história e gasometria anterior.';
   } else {
     ab_diag = 'Equilíbrio Ácido-Base Normal';
   }
 
   // COMPENSATION CHECK
   if(!gasInconsistent && pH<7.35 && pco2>45) {
-    const expected_hco3 = 24 + 0.1*(pco2-40);
-    comp_note = hco3 >= expected_hco3-2 ? 'Com compensação metabólica adequada' : 'Sem compensação metabólica adequada';
+    // HCO₃ esperado sobe 1 (aguda) a 3,5 (crônica) mEq/L para cada 10 mmHg de PaCO₂ acima de 40
+    const agudo = 24 + (pco2-40)*0.1, cronico = 24 + (pco2-40)*0.35;
+    comp_note = `HCO₃ esperado: ${agudo.toFixed(0)} se aguda, ${cronico.toFixed(0)} se crônica. ` + (hco3 < agudo-2 ? 'Abaixo do esperado: acidose metabólica associada.' : hco3 > cronico+2 ? 'Acima do esperado: alcalose metabólica associada.' : hco3 <= agudo+2 ? 'Padrão agudo.' : hco3 >= cronico-2 ? 'Padrão crônico.' : 'Entre agudo e crônico: crônica agudizada ou em transição.');
   }
   if(!gasInconsistent && pH<7.35 && hco3<22) {
-    const expected_pco2 = 1.5*hco3 + 8;
-    comp_note = Math.abs(pco2-expected_pco2)<2 ? 'Com compensação respiratória (Winter)' : 'Compensação respiratória inadequada';
+    const winter = 1.5*hco3 + 8;
+    comp_note = `PaCO₂ esperada (Winter): ${(winter-2).toFixed(0)}–${(winter+2).toFixed(0)} mmHg. ` + (pco2>winter+2 ? 'Acima do esperado: acidose respiratória associada.' : pco2<winter-2 ? 'Abaixo do esperado: alcalose respiratória associada.' : 'Compensação respiratória adequada.');
   }
 
   // P/F CLASSIFICATION
   let pf_class='';
-  if(pf>=300) pf_class='<span class="ok metric-status">Normal ≥300</span>';
-  else if(pf>=200) pf_class='<span class="warn metric-status">SARA Leve 200-300</span>';
-  else if(pf>=100) pf_class='<span class="metric-status" style="color:var(--acc3);background:rgba(255,107,53,0.1);border:1px solid rgba(255,107,53,0.3)">SARA Moderada 100-200</span>';
-  else pf_class='<span class="danger metric-status">SARA Grave &lt;100</span>';
+  if(pf>300) pf_class='<span class="ok metric-status">Acima de 300</span>';
+  else if(pf>200) pf_class='<span class="warn metric-status">Hipoxemia leve 201–300</span>';
+  else if(pf>100) pf_class='<span class="metric-status" style="color:var(--acc3);background:rgba(255,107,53,0.1);border:1px solid rgba(255,107,53,0.3)">Hipoxemia moderada 101–200</span>';
+  else pf_class='<span class="danger metric-status">Hipoxemia grave ≤100</span>';
 
   // LACTATO
   let lac_class='ok';
@@ -945,9 +1044,9 @@ function analyzeGas() {
     metricCard(po2, 'PaO₂', po2>=80?'ok':po2>=60?'warn':'danger', 'mmHg') +
     metricCard(hco3, 'HCO₃', hco3>=22&&hco3<=26?'ok':hco3<16||hco3>30?'danger':'warn', 'mEq/L') +
     metricCard(pf, 'P/F ratio', pf>=300?'ok':pf>=200?'warn':'danger', '') +
-    metricCard(lac.toFixed(1), 'Lactato', lac_class, 'mmol/L') +
+    metricCard(show(lac,1), 'Lactato', lac_class, 'mmol/L') +
     metricCard(aaInvalid?'—':aa_grad, 'A-a gradiente', aaInvalid?'warn':aa_grad<=20?'ok':aa_grad<=35?'warn':'danger', aaInvalid?'revisar dados':'mmHg') +
-    metricCard(cao2, 'CaO₂', parseFloat(cao2)>=17?'ok':parseFloat(cao2)>=14?'warn':'danger', 'mL/dL');
+    metricCard(show(cao2,1), 'CaO₂', cao2>=17?'ok':cao2>=14?'warn':'danger', 'mL/dL');
 
   // INTERPRETATION
   const interp = document.getElementById('gas-interpretation');
@@ -958,7 +1057,7 @@ function analyzeGas() {
         <div style="font-size:14px;font-weight:600;color:${ab_color};margin-bottom:4px">${ab_diag}</div>
         ${comp_note?`<div style="font-size:11px;color:var(--muted);margin-bottom:6px">${comp_note}</div>`:''}
         <div style="margin-bottom:4px">P/F: <b>${pf}</b> ${pf_class}</div>
-        <div style="font-size:11px;color:var(--muted)">Gradiente A-a: ${aaInvalid?'não calculado':`${aa_grad} mmHg (normal 0–20)`} · CaO₂: ${cao2} mL/dL</div>
+        <div style="font-size:11px;color:var(--muted)">Gradiente A-a: ${aaInvalid?'não calculado':`${aa_grad} mmHg (normal 0–20)`} · CaO₂: ${show(cao2,1)} mL/dL · P/F sozinha não diagnostica SARA</div>
         ${aaInvalid?`<div class="alert alert-warn" style="margin-top:8px">⚠️ PaO₂ incompatível com a FiO₂ informada: o gradiente A-a sairia negativo. Revisar PaO₂, PaCO₂ e FiO₂ antes de interpretar a oxigenação.</div>`:''}
         ${be<-4?`<div class="alert alert-warn" style="margin-top:8px">⚠️ Base Excess ${be}: déficit significativo de bases — investigar causa metabólica</div>`:''}
         ${lac>2?`<div class="alert alert-danger" style="margin-top:8px">🔴 Lactato elevado (${lac}) — hipoperfusão tecidual? Choque? Sepse?</div>`:''}
@@ -983,22 +1082,25 @@ function analyzeGas() {
     level='escalate';
     if(pf<150) actions.push('P/F <150: considerar PRONA se em VM (≥16h/dia, PROSEVA)');
     if(pH<7.20 || pH>7.60) actions.push('pH extremo: confirmar a amostra e iniciar avaliação imediata da causa no contexto clínico');
-    if(pH<7.25 && pco2>55) actions.push('Acidose respiratória grave: aumentar FR ou VC (cuidado com Pplat)');
-    if(po2<55) actions.push('Hipoxemia grave: aumentar FiO₂ e/ou PEEP (tabela ARDSNet)');
-    if(pf<150) actions.push('Considerar bloqueio neuromuscular (cisatracúrio 48h)');
-    if(pf<80) actions.push('Avaliar critérios para VV-ECMO (Murray score, pH)');
+    if(pH<7.25 && pco2>55) actions.push(emVM ? 'Acidose respiratória grave: aumentar FR primeiro, vigiando auto-PEEP; VC só se Pplat ≤30 e ΔP ≤15' : 'Acidose respiratória grave: VNI imediata se não houver contraindicação, com reavaliação em 1 h; intubar se falhar ou houver rebaixamento');
+    if(po2<55) actions.push(emVM ? 'Hipoxemia grave: aumentar FiO₂ e titular PEEP (tabela ARDSNet)' : 'Hipoxemia grave: aumentar FiO₂ agora e escalar suporte; preparar via aérea se não houver resposta rápida');
+    if(pf<150 && emVM) actions.push('Bloqueio neuromuscular por até 48 h: considerar se a ventilação protetora falhar com sedação adequada');
+    if(pf<80 && emVM) actions.push('Otimizado e ainda P/F <80: discutir VV-ECMO com centro de referência');
   } else if(aaInvalid) {
     titleOverride='🟠 REVISAR DADOS ANTES DA CONDUTA';
     actions.push('PaO₂ incompatível com a FiO₂ informada (gradiente A-a negativo): conferir PaO₂, PaCO₂ e FiO₂ antes de decidir o suporte');
-  } else if(pf>=300 && pH>=7.35 && pH<=7.45 && lac<2) {
+  } else if(pf>=300 && pH>=7.35 && pH<=7.45 && !(lac>=2)) {
     level='deescalate';
-    actions.push('Gasometria dentro dos alvos — considerar desmame/redução de suporte');
-    actions.push('Avaliar ventilação espontânea: protocolo SAT + SBT');
-    actions.push('Se em VM: avaliar PS trial / TRE (peça T ou PS baixo)');
+    if(modo==='aa') { level='maintain'; titleOverride='🟢 SEM INDICAÇÃO GASOMÉTRICA DE SUPORTE'; actions.push('Trocas gasosas preservadas em ar ambiente: decidir pela clínica e pela tendência'); }
+    else {
+      actions.push('Gasometria dentro dos alvos: considerar reduzir suporte');
+      actions.push(emVM ? 'Despertar diário e teste de respiração espontânea: ver a aba Desmame / TRE' : 'Reduzir FiO₂ ou fluxo em passos, mantendo a SpO₂ no alvo');
+    }
   } else {
     actions.push('Manter parâmetros atuais — monitorar tendência');
-    if(pco2>50) actions.push('Hipercapnia leve: tolerar se pH >7.25 (hipercapnia permissiva)');
-    if(po2<75) actions.push('Hipoxemia leve: otimizar PEEP e FiO₂');
+    if(pco2>50) actions.push(emVM ? 'Hipercapnia: tolerar se pH >7,25, salvo hipertensão intracraniana' : 'Hipercapnia fora da VM: comparar com o basal e procurar fadiga; se pH <7,35, considerar VNI');
+    if(po2<60) actions.push(emVM ? 'Hipoxemia: otimizar FiO₂ e PEEP' : 'Hipoxemia: ajustar O₂ para o alvo de SpO₂');
+    if(lac>2) actions.push('Lactato elevado: procurar hipoperfusão, sepse, drogas e disfunção hepática');
   }
 
   const boxClass = level==='escalate'?'conduct-escalate':level==='deescalate'?'conduct-deescalate':'conduct-maintain';
@@ -1012,40 +1114,32 @@ function analyzeGas() {
 
 // ============ SUPPORT LADDER ============
 const SUPPORT_LEVELS = [
-  {id:'aa', label:'Ar ambiente', fio2:'21%', desc:'SpO₂ alvo 94–98%', tags:[]},
+  {id:'aa', label:'Ar ambiente', fio2:'21%', desc:'Alvo de SpO₂ conforme o risco de hipercapnia', tags:[]},
   {id:'cn', label:'Cateter Nasal O₂', fio2:'24–44%', desc:'1–6 L/min → FiO₂ ≈ 21%+(4×L/min)', tags:['noninv']},
   {id:'mn', label:'Máscara Simples', fio2:'40–60%', desc:'5–10 L/min', tags:['noninv']},
   {id:'mr', label:'Máscara Venturi', fio2:'24–60%', desc:'Precisa FiO₂, ajuste por cor', tags:['noninv']},
   {id:'mnr', label:'Máscara NRB', fio2:'60–95%', desc:'10–15 L/min com reservatório', tags:['noninv']},
   {id:'cnaf', label:'CNAF / Oxigenoterapia AF', fio2:'21–100%', desc:'Fluxo 30–60 L/min, PEEP funcional ~1 cmH₂O/10L', tags:['noninv']},
-  {id:'vni', label:'VNI — BiPAP/CPAP', fio2:'21–100%', desc:'IPAP/EPAP, melhor tolerância, menos intubação', tags:['noninv']},
+  {id:'vni', label:'VNI — BiPAP/CPAP', fio2:'21–100%', desc:'DPOC com acidose, edema agudo cardiogênico', tags:['noninv']},
   {id:'vm', label:'VM Invasiva — IOT', fio2:'21–100%', desc:'Controle total da via aérea + VM protetora', tags:['invasive']},
 ];
 
 function evalSupport() {
-  const spo2 = parseFloat(document.getElementById('s-spo2').value)||94;
-  const fio2p = parseFloat(document.getElementById('s-fio2p').value)||21;
-  const fr = parseFloat(document.getElementById('s-fr').value)||18;
-  const umacc = parseInt(document.getElementById('s-umacc').value)||0;
-  const cons = parseInt(document.getElementById('s-cons').value)||4;
-  const pf = parseFloat(document.getElementById('s-pf').value)||300;
-  const ph = parseFloat(document.getElementById('s-ph2').value)||7.38;
-  const pco2 = parseFloat(document.getElementById('s-pco22').value)||42;
-  const lac = parseFloat(document.getElementById('s-lac2').value)||1.2;
-  const va = parseInt(document.getElementById('s-va').value)||1;
+  const spo2 = num('s-spo2'), fio2p = num('s-fio2p'), fr = num('s-fr'), pf = num('s-pf');
+  const ph = num('s-ph2'), pco2 = num('s-pco22'), lac = num('s-lac2');
+  const umacc = parseInt(document.getElementById('s-umacc').value, 10);
+  const cons = parseInt(document.getElementById('s-cons').value, 10);
+  const va = parseInt(document.getElementById('s-va').value, 10); // 0 = via aérea comprometida
+  const riscoCO2 = document.getElementById('s-hc').value==='1';
+  const [alvoMin, alvoMax] = riscoCO2 ? [88,92] : [94,98];
+  const currentIdx = SUPPORT_LEVELS.findIndex(x => x.id===document.getElementById('s-sup').value);
+  const vazios = [['SpO₂',spo2],['FR',fr],['P/F',pf],['pH',ph],['PaCO₂',pco2],['lactato',lac]].filter(x=>!Number.isFinite(x[1])).map(x=>x[0]);
+  const rox = fio2p>0 && fr>0 ? (spo2/(fio2p/100))/fr : NaN;
 
-  // DETERMINE CURRENT LEVEL
-  let currentIdx = 0;
-  if(fio2p<=21 && spo2>=94) currentIdx=0;
-  else if(fio2p<=44) currentIdx=1;
-  else if(fio2p<=60) currentIdx=3;
-  else if(fio2p<=95) currentIdx=4;
-  else currentIdx=5;
-
-  // SCORING
+  // SCORING: soma didática deste app, sem validação externa. Máximo de 23 pontos.
   let score = 0;
-  if(spo2<90) score+=3;
-  else if(spo2<94) score+=1;
+  if(spo2<alvoMin-4) score+=3;
+  else if(spo2<alvoMin) score+=1;
   if(fr>30) score+=2;
   else if(fr>25) score+=1;
   if(umacc>=2) score+=2;
@@ -1056,7 +1150,7 @@ function evalSupport() {
   else if(pf<300) score+=1;
   if(ph<7.25) score+=3;
   else if(ph<7.35) score+=1;
-  if(pco2>55) score+=2;
+  if(pco2>55 && !(ph>=7.35)) score+=2;
   if(lac>4) score+=2;
   else if(lac>2) score+=1;
   if(va===0) score+=3;
@@ -1064,10 +1158,13 @@ function evalSupport() {
   // RECOMMEND
   let recIdx = currentIdx;
   let action = 'maintain';
-  if(score>=8 || va===0 || (ph<7.25&&pco2>55)) { recIdx=7; action='escalate-vm'; }
-  else if(score>=5) { recIdx=Math.min(currentIdx+2,6); action='escalate'; }
-  else if(score>=3) { recIdx=Math.min(currentIdx+1,6); action='escalate-mild'; }
-  else if(score<=1 && currentIdx>0) { recIdx=currentIdx-1; action='deescalate'; }
+  const acidoseResp = ph<7.35 && pco2>45;
+  if(currentIdx===7) action='in-vm';
+  else if(va===0 || cons===1 || score>=10 || (currentIdx===6 && ph<7.25)) { recIdx=7; action='escalate-vm'; }
+  else if(acidoseResp) { recIdx=6; action = currentIdx===6 ? 'maintain' : 'escalate'; }
+  else if(score>=5) { recIdx=Math.max(currentIdx,5); action = recIdx>currentIdx ? 'escalate' : 'maintain'; }
+  else if(score>=3) { recIdx=Math.min(currentIdx+1,5); if(currentIdx>=5) recIdx=currentIdx; action = recIdx>currentIdx ? 'escalate' : 'maintain'; }
+  else if(score<=1 && currentIdx>0 && !vazios.length) { recIdx=currentIdx-1; action='deescalate'; }
 
   // RENDER LADDER
   const ladder = document.getElementById('support-ladder');
@@ -1089,114 +1186,109 @@ function evalSupport() {
 
   // DECISION BOX
   const dec = document.getElementById('support-decision');
-  let msg='', cls='conduct-maintain';
+  let title, box='conduct-maintain', itens=[];
   if(action==='escalate-vm') {
-    cls='conduct-escalate';
-    msg=`<div class="conduct-box ${cls}"><div class="conduct-title">🚨 INTUBAÇÃO OROTRAQUEAL INDICADA</div>
-    <ul class="conduct-items">
-    ${va===0?'<li>Via aérea sem proteção → indicação absoluta de IOT</li>':''}
-    ${ph<7.25&&pco2>55?'<li>Acidose respiratória grave não responsiva → IOT</li>':''}
-    ${pf<100?'<li>P/F &lt;100 após otimização de VNI/CNAF → IOT + VM protetora</li>':''}
-    ${spo2<85?'<li>Hipoxemia refratária → IOT urgente</li>':''}
-    <li>Preparar ISR: Etomidato 0.3 mg/kg + Succinilcolina 1.5 mg/kg (ou Rocurônio 1.2 mg/kg)</li>
-    <li>Pré-oxigenação: CNAF 60L/min por 3 min OU VNI 3 min</li>
-    </ul></div>`;
+    box='conduct-escalate'; title='🚨 AVALIAR INTUBAÇÃO AGORA';
+    if(va===0) itens.push('Via aérea sem proteção: indicação de intubação');
+    if(cons===1) itens.push('Não responsivo: proteger a via aérea e procurar causa reversível (glicemia, opioide, hipercapnia)');
+    if(currentIdx===6 && ph<7.25) itens.push('Acidose persistente em VNI: falha de VNI');
+    if(pf<100) itens.push('P/F &lt;100: alto risco de falha do suporte não invasivo');
+    itens.push('Reanimar antes de intubar: volume e vasopressor prontos se PAS baixa');
+    itens.push('Pré-oxigenar com VNI ou CNAF 60 L/min por pelo menos 3 min');
+    itens.push('ISR: etomidato 0,3 mg/kg ou cetamina 1–2 mg/kg + succinilcolina 1,5 mg/kg ou rocurônio 1,2 mg/kg. Reduzir o hipnótico no choque');
+  } else if(action==='in-vm') {
+    title='🫁 JÁ EM VM INVASIVA'; itens=['Ajustar pela aba VM Protetora','Avaliar prontidão todos os dias na aba Desmame / TRE'];
   } else if(action==='escalate') {
-    cls='conduct-escalate';
-    msg=`<div class="conduct-box ${cls}"><div class="conduct-title">🔴 ESCALONAR SUPORTE → ${SUPPORT_LEVELS[recIdx].label}</div>
-    <ul class="conduct-items">
-    <li>Score de deterioração respiratória: ${score}/14 pontos</li>
-    <li>Aumentar FiO₂ para alvo SpO₂ 94–98%</li>
-    ${fr>25?'<li>FR elevada: avaliar drive respiratório e conforto</li>':''}
-    ${pf<200?'<li>P/F <200: monitorar progressão para critérios de VM</li>':''}
-    <li>Reavaliar resposta em 1–2 horas</li>
-    </ul></div>`;
+    box='conduct-escalate'; title=`🔴 ESCALONAR SUPORTE → ${SUPPORT_LEVELS[recIdx].label}`;
+    itens=[`Titular O₂ para SpO₂ ${alvoMin}–${alvoMax}%`];
+    if(acidoseResp) itens.push('Acidose com hipercapnia: VNI melhora a ventilação; O₂ isolado não. Conferir contraindicações');
+    if(fr>25) itens.push('FR elevada: avaliar esforço, dor, febre e acidose');
+    itens.push('Definir agora o critério de falha e reavaliar em 1 h');
   } else if(action==='deescalate') {
-    cls='conduct-deescalate';
-    msg=`<div class="conduct-box ${cls}"><div class="conduct-title">🟢 REDUZIR SUPORTE → ${SUPPORT_LEVELS[recIdx].label}</div>
-    <ul class="conduct-items">
-    <li>Parâmetros estáveis — candidato a desmame de suporte</li>
-    <li>Reduzir FiO₂/fluxo gradualmente</li>
-    <li>Reavaliar SpO₂ após 30 min de redução</li>
-    ${currentIdx>=7?'<li>Se em VM: iniciar protocolo SAT + SBT diário</li>':''}
-    </ul></div>`;
+    box='conduct-deescalate'; title=`🟢 REDUZIR SUPORTE → ${SUPPORT_LEVELS[recIdx].label}`;
+    itens=['Reduzir FiO₂ e fluxo em passos','Reavaliar SpO₂, FR e esforço em 30 min'];
   } else {
-    msg=`<div class="conduct-box conduct-maintain"><div class="conduct-title">🟡 MANTER SUPORTE ATUAL</div>
-    <ul class="conduct-items"><li>Score: ${score}/14 — estável</li><li>Monitorar SpO₂, FR e estado clínico</li><li>Reavaliar em 4–6h</li></ul></div>`;
+    title='🟡 MANTER SUPORTE E REAVALIAR'; itens=[`SpO₂ alvo ${alvoMin}–${alvoMax}%`, score>=3 ? 'Ainda há sinais de gravidade: reavaliar em 1 h com critério de falha definido' : 'Reavaliar em 4–6 h, ou antes se piorar'];
   }
+  if(currentIdx===5 && Number.isFinite(rox)) itens.push(`ROX ${rox.toFixed(2)}: ${rox>=4.88?'≥4,88 favorece continuar a CNAF':rox<3.85?'&lt;3,85 sugere falha, sobretudo após 12 h':'zona intermediária, repetir em 1–2 h'}`);
+  if(spo2>alvoMax && fio2p>21) itens.push(`SpO₂ acima de ${alvoMax}%: reduzir O₂`);
+  if(vazios.length) itens.push(`Sem ${vazios.join(', ')}: a soma pode estar subestimada`);
+  const msg=`<div class="conduct-box ${box}"><div class="conduct-title">${title}</div><ul class="conduct-items">${itens.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
   dec.innerHTML=msg;
 
   // CURRENT DETAIL
   document.getElementById('support-current-detail').innerHTML=`
     <div class="g2">
-      <div class="metric"><div class="metric-val" style="color:${spo2>=94?'var(--acc2)':spo2>=88?'var(--warn)':'var(--danger)'}">${spo2}%</div><div class="metric-lbl">SpO₂</div></div>
-      <div class="metric"><div class="metric-val" style="color:${fr<=20?'var(--acc2)':fr<=25?'var(--warn)':'var(--danger)'}">${fr}</div><div class="metric-lbl">FR rpm</div></div>
+      <div class="metric"><div class="metric-val" style="color:${spo2>=alvoMin?'var(--acc2)':spo2>=alvoMin-4?'var(--warn)':'var(--danger)'}">${show(spo2)}%</div><div class="metric-lbl">SpO₂</div></div>
+      <div class="metric"><div class="metric-val" style="color:${fr<=20?'var(--acc2)':fr<=25?'var(--warn)':'var(--danger)'}">${show(fr)}</div><div class="metric-lbl">FR rpm</div></div>
     </div>
-    <div style="margin-top:8px;font-size:11px;color:var(--muted)">Score deterioração: <b style="color:${score<=2?'var(--acc2)':score<=5?'var(--warn)':'var(--danger)'}">${score}/14</b></div>`;
+    <div style="margin-top:8px;font-size:11px;color:var(--muted)">Soma de gravidade: <b style="color:${score<=2?'var(--acc2)':score<=5?'var(--warn)':'var(--danger)'}">${score}/23</b>. Didática e não validada: não substitui a avaliação clínica.</div>`;
 }
 
 // ============ VM PROTETORA ============
+// Faixas das duas tabelas FiO₂/PEEP da ARDS Network
 const PEEP_FIO2 = [
-  {fio2:0.3, peep_low:5, peep_high:12},
-  {fio2:0.4, peep_low:5, peep_high:14},
-  {fio2:0.5, peep_low:8, peep_high:14},
-  {fio2:0.6, peep_low:10, peep_high:16},
-  {fio2:0.7, peep_low:10, peep_high:16},
-  {fio2:0.8, peep_low:14, peep_high:18},
-  {fio2:0.9, peep_low:14, peep_high:18},
-  {fio2:1.0, peep_low:18, peep_high:24},
+  {fio2:0.3, low:[5, 5], high:[5, 14]},
+  {fio2:0.4, low:[5, 8], high:[14, 16]},
+  {fio2:0.5, low:[8, 10], high:[16, 18]},
+  {fio2:0.6, low:[10, 10], high:[20, 20]},
+  {fio2:0.7, low:[10, 14], high:[20, 20]},
+  {fio2:0.8, low:[14, 14], high:[20, 22]},
+  {fio2:0.9, low:[14, 18], high:[22, 22]},
+  {fio2:1.0, low:[18, 24], high:[22, 24]}
 ];
 
 function calcVM() {
-  const alt = parseFloat(document.getElementById('vm-alt').value)||170;
+  const modo = document.getElementById('vm-modo').value;
+  const alt = num('vm-alt'), vc = num('vm-vc'), fr = num('vm-fr'), fio2 = num('vm-fio2');
   const sex = document.getElementById('vm-sex').value;
-  const vc = parseFloat(document.getElementById('vm-vc').value)||420;
-  const fr = parseFloat(document.getElementById('vm-fr').value)||16;
-  const peep = parseFloat(document.getElementById('vm-peep').value)||8;
-  const fio2 = parseFloat(document.getElementById('vm-fio2').value)||0.5;
-  const pplat = parseFloat(document.getElementById('vm-pplat').value)||26;
-  const ppico = parseFloat(document.getElementById('vm-ppico').value)||30;
-  const ti = parseFloat(document.getElementById('vm-ti').value)||1.0;
-  const ps = parseFloat(document.getElementById('vm-ps').value)||10;
+  const pplat = num('vm-pplat'), ppico = num('vm-ppico'), ti = num('vm-ti'), pinsp = num('vm-pinsp');
+  const peepSet = num('vm-peep'), autoPeep = num('vm-autopeep');
+  const peep = peepSet + (autoPeep>0 ? autoPeep : 0); // PEEP total
+  const passivo = modo==='VCV' || modo==='PCV';
 
   // PESO PREDITO
   const ibw = sex==='M' ? 50 + 0.91*(alt-152.4) : 45.5 + 0.91*(alt-152.4);
-  const ibw_r = Math.round(ibw*10)/10;
   const vc_ideal_low = Math.round(ibw*4);
   const vc_ideal_high = Math.round(ibw*6);
-  const vc_mkg = (vc/ibw).toFixed(1);
+  const vc_mkg = show(vc/ibw,1);
 
   // DERIVED
   const dp = pplat - peep; // driving pressure
   const te = (60/fr) - ti;
-  const ier = Math.round((ti/te)*10)/10;
-  const mv = Math.round((vc*fr)/1000*10)/10;
-  const crs = vc/(pplat-peep); // compliance respiratória estática
-  const crs_r = Math.round(crs);
-  const mp = 0.098 * fr * (dp + peep + 1) * vc/1000; // Mechanical power approx
-  const mp_r = Math.round(mp*10)/10;
+  const mv = vc*fr/1000;
+  const crs_r = dp>0 ? Math.round(vc/dp) : NaN; // complacência estática
+  // VCV: 0,098·FR·VC·(Ppico − ½ΔP). PCV: 0,098·FR·VC·(PEEP + ΔPinsp).
+  const mp_r = modo==='PCV' ? 0.098*fr*(vc/1000)*(peepSet+pinsp) : modo==='VCV' && dp>0 ? 0.098*fr*(vc/1000)*(ppico-dp/2) : NaN;
 
   // SAFETY CHECKS
   const alerts = [];
-  if(vc/ibw>6.5) alerts.push({cls:'danger', msg:`VC/Peso predito: ${vc_mkg} mL/kg — ACIMA DO LIMITE PROTETOR (máx 6 mL/kg). Reduzir VC!`});
-  if(pplat>30) alerts.push({cls:'danger', msg:`Pplat ${pplat} cmH₂O > 30 — risco de baro/volutrauma! Reduzir VC ou FR.`});
-  if(dp>15) alerts.push({cls:'danger', msg:`Driving Pressure ${dp} cmH₂O > 15 — preditor independente de mortalidade! Otimizar PEEP ou reduzir VC.`});
+  if(modo==='APRV' || modo==='HFOV') alerts.push({cls:'warn', msg:'As contas desta tela valem para VCV e PCV. Em APRV e HFOV, use os alvos próprios do modo.'});
+  else if(!passivo) alerts.push({cls:'warn', msg:'Com esforço do paciente, Pplat, ΔP e complacência podem enganar. Meça em paciente passivo.'});
+  if(dp<=0) alerts.push({cls:'danger', msg:'Pplat menor ou igual à PEEP total: revisar os valores.'});
+  if(ppico<pplat) alerts.push({cls:'danger', msg:'Ppico menor que Pplat: revisar os valores.'});
+  if(fio2>1 || fio2<0.21) alerts.push({cls:'danger', msg:'FiO₂ em fração, de 0,21 a 1,0.'});
+  if(vc/ibw>8) alerts.push({cls:'danger', msg:`VC ${vc_mkg} mL/kg de peso predito: acima de 8. Reduzir.`});
+  else if(vc/ibw>6.5) alerts.push({cls:'warn', msg:`VC ${vc_mkg} mL/kg de peso predito. Na SARA, alvo inicial de 6 (faixa 4–8).`});
+  if(pplat>30) alerts.push({cls:'danger', msg:`Pplat ${pplat} cmH₂O > 30 — risco de barotrauma e volutrauma. Reduzir VC e medir auto-PEEP.`});
+  if(dp>15) alerts.push({cls:'danger', msg:`Driving Pressure ${dp} cmH₂O > 15 — associada a maior mortalidade na SARA. Reduzir VC ou retitular PEEP.`});
   if(ppico-pplat>10) alerts.push({cls:'warn', msg:`ΔP pico-platô (${ppico-pplat} cmH₂O) elevado — resistência aumentada? Verificar secreções, broncospasmo.`});
-  if(mp_r>17) alerts.push({cls:'warn', msg:`Potência mecânica ${mp_r} J/min > 17 — risco de P-SILI/lesão induzida por ventilador.`});
+  if(mp_r>17) alerts.push({cls:'warn', msg:`Potência mecânica ${show(mp_r,1)} J/min > 17: maior risco de lesão induzida pelo ventilador (VILI).`});
   if(ti>1.5) alerts.push({cls:'warn', msg:`Ti longo (${ti}s) — risco de assincronia (ciclagem tardia). Verificar paciente.`});
-  if(te<0.8) alerts.push({cls:'danger', msg:`Te muito curto (${te.toFixed(1)}s) — risco de auto-PEEP e aprisionamento aéreo!`});
+  if(te<=0) alerts.push({cls:'danger', msg:'O Ti não cabe nesta FR: não sobra tempo para expirar.'});
+  else if(te<0.8) alerts.push({cls:'danger', msg:`Te muito curto (${te.toFixed(1)}s) — risco de auto-PEEP e aprisionamento aéreo!`});
 
   // METRICS
   const vmm = document.getElementById('vm-metrics');
   vmm.innerHTML =
-    metricCard(vc_mkg,'VC/PBW mL/kg', parseFloat(vc_mkg)<=6?'ok':parseFloat(vc_mkg)<=7?'warn':'danger','mL/kg') +
-    metricCard(pplat,'P Platô', pplat<=28?'ok':pplat<=30?'warn':'danger','cmH₂O') +
-    metricCard(dp,'Driving P', dp<=13?'ok':dp<=15?'warn':'danger','cmH₂O') +
-    metricCard(crs_r,'Compliance', crs_r>=50?'ok':crs_r>=30?'warn':'danger','mL/cmH₂O') +
-    metricCard(mv,'VM', mv>=5&&mv<=10?'ok':mv>12?'danger':'warn','L/min') +
-    metricCard(mp_r,'Pot. Mecânica', mp_r<=12?'ok':mp_r<=17?'warn':'danger','J/min') +
-    metricCard(te.toFixed(1),'Te', parseFloat(te)>=1?'ok':parseFloat(te)>=0.5?'warn':'danger','s') +
-    metricCard(ier,'Rel. I:E', ier<=0.5?'ok':ier<=1?'warn':'danger','');
+    metricCard(vc_mkg,'VC / peso predito', vc/ibw<=6.5?'ok':vc/ibw<=8?'warn':'danger','mL/kg') +
+    metricCard(show(pplat),'P Platô', pplat<=28?'ok':pplat<=30?'warn':'danger','cmH₂O') +
+    metricCard(show(dp),'Driving P', dp<=13?'ok':dp<=15?'warn':'danger','cmH₂O') +
+    metricCard(show(crs_r),'Complacência', crs_r>=50?'ok':crs_r>=30?'warn':'danger','mL/cmH₂O') +
+    metricCard(show(mv,1),'VM', mv>=5&&mv<=10?'ok':'warn','L/min') +
+    metricCard(show(mp_r,1),'Pot. mecânica', mp_r<=12?'ok':mp_r<=17?'warn':'danger','J/min') +
+    metricCard(show(te,1),'Te', te>=1?'ok':te>=0.5?'warn':'danger','s') +
+    metricCard(te>0?`1:${(te/ti).toFixed(1)}`:'—','Rel. I:E', te/ti>=1.5?'ok':te/ti>=1?'warn':'danger','');
 
   // ALERTS
   const sal = document.getElementById('vm-safety-alerts');
@@ -1206,11 +1298,12 @@ function calcVM() {
   const tbody = document.getElementById('peep-table-body');
   tbody.innerHTML = PEEP_FIO2.map(row => {
     const isCurrent = Math.abs(row.fio2-fio2)<0.05;
-    const inRange = peep>=row.peep_low-1 && peep<=row.peep_high+1;
+    const inRange = peepSet>=row.low[0] && peepSet<=row.high[1];
+    const faixa = v => v[0]===v[1] ? v[0] : v.join('–');
     return `<tr style="${isCurrent?'background:rgba(0,212,255,0.08)':''}">
       <td>${(row.fio2*100).toFixed(0)}%${isCurrent?` <span class="tag tag-ok">ATUAL</span>`:''}</td>
-      <td>${row.peep_low} cmH₂O</td>
-      <td>${row.peep_high} cmH₂O</td>
+      <td>${faixa(row.low)} cmH₂O</td>
+      <td>${faixa(row.high)} cmH₂O</td>
       <td><span class="metric-status ${isCurrent&&!inRange?'danger':isCurrent?'ok':'info'}">${isCurrent&&!inRange?'Fora do alvo':isCurrent?'OK':'-'}</span></td>
     </tr>`;
   }).join('');
@@ -1218,14 +1311,14 @@ function calcVM() {
   // TARGETS
   document.getElementById('vm-targets').innerHTML=`
     <div class="g2">
-      <div><div style="font-size:10px;color:var(--muted)">Peso Predito (IBW)</div><div style="font-size:20px;font-weight:700;color:var(--acc)">${ibw_r} kg</div></div>
-      <div><div style="font-size:10px;color:var(--muted)">VC alvo protetor</div><div style="font-size:16px;font-weight:600;color:var(--acc2)">${vc_ideal_low}–${vc_ideal_high} mL</div></div>
+      <div><div style="font-size:10px;color:var(--muted)">Peso Predito (IBW)</div><div style="font-size:20px;font-weight:700;color:var(--acc)">${show(ibw,1)} kg</div></div>
+      <div><div style="font-size:10px;color:var(--muted)">VC alvo protetor</div><div style="font-size:16px;font-weight:600;color:var(--acc2)">${show(vc_ideal_low)}–${show(vc_ideal_high)} mL</div></div>
     </div>
     <div class="sep"></div>
     <div style="font-size:11px;color:var(--muted);line-height:2">
-      <div>VC atual: <b style="color:${parseFloat(vc_mkg)<=6?'var(--acc2)':'var(--danger)'}">${vc} mL (${vc_mkg} mL/kg)</b></div>
-      <div>I:E ratio: <b style="color:var(--text)">${ti.toFixed(1)} : ${te.toFixed(1)}</b></div>
-      <div>Compliance: <b style="color:var(--text)">${crs_r} mL/cmH₂O</b></div>
+      <div>VC atual: <b style="color:${vc/ibw<=6.5?'var(--acc2)':'var(--danger)'}">${show(vc)} mL (${vc_mkg} mL/kg)</b></div>
+      <div>I:E ratio: <b style="color:var(--text)">${show(ti,1)} s : ${show(te,1)} s</b></div>
+      <div>Complacência: <b style="color:var(--text)">${show(crs_r)} mL/cmH₂O</b></div>
     </div>`;
 
   // VM CONDUCT
@@ -1233,15 +1326,24 @@ function calcVM() {
   let vm_actions = [];
   if(dp>15) vm_actions.push('🔴 Driving Pressure crítica: otimizar PEEP (teste PEEP incremental) e/ou reduzir VC');
   if(pplat>30) vm_actions.push('🔴 Pplat >30: reduzir VC em passos de 1 mL/kg até limite 4 mL/kg');
-  if(crs_r<25) vm_actions.push('⚠️ Compliance muito reduzida: considerar recrutamento alveolar + PEEP ótimo');
-  if(mp_r>17) vm_actions.push('⚠️ Potência mecânica elevada: reduzir FR e/ou DP');
-  if(vm_actions.length===0) vm_actions.push('✅ Parâmetros dentro dos alvos protetores (ARDSNet / Berlim)');
+  if(crs_r<25) vm_actions.push('⚠️ Complacência muito baixa: retitular PEEP e avaliar prona. Evitar manobras de recrutamento prolongadas');
+  if(mp_r>17) vm_actions.push('⚠️ Potência mecânica elevada: reduzir FR e ΔP, se a gasometria permitir');
+  if(vm_actions.length===0) vm_actions.push(Number.isFinite(dp) && Number.isFinite(vc/ibw) ? (vc/ibw>6.5 ? '⚠️ Pressões no alvo, mas o VC está acima de 6 mL/kg: reduzir se for SARA' : '✅ Parâmetros dentro dos alvos protetores') : '⚠️ Faltam dados: meça a Pplat para concluir');
   vmc.innerHTML=`<div class="conduct-box ${vm_actions[0].startsWith('🔴')?'conduct-escalate':vm_actions[0].startsWith('✅')?'conduct-deescalate':'conduct-maintain'}">
     <div class="conduct-title">VM — Ajustes Recomendados</div>
     <ul class="conduct-items">${vm_actions.map(a=>`<li>${a}</li>`).join('')}</ul>
   </div>`;
 
-  drawCurve('pressao');
+  drawCurve(activeWaveType);
+  calcRate();
+}
+
+// FR nova = FR × PaCO₂ atual ÷ PaCO₂ alvo (VC, espaço morto e produção de CO₂ estáveis)
+function calcRate() {
+  const out = document.getElementById('vm-rate'), fr = num('vm-fr'), atual = num('vm-co2'), alvo = num('vm-co2t'), ti = num('vm-ti');
+  if(!(fr>0 && atual>0 && alvo>0)) { out.textContent='Preencha as duas PaCO₂. Usa a FR informada acima.'; return; }
+  const bruta = fr*atual/alvo, nova = Math.min(35, Math.max(6, Math.round(bruta))), te = 60/nova - ti;
+  out.innerHTML = `<b>FR ≈ ${nova} rpm</b> (conta: ${bruta.toFixed(1)}). ${bruta>35?'Passou de 35: reduzir espaço morto e rever o alvo de pH. ':''}${te>0?`Com o Ti atual, sobra ${te.toFixed(1)} s para expirar. `:te<=0?'O Ti atual não cabe nessa FR. ':''}Conferir se o fluxo expiratório zera e repetir a gasometria em 20–30 min.`;
 }
 
 // ============ WAVEFORM DRAWING ============
@@ -1273,112 +1375,37 @@ function drawCurve(type) {
   for(let i=0;i<W;i+=40){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i,H);ctx.stroke();}
   for(let i=0;i<H;i+=30){ctx.beginPath();ctx.moveTo(0,i);ctx.lineTo(W,i);ctx.stroke();}
 
-  const pplat = parseFloat(document.getElementById('vm-pplat').value)||26;
-  const ppico = parseFloat(document.getElementById('vm-ppico').value)||30;
-  const peep = parseFloat(document.getElementById('vm-peep').value)||8;
-  const vc = parseFloat(document.getElementById('vm-vc').value)||420;
-  const ti = parseFloat(document.getElementById('vm-ti').value)||1.0;
-  const fr = parseFloat(document.getElementById('vm-fr').value)||16;
-  const te = (60/fr)-ti;
-  const cycles = 3;
-  const cycleW = W/cycles;
-  const tiW = cycleW*(ti/(ti+te));
-  const teW = cycleW-tiW;
-
-  if(type==='pressao') {
-    document.getElementById('wave-label').textContent='Curva Pressão × Tempo (VCV)';
-    ctx.strokeStyle=palette.pressure; ctx.lineWidth=2;
-    const baseline = H*0.8;
-    const scale = (H*0.65)/(ppico+5);
-    for(let c=0;c<cycles;c++) {
-      const x0=c*cycleW;
-      ctx.beginPath();
-      ctx.moveTo(x0, baseline-peep*scale);
-      ctx.lineTo(x0+2, baseline-ppico*scale);
-      ctx.lineTo(x0+tiW-2, baseline-pplat*scale);
-      ctx.lineTo(x0+tiW, baseline-peep*scale);
-      ctx.lineTo(x0+cycleW, baseline-peep*scale);
-      ctx.stroke();
-    }
-    // Labels
-    ctx.fillStyle=palette.text; ctx.font='10px JetBrains Mono';
-    ctx.fillText(`Ppico: ${ppico}`, 10, baseline-ppico*scale-5);
-    ctx.fillText(`Pplat: ${pplat}`, 10, baseline-pplat*scale-5);
-    ctx.fillStyle=palette.muted;
-    ctx.fillText(`PEEP: ${peep}`, 10, baseline-peep*scale-5);
-  } else if(type==='fluxo') {
-    document.getElementById('wave-label').textContent='Curva Fluxo × Tempo';
-    const pflow=parseFloat(document.getElementById('vm-pinsp')||{value:60}).value||60;
-    const mid=H/2;
-    ctx.strokeStyle=palette.flow; ctx.lineWidth=2;
-    for(let c=0;c<cycles;c++){
-      const x0=c*cycleW;
-      ctx.beginPath();
-      ctx.moveTo(x0,mid);
-      ctx.lineTo(x0+2,mid-60);
-      ctx.lineTo(x0+tiW-2,mid-60);
-      ctx.lineTo(x0+tiW,mid);
-      ctx.lineTo(x0+tiW+2,mid+40);
-      const decay=tiW*1.5;
-      for(let dx=0;dx<teW;dx++){
-        const y=mid+40*Math.exp(-dx/decay*3);
-        ctx.lineTo(x0+tiW+dx,y);
-      }
-      ctx.stroke();
-    }
-    ctx.fillStyle=palette.flow; ctx.font='10px JetBrains Mono';
-    ctx.fillText('Fluxo inspiratório', 10, mid-65);
-    ctx.fillText('Fluxo expiratório', 10, mid+55);
-  } else if(type==='volume') {
-    document.getElementById('wave-label').textContent='Curva Volume × Tempo';
-    const baseline=H*0.85;
-    const scale=(H*0.65)/(vc+50);
-    ctx.strokeStyle=palette.volume; ctx.lineWidth=2;
-    for(let c=0;c<cycles;c++){
-      const x0=c*cycleW;
-      ctx.beginPath();
-      ctx.moveTo(x0,baseline);
-      for(let dx=0;dx<tiW;dx++){ctx.lineTo(x0+dx,baseline-vc*scale*(dx/tiW));}
-      ctx.lineTo(x0+tiW,baseline-vc*scale);
-      for(let dx=0;dx<teW;dx++){ctx.lineTo(x0+tiW+dx,baseline-vc*scale*(1-dx/teW));}
-      ctx.stroke();
-    }
-    ctx.fillStyle=palette.volume; ctx.font='10px JetBrains Mono';
-    ctx.fillText(`VC: ${vc} mL`, 10, baseline-vc*scale-5);
-  } else if(type==='pvloop') {
-    document.getElementById('wave-label').textContent='Loop Pressão-Volume (P-V)';
-    ctx.strokeStyle=palette.loop; ctx.lineWidth=2;
-    const cx=W*0.35, cy=H*0.5;
-    const sx=(W*0.55)/(ppico+5), sy=(H*0.75)/(vc+50);
-    ctx.beginPath();
-    let pts=[];
-    for(let i=0;i<=50;i++){
-      const t=i/50;
-      const p=peep+(ppico-peep)*t;
-      const v=vc*Math.pow(t,0.7);
-      pts.push([cx+p*sx, cy-v*sy]);
-    }
-    for(let i=50;i>=0;i--){
-      const t=i/50;
-      const p=peep+(pplat-peep)*t;
-      const v=vc*Math.pow(t,0.85)*0.95;
-      pts.push([cx+p*sx, cy-v*sy]);
-    }
-    ctx.moveTo(pts[0][0],pts[0][1]);
-    pts.forEach(p=>ctx.lineTo(p[0],p[1]));
-    ctx.stroke();
-    ctx.fillStyle=palette.loop; ctx.font='10px JetBrains Mono';
-    ctx.fillText('LIP',cx+peep*sx-15,cy-10);
-    ctx.fillText('UIP',cx+(ppico-5)*sx,cy-vc*0.9*sy-10);
-    ctx.strokeStyle=palette.loopGrid; ctx.lineWidth=1;
-    ctx.beginPath(); ctx.moveTo(cx,cy-H*0.4); ctx.lineTo(cx,cy+H*0.1); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(cx-10,cy); ctx.lineTo(cx+W*0.6,cy); ctx.stroke();
+  const pplat = num('vm-pplat'), ppico = num('vm-ppico'), peep = num('vm-peep'), autoPeep = num('vm-autopeep');
+  const vc = num('vm-vc'), ti = num('vm-ti'), fr = num('vm-fr');
+  const modo = document.getElementById('vm-modo').value;
+  const label = document.getElementById('wave-label');
+  // Mesmo pulmão dos números digitados: complacência e resistência saem da Pplat e da Ppico
+  const dp = pplat - peep - (autoPeep>0 ? autoPeep : 0);
+  const c = vc/dp, res = Math.max(1, (ppico-pplat)/(vc/1000/ti));
+  const wave = window.VG70Core && dp>0 && ppico>=pplat ? VG70Core.waves({mode:modo==='PCV'?'PCV':'VCV', vt:vc, pinsp:num('vm-pinsp'), f:fr, ti, peep, c, r:res}) : null;
+  const names = {pressao:['Pressão × Tempo','p','pressure','cmH₂O'], fluxo:['Fluxo × Tempo','flow','flow','L/min'], volume:['Volume × Tempo','v','volume','mL'], pvloop:['Alça Pressão × Volume','v','loop','mL']};
+  const [name, key, color, unit] = names[type];
+  label.textContent = `Curva ${name} (${modo==='PCV'?'PCV':'VCV'}, paciente passivo)`;
+  ctx.font='20px JetBrains Mono, monospace';
+  if(!wave) {
+    ctx.fillStyle=palette.text; ctx.fillText('Faltam dados de VM ou não combinam.', 14, H/2);
+  } else {
+    const ys = wave[key], xs = type==='pvloop' ? wave.p : wave.t;
+    const lo = Math.min(0,...ys), hi = Math.max(1,...ys), xmax = Math.max(...xs)*(type==='pvloop'?1.05:1);
+    const X = v => 8+v/xmax*(W-16), Y = v => H-14-(v-lo)/(hi-lo)*(H-52);
+    ctx.strokeStyle=type==='pvloop'?palette.loopGrid:palette.muted; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(X(0),Y(0)); ctx.lineTo(X(xmax),Y(0)); ctx.stroke();
+    ctx.strokeStyle=palette[color]; ctx.lineWidth=2.5; ctx.beginPath();
+    ys.forEach((v,k) => ctx[k?'lineTo':'moveTo'](X(xs[k]),Y(v))); ctx.stroke();
+    ctx.fillStyle=palette.text;
+    const L = wave.lung, extra = L.peepi>=1 ? ` · auto-PEEP ~${L.peepi.toFixed(0)}` : '';
+    ctx.fillText(type==='pressao' ? `Pico ${L.ppeak.toFixed(0)} · Platô ${L.pplat.toFixed(0)} · PEEP ${peep}${extra}` : type==='fluxo' ? `Pico insp. ${Math.max(...ys).toFixed(0)} · exp. ${Math.min(...ys).toFixed(0)} ${unit}${extra}` : `VC ${L.vte.toFixed(0)} ${unit}`, 10, 22);
   }
   document.querySelectorAll('[data-wave-type]').forEach(button => {
     button.setAttribute('aria-pressed', String(button.dataset.waveType === type));
   });
   const curveDescriptions = {
-    pressao:`Curva Pressão por Tempo em VCV. Ppico ${ppico} cmH₂O; Pplat ${pplat} cmH₂O; PEEP ${peep} cmH₂O.`,
+    pressao:`Curva Pressão por Tempo. Ppico ${show(ppico)} cmH₂O; Pplat ${show(pplat)} cmH₂O; PEEP ${show(peep)} cmH₂O.`,
     fluxo:`Curva Fluxo por Tempo. Fases inspiratória e expiratória; frequência ${fr} incursões por minuto.`,
     volume:`Curva Volume por Tempo. Volume corrente ${vc} mL; frequência ${fr} incursões por minuto.`,
     pvloop:`Loop Pressão-Volume. Ppico ${ppico} cmH₂O; Pplat ${pplat} cmH₂O; PEEP ${peep} cmH₂O; volume corrente ${vc} mL.`
@@ -1389,11 +1416,10 @@ function drawCurve(type) {
 // ============ ASSINCRONIAS ============
 function diagAsync() {
   const modo = document.getElementById('a-modo').value;
-  const frmaq = parseFloat(document.getElementById('a-frmaq').value)||16;
-  const frtot = parseFloat(document.getElementById('a-frtot').value)||20;
-  const timaq = parseFloat(document.getElementById('a-timaq').value)||1.0;
-  const tineural = parseFloat(document.getElementById('a-tineural').value)||0.8;
-  const peep = parseFloat(document.getElementById('a-peep').value)||5;
+  const frmaq = num('a-frmaq');
+  const frtot = num('a-frtot');
+  const timaq = num('a-timaq');
+  const tineural = num('a-tineural');
   const duplo = document.getElementById('a-duplo').checked;
   const reverso = document.getElementById('a-reverso').checked;
   const tardio = document.getElementById('a-tardio').checked;
@@ -1407,14 +1433,14 @@ function diagAsync() {
     name:'Duplo Disparo (Double triggering)',
     severity:'danger',
     mech:'Ti neural > Ti ventilador → paciente inicia 2º ciclo imediatamente',
-    action:'Aumentar Ti, aumentar PS, reduzir FR, analgesia/sedação, BNM se grave',
+    action:'Aumentar Ti, aumentar PS, analgesia/sedação, BNM se grave',
     consequence:'VT efetivo 2x → volutrauma, SARA induzida por P-SILI'
   });
   if(falha) results.push({
     name:'Falha de Gatilho (Missed trigger)',
     severity:'warn',
     mech:'Esforço do paciente não detectado → Auto-PEEP, sensibilidade baixa, fraqueza muscular',
-    action:'Verificar auto-PEEP, aumentar sensibilidade do gatilho, reduzir PEEP, fisioterapia',
+    action:'Verificar auto-PEEP, aumentar sensibilidade do gatilho, reduzir suporte excessivo, PEEP externa titulada (até ~80% da auto-PEEP)',
     consequence:'Trabalho respiratório aumentado, desconforto, fadiga muscular'
   });
   if(tardio) results.push({
@@ -1432,7 +1458,7 @@ function diagAsync() {
     consequence:'VT reduzido, drive respiratório aumentado, disforia'
   });
   if(reverso) results.push({
-    name:'Fluxo Reverso na Expiração (Expiratory flow reversal)',
+    name:'Fluxo expiratório que não zera',
     severity:'warn',
     mech:'Auto-PEEP → aprisionamento aéreo → hiperinsuflação dinâmica',
     action:'Reduzir FR, aumentar Te, reduzir VC, verificar broncoespasmo, PEEP extrínseco ≤ auto-PEEP intrínseco',
@@ -1441,15 +1467,15 @@ function diagAsync() {
   if(autop) results.push({
     name:'Auto-PEEP / Hiperinsuflação Dinâmica',
     severity:'danger',
-    mech:'Te insuficiente para expiração completa → aumento VEF residual',
-    action:'Medir auto-PEEP (pausa expiratória 0,5–1s), reduzir FR, aumentar Te (I:E 1:3-4), broncodilatadores',
+    mech:'Te insuficiente para expiração completa → aumento do volume pulmonar no fim da expiração',
+    action:'Medir auto-PEEP (pausa expiratória de 3–5 s, paciente passivo), reduzir FR, aumentar Te (I:E 1:3-4), broncodilatadores',
     consequence:'Barotrauma, falha de gatilho, instabilidade hemodinâmica grave'
   });
   if(frtot-frmaq>=5) results.push({
     name:`Aumento Drive Respiratório (FR espontânea: +${frtot-frmaq} rpm)`,
     severity:'warn',
     mech:'FR total muito maior que FR mandatória → drive aumentado → P-SILI',
-    action:'Analgesia otimizada, sedação leve, considerar BNM 48h se P/F <150',
+    action:'Tratar dor, acidose e hipoxemia; ajustar suporte e sedação. BNM só se a ventilação protetora falhar na SARA grave',
     consequence:'P-SILI, SARA autossustentada, dificuldade de desmame'
   });
   if(Math.abs(timaq-tineural)>0.4) results.push({
@@ -1477,12 +1503,12 @@ function diagAsync() {
 function buildAsyncGuide() {
   const guide = document.getElementById('async-guide');
   const asyncTypes = [
-    {name:'Duplo Disparo',key:'Ti neural > Ti ventilador',curve:'Pico de pressão duplo / 2 VTs consecutivos',action:'↑ Ti, ↑ PS, BNM'},
-    {name:'Falha de Gatilho',key:'Auto-PEEP / Sensibilidade baixa',curve:'Esforço visível sem ciclo gerado',action:'↑ Sens, ↓ PEEP, PEEP extrínseco'},
+    {name:'Duplo Disparo',key:'Ti neural > Ti ventilador',curve:'Pico de pressão duplo / 2 VTs consecutivos',action:'↑ Ti, ↑ PS ou ↓ % ciclagem'},
+    {name:'Falha de Gatilho',key:'Auto-PEEP / Sensibilidade baixa',curve:'Esforço visível sem ciclo gerado',action:'↑ sensibilidade, tratar auto-PEEP, PEEP externa titulada'},
     {name:'Ciclagem Tardia',key:'Ti maq > Ti neural',curve:'Desvio negativo fluxo ao fim de Ti',action:'↓ Ti ou ↑ % ciclagem PSV'},
     {name:'Ciclagem Precoce',key:'Ti maq < Ti neural',curve:'Esforço após ciclagem (inflexão)',action:'↑ Ti ou ↓ % ciclagem PSV'},
     {name:'Auto-PEEP',key:'Te insuficiente',curve:'Fluxo não retorna a zero na expiração',action:'↑ Te, ↓ FR, broncodilatador'},
-    {name:'P-SILI',key:'Drive neural excessivo',curve:'Oscilações de pressão no ciclo',action:'Sedação, BNM 48h (P/F <150)'},
+    {name:'P-SILI',key:'Drive neural excessivo',curve:'Oscilações de pressão no ciclo',action:'Tratar a causa do drive, ajustar suporte e sedação'},
   ];
   guide.innerHTML=`<table><thead><tr><th>Assincronia</th><th>Mecanismo</th><th>Na curva</th><th>Ação</th></tr></thead><tbody>${
     asyncTypes.map(a=>`<tr><td style="color:var(--acc3);font-weight:500">${a.name}</td><td style="color:var(--muted)">${a.key}</td><td>${a.curve}</td><td style="color:var(--acc2)">${a.action}</td></tr>`).join('')
@@ -1513,18 +1539,19 @@ function evalSARA() {
   const inst = document.getElementById('b-inst').value;
   const rx = document.getElementById('b-rx').value;
   const orig = document.getElementById('b-orig').value;
-  const po2 = parseFloat(document.getElementById('b-po2').value)||75;
-  const fio2 = parseFloat(document.getElementById('b-fio2').value)||0.5;
-  const peep = parseFloat(document.getElementById('b-peep').value)||8;
-  const pf = Math.round(po2/fio2);
-  document.getElementById('b-pf').value = pf;
+  const po2 = num('b-po2'), fio2 = num('b-fio2'), peep = num('b-peep');
+  const pfRaw = fio2>=0.21 && fio2<=1 ? po2/fio2 : NaN;
+  const pf = Math.round(pfRaw);
+  document.getElementById('b-pf').value = show(pf);
 
   const allCriteria = inst==='1'&&rx==='1'&&orig==='1';
-  let stage='', stageColor='', mort='';
-  if(!allCriteria) { stage='Critérios incompletos'; stageColor='var(--muted)'; }
-  else if(pf>300) { stage='Sem SARA'; stageColor='var(--acc2)'; mort='—'; }
-  else if(pf>=200) { stage='SARA LEVE'; stageColor='var(--warn)'; mort='~27%'; }
-  else if(pf>=100) { stage='SARA MODERADA'; stageColor='var(--acc3)'; mort='~32%'; }
+  let stage='', stageColor='var(--muted)', mort='';
+  if(!Number.isFinite(pf)) stage='Informe PaO₂ e FiO₂ (0,21 a 1,0)';
+  else if(!allCriteria) stage='Critérios incompletos';
+  else if(!(peep>=5)) stage='Não classificável: PEEP ou CPAP precisa ser ≥5';
+  else if(pfRaw>300) { stage='Sem SARA'; stageColor='var(--acc2)'; }
+  else if(pfRaw>200) { stage='SARA LEVE'; stageColor='var(--warn)'; mort='~27%'; }
+  else if(pfRaw>100) { stage='SARA MODERADA'; stageColor='var(--acc3)'; mort='~32%'; }
   else { stage='SARA GRAVE'; stageColor='var(--danger)'; mort='~45%'; }
 
   const res = document.getElementById('sara-result');
@@ -1534,13 +1561,13 @@ function evalSARA() {
       <div class="card-body">
         <div style="font-family:var(--syne);font-size:26px;font-weight:800;color:${stageColor};margin-bottom:8px">${stage}</div>
         <div class="berlin-bar">
-          <div class="berlin-mild">LEVE (P/F 200-300)</div>
-          <div class="berlin-mod">MODERADA (100-200)</div>
-          <div class="berlin-sev">GRAVE (&lt;100)</div>
+          <div class="berlin-mild">LEVE (201–300)</div>
+          <div class="berlin-mod">MODERADA (101–200)</div>
+          <div class="berlin-sev">GRAVE (≤100)</div>
         </div>
         <div style="font-size:12px;margin-top:8px">
-          <span style="color:var(--muted)">P/F atual: </span><b style="color:${stageColor}">${pf} mmHg</b>
-          ${mort?`<span style="color:var(--muted);margin-left:12px">Mortalidade esperada: </span><b style="color:${stageColor}">${mort}</b>`:''}
+          <span style="color:var(--muted)">P/F atual: </span><b style="color:${stageColor}">${show(pf)} mmHg</b>
+          ${mort?`<span style="color:var(--muted);margin-left:12px">Mortalidade na coorte de Berlim: </span><b style="color:${stageColor}">${mort}</b>`:''}
         </div>
         ${!allCriteria?`<div class="alert alert-warn" style="margin-top:8px">⚠️ Critérios de Berlim incompletos: verificar instalação aguda, RX bilateral e origem não cardiogênica</div>`:''}
       </div>
@@ -1550,18 +1577,18 @@ function evalSARA() {
   if(stage.startsWith('SARA')) {
     proto.innerHTML=`
     <div class="conduct-box conduct-escalate">
-      <div class="conduct-title">📋 PROTOCOLO SARA — ARDSNet / SBTI 2023</div>
+      <div class="conduct-title">📋 PROTOCOLO SARA — ARDSNet · AMIB/SBPT 2025</div>
       <ul class="conduct-items">
-        <li>VM invasiva obrigatória com estratégia protetora</li>
-        <li>VC 4–6 mL/kg peso predito (IBW)</li>
+        <li>VM invasiva quando indicada, sempre com estratégia protetora</li>
+        <li>VC inicial 6 mL/kg de peso predito (faixa 4–8)</li>
         <li>Pplat ≤ 30 cmH₂O (alvo ≤28)</li>
         <li>Driving Pressure ≤ 15 cmH₂O (alvo ≤13)</li>
         <li>PEEP pela tabela ARDSNet (FiO₂/PEEP)</li>
-        <li>SaO₂ alvo 88–95% — hipoxemia permissiva</li>
+        <li>SpO₂ 92–96% (88–92% se risco de hipercapnia)</li>
         <li>Hipercapnia permissiva (pH ≥ 7.20 tolerável)</li>
         ${pf<150?'<li>P/F &lt;150 com PEEP ≥5: iniciar protocolo de PRONA se sem contraindicação (PROSEVA)</li>':''}
-        ${pf<150?'<li>P/F &lt;150: BNM (cisatracúrio 37,5 mg/h por 48h) — reavaliado pós-ROSE</li>':''}
-        ${pf<100?'<li>P/F &lt;100: avaliar VV-ECMO (Murray Score, pH, reversibilidade)</li>':''}
+        ${pf<150?'<li>BNM não é rotina (ROSE): considerar por até 48 h se houver assincronia grave ou metas protetoras inviáveis com sedação adequada</li>':''}
+        ${pf<100?'<li>P/F &lt;100: avaliar VV-ECMO após otimização. EOLIA: P/F &lt;80 por &gt;6 h, &lt;50 por &gt;3 h, ou pH &lt;7,25 com PaCO₂ ≥60 por &gt;6 h</li>':''}
       </ul>
     </div>`;
   } else {
@@ -1572,17 +1599,17 @@ function evalSARA() {
 }
 
 function evalRescue() {
-  const pf = parseFloat(document.getElementById('r-pf').value)||150;
-  const hrs = parseFloat(document.getElementById('r-hrs').value)||0;
+  const pf = num('r-pf');
+  const hrs = num('r-hrs')||0;
   const vasp = parseInt(document.getElementById('r-vasp').value)||0;
   const rec = document.getElementById('rescue-recommendations');
 
   let items = [];
   if(pf<150) items.push({ok:true,text:'✅ PRONA indicada (P/F <150): posicionar 16h/dia, mínimo 1 ciclo — PROSEVA 2013'});
   if(pf<150 && hrs<16) items.push({ok:false,text:`⏱ Completar ciclo de prona: ${(16-hrs).toFixed(0)}h restantes (total ≥16h/ciclo)`});
-  if(pf<150) items.push({ok:false,text:'⚠️ BNM 48h: Cisatracúrio 37,5 mg/h — indicado se P/F <150 (reavaliado pós-ROSE trial)'});
+  if(pf<150) items.push({ok:false,text:'⚠️ BNM: não é rotina (ROSE). Considerar por até 48 h se a ventilação protetora falhar com sedação adequada'});
   if(vasp===2) items.push({ok:false,text:'⚠️ Vasopressor em alta dose: corticoide (Hidrocortisona 200 mg/dia) — Sepse+SARA'});
-  if(pf<100) items.push({ok:false,text:'🔴 P/F <100 refratário: avaliar critérios VV-ECMO (Murray Score ≥3 OU pH <7.20 refratário)'});
+  if(pf<100) items.push({ok:false,text:'🔴 P/F <100 refratário: avaliar critérios VV-ECMO (P/F <80 por >6 h, <50 por >3 h, ou pH <7,25 com PaCO₂ ≥60 por >6 h, já otimizado)'});
   if(pf>=150 && pf<200) items.push({ok:true,text:'P/F 150–199: acima do corte de prona (<150). Otimizar a ventilação protetora e reavaliar'});
   if(pf>=200) items.push({ok:true,text:'✅ P/F ≥200: sem indicação atual de resgate agressivo'});
   if(items.length===0) items.push({ok:true,text:'Inserir P/F para recomendações'});
@@ -1595,7 +1622,7 @@ function buildFormulas() {
   const content = document.getElementById('formulas-content');
   const formulas = [
     {cat:'Gasometria & Oxigenação', items:[
-      {name:'P/F Ratio',eq:'PaO₂ / FiO₂',note:'Normal >300 | SARA: L:200-300 | M:100-200 | G:<100'},
+      {name:'P/F Ratio',eq:'PaO₂ / FiO₂',note:'SARA com PEEP ≥5: leve 201–300 | moderada 101–200 | grave ≤100'},
       {name:'Gradiente A-a',eq:'(FiO₂ × 713) − (PaCO₂/0.8) − PaO₂',note:'Normal: 4–12 mmHg (jovem) | Aumenta com idade'},
       {name:'CaO₂ (Conteúdo arterial O₂)',eq:'(1.34 × Hgb × SaO₂) + (0.003 × PaO₂)',note:'Normal: 18–21 mL/dL'},
       {name:'DO₂ (Oferta de O₂)',eq:'CaO₂ × DC × 10',note:'Normal: 900–1100 mL/min | DC = Débito cardíaco'},
@@ -1605,13 +1632,15 @@ function buildFormulas() {
     {cat:'Ventilação Mecânica', items:[
       {name:'Peso Predito — Homem',eq:'IBW = 50 + 0.91 × (altura − 152.4)',note:'Usar para calcular VC protetor (4–6 mL/kg)'},
       {name:'Peso Predito — Mulher',eq:'IBW = 45.5 + 0.91 × (altura − 152.4)',note:''},
-      {name:'Driving Pressure (DP)',eq:'DP = Pplat − PEEP',note:'Alvo ≤15 cmH₂O | ≤13 ideal | Preditor mortalidade'},
-      {name:'Compliance Estática (Crs)',eq:'Crs = VC / (Pplat − PEEP)',note:'Normal: 50–100 mL/cmH₂O | SARA: <40'},
+      {name:'Driving Pressure (DP)',eq:'DP = Pplat − PEEP total',note:'Alvo ≤15 cmH₂O | ≤13 ideal | Preditor mortalidade'},
+      {name:'Compliance Estática (Crs)',eq:'Crs = VC / (Pplat − PEEP total)',note:'Normal: 50–100 mL/cmH₂O | SARA: <40'},
       {name:'Compliance Dinâmica',eq:'Cdyn = VC / (Ppico − PEEP)',note:'Menor que Cest → resistência aumentada'},
-      {name:'Potência Mecânica',eq:'MP = 0.098 × FR × DP × VC/1000',note:'Alvo <12 J/min | >17 J/min = risco P-SILI'},
+      {name:'Potência Mecânica — VCV',eq:'0,098 × FR × VC(L) × (Ppico − ½ΔP)',note:'>17 J/min associou-se a maior mortalidade; não há alvo validado'},
+      {name:'Potência Mecânica — PCV',eq:'0,098 × FR × VC(L) × (PEEP + Pinsp)',note:'Pinsp medida acima da PEEP'},
+      {name:'FR para a PaCO₂ alvo',eq:'FR nova = FR × PaCO₂ atual / PaCO₂ alvo',note:'Vale com VC e espaço morto estáveis. Vigiar auto-PEEP'},
       {name:'Volume Minuto',eq:'VM = VC × FR',note:'Normal: 5–8 L/min | SARA: permitir ↑ FR para compensar ↓ VC'},
       {name:'Relação I:E',eq:'I:E = Ti : Te',note:'Padrão 1:2 | DPOC: 1:3–1:4 | SARA: pode variar'},
-      {name:'Auto-PEEP',eq:'Medir por pausa expiratória ≥0.5s',note:'PEEP extrínseco ≤ 80% Auto-PEEP intrínseco'},
+      {name:'Auto-PEEP',eq:'PEEP total na pausa expiratória (3–5 s) − PEEP programada',note:'PEEP extrínseco ≤ 80% Auto-PEEP intrínseco'},
     ]},
     {cat:'FiO₂ por Dispositivo', items:[
       {name:'Cateter Nasal (CN)',eq:'FiO₂ = 0.21 + (0.04 × L/min)',note:'1L=24% | 2L=28% | 4L=36% | 6L=44%'},
@@ -1622,9 +1651,9 @@ function buildFormulas() {
     ]},
     {cat:'Escores e Critérios', items:[
       {name:'ROX Index (CNAF)',eq:'(SpO₂/FiO₂) / FR',note:'>4.88 às 12h → baixo risco de IOT | <3.85 → alta chance IOT'},
-      {name:'HACOR Score (VNI)',eq:'FC+pH+GCS+FR+PaO₂/FiO₂ → pontuação',note:'>5 pontos = falha de VNI em 48h'},
-      {name:'Murray Score (ECMO)',eq:'(Pplat+PEEP+PF+infiltrado)/4',note:'≥3 = considerar ECMO | pH <7.20 refratário'},
-      {name:'Regra 20-30 (NMD)',eq:'CVF <20mL/kg OU PImax <-20 OU PEmax <30',note:'Qualquer critério = IOT em doença neuromuscular'},
+      {name:'HACOR Score (VNI)',eq:'FC+pH+GCS+FR+PaO₂/FiO₂ → pontuação',note:'>5 após 1 h de VNI = alto risco de falha'},
+      {name:'Murray Score (ECMO)',eq:'Média de 0–4 pontos: P/F, PEEP, complacência e quadrantes no RX',note:'≥3 = lesão grave; discutir ECMO com o centro de referência'},
+      {name:'Regra 20-30-40 (neuromuscular)',eq:'CVF <20 mL/kg | PImax mais fraca que −30 cmH₂O | PEmax <40 cmH₂O',note:'Alerta para UTI e intubação eletiva; valem a tendência e a clínica (Guillain-Barré)'},
     ]}
   ];
 
@@ -1649,14 +1678,14 @@ function buildRef() {
     <table>
       <thead><tr><th>Parâmetro</th><th>Alvo</th><th>Limite máximo</th></tr></thead>
       <tbody>
-        <tr><td>VC</td><td>4–6 mL/kg IBW</td><td>≤ 6 mL/kg</td></tr>
+        <tr><td>VC</td><td>6 mL/kg de peso predito</td><td>4–8 mL/kg</td></tr>
         <tr><td>Pplat</td><td>≤ 28 cmH₂O</td><td>≤ 30 cmH₂O</td></tr>
         <tr><td>Driving Pressure</td><td>≤ 13 cmH₂O</td><td>≤ 15 cmH₂O</td></tr>
         <tr><td>PEEP</td><td>Tabela ARDSNet</td><td>Individualizar</td></tr>
-        <tr><td>SaO₂</td><td>88–95%</td><td>Hipox. permissiva</td></tr>
+        <tr><td>SpO₂</td><td>92–96%</td><td>88–92% se risco de CO₂</td></tr>
         <tr><td>pH</td><td>≥ 7.20</td><td>Hipercapnia perm.</td></tr>
         <tr><td>FR</td><td>16–35 rpm</td><td>Monitorar auto-PEEP</td></tr>
-        <tr><td>Potência mecânica</td><td>< 12 J/min</td><td>< 17 J/min</td></tr>
+        <tr><td>Potência mecânica</td><td>A menor possível</td><td>Alerta &gt;17 J/min</td></tr>
       </tbody>
     </table>
 
@@ -1699,8 +1728,8 @@ function buildRef() {
       <tbody>
         <tr><td>Indicação</td><td>P/F &lt;150 com PEEP ≥5</td></tr>
         <tr><td>Duração</td><td>≥16h/ciclo</td></tr>
-        <tr><td>Revertimento</td><td>P/F &gt;150 por 4h em 2 ciclos</td></tr>
-        <tr><td>Mortalidade</td><td>↓28% (PROSEVA 2013)</td></tr>
+        <tr><td>Revertimento</td><td>P/F &gt;150 por mais de 4 h em supino; ou queda &gt;20% em 2 sessões seguidas</td></tr>
+        <tr><td>Mortalidade</td><td>16% vs 32,8% em 28 dias (PROSEVA 2013)</td></tr>
         <tr><td>Contraindicações</td><td>Instab. espinhal, hemoptise, PCR recente</td></tr>
       </tbody>
     </table>
@@ -1721,56 +1750,56 @@ function buildRef() {
   </div>`;
 }
 
-// ============ AI FUNCTIONS ============
-function runGasAI() {
-  const ph=document.getElementById('g-ph').value;
-  const pco2=document.getElementById('g-pco2').value;
-  const po2=document.getElementById('g-po2').value;
-  const hco3=document.getElementById('g-hco3').value;
-  const be=document.getElementById('g-be').value;
-  const lac=document.getElementById('g-lac').value;
-  const fio2=document.getElementById('g-fio2').value;
-  const sao2=document.getElementById('g-sao2').value;
-  const modo=document.getElementById('g-modo').value;
-  const peso=document.getElementById('g-peso').value;
-  const out=document.getElementById('gas-ai-out');
-  out.innerHTML='<span class="ai-typing">Analisando gasometria...</span><span class="cursor"></span>';
-  const prompt=`Você é especialista em medicina intensiva. Analise esta gasometria arterial de forma clínica e didática:
-pH: ${ph} | PaCO₂: ${pco2} | PaO₂: ${po2} | HCO₃: ${hco3} | BE: ${be} | Lactato: ${lac} | SaO₂: ${sao2}% | FiO₂: ${fio2} | Suporte atual: ${modo} | Peso: ${peso}kg
-
-Responda em tópicos: 1) Distúrbio ácido-base principal; 2) Compensação (adequada?); 3) Status de oxigenação (P/F, gradiente A-a); 4) Significado clínico; 5) Próxima conduta imediata. Seja direto, use linguagem de UTI.`;
-  callAI(prompt, out);
+// ============ INTEGRAÇÃO ENTRE ABAS ============
+function useGasEverywhere() {
+  const put = (id, v) => { document.getElementById(id).value = Number.isFinite(v) ? v : ''; };
+  const fio2 = num('g-fio2'), pf = num('g-po2')/fio2, modo = document.getElementById('g-modo').value;
+  put('s-spo2', num('g-sao2')); put('s-fio2p', Math.round(fio2*100)); put('s-pf', Math.round(pf)); put('s-ph2', num('g-ph')); put('s-pco22', num('g-pco2')); put('s-lac2', num('g-lac'));
+  document.getElementById('s-sup').value = modo;
+  put('b-po2', num('g-po2')); put('b-fio2', fio2); put('r-pf', Math.round(pf)); put('vm-co2', num('g-pco2'));
+  if(modo==='vm') { put('b-peep', num('g-peep')); put('vm-peep', num('g-peep')); put('vm-vc', num('g-vc')); put('vm-pplat', num('g-pplat')); put('vm-ppico', num('g-ppico')); put('vm-fio2', fio2); }
+  else put('b-peep', NaN);
+  evalSupport(); calcVM(); evalSARA();
+  document.getElementById('gas-msg').textContent = 'Dados levados para Suporte, VM e SARA. Complete FR, esforço e consciência.';
 }
 
-function runGasAIConduct() {
-  const ph=document.getElementById('g-ph').value;
-  const pco2=document.getElementById('g-pco2').value;
-  const po2=document.getElementById('g-po2').value;
-  const fio2=document.getElementById('g-fio2').value;
-  const lac=document.getElementById('g-lac').value;
-  const modo=document.getElementById('g-modo').value;
-  const out=document.getElementById('gas-ai-out');
-  out.innerHTML='<span class="ai-typing">Elaborando conduta...</span><span class="cursor"></span>';
-  const pf=Math.round(po2/fio2);
-  const prompt=`Especialista UTI — elabore conduta clínica detalhada: pH ${ph}, PaCO₂ ${pco2}, PaO₂ ${po2}, FiO₂ ${fio2} (P/F=${pf}), Lactato ${lac}, suporte atual: ${modo}. Inclua: ajustes ventilatórios específicos (PEEP, FiO₂, FR, VC se em VM), necessidade de escalonamento, indicação de prona/BNM/ECMO se aplicável, alvos gasométricos.`;
-  callAI(prompt, out);
+async function copySummary(kind) {
+  const metrics = document.getElementById(kind==='gas'?'gaso-metrics':'vm-metrics'), conduct = document.getElementById(kind==='gas'?'gas-conduct':'vm-conduct');
+  const lines = [...metrics.querySelectorAll('.metric')].map(m => `${m.querySelector('.metric-lbl').textContent}: ${m.querySelector('.metric-val').textContent}`);
+  const text = ['RespiraCrit: apoio educacional, sem identificação de paciente', ...lines, ...[...conduct.querySelectorAll('li')].map(x => `- ${x.textContent}`)].join('\n');
+  const msg = document.getElementById(kind==='gas'?'gas-msg':'vm-msg');
+  try { await navigator.clipboard.writeText(text); msg.textContent='Resumo copiado.'; } catch(_) { msg.textContent='O navegador bloqueou a cópia.'; }
 }
 
-function callAI(prompt, el) {
-  void prompt;
-  el.textContent = 'Integração externa desativada por segurança. Nenhum dado clínico foi transmitido.';
+// ============ DESMAME ============
+const TRE_READY = ['Causa da intubação controlada ou melhorando','PaO₂ ≥60 com FiO₂ ≤40% e PEEP ≤8','Hemodinâmica estável, sem vasopressor ou com dose baixa','Acordado ou facilmente despertável, com esforço próprio','Tosse eficaz e secreção manejável','Sem distúrbio grave de pH, potássio, fósforo ou magnésio'];
+document.getElementById('tre-ready').innerHTML = TRE_READY.map(t=>`<label class="tre-check"><input type="checkbox" onchange="evalTRE()"> <span>${t}</span></label>`).join('');
+function evalTRE() {
+  const marks = [...document.querySelectorAll('#tre-ready input')], ok = marks.filter(x=>x.checked).length;
+  const irrs = num('t-fr')/(num('t-vc')/1000);
+  document.getElementById('tre-rsbi').innerHTML = Number.isFinite(irrs) && irrs>0 ? `<div class="alert alert-${irrs<=105?'ok':'warn'}">${irrs.toFixed(0)} rpm/L: ${irrs<=105?'até 105, favorável':'acima de 105, maior risco de falha'}. Não decide sozinho; o corte clássico foi medido sem pressão de suporte.</div>` : '<p style="font-size:12px;color:var(--muted)">Preencha FR e VC espontâneos.</p>';
+  document.getElementById('tre-result').innerHTML = `<div class="alert alert-${ok===marks.length?'ok':'warn'}">${ok===marks.length?'✅ Todos os critérios marcados: considerar o teste hoje.':`${ok} de ${marks.length} critérios marcados. Trate o que falta e reavalie todos os dias.`}</div>`;
+}
+
+// ============ VG70 ============
+let refreshVG70 = null;
+function renderVG70() {
+  if(refreshVG70) { refreshVG70(); return; }
+  const root = document.getElementById('vg70-mini');
+  if(!window.VG70Mini) { root.innerHTML='<a href="vg70/index.html">Abrir o guia do VG70</a>'; return; }
+  refreshVG70 = VG70Mini.mount(root, {guide:'vg70/index.html', patient:() => {
+    const dp = num('vm-pplat')-num('vm-peep')-(num('vm-autopeep')||0), hco3 = num('g-hco3');
+    return {sex:document.getElementById('vm-sex').value, height:num('vm-alt'), o2:num('vm-fio2')*100, cstat:dp>0?num('vm-vc')/dp:NaN, hco3};
+  }});
 }
 
 // ============ INIT ============
 analyzeGas();
 evalSupport();
 calcVM();
-drawCurve('pressao');
 buildAsyncGuide();
 evalSARA();
 
-// Auto-recalc on modo change
-document.getElementById('g-modo').addEventListener('change', analyzeGas);
 </script>
 </body>
 </html>
