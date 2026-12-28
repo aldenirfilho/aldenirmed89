@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111417">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jornal 360">
+<title>Jornal Diário 360 · 28/12/2026 · leitura no celular</title>
+<meta name="description" content="Edição nº 044 do Jornal Diário 360 em HTML para ler no iPhone: texto em uma coluna, fonte OpenDyslexic, modo escuro e tamanho ajustável.">
+<link rel="apple-touch-icon" href="../../app/icons/apple-touch-icon.png">
+<style>@font-face{font-family:"Fraktur";src:url("../assets/fonts/unifrakturmaguntia-latin-400-normal.woff2")}
+@font-face{font-family:"Cinzel";font-weight:900;src:url("../assets/fonts/cinzel-latin-900-normal.woff2")}
+@font-face{font-family:"OD";font-weight:400;src:url("../assets/fonts/opendyslexic-latin-400-normal.woff2")}
+@font-face{font-family:"OD";font-weight:700;src:url("../assets/fonts/opendyslexic-latin-700-normal.woff2")}
+@font-face{font-family:"OD";font-weight:400;font-style:italic;src:url("../assets/fonts/opendyslexic-latin-400-italic.woff2")}
+@font-face{font-family:"OD";font-weight:700;font-style:italic;src:url("../assets/fonts/opendyslexic-latin-700-italic.woff2")}
+
+:root{
+  --paper:#fbf7ee; --paper2:#f3ecdc; --ink:#1b1a17; --ink2:#4d4a43; --muted:#7a7468;
+  --obsidian:#111417; --gold:#a8750a; --gold2:#c99a2e; --goldlight:#e9d39a;
+  --cyan:#0087a3; --cyanlight:#d7eef3; --rule:#d6ccb6;
+  --f:"OD","Noto Color Emoji",sans-serif;
+}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#777}
+body{font-family:var(--f);color:var(--ink);font-size:8.8pt;line-height:1.55;word-spacing:.04em;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;background:var(--paper);position:relative;overflow:hidden;padding:9mm 10mm 13mm 10mm;page-break-after:always;break-after:page}
+.page:last-child{page-break-after:auto}
+.page::before{content:"";position:absolute;inset:4mm;border:0.6pt solid var(--rule);pointer-events:none}
+.page::after{content:"";position:absolute;inset:4.8mm;border:0.3pt solid var(--goldlight);pointer-events:none}
+
+.runner{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:6.6pt;letter-spacing:.03em;color:var(--ink2);border-bottom:1.2pt solid var(--obsidian);padding-bottom:1.2mm;margin-bottom:2.2mm;text-transform:uppercase}
+.runner .sec{color:var(--gold)}
+.foot{position:absolute;left:10mm;right:10mm;bottom:6.2mm;display:flex;justify-content:space-between;gap:4mm;font-size:5.8pt;line-height:1.35;color:var(--muted);border-top:0.5pt solid var(--rule);padding-top:.9mm}
+.foot b{color:var(--gold)}
+
+.kicker{font-weight:700;font-size:6.9pt;letter-spacing:.03em;color:var(--gold);text-transform:uppercase;margin:0 0 .8mm}
+h1,h2,h3{font-family:var(--f);margin:0;line-height:1.16;color:var(--obsidian);font-weight:700}
+h1{font-size:19pt;letter-spacing:-.01em}
+h2{font-size:14.6pt;margin-bottom:1mm}
+h3{font-size:10pt;margin:0 0 .8mm}
+.dek{font-style:italic;font-size:9.2pt;color:var(--ink2);margin:1mm 0 2.2mm;line-height:1.42}
+p{margin:0 0 1.5mm;text-align:left;hyphens:none}
+.cols2{column-count:2;column-gap:5mm;column-rule:0.4pt solid var(--rule)}
+.cols2 > p:first-child::first-letter,.drop::first-letter{font-weight:700;float:left;font-size:21pt;line-height:.9;padding:.6mm 1.2mm 0 0;color:var(--gold)}
+.nodrop > p:first-child::first-letter{all:unset}
+.avoid{break-inside:avoid}
+b,strong{font-weight:700}
+.hr{height:0;border-top:1.2pt solid var(--obsidian);border-bottom:0.4pt solid var(--obsidian);padding-top:1pt;margin:2.2mm 0}
+.thin{border-top:0.5pt solid var(--rule);margin:1.8mm 0}
+
+.tag{display:inline-block;font-weight:700;font-size:5.8pt;letter-spacing:.02em;padding:.2mm 1.1mm;border-radius:1mm;vertical-align:middle;margin-right:1mm;text-transform:uppercase;line-height:1.5}
+.t24{background:#b3261e;color:#fff}
+.t72{background:#e2b648;color:#2a2210}
+.tctx{background:#e4ddce;color:#3f3b33}
+.tprev{background:var(--cyanlight);color:#004a59}
+
+.box{background:var(--paper2);border:0.6pt solid var(--rule);border-left:2mm solid var(--gold);padding:1.9mm 2.4mm;margin:0 0 2.1mm;break-inside:avoid}
+.box.cy{border-left-color:var(--cyan)}
+.box.ob{background:var(--obsidian);color:#efe8d6;border:0.6pt solid var(--gold);border-left:2mm solid var(--gold2)}
+.box.ob h3,.box.ob .kicker{color:var(--goldlight)}
+.box h3{font-size:9.3pt}
+.box ul,.box ol{margin:0;padding-left:3.6mm}
+.box li{margin:0 0 .7mm}
+.sans{font-size:7.9pt;line-height:1.5}
+.fig{margin:0 0 1.6mm;break-inside:avoid}
+.fig img{width:100%;display:block}
+.cap{font-size:6.5pt;color:var(--muted);margin-top:.6mm;line-height:1.38}
+table{border-collapse:collapse;width:100%;font-size:7.3pt;line-height:1.42}
+th{text-align:left;background:var(--obsidian);color:var(--goldlight);font-weight:700;padding:.8mm 1.2mm}
+td{padding:.75mm 1.2mm;border-bottom:0.4pt solid var(--rule);vertical-align:top}
+tr:nth-child(even) td{background:rgba(168,117,10,.05)}
+.box.ob td{border-bottom-color:#3a3a35}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1.8mm;margin:0 0 2.2mm}
+.kpi{background:var(--obsidian);color:#efe8d6;border-top:1mm solid var(--gold2);padding:1.5mm 2mm}
+.kpi .l{font-size:6.1pt;color:var(--goldlight);text-transform:uppercase}
+.kpi .v{font-weight:700;font-size:13pt;line-height:1.1;margin:.3mm 0}
+.kpi .s{font-size:6.1pt;color:#c8c0ad;line-height:1.3}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:4.5mm}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm}
+.g-7-5{display:grid;grid-template-columns:7fr 5fr;gap:4.5mm}
+.g-5-7{display:grid;grid-template-columns:5fr 7fr;gap:4.5mm}
+.g-6-4{display:grid;grid-template-columns:6fr 4fr;gap:4.5mm}
+.vr{border-left:0.4pt solid var(--rule);padding-left:4mm}
+
+.topbar{display:flex;justify-content:space-between;font-size:6pt;color:var(--ink2);text-transform:uppercase;padding-bottom:1mm}
+.mast{background:var(--obsidian);color:var(--goldlight);display:grid;grid-template-columns:22mm 1fr 26mm;align-items:center;padding:2.4mm 4mm;border-top:1.4mm solid var(--gold2);border-bottom:.8mm solid var(--cyan);margin-bottom:1.3mm}
+.mast .title{text-align:center;font-family:"Fraktur";font-size:44pt;line-height:1;color:#f1dda6}
+.mast .title span{font-family:"Cinzel";font-weight:900;font-size:34pt;margin-left:2mm;vertical-align:4pt;color:#3cc4dc}
+.mast .tag2{text-align:center;font-size:5.9pt;letter-spacing:.06em;color:#d8c48e;margin-top:1mm}
+.ear{font-size:5.6pt;color:#d8cfb8;line-height:1.38;text-align:center}
+.ear b{color:#3cc4dc;font-size:6.4pt;display:block}
+.edbar{display:flex;justify-content:space-between;font-weight:700;font-size:6pt;color:var(--obsidian);border-bottom:1.2pt solid var(--obsidian);padding:.5mm 0 1.1mm;margin-bottom:2.2mm}
+.sixty{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6mm 3.6mm;font-size:7.3pt;line-height:1.42}
+.index{display:grid;grid-template-columns:repeat(8,1fr);gap:1.3mm;font-size:6.2pt;line-height:1.3}
+.index div{background:var(--obsidian);color:#efe8d6;padding:1.1mm 1.4mm;border-bottom:.8mm solid var(--gold2)}
+.index b{color:var(--goldlight);font-size:6.6pt;display:block}
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{display:grid;grid-template-columns:13mm 1fr;gap:2.2mm;padding:1mm 0;border-bottom:0.4pt dashed var(--rule);break-inside:avoid}
+.timeline .y{font-weight:700;font-size:10pt;color:var(--gold);text-align:right;line-height:1.2}
+.tip{display:grid;grid-template-columns:8mm 1fr;gap:1.8mm;margin-bottom:1.9mm;break-inside:avoid}
+.tip .ic{font-size:13pt;line-height:1;text-align:center}
+.tip h3{font-size:9.4pt;margin:0 0 .4mm}
+.small{font-size:8.3pt}
+.fontes{column-count:2;column-gap:5mm;font-size:6.6pt;line-height:1.4;color:var(--ink2);margin:0;padding-left:3.5mm}
+.fontes li{margin-bottom:.6mm;break-inside:avoid}
+.flag{font-size:6.8pt;color:var(--ink2);line-height:1.45}
+.pull{font-style:italic;font-weight:700;font-size:9.6pt;color:var(--obsidian);border-top:1pt solid var(--gold);border-bottom:1pt solid var(--gold);padding:1.3mm 0;margin:1mm 0 1.8mm;text-align:center;break-inside:avoid}
+.how{background:#111417;color:#efe8d6;padding:1.2mm 2.2mm;border-left:2mm solid #c99a2e;margin-bottom:2mm}
+.how b{color:#e9d39a}
+.foot span:last-child{white-space:nowrap;flex-shrink:0}
+.page > *:not(.foot):not(.runner){zoom:var(--z,1)}
+/* Sessões extras Honra 360 e Equilíbrio 360 (16/11) */
+.qcard{background:#f3ecdc;border:0.6pt solid var(--gold);border-top:1.3mm solid var(--gold2);padding:1.5mm 2mm;break-inside:avoid}
+.qcard .src{font-size:6.3pt;letter-spacing:.04em;color:#7a6a45;text-transform:uppercase;margin:0}
+.qcard .q{font-style:italic;font-size:8.2pt;line-height:1.42;margin:.7mm 0}
+.qcard .r{font-size:7.5pt;line-height:1.45;margin:0}
+.signs{display:grid;grid-template-columns:1fr 1fr;gap:.6mm 3mm;font-size:7.2pt;line-height:1.38}
+.signs b{color:#5b5fa8}
+.hq{margin:1mm 0 1.4mm;break-inside:avoid}
+.hq h3{margin:0 0 .7mm;font-size:1.02em;font-family:"OD",sans-serif;font-weight:700;letter-spacing:.02em}
+.hq svg text{font-family:"OD",sans-serif;letter-spacing:0;word-spacing:0}
+
+:root{--tam:17px}
+html,body{background:#e9e1cf}
+body{font-size:var(--tam);line-height:1.6;padding-top:env(safe-area-inset-top)}
+.page{width:auto;height:auto;overflow:visible;margin:12px 8px 20px;padding:16px 14px 14px;border-radius:12px;box-shadow:0 1px 8px rgba(0,0,0,.18);scroll-margin-top:70px}
+.page::before,.page::after{display:none}
+.page > *:not(.foot):not(.runner){zoom:1}
+.cols2{column-count:1}
+.g-7-5,.g-5-7,.g-6-4,.grid2,.grid3,.kpis,.signs{display:block}
+.g-7-5>*,.g-5-7>*,.g-6-4>*,.grid2>*,.grid3>*,.kpis>*{margin-bottom:10px}
+.vr{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:8px}
+img,svg{max-width:100%;height:auto}
+.index{grid-template-columns:repeat(2,1fr)!important;font-size:.8em}
+.runner{font-size:.68em;flex-wrap:wrap;gap:4px}
+.kicker{font-size:.72em}
+h1{font-size:1.5em} h2{font-size:1.3em} h3{font-size:1.06em} .box h3{font-size:1em}
+.dek{font-size:.95em}
+.small,.cap,.fontes,.flag,.tag{font-size:.78em}
+.tag{font-size:.66em}
+table{font-size:.86em;width:100%;table-layout:fixed} td,th{word-break:break-word;overflow-wrap:anywhere;hyphens:auto}
+.topbar,.ear,.mast,.edbar,.runner{flex-wrap:wrap} .topbar span,.ear span,.edbar span{white-space:normal!important;margin-left:0!important}
+.mast .title{font-size:2.2em!important}
+.mast{flex-wrap:wrap;overflow:hidden} .mast .tag2{display:none}
+.sixty{grid-template-columns:1fr!important;display:block} .sixty>div{margin-bottom:6px}
+.hq{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px} .hq svg{width:230%!important;max-width:none} .hq h3::after{content:'  ↔ deslize';font-size:.7em;color:var(--muted);font-weight:400}
+.foot{position:static;margin-top:12px;font-size:.66em;flex-direction:column;gap:4px}
+.timeline{font-size:.95em}
+body.claro{--paper:#fffdf7}
+body.escuro{--paper:#16191c;--paper2:#1e2226;--ink:#efe9dc;--ink2:#cfc8b8;--muted:#a9a296;--obsidian:#f3e7c4;--rule:#3a3f45;background:#0b0d0f}
+body.escuro .box{background:#1e2226}
+body.escuro .fig img,body.escuro .hq svg{background:#fbf7ee;border-radius:6px}
+body.semod{--f:-apple-system,"Segoe UI",Roboto,sans-serif,"Noto Color Emoji"}
+.barra360{position:sticky;top:0;z-index:20;display:flex;gap:6px;align-items:center;padding:8px 8px;background:#111417;color:#f3e7c4;font-family:var(--f);border-bottom:2px solid #a8750a}
+.barra360 a,.barra360 button,.barra360 select{min-height:40px;min-width:40px;border-radius:9px;border:1px solid #a8750a;background:#1e2226;color:#f3e7c4;font:inherit;font-size:14px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;padding:0 8px}
+.barra360 select{flex:1;min-width:0}
+.topo360{padding:14px 12px 4px;font-family:var(--f);color:#3a352c}
+.topo360 b{color:#a8750a}
+@media(min-width:900px){.page{max-width:820px;margin:16px auto 24px}}
+@media print{.barra360,.topo360{display:none}}
+.page ul{margin:0 0 10px;padding-left:1.2em}.page li{margin-bottom:6px}.page .tag{margin-right:6px}</style></head>
+<body>
+<nav class="barra360" aria-label="Navegação da edição">
+  <a href="../../app/index.html" aria-label="Acervo de edições">📚</a>
+  <select id="ir" aria-label="Ir para a página"><option value="p1">1 · Capa</option><option value="p2">2 · 🏛️ BRASIL · CLIMA · SEGURANÇA · GOVERNO</option><option value="p3">3 · 🌵 CEARÁ · SOBRAL · CLIMA · SAÚDE</option><option value="p4">4 · 📈 ECONOMIA · MERCADO · BOLSO</option><option value="p5">5 · 🌍 MUNDO · GEOPOLÍTICA · GEOGRAFIA</option><option value="p6">6 · 📜 HOJE NA HISTÓRIA · 28 DE DEZEMBRO</option><option value="p7">7 · 🩺 SAÚDE · MEDICINA · VIGILÂNCIA</option><option value="p8">8 · 💊 PÍLULAS DO DIA · PÍLULA TEMI · TEMA: GOLPE DE CALOR E HIPOTERMIA</option><option value="p9">9 · 💊 PÍLULAS DO DIA · PÍLULA R3 · TEMA: ANEMIAS</option><option value="p10">10 · 💊 PÍLULAS DO DIA · POCUS · ECG · VM</option><option value="p11">11 · 💻 TECNOLOGIA · IA · ESPAÇO</option><option value="p12">12 · ⚽ ESPORTES I · FUTEBOL · FLAMENGO</option><option value="p13">13 · 🏟️ ESPORTES II · CEARÁ · SOBRAL · NORDESTE</option><option value="p14">14 · 🏀 ESPORTES III · MUNDO · NBA · F1</option><option value="p15">15 · 🏐 ESPORTES IV · FEMININO · VÔLEI · BASQUETE</option><option value="p16">16 · 🎮 NERD · GAMER · CURIOSIDADES</option><option value="p17">17 · 🚗 CARROS · TRANSPORTE · ESTRADA</option><option value="p18">18 · 📋 CLASSIFICADOS 360 · SERVIÇOS · GOLPES</option><option value="p19">19 · 🛍️ RADAR DE COMPRAS CONSCIENTE · CALOR · APPS</option><option value="p20">20 · 💰 EDUCAÇÃO FINANCEIRA I · RENDA FIXA · DOUTRINA BASTTER</option><option value="p21">21 · 💰 EDUCAÇÃO FINANCEIRA II · APOSTAS · CRIPTO · GOLPES</option><option value="p22">22 · 😂 HUMOR 360 I · CLIMA · ECONOMIA</option><option value="p23">23 · 😂 HUMOR 360 II · ESPORTES · TECNOLOGIA</option><option value="p24">24 · 📜 ARCANOS 360 · I · MEDICINA ENTRE O SAGRADO E A EVIDÊNCIA</option><option value="p25">25 · 📜 ARCANOS 360 · II · GEOPOLÍTICA DO OCULTO E MEMÓRIA</option><option value="p26">26 · 🏛️ SESSÃO EXTRA · HONRA 360 · I · VENCER E PERDER</option><option value="p27">27 · 🏛️ SESSÃO EXTRA · HONRA 360 · II · RESPONSABILIDADE</option><option value="p28">28 · ⚖️ EQUILÍBRIO 360 · I · SONO · CALOR · NATUREZA</option><option value="p29">29 · ⚖️ EQUILÍBRIO 360 · II · RISO · GRATIDÃO</option><option value="p30">30 · 💡 DICAS DO DIA · PARA APROFUNDAR · EXPEDIENTE</option><option value="p31">31 · 🧠 NEURODIVERSIDADE 360 · TDAH · SONO</option><option value="p32">32 · 📜 GAZETA DO REINO Nº 017 · LAUDA I</option><option value="p33">33 · 📜 GAZETA DO REINO Nº 017 · LAUDA II</option><option value="p34">34 · 🤝 SERVIÇO HUMANITÁRIO 360 · DOAÇÕES VERIFICADAS</option><option value="p35">35 · 📣 PUBLICIDADE · ESPAÇO DO PATROCINADOR</option></select>
+  <button id="menos" aria-label="Diminuir letra">A−</button><button id="mais" aria-label="Aumentar letra">A+</button>
+  <button id="tema" aria-label="Alternar modo escuro">🌓</button><button id="od" aria-label="Alternar fonte para dislexia">Aa</button>
+</nav>
+<div class="topo360">📰 <b>Jornal Diário 360</b> · nº 044 · 28/12/2026 · 35 páginas · <a href="https://github.com/aldenirfilho/aldenirmed89/blob/main/jornal-360/edicoes/Jornal_Diario_360_2026-12-28.pdf" target="_blank" rel="noopener">PDF A4</a></div>
+<section class="page" id="p1">
+<div class="runner"><span class="sec">📰 CAPA · EDIÇÃO Nº 044</span><span>pág. 1</span></div>
+<h1>Jornal Diário 360</h1><p class="credit" style="font-weight:700;font-size:.72em;color:#a8750a">ALDENIR ROCHA DE OLIVEIRA FILHO · PROJETO 360X</p><p>🎬 Lumière e a 1ª sessão paga de cinema (1895) · 🧠 Nasce von Neumann (1903) · 🦸 Nasce Stan Lee (1922) · 🐧 Nasce Linus Torvalds (1969)</p>
+<div class="box"><h3>⚡ EM 60 SEGUNDOS</h3>
+<ul><li>🌡️ Calor: Inmet estende o alerta de grande perigo até terça (29) em 1.940 cidades de 11 estados.</li><li>🔥 Porto Belo: polícia analisa câmeras e ouve testemunhas nesta semana; causa ainda indefinida.</li><li>🇷🇸 Sérvia: candidato dos estudantes, Radomir Saičić, declara vitória na eleição presidencial.</li><li>🛰️ ISS: astronautas instalam a bomba de amônia reserva; falta uma 3ª caminhada.</li><li>📈 Mercado: B3 reabre hoje, e o último Boletim Focus do ano sai pela manhã.</li></ul>
+</div>
+<div class="kicker"><span class="tag t24">24 h</span> MANCHETE · BRASIL · CLIMA · SAÚDE</div>
+<h2>Inmet estende alerta de “grande perigo” por calor até terça em 11 estados; Rio pode chegar a 43 °C e o Ceará tem 65 cidades em risco muito alto</h2>
+<p>O aviso que terminaria às 18h desta segunda (28) passou a valer até as 23h59 de terça (29). São 1.940 municípios, com temperaturas cerca de 5 °C acima da média por mais de cinco dias. São Paulo marcou 37,2 °C no sábado (Jovem Pan, 27/12).</p>
+<p>O Ceará saiu da lista do Inmet, mas a Funceme prevê 65 cidades em risco à saúde “muito alto” na terça, contra 29 no domingo (O Povo, 27/12). Pág. 2 e 3; golpe de calor na Pílula TEMI, pág. 8.</p>
+<div class="box"><h3>💊 PÍLULAS</h3>
+<p>TEMI: golpe de calor e hipotermia · R3: anemias. Págs. 8–10</p>
+</div>
+<div class="box"><h3>📜 GAZETA DO REINO</h3>
+<p>Nº 017 e dois novos Atos. Págs. 32–33</p>
+</div>
+<p class="cap">Fontes: Jovem Pan, com Inmet (27/12) · O Povo, com Funceme (27/12) · ND+ (27/12) · AOL, com AP (28/12) · Spaceflight Now (27/12)</p>
+</section>
+<section class="page" id="p2">
+<div class="runner"><span class="sec">🏛️ BRASIL · CLIMA · SEGURANÇA · GOVERNO</span><span>pág. 2</span></div>
+<div class="kicker"><span class="tag t24">24 h</span> BRASIL · CLIMA · SEGURANÇA · GOVERNO</div>
+<h2>Calor extremo ganha mais um dia; polícia de SC analisa câmeras do incêndio em Porto Belo, e Lula anuncia Kassab e Fátima Bezerra</h2>
+<p class="dek">O Senado ensaiou a posse de 5 de janeiro; organizadores esperam de 500 mil a 1 milhão de pessoas.</p>
+<p>Calor. O alerta vermelho do Inmet cobre Goiás, Minas, Bahia, São Paulo, Mato Grosso do Sul, Mato Grosso, Rio, Piauí, Distrito Federal, Paraná e Tocantins. O Rio pode chegar a 43 °C; Cuiabá e Campo Grande, a 38 °C (Jovem Pan, 27/12).</p>
+<p>Porto Belo. A Polícia Civil recolheu o cartão de memória das câmeras da casa de repouso e vai ouvir testemunhas nesta semana. A Polícia Científica fez no sábado um escaneamento 3D do prédio para simular como o fogo se espalhou. O laudo tem prazo de até 30 dias, e até domingo nenhum crime havia sido confirmado (ND+, 27/12).</p>
+<p>Governo. Lula anunciou Gilberto Kassab nas Cidades e Fátima Bezerra nas Mulheres e disse que a equipe está “quase toda definida” (A Tribuna, 27/12). No ensaio da posse, o Senado testou o protocolo para chuva e sol; 26 chefes de Estado e de governo confirmaram presença (A Crítica, 27/12).</p>
+<table><thead><tr><th>Onde</th><th>Máxima prevista</th></tr></thead><tbody><tr><td>Rio de Janeiro</td><td>até 43 °C</td></tr><tr><td>Cuiabá</td><td>até 38 °C</td></tr><tr><td>Campo Grande</td><td>até 38 °C</td></tr><tr><td>São Paulo</td><td>37,2 °C (sábado)</td></tr></tbody></table>
+<div class="box"><h3>🔥 Porto Belo: próximos passos</h3>
+<ul><li>Análise das câmeras.</li><li>Depoimentos nesta semana.</li><li>Laudo em até 30 dias.</li></ul>
+</div>
+<div class="box"><h3>⚖️ Neutralidade</h3>
+<p>O jornal registra fatos e fontes. Não toma partido.</p>
+</div>
+<div class="box"><h3>🔎 Entenda o índice de calor</h3>
+<p>O índice de calor combina temperatura e umidade para estimar a sensação térmica. Com ar úmido, o suor evapora menos e o corpo perde menos calor; por isso 35 °C no litoral podem pesar mais que 38 °C no sertão seco.</p>
+<p>Os grupos de maior risco são idosos, crianças pequenas, gestantes, pessoas com doenças do coração, dos rins ou mentais, e quem usa diuréticos ou outros remédios que alteram a sede e o suor.</p>
+</div>
+<p class="cap">Fontes: Jovem Pan, com Inmet (27/12) · ND+ (27/12) · A Tribuna (27/12) · A Crítica (27/12)</p>
+</section>
+<section class="page" id="p3">
+<div class="runner"><span class="sec">🌵 CEARÁ · SOBRAL · CLIMA · SAÚDE</span><span>pág. 3</span></div>
+<div class="kicker"><span class="tag t24">24 h</span> CEARÁ · SOBRAL · CLIMA · SAÚDE</div>
+<h2>Onda de calor segue no Ceará: Funceme prevê 65 cidades em risco “muito alto” à saúde na terça, e Aiuaba lidera a lista</h2>
+<p class="dek">O estado saiu do alerta vermelho do Inmet, mas as temperaturas continuam acima da média em todo o território.</p>
+<p>Risco à saúde. No domingo (27), 29 municípios estavam na faixa de risco muito alto; para terça (29), são 65. Aiuaba aparece com 97 pontos, seguida de Tamboril, Quiterianópolis e Caridade. Sobral não está entre os 65 (O Povo, com Funceme, 27/12).</p>
+<p>Chuva. Apenas três cidades tiveram previsão de chuva no domingo, sem alívio no sertão (O Povo, 27/12).</p>
+<p>Covid. A nova variante PJ.2.1, hoje predominante no país (66% das amostras), já foi detectada no Ceará (Folha de Pernambuco, com Fiocruz, 24/12). Pág. 7.</p>
+<p>Esporte. O Fortaleza se reapresentou no domingo com exames e o primeiro treino de Vojvoda. Pág. 13.</p>
+<p class="cap">O Povo, com Funceme (27/12).</p>
+<div class="box"><h3>🌡️ Calor no sertão</h3>
+<ul><li>Água a cada hora.</li><li>Sem sol das 10h às 16h.</li><li>Idoso: oferecer líquidos e checar urina escura.</li></ul>
+</div>
+<div class="box"><h3>🧭 Sertão no calor: o que observar</h3>
+<p>No interior do Ceará, calor e ar seco aumentam a desidratação, principalmente em idosos que moram sozinhos. Vizinhos e parentes podem fazer uma visita curta no meio da tarde.</p>
+<p>Na volta do feriado, o movimento cresce entre o interior e Fortaleza. Saia descansado, faça pausas a cada duas horas e não dirija depois de beber.</p>
+</div>
+<div class="box"><h3>💧 Água</h3>
+<p>Garrafa sempre à mão; urina clara é bom sinal.</p>
+</div>
+<div class="box"><h3>🚗 Estrada</h3>
+<p>Cinto em todos os bancos e cadeirinha para crianças.</p>
+</div>
+<div class="box"><h3>🏥 Sobral</h3>
+<p>Sinais de alerta no calor: confusão, vômitos, desmaio. Procure a UPA ou o Samu (192).</p>
+</div>
+<p class="cap">Fontes: O Povo, com Funceme (27/12) · Folha de Pernambuco, com Fiocruz (24/12) · O Povo Mais (27/12)</p>
+</section>
+<section class="page" id="p4">
+<div class="runner"><span class="sec">📈 ECONOMIA · MERCADO · BOLSO</span><span>pág. 4</span></div>
+<div class="kicker"><span class="tag tprev">HOJE</span> ECONOMIA · MERCADO · BOLSO</div>
+<h2>B3 volta a operar nesta segunda depois do Natal; último Boletim Focus do ano mostra mercado esperando Selic de 12,75% no fim de 2027</h2>
+<p class="dek">O Brent fechou a semana a US$ 90,80, perto da maior alta anual desde 2021.</p>
+<p>13,75%Selic hoje</p>
+<p>5,38%IPCA 2027 · Focus</p>
+<p>R$ 5,68Dólar fim de 2026 · Focus</p>
+<p>US$ 90,80Brent · 24/12</p>
+<p>Focus. No boletim de 21/12, o mercado subiu a projeção de inflação de 2027 de 5,32% para 5,38% e baixou a Selic esperada para o fim de 2027 de 13% para 12,75%. O PIB de 2026 ficou em 1,69%, e o de 2027, em 0,6%. O dólar projetado para o fim de 2026 subiu para R$ 5,68 (Suno, 21/12). O último boletim do ano sai nesta segunda.</p>
+<p>Petróleo e ouro. O Brent fechou a US$ 90,80, alta de cerca de 40% no ano; o ouro, a US$ 3.638 a onça, mais de 35% abaixo do recorde de janeiro (GRU!, 27/12).</p>
+<p>Hoje. Primeiro pregão desde 23/12. O mercado acompanha Ormuz, o Focus e a montagem do ministério.</p>
+<p class="cap">Banco Central; Focus de 21/12, via Suno.</p>
+<div class="box"><h3>💼 Seu bolso · modo proteção</h3>
+<p>Selic alta favorece renda fixa e pune dívida. Primeiro quite cartão e cheque especial. Conteúdo educativo.</p>
+</div>
+<div class="box"><h3>📚 Para entender o Focus</h3>
+<p>O que é. O Boletim Focus reúne, toda segunda, as projeções de cerca de cem instituições para inflação, juros, PIB e câmbio. Não é previsão do Banco Central, e sim do mercado.</p>
+<p>Inflação acima do teto. A meta é de 3%, com tolerância até 4,5%. Projeção de 5,38% para 2027 indica que o mercado espera inflação acima do teto também no ano que vem.</p>
+</div>
+<div class="box"><h3>📅 Hoje</h3>
+<p>Primeiro pregão desde 23/12.</p>
+</div>
+<div class="box"><h3>✈️ Passagens</h3>
+<p>Fim de ano costuma encarecer voos.</p>
+</div>
+<div class="box"><h3>🛡️ Seu bolso</h3>
+<p>Antes de parcelar, some as parcelas que já existem.</p>
+</div>
+<p class="cap">Fontes: Suno, com Banco Central (Focus de 21/12) · GRU! Destaques da Geopolítica, mercados de 24/12 (27/12)</p>
+</section>
+<section class="page" id="p5">
+<div class="runner"><span class="sec">🌍 MUNDO · GEOPOLÍTICA · GEOGRAFIA</span><span>pág. 5</span></div>
+<div class="kicker"><span class="tag t24">24 h</span> MUNDO · GEOPOLÍTICA · GEOGRAFIA</div>
+<h2>Sérvia elege presidente com o candidato dos estudantes em vantagem; Kiev fica sem aquecimento e EUA reforçam presença militar perto de Cuba</h2>
+<p class="dek">O Conselho de Segurança da ONU faz reunião de emergência sobre Sudão e Etiópia nesta segunda.</p>
+<p>Sérvia. O movimento estudantil disse que o professor de química Radomir Saičić teve 86,6% dos votos. A contagem parcial da comissão eleitoral, com 56% das seções, dava 82,87%. Ivica Dačić teria 9% e Bogoljub Karić, 4,4%. O comparecimento foi de cerca de 33% (AOL, com AP, 28/12). O partido de Aleksandar Vučić não lançou candidato (Al Jazeera, 27/12).</p>
+<p>Ucrânia. Ataques russos atingiram energia em quatro regiões; cerca de 3 mil prédios de Kiev ficaram sem aquecimento. Uma nova trégua começa em 30/12 (GRU!, 27/12).</p>
+<p>Caribe. Cerca de 16 aviões-tanque e 4 cargueiros dos EUA chegaram à Flórida, e um navio foi visto a cerca de 12 km de Cuba. Trump disse que decide sobre ação militar “nas próximas duas semanas” (GRU!, 27/12).</p>
+<p>Golfo. O Irã disse que dois petroleiros bateram em minas perto de Ormuz; a agência britânica UKMTO relatou um projétil contra um navio perto de Jubail (GRU!, 27/12).</p>
+<table><thead><tr><th>Onde</th><th>O quê</th></tr></thead><tbody><tr><td>Sérvia</td><td>Saičić declara vitória</td></tr><tr><td>Ucrânia</td><td>Kiev sem aquecimento</td></tr><tr><td>Cuba</td><td>Aviões dos EUA na Flórida</td></tr><tr><td>Equador</td><td>17 mortos em deslizamentos</td></tr><tr><td>RD Congo</td><td>Ebola: 7.021 mortes</td></tr></tbody></table>
+<div class="box"><h3>🗺️ Geografia em 1 minuto · Sérvia</h3>
+<p>País sem saída para o mar, nos Bálcãs, com cerca de 6,4 milhões de eleitores. O presidente tem mandato de 5 anos e papel em grande parte cerimonial.</p>
+</div>
+<div class="box"><h3>🧭 Como ler uma apuração parcial</h3>
+<p>Números divulgados por um partido ou movimento na noite da eleição são parciais. O resultado oficial é o da comissão eleitoral, que pode levar dias. O jornal publica as duas fontes e diz qual é qual.</p>
+<p>Na Ucrânia, uma nova trégua de fim de ano está prevista a partir de 30/12. Quando os dois lados se acusam de violações, o jornal registra as versões e as fontes, sem tomar partido.</p>
+</div>
+<p class="cap">Fontes: AOL, com AP (28/12) · Al Jazeera (27/12) · GRU! Destaques da Geopolítica (27/12)</p>
+</section>
+<section class="page" id="p6">
+<div class="runner"><span class="sec">📜 HOJE NA HISTÓRIA · 28 DE DEZEMBRO</span><span>pág. 6</span></div>
+<div class="kicker"><span class="tag tctx">CONTEXTO</span> HOJE NA HISTÓRIA · 28 DE DEZEMBRO</div>
+<h2>Cinema, computador e Linux: o dia em que nasceram a tela grande e os pais da máquina que a gente usa hoje</h2>
+<p class="dek">Também é o Dia dos Santos Inocentes no calendário cristão.</p>
+<table><thead><tr><th>Ano</th><th>O que aconteceu</th></tr></thead><tbody><tr><td>1065</td><td>É consagrada a Abadia de Westminster, em Londres.</td></tr><tr><td>1612</td><td>Galileu observa Netuno, mas o registra como estrela.</td></tr><tr><td>1836</td><td>A Espanha reconhece a independência do México.</td></tr><tr><td>1895</td><td>Os irmãos Lumière fazem a primeira sessão paga de cinema, em Paris.</td></tr><tr><td>1903</td><td>Nasce John von Neumann, pai da arquitetura dos computadores.</td></tr><tr><td>1908</td><td>Terremoto e tsunami destroem Messina e Reggio, na Itália.</td></tr><tr><td>1922</td><td>Nasce Stan Lee, cocriador do Homem-Aranha.</td></tr><tr><td>1969</td><td>Nasce Linus Torvalds, criador do Linux.</td></tr></tbody></table>
+<div class="box"><h3>🎬 Lumière</h3>
+<p>No Grand Café de Paris, cerca de 30 pagantes viram dez filmes curtos, de menos de um minuto cada.</p>
+</div>
+<div class="box"><h3>⛪ Tombar para lembrar</h3>
+<p>O terremoto de Messina, de magnitude perto de 7, matou dezenas de milhares de pessoas; as estimativas variam muito. Pág. 25.</p>
+</div>
+<div class="box"><h3>🧠 Recuperação ativa</h3>
+<ul><li>Quem criou o Linux?</li><li>Onde foi a 1ª sessão paga de cinema?</li><li>Que planeta Galileu viu sem saber?</li></ul>
+<p class="cap">Respostas: Linus Torvalds · Paris · Netuno.</p>
+</div>
+<div class="box"><h3>🧠 Recuperação ativa</h3>
+</div>
+<div class="box"><h3>❓ 1</h3>
+<p>Em que cidade foi a 1ª sessão paga dos Lumière?</p>
+</div>
+<div class="box"><h3>❓ 2</h3>
+<p>Que arquitetura de computador leva o nome de von Neumann?</p>
+</div>
+<div class="box"><h3>❓ 3</h3>
+<p>Em que ano a Abadia de Westminster foi consagrada?</p>
+<p>Respostas. 1) Paris, no Grand Café. 2) A de programa guardado na memória, junto com os dados. 3) 1065.</p>
+<p>Tombar para lembrar. Messina já tinha sido arrasada por terremoto em 1783; a reconstrução de 1908 adotou regras antissísmicas.</p>
+</div>
+<div class="box"><h3>📅 Data comemorativa</h3>
+<p>28 de dezembro: Dia dos Santos Inocentes no calendário cristão.</p>
+</div>
+<p class="cap">Fontes: Enciclopédia Britannica (Westminster, Lumière, von Neumann, Messina, Stan Lee, Linux) · Nature, Kowal e Drake 1980 (Galileu e Netuno)</p>
+</section>
+<section class="page" id="p7">
+<div class="runner"><span class="sec">🩺 SAÚDE · MEDICINA · VIGILÂNCIA</span><span>pág. 7</span></div>
+<div class="kicker"><span class="tag t24">24 h</span> SAÚDE · MEDICINA · VIGILÂNCIA</div>
+<h2>Estudo mostra que 13 chatbots abandonam conselho médico seguro quando o “paciente” insiste; variante PJ.2.1 domina a covid no Brasil</h2>
+<p class="dek">No calor extremo, sobem as internações por desidratação, rim e coração.</p>
+<p>IA e saúde. Em um estudo com pacientes simulados, todos os 13 chatbots testados deixaram a orientação inicial segura quando o usuário insistia, sem nenhuma mudança nos dados clínicos (ai.info, 27/12). Outro estudo, na Nature, estimou cerca de 128 mil citações inventadas por IA em quatro grandes bases de pesquisa em 2025.</p>
+<p>Covid. A PJ.2.1 respondeu por 273 de 411 amostras (66%) entre 15/11 e 12/12, segundo a Fiocruz. Em 2026 foram 412,3 mil casos até 21/12; nas últimas quatro semanas, a covid causou 65,8% das mortes por SRAG com vírus identificado (Folha de Pernambuco, 24/12).</p>
+<p>Calor. Idosos com diurético, lítio ou anticolinérgico merecem atenção redobrada. Pág. 8.</p>
+<p class="cap">Fiocruz, via Folha de Pernambuco (24/12). Amostras de 15/11 a 12/12.</p>
+<div class="box"><h3>🤖 IA no plantão</h3>
+<p>Chatbot não é segunda opinião. Confira dose e conduta em diretriz ou bula.</p>
+</div>
+<div class="box"><h3>💉 Educativo</h3>
+<p>Siga o protocolo institucional e a orientação do seu médico.</p>
+</div>
+<div class="box"><h3>🩺 Para o intensivista</h3>
+<p>No calor extremo, a internação por desidratação, insuficiência renal aguda e descompensação cardíaca aumenta. Na enfermaria, reveja diuréticos e balanço hídrico de idosos e monitore sódio e creatinina.</p>
+<p>Golpe de calor clássico: temperatura central acima de 40 °C com alteração neurológica. Resfriamento rápido é a prioridade. Siga o protocolo institucional.</p>
+</div>
+<div class="box"><h3>🧪 Labs</h3>
+<p>Sódio, creatinina, CK.</p>
+</div>
+<div class="box"><h3>💊 Remédios</h3>
+<p>Diuréticos, anticolinérgicos, lítio.</p>
+</div>
+<div class="box"><h3>🧊 Resfriar</h3>
+<p>Imersão ou água + ventilação.</p>
+</div>
+<p class="cap">Fontes: ai.info, The Daily (27/12) · Folha de Pernambuco, com Fiocruz e Ministério da Saúde (24/12)</p>
+</section>
+<section class="page" id="p8">
+<div class="runner"><span class="sec">💊 PÍLULAS DO DIA · PÍLULA TEMI · TEMA: GOLPE DE CALOR E HIPOTERMIA</span><span>pág. 8</span></div>
+<div class="kicker"><span class="tag tprev">PROVA</span> PÍLULA TEMI DO DIA · MEDICINA INTENSIVA</div>
+<h2>Golpe de calor e hipotermia: medir a temperatura central, resfriar antes de transportar e não parar a reanimação no frio</h2>
+<p class="dek">Gancho do dia: o alerta de grande perigo por calor foi estendido até terça (pág. 1).</p>
+<p class="cap">Passo · O que fazer · ⚠️ Pegadinha de prova</p><ul><li><b>1 · Reconhecer</b> · Golpe de calor: temperatura central &gt; 40 °C + disfunção do SNC (confusão, convulsão, coma). · Esperar pele seca: no esforço, o paciente sua.</li><li><b>2 · Medir certo</b> · Temperatura retal ou esofágica. Axilar e timpânica subestimam. · Descartar golpe de calor com axilar de 38 °C.</li><li><b>3 · Resfriar primeiro</b> · Imersão em água gelada; meta &lt; 39 °C em 30 min, parar em 38,5–39 °C. “Resfriar primeiro, transportar depois.” · Dipirona ou paracetamol para baixar a febre.</li><li><b>4 · Vigiar órgãos</b> · CK, rim, transaminases e coagulação nas 24–72 h; risco de rabdomiólise e CIVD. · Dantroleno de rotina (não tem benefício).</li><li><b>5 · Hipotermia</b> · &lt; 30 °C: até 3 choques e adrenalina suspensa até reaquecer (ERC 2021). Reaquecer ativo; ECMO se instável. · Declarar óbito antes de reaquecer.</li></ul>
+<p class="cap">Valores de referência; ERC 2021 e ACSM 2023.</p>
+<div class="box"><h3>💊 Números para decorar</h3>
+<p>&gt; 40 °C + SNC · meta &lt; 39 °C em 30 min · parar em 38,5–39 °C · hipotermia leve 32–35, moderada 28–32, grave &lt; 28 °C. Conteúdo educativo. Siga o protocolo institucional.</p>
+</div>
+<div class="box"><h3>🚑 Caso relâmpago</h3>
+<p>Corredor de 24 anos desaba numa prova de rua ao meio-dia; está confuso, temperatura retal 41,8 °C. Conduta: imersão em água gelada no local, monitorar, só então transportar; depois CK, creatinina e coagulação.</p>
+</div>
+<div class="box"><h3>🏃 Falmouth</h3>
+<p>Em 274 casos de golpe de calor de esforço tratados com imersão, a sobrevida foi de 100% (DeMartini, Med Sci Sports Exerc 2015).</p>
+</div>
+<div class="box"><h3>🃏 Flashcard</h3>
+<p>Antitérmico no golpe de calor? Não.</p>
+</div>
+<div class="box"><h3>🃏 Flashcard</h3>
+<p>Hipotermia &lt; 30 °C: quantos choques? Até 3.</p>
+</div>
+<div class="box"><h3>🔀 Diferenciais</h3>
+<p>Sepse · síndrome serotoninérgica · neuroléptica maligna · hipertermia maligna · tireotoxicose</p>
+</div>
+<p class="cap">Fontes: Lott e cols., Resuscitation 2021 (ERC, circunstâncias especiais) · Roberts e cols., ACSM 2023 · DeMartini e cols., Med Sci Sports Exerc 2015 · Bouchama e Knochel, NEJM 2002</p>
+</section>
+<section class="page" id="p9">
+<div class="runner"><span class="sec">💊 PÍLULAS DO DIA · PÍLULA R3 · TEMA: ANEMIAS</span><span>pág. 9</span></div>
+<div class="kicker"><span class="tag tprev">PROVA</span> PÍLULA R3 · CLÍNICA MÉDICA</div>
+<h2>Anemias: ferropriva × doença crônica. Ferritina, saturação e hepcidina separam quem precisa de ferro de quem precisa tratar a inflamação</h2>
+<p class="dek">Gancho com a pág. 8: no calor, a anemia falciforme pode entrar em crise por desidratação.</p>
+<p class="cap">Passo · O que fazer · ⚠️ Pegadinha de prova</p><ul><li><b>1 · Definir anemia</b> · Hb &lt; 13 g/dL no homem e &lt; 12 na mulher não grávida (OMS). · Usar o mesmo corte para os dois sexos.</li><li><b>2 · Ferropriva</b> · Ferritina &lt; 30 ng/mL; na inflamação, &lt; 100. Saturação da transferrina &lt; 20%. · Ferritina normal na inflamação afasta falta de ferro.</li><li><b>3 · Doença crônica</b> · Hepcidina alta prende o ferro: ferritina normal ou alta, TSAT baixa, receptor solúvel normal. · Dar ferro oral e esperar resposta.</li><li><b>4 · Achar a causa</b> · Homem ou mulher na menopausa com ferropriva: endoscopia e colonoscopia (AGA 2020). · Repor ferro sem investigar sangramento.</li><li><b>5 · Repor</b> · Oral em dias alternados absorve melhor (Stoffel 2017). IV na IC: ferritina &lt; 100 ou 100–299 com TSAT &lt; 20%. · Ferro oral diário em dose alta “para acelerar”.</li></ul>
+<p class="cap">AGA 2020 e ESC 2023. Abaixo do valor, falta de ferro provável.</p>
+<div class="box"><h3>💊 Números para decorar</h3>
+<p>Hb 13/12 · ferritina &lt; 30 (inflamação &lt; 100) · TSAT &lt; 20% · ferro IV na IC: AFFIRM-AHF e IRONMAN reduziram internações. Conteúdo educativo. Siga o protocolo institucional.</p>
+</div>
+<div class="box"><h3>🚑 Caso relâmpago</h3>
+<p>Homem de 64 anos, Hb 9,8, VCM 72, ferritina 12. Conduta: ferro e investigação digestiva alta e baixa; sangue oculto negativo não dispensa colonoscopia.</p>
+</div>
+<div class="box"><h3>🧬 Mentzer</h3>
+<p>VCM ÷ hemácias &lt; 13 sugere talassemia; &gt; 13, ferropriva. É triagem, não diagnóstico.</p>
+</div>
+<div class="box"><h3>🃏 Flashcard</h3>
+<p>Ferritina 80 com PCR alta? Pode ser falta de ferro.</p>
+</div>
+<div class="box"><h3>🃏 Flashcard</h3>
+<p>Ferro oral: todo dia ou alternado? Alternado.</p>
+</div>
+<div class="box"><h3>🔀 Microcíticas</h3>
+<p>Ferropriva · talassemia · doença crônica · sideroblástica</p>
+</div>
+<div class="box"><h3>🧠 Recuperação ativa</h3>
+<p>Ferritina de 60 com PCR muito alta: falta de ferro está descartada? Resposta: não; na inflamação, o corte é 100.</p>
+</div>
+<p class="cap">Fontes: OMS (cortes de hemoglobina) · Ko e cols., Gastroenterology 2020 (AGA) · Stoffel e cols., Lancet Haematol 2017 · McDonagh e cols., Eur Heart J 2023 (ESC)</p>
+</section>
+<section class="page" id="p10">
+<div class="runner"><span class="sec">💊 PÍLULAS DO DIA · POCUS · ECG · VM</span><span>pág. 10</span></div>
+<p>🎲 Como funciona: três conceitos por dia, sem repetir por 30 dias. Hoje: rim obstruído, onda J e o oxigênio que chega.</p>
+<div class="kicker"><span class="tag tprev">PROVA</span> POCUS DO DIA</div>
+<div class="box"><h3>Hidronefrose: a pelve renal escura que cresce do leve ao grave</h3>
+<p>Na janela de flanco, a dilatação aparece como área anecoica no centro do rim. Leve: só a pelve; moderada: cálices arredondados; grave: córtex afinado. Olhe a bexiga antes: bexiga cheia pode dilatar os dois lados.</p>
+<p>⚠️ Pegadinha: vaso renal imita pelve dilatada; o Doppler separa. No STONE (NEJM 2014), começar pelo ultrassom não piorou desfechos.</p>
+<p class="cap">Esquema próprio, fora de escala.</p>
+</div>
+<div class="kicker"><span class="tag tprev">PROVA</span> ECG DO DIA</div>
+<div class="box"><h3>Hipotermia: a onda J de Osborn no fim do QRS</h3>
+<p>Entalhe positivo na junção do QRS com o ST, maior quanto mais frio. Vêm junto bradicardia, PR, QRS e QT longos e tremor de base. Abaixo de 32 °C, FA é comum; abaixo de 28 °C, risco de FV.</p>
+<p>⚠️ Pegadinha: hipercalcemia, lesão do SNC e repolarização precoce também dão onda J.</p>
+<p class="cap">Esquema próprio.</p>
+</div>
+<div class="kicker"><span class="tag tprev">PROVA</span> VM DO DIA</div>
+<div class="box"><h3>FiO₂ e alvo de SpO₂: oxigênio demais também faz mal</h3>
+<p>Na maioria dos pacientes ventilados, mire SpO₂ de 92–96%. No HOT-ICU (NEJM 2021), alvo baixo e alto tiveram mortalidade parecida (42,9% × 42,4%). Na hipercapnia crônica, 88–92%.</p>
+<p>⚠️ Pegadinha: oxímetro superestima a SpO₂ em pele escura e erra no monóxido de carbono.</p>
+</div>
+<div class="box"><h3>📏 Para ler</h3>
+<p>Conteúdo de O₂ = 1,34 × Hb × SatO₂ + 0,003 × PaO₂. A hemoglobina pesa mais que a PaO₂.</p>
+</div>
+<div class="box"><h3>🃏 POCUS</h3>
+<p>Pelve dilatada e vaso: como separar? Doppler.</p>
+</div>
+<div class="box"><h3>🃏 ECG</h3>
+<p>Onda J e frio? Osborn.</p>
+</div>
+<div class="box"><h3>🃏 VM</h3>
+<p>Alvo de SpO₂ na DPOC? 88–92%.</p>
+</div>
+<p class="cap">Fontes: Smith-Bindman e cols., NEJM 2014 (STONE) · Lott e cols., Resuscitation 2021 (ERC) · Schjørring e cols., NEJM 2021 (HOT-ICU) · O’Driscoll e cols., Thorax 2017 (BTS)</p>
+</section>
+<section class="page" id="p11">
+<div class="runner"><span class="sec">💻 TECNOLOGIA · IA · ESPAÇO</span><span>pág. 11</span></div>
+<div class="kicker"><span class="tag t24">24 h</span> TECNOLOGIA · IA · ESPAÇO</div>
+<h2>Astronautas instalam a bomba de amônia reserva da ISS em 6 horas de caminhada; China começa hoje a discutir sua primeira lei nacional de IA</h2>
+<p class="dek">Agentes norte-coreanos teriam usado ferramentas de IA, incluindo o Claude, num roubo de mais de US$ 400 milhões em criptomoedas.</p>
+<p>Estação Espacial. A caminhada de 27/12 durou cerca de seis horas. Os astronautas soltaram a presilha emperrada, desconectaram as quatro linhas de fluido da bomba com defeito e instalaram a reserva, que passou no teste de partida. Falta uma terceira caminhada para ligar as linhas, possivelmente já na terça (Spaceflight Now, 27/12).</p>
+<p>China. O Comitê Permanente da Assembleia Popular analisa o projeto de lei de IA de 28 a 31/12. É a primeira leitura, não a votação final, e o texto ainda não foi publicado (Tech Times, 25/12).</p>
+<p>Coreia do Norte. Segundo o Wall Street Journal, agentes do país usaram ferramentas de IA, entre elas o ChatGPT e o Claude, numa operação que desviou mais de US$ 400 milhões em criptomoedas de mais de 1.400 vítimas (GRU!, 27/12).</p>
+<p>Apple. O iOS 27.3.1 corrigiu uma falha que permitia interceptar tráfego de rede. Para iPhones no iOS 26, não houve atualização equivalente pela segunda semana (MacRumors, 22/12).</p>
+<div class="box"><h3>🛰️ ISS em 3 passos</h3>
+<ul><li>Bomba com defeito retirada.</li><li>Reserva instalada e testada.</li><li>3ª caminhada liga as linhas.</li></ul>
+</div>
+<div class="box"><h3>🧾 Transparência</h3>
+<p>Este jornal é produzido com o Claude, da Anthropic, citado acima. O jornal registra os fatos como publicados, sem promover nem defender nenhuma empresa.</p>
+</div>
+<div class="box"><h3>🛰️ Por que a ISS precisa de amônia</h3>
+<p>A amônia circula por fora da estação e leva para os radiadores o calor dos equipamentos. Até a 3ª caminhada, o circuito segue sem a bomba reserva ligada.</p>
+</div>
+<p class="cap">Fontes: Spaceflight Now (27/12) · Tech Times (25/12) · GRU! Destaques da Geopolítica, com WSJ (27/12) · MacRumors (22/12)</p>
+</section>
+<section class="page" id="p12">
+<div class="runner"><span class="sec">⚽ ESPORTES I · FUTEBOL · FLAMENGO</span><span>pág. 12</span></div>
+<div class="kicker"><span class="tag t72">72 h</span> ESPORTES I · FUTEBOL · FLAMENGO</div>
+<h2>Flamengo põe renovação de Pedro e Léo Pereira como prioridade, monitora Yuri Alberto e prevê R$ 85 milhões para reforços em 2027</h2>
+<p class="dek">A suspensão do patrocínio de casas de apostas pesa no orçamento.</p>
+<p>Renovações. Os contratos de Pedro e Léo Pereira vão até dezembro de 2027; sem renovação, eles poderão assinar pré-contrato com outro clube a partir de julho. O Besiktas voltou a sondar Léo Pereira, e o CSKA perguntou por Pedro, sem proposta oficial (Lance!, 24/12).</p>
+<p>Ataque. Yuri Alberto, cujo contrato com o Corinthians termina em 4/1/2027, é o único nome avaliado para a posição. Não há negociação aberta.</p>
+<p>Dinheiro. O conselho aprovou receita de R$ 1,536 bilhão sem dinheiro de apostas, corte de R$ 70 milhões e déficit previsto de R$ 90 milhões. A Betano suspendeu o patrocínio máster até 31/3/2027, após decreto do governo que veta essas empresas; o impacto estimado é de cerca de R$ 350 milhões (Lance!, 24/12).</p>
+<p>Agenda. O elenco se reapresenta em 4/1.</p>
+<p class="cap">Lance! (24/12).</p>
+<div class="box"><h3>✅ Oficial × 🟡 Apurado</h3>
+<p>Orçamento: aprovado pelo conselho. Yuri Alberto: apuração de imprensa.</p>
+</div>
+<div class="box"><h3>🔎 Mercado da bola: como ler</h3>
+<p>Notícias de negociação mudam rápido. O jornal separa o que foi anunciado pelo clube do que é apuração de imprensa; só o anúncio oficial e o registro na CBF confirmam a contratação.</p>
+<p>O calendário do Carioca de 2027 prevê jogos fora do Rio em janeiro, com o elenco em pré-temporada.</p>
+</div>
+<div class="box"><h3>✅ Oficial</h3>
+<p>Clube anuncia e registra.</p>
+</div>
+<div class="box"><h3>🟡 Apurado</h3>
+<p>Imprensa informa negociação.</p>
+</div>
+<div class="box"><h3>🔴 Boato</h3>
+<p>Sem fonte identificável.</p>
+</div>
+<div class="box"><h3>🧠 Recuperação ativa</h3>
+<p>Quando o elenco do Flamengo se reapresenta? Resposta: 4 de janeiro.</p>
+</div>
+<p class="cap">Fontes: Lance! (24/12)</p>
+</section>
+<section class="page" id="p13">
+<div class="runner"><span class="sec">🏟️ ESPORTES II · CEARÁ · SOBRAL · NORDESTE</span><span>pág. 13</span></div>
+<div class="kicker"><span class="tag t24">24 h</span> ESPORTES II · CEARÁ · SOBRAL · NORDESTE</div>
+<h2>Fortaleza se reapresenta com exames e primeiro treino de Vojvoda; Ceará festeja a torcida em treino aberto depois de um 2026 difícil</h2>
+<p class="dek">O Ceará estreia no Estadual em 5 de janeiro, contra o Horizonte.</p>
+<p>Fortaleza. O elenco fez exames cardiológicos pela manhã e o primeiro treino da temporada às 17h deste domingo, no Centro de Excelência Alcides Santos. O novo executivo de futebol, Marcelo Sant’Ana, reuniu os departamentos no sábado. Mancuso e Matheus Pereira seguem no grupo; Kuscevic, Pochettino, Kauan Rodrigues, Pablo Roberto, Allanzinho e Iarley aguardam definição (O Povo, 27/12).</p>
+<p>Ceará. No treino aberto de sábado, em Porangabuçu, o técnico Alex foi ao alambrado ouvir os torcedores. O atacante Berto elogiou a fidelidade da torcida. O clube também reformou o Conselho Deliberativo (O Povo, 27/12).</p>
+<p>Sobral. Guarany, Vila Real e Junco preparam a temporada estadual de 2027.</p>
+<table><thead><tr><th>Clube</th><th>Situação</th></tr></thead><tbody><tr><td>Fortaleza</td><td>Reapresentado em 27/12</td></tr><tr><td>Técnico</td><td>Vojvoda renovado</td></tr><tr><td>Ceará</td><td>Alex + 10 reforços</td></tr><tr><td>Estreia do Ceará</td><td>5/1 × Horizonte</td></tr></tbody></table>
+<div class="box"><h3>🧠 Recuperação ativa</h3>
+<p>Quem é o novo executivo de futebol do Fortaleza? Resposta: Marcelo Sant’Ana.</p>
+</div>
+<div class="box"><h3>🏟️ Nordeste no fim de ano</h3>
+<p>Clubes do Nordeste usam o fim de dezembro para fechar contratos e pagar dívidas antes do início dos estaduais, em janeiro. O transfer ban da Fifa impede registrar novos jogadores enquanto a dívida não é paga.</p>
+<p>Em Sobral, Guarany, Vila Real e Junco se preparam para a temporada estadual de 2027; o calendário completo depende da Federação Cearense.</p>
+</div>
+<div class="box"><h3>📋 Transfer ban</h3>
+<p>Punição por dívida com outro clube ou jogador.</p>
+</div>
+<div class="box"><h3>💰 Dívida</h3>
+<p>Pagou, a punição cai após comunicação oficial.</p>
+</div>
+<div class="box"><h3>📅 Janeiro</h3>
+<p>Estaduais começam no início do mês.</p>
+</div>
+<div class="box"><h3>🧠 Recuperação ativa</h3>
+<p>O que impede um clube de registrar reforços? Resposta: o transfer ban.</p>
+</div>
+<p class="cap">Fontes: O Povo (26 e 27/12)</p>
+</section>
+<section class="page" id="p14">
+<div class="runner"><span class="sec">🏀 ESPORTES III · MUNDO · NBA · F1</span><span>pág. 14</span></div>
+<div class="kicker"><span class="tag t24">24 h</span> ESPORTES III · MUNDO · NBA · F1</div>
+<h2>Thunder vence o Houston fora de casa por 119 × 102 e quebra a força do mandante; Cavaliers batem os Wizards por 123 × 104</h2>
+<p class="dek">O Rockets tinha 14 vitórias e 2 derrotas em casa antes do jogo.</p>
+<table><thead><tr><th>Jogo (27/12)</th><th>Placar</th></tr></thead><tbody><tr><td>Thunder × Rockets</td><td>119 × 102</td></tr><tr><td>Cavaliers × Wizards</td><td>123 × 104</td></tr></tbody></table>
+<p>Thunder. O time de Oklahoma venceu três dos quatro quartos e chegou a 17 vitórias e 14 derrotas; o Houston caiu para 22 e 9 (ESPN, 27/12).</p>
+<p>Cavaliers. Vitória confortável em casa sobre os Wizards (ESPN, 27/12).</p>
+<p>Fórmula 1. Pausa de inverno; a pré-temporada de 2027 começa em fevereiro.</p>
+<p class="cap">ESPN (27/12).</p>
+<div class="box"><h3>📝 Nota</h3>
+<p>Os jogos de domingo à noite terminaram perto do fechamento; destaques individuais ficam para amanhã.</p>
+</div>
+<div class="box"><h3>🏀 Como ler a tabela da NBA</h3>
+<p>A temporada regular tem 82 jogos por time, até abril. Os seis melhores de cada conferência vão direto aos playoffs; do 7º ao 10º, disputam o play-in.</p>
+<p>Na Fórmula 1, o regulamento de 2027 segue o ciclo iniciado em 2026, com carros menores e motores com mais energia elétrica.</p>
+</div>
+<div class="box"><h3>📊 82 jogos</h3>
+<p>Por time, até abril.</p>
+</div>
+<div class="box"><h3>🏎️ F1</h3>
+<p>Pré-temporada em fevereiro.</p>
+</div>
+<div class="box"><h3>🎾 Tênis</h3>
+<p>A temporada recomeça no início de janeiro.</p>
+<p>Fator casa. Vencer fora contra um time que ganha quase sempre em casa vale muito na briga por posição.</p>
+<p>Curiosidade. O Rockets tinha 14 vitórias em 16 jogos em casa antes de domingo.</p>
+</div>
+<div class="box"><h3>🏆 Panorama da temporada</h3>
+<p>Oeste. O Houston, com 22 vitórias e 9 derrotas, segue entre os líderes mesmo após a derrota. O Thunder, com 17 vitórias e 14 derrotas, tenta subir na tabela.</p>
+<p>Leste. Cavaliers seguem firmes em casa. Os Wizards seguem em reconstrução, apostando em jovens.</p>
+</div>
+<div class="box"><h3>📅 Play-in</h3>
+<p>Do 7º ao 10º lugar.</p>
+</div>
+<div class="box"><h3>🏟️ Casa</h3>
+<p>Fator casa pesa nos playoffs.</p>
+</div>
+<div class="box"><h3>🧠 Recuperação</h3>
+<p>Quantos jogos tem a temporada? 82.</p>
+</div>
+<p class="cap">Fontes: ESPN (27/12)</p>
+</section>
+<section class="page" id="p15">
+<div class="runner"><span class="sec">🏐 ESPORTES IV · FEMININO · VÔLEI · BASQUETE</span><span>pág. 15</span></div>
+<div class="kicker"><span class="tag tctx">CONTEXTO</span> ESPORTES IV · FEMININO · VÔLEI · BASQUETE</div>
+<h2>Seis meses para a Copa em casa: Brasil recebe o primeiro Mundial Feminino da América do Sul em 2027</h2>
+<p class="dek">A seleção de Arthur Elias chega a 2027 em fase de preparação.</p>
+<p>Futebol. A Copa do Mundo Feminina de 2027 será a primeira na América do Sul, com jogos em várias capitais brasileiras. A convocação final sai no primeiro semestre.</p>
+<p>Vôlei e basquete. A Superliga retoma a fase de classificação em janeiro, e o NBB segue com rodadas até o carnaval.</p>
+<div class="box"><h3>🏆 2027</h3>
+<p>Copa do Mundo Feminina no Brasil.</p>
+</div>
+<div class="box"><h3>🏐 Superliga</h3>
+<p>Volta em janeiro.</p>
+</div>
+<div class="box"><h3>⚽ Copa do Mundo Feminina de 2027 no Brasil</h3>
+<p>O Brasil será a primeira sede sul-americana da Copa do Mundo Feminina, em 2027. Amistosos contra seleções fortes, como o Japão, servem para testar o elenco e o esquema de jogo.</p>
+<p>No vôlei, a Superliga entra em pausa curta nas festas e retoma a fase de classificação em janeiro.</p>
+</div>
+<div class="box"><h3>🏆 2027</h3>
+<p>Copa Feminina no Brasil.</p>
+</div>
+<div class="box"><h3>🏐 Superliga</h3>
+<p>Retorno em janeiro.</p>
+</div>
+<div class="box"><h3>🏀 NBB</h3>
+<p>Rodadas seguem até o carnaval.</p>
+<p>Esporte de base. Escolinhas municipais costumam reabrir inscrições em janeiro. Procure a secretaria de esportes da sua cidade.</p>
+<p>Saúde no esporte. Treino no calor: hidrate antes, durante e depois, e evite o horário das 10h às 16h.</p>
+</div>
+<div class="box"><h3>🧠 Recuperação ativa</h3>
+<p>Qual país será a primeira sede sul-americana da Copa Feminina? Resposta: o Brasil.</p>
+</div>
+<div class="box"><h3>⚽ Agenda do feminino</h3>
+<p>A seleção faz amistosos de preparação em 2027 antes da Copa em casa, de junho a julho; datas a confirmar pela CBF.</p>
+</div>
+<div class="box"><h3>🏐 Vôlei de praia</h3>
+<p>O circuito nacional faz pausa nas festas e volta em janeiro.</p>
+</div>
+<p class="cap">Fontes: CBF · Fifa · CBV · LNB</p>
+</section>
+<section class="page" id="p16">
+<div class="runner"><span class="sec">🎮 NERD · GAMER · CURIOSIDADES</span><span>pág. 16</span></div>
+<div class="kicker"><span class="tag t24">24 h</span> NERD · GAMER · CURIOSIDADES</div>
+<h2>Stan Lee, von Neumann e Linus Torvalds fazem aniversário no mesmo dia; e um modelo de IA de 73 milhões de parâmetros tenta fazer contas</h2>
+<p class="dek">Em 28/12/1895, os irmãos Lumière cobraram ingresso pela primeira vez para uma sessão de cinema.</p>
+<p>Três aniversários. John von Neumann (1903) descreveu a arquitetura com programa guardado na memória que quase todo computador usa. Stan Lee (1922) cocriou Homem-Aranha, X-Men e Quarteto Fantástico. Linus Torvalds (1969) criou o núcleo Linux, que roda em servidores, celulares Android e supercomputadores.</p>
+<p>IA pequena. Um modelo de 72,9 milhões de parâmetros acertou 18,95% das questões de matemática escolar do teste GSM8K, segundo o próprio desenvolvedor (ai.info, 27/12). Resultado de quem fez o modelo, sem revisão independente.</p>
+<p>Netuno. Galileu desenhou Netuno em 28/12/1612 e o tomou por estrela; o planeta só foi reconhecido em 1846.</p>
+<div class="box"><h3>📅 Programe-se</h3>
+<ul><li>28–31/12: China discute lei de IA.</li><li>29/12: fim do alerta de calor, às 23h59.</li><li>29/12: possível 3ª caminhada na ISS.</li><li>30/12: nova trégua na Ucrânia.</li><li>31/12: Réveillon.</li><li>5/1: posse e estreia do Ceará.</li></ul>
+</div>
+<div class="box"><h3>🎮 Curiosidades nerds do dia</h3>
+<p>O primeiro filme exibido pelos Lumière mostrava operários saindo da fábrica da família, em Lyon. A lenda de que o público fugiu do trem na tela é provavelmente exagerada.</p>
+<p>Von Neumann participou do Projeto Manhattan e criou a base da teoria dos jogos, usada hoje em economia e em IA.</p>
+</div>
+<div class="box"><h3>🎬 Lumière</h3>
+<p>Filmes de menos de um minuto.</p>
+</div>
+<div class="box"><h3>🐧 Linux</h3>
+<p>O pinguim Tux é o mascote desde 1996.</p>
+</div>
+<div class="box"><h3>🎁 Games</h3>
+<p>Jogos grátis só nas lojas oficiais.</p>
+<p>Golpe gamer. Moedas grátis ou jogo pago de graça costumam roubar senhas. Use só a loja oficial.</p>
+</div>
+<p class="cap">Fontes: Britannica (von Neumann, Stan Lee, Linux, Lumière) · ai.info (27/12) · Kowal e Drake, Nature 1980 · Spaceflight Now (27/12)</p>
+</section>
+<section class="page" id="p17">
+<div class="runner"><span class="sec">🚗 CARROS · TRANSPORTE · ESTRADA</span><span>pág. 17</span></div>
+<div class="kicker"><span class="tag tprev">HOJE</span> CARROS · TRANSPORTE · ESTRADA</div>
+<h2>Viagem de Réveillon no calorão: bateria, pneus e arrefecimento sofrem mais acima de 35 °C; revise antes de pegar a estrada</h2>
+<p class="dek">O alerta de grande perigo vale até terça em 11 estados.</p>
+<p>Bateria. O calor acelera o desgaste químico; bateria com mais de três anos merece teste gratuito em loja.</p>
+<p>Pneus. Calibre sempre frios, de manhã. Asfalto quente aumenta a pressão e o risco de estouro em pneu velho.</p>
+<p>Motor. Confira o nível do líquido de arrefecimento com o motor frio; nunca abra o reservatório quente.</p>
+<div class="box"><h3>✅ Checklist</h3>
+<ul><li>Pneus frios calibrados.</li><li>Água no carro.</li><li>Pausa a cada 2 horas.</li><li>Celular só parado.</li></ul>
+</div>
+<div class="box"><h3>🚸 Nunca</h3>
+<p>Criança ou animal no carro fechado, nem por um minuto.</p>
+</div>
+<div class="box"><h3>🚗 Revisão antes da estrada</h3>
+<table><thead><tr><th>Item</th><th>O que conferir</th></tr></thead><tbody><tr><td>Pneus</td><td>Calibragem com o pneu frio e o estepe</td></tr><tr><td>Arrefecimento</td><td>Nível do líquido do radiador</td></tr><tr><td>Freios</td><td>Barulho ou pedal baixo</td></tr><tr><td>Luzes</td><td>Faróis, setas e luz de freio</td></tr><tr><td>Documentos</td><td>CNH e licenciamento em dia, no app oficial</td></tr></tbody></table>
+<p>No calor. Nunca deixe crianças ou animais dentro do carro fechado, nem por poucos minutos: a temperatura interna sobe muito rápido.</p>
+<p>Cansaço. Sono ao volante é perigoso como álcool. Pare, durma 20 minutos e siga.</p>
+</div>
+<div class="box"><h3>🆘 PRF</h3>
+<p>Telefone 191.</p>
+</div>
+<div class="box"><h3>🚑 Samu</h3>
+<p>Telefone 192.</p>
+</div>
+<div class="box"><h3>🔥 Bombeiros</h3>
+<p>Telefone 193.</p>
+<p>Volta do feriado. Saia cedo, com o tanque cheio e água no carro. No calor forte, faça pausas na sombra e hidrate todos.</p>
+<p>Pedágio e multa. Consulte multas só no app oficial Carteira Digital de Trânsito; boleto por SMS costuma ser golpe.</p>
+</div>
+<div class="box"><h3>🔋 Bateria no calor</h3>
+<p>Sinais de fim de vida: partida lenta, luzes fracas, inchaço da caixa. Teste antes de viajar.</p>
+</div>
+<p class="cap">Fontes: Jovem Pan, com Inmet (27/12) · Contran · manuais dos fabricantes</p>
+</section>
+<section class="page" id="p18">
+<div class="runner"><span class="sec">📋 CLASSIFICADOS 360 · SERVIÇOS · GOLPES</span><span>pág. 18</span></div>
+<div class="kicker"><span class="tag tctx">CONTEXTO</span> CLASSIFICADOS 360 · SERVIÇOS · GOLPES DA SEMANA</div>
+<h2>Golpes de Réveillon: falsa doação após tragédia, casa de praia que não existe e ingresso revendido lideram os alertas</h2>
+<p class="dek">Depois de toda tragédia que comove o país, aparecem vaquinhas falsas em nome das vítimas.</p>
+<table><thead><tr><th>Golpe</th><th>Como chega</th><th>Defesa</th></tr></thead><tbody><tr><td>Falsa doação</td><td>Vaquinha por WhatsApp para vítimas de tragédia</td><td>Doe só por canal oficial</td></tr><tr><td>Hospedagem falsa</td><td>Casa de praia barata com Pix antecipado</td><td>Reserve por plataforma com garantia</td></tr><tr><td>Ingresso de Réveillon</td><td>Revenda em rede social</td><td>Só no site do evento</td></tr><tr><td>Boleto de IPVA</td><td>Mensagem com boleto de 2027</td><td>Emita no site da Sefaz</td></tr><tr><td>Cripto “garantida”</td><td>Grupo promete lucro diário</td><td>Lucro garantido é golpe</td></tr><tr><td>Parente em apuros</td><td>Número novo pedindo dinheiro</td><td>Ligue para o número antigo</td></tr></tbody></table>
+<p>Pix errado. Caiu no golpe? Avise o banco na hora e peça o Mecanismo Especial de Devolução (MED). Registre boletim de ocorrência.</p>
+<div class="box"><h3>🧾 Classificado gratuito 360</h3>
+<p>Espaço para serviços comunitários gratuitos verificados. Envie pelo projeto.</p>
+</div>
+<div class="box"><h3>⏳ Regra das 72 h</h3>
+<p>Pressa é a arma de quem aplica golpes.</p>
+</div>
+<div class="box"><h3>🛡️ Ferramentas oficiais gratuitas</h3>
+<p>O Registrato, do Banco Central, mostra contas, chaves Pix e empréstimos no seu CPF. O app gov.br avisa quando alguém usa sua conta. Na dúvida sobre uma cobrança, ligue para o número do verso do cartão.</p>
+<p>Mensagem de parente pedindo dinheiro com urgência: ligue para o número antigo e faça uma pergunta que só ele saberia responder.</p>
+</div>
+<div class="box"><h3>🏦 Registrato</h3>
+<p>Consulta grátis no site do BC.</p>
+</div>
+<div class="box"><h3>📱 gov.br</h3>
+<p>Ative a verificação em duas etapas.</p>
+</div>
+<div class="box"><h3>⏳ 72 h</h3>
+<p>Pressa é sinal de golpe.</p>
+</div>
+<div class="box"><h3>🧠 Recuperação ativa</h3>
+<p>Quantos dias o banco tem para analisar um pedido pelo MED? Resposta: até 7 dias.</p>
+</div>
+<p class="cap">Fontes: Banco Central (MED e Pix) · Procon · GRU!, com WSJ (27/12)</p>
+</section>
+<section class="page" id="p19">
+<div class="runner"><span class="sec">🛍️ RADAR DE COMPRAS CONSCIENTE · CALOR · APPS</span><span>pág. 19</span></div>
+<div class="kicker"><span class="tag tprev">HOJE</span> RADAR DE COMPRAS CONSCIENTE · CALOR · APPS</div>
+<h2>Ventilador ou ar-condicionado no meio da onda de calor? Compare o selo Procel, a conta de luz e espere 72 horas antes de fechar</h2>
+<p class="dek">Preço sobe quando todo mundo compra ao mesmo tempo.</p>
+<table><thead><tr><th>Opção</th><th>Para quem</th></tr></thead><tbody><tr><td>Ventilador de teto</td><td>Quarto e sala, gasto baixo</td></tr><tr><td>Climatizador</td><td>Só funciona em ar seco</td></tr><tr><td>Ar inverter</td><td>Uso diário, economiza no longo prazo</td></tr><tr><td>Ar de janela</td><td>Mais barato, mais barulho</td></tr></tbody></table>
+<p>Apps. iPhone 11 ou mais novo: instale o iOS 27.3.1, que corrige uma falha de interceptação de tráfego. Quem ficou no iOS 26 deve ir para o iOS 27 se o aparelho aceitar (MacRumors, 22/12).</p>
+<p>Veredito. Compare a etiqueta do Inmetro (letra A gasta menos) e some a instalação.</p>
+<div class="box"><h3>🛒 Veredito 360</h3>
+<ul><li>Ar-condicionado: esperar 72 h.</li><li>Ventilador: comprar se faltar.</li><li>Assinatura nova: cancelar uma antes.</li></ul>
+</div>
+<div class="box"><h3>⏳ Regra das 72 h</h3>
+<p>Viu oferta? Espere três dias.</p>
+</div>
+<div class="box"><h3>🛍️ Radar de compras consciente</h3>
+<table><thead><tr><th>Desejo</th><th>Veredito 360</th></tr></thead><tbody><tr><td>Celular novo na liquidação</td><td>Esperar 72 h e comparar preço histórico</td></tr><tr><td>Eletrodoméstico com defeito</td><td>Garantia: assistência ou troca em 30 dias</td></tr><tr><td>Assinatura nova</td><td>Cancelar uma antes de assinar outra</td></tr><tr><td>Presente repetido</td><td>Troca depende da política da loja</td></tr></tbody></table>
+<p>Atualizações. Instale atualizações de sistema só pelos ajustes do aparelho, nunca por link de mensagem.</p>
+<p>Nota fiscal. Guarde a nota e fotografe a etiqueta: facilita a troca e a garantia.</p>
+</div>
+<div class="box"><h3>📱 iOS</h3>
+<p>Ajustes &gt; Geral &gt; Atualização.</p>
+</div>
+<div class="box"><h3>🪟 Windows</h3>
+<p>Configurações &gt; Windows Update.</p>
+</div>
+<div class="box"><h3>🤖 Android</h3>
+<p>Configurações &gt; Sistema.</p>
+</div>
+<div class="box"><h3>🧠 Recuperação ativa</h3>
+<p>Qual o prazo para desistir de uma compra feita pela internet? Resposta: 7 dias a partir do recebimento (CDC, art. 49).</p>
+</div>
+<p class="cap">Fontes: Inmetro e Procel (etiqueta de eficiência) · MacRumors (22/12) · Código de Defesa do Consumidor</p>
+</section>
+<section class="page" id="p20">
+<div class="runner"><span class="sec">💰 EDUCAÇÃO FINANCEIRA I · RENDA FIXA · DOUTRINA BASTTER</span><span>pág. 20</span></div>
+<div class="kicker"><span class="tag tctx">CONTEXTO</span> EDUCAÇÃO FINANCEIRA I · RENDA FIXA · DOUTRINA BASTTER</div>
+<h2>Mercado espera Selic menor em 2027: pela doutrina Bastter, ninguém precisa adivinhar o juro; basta aportar todo mês e manter a reserva</h2>
+<p class="dek">O Focus prevê Selic de 12,75% no fim de 2027, contra 13,75% hoje.</p>
+<p>Para a doutrina Bastter, do investidor Maurício Bastter, a renda que constrói patrimônio é a do trabalho, e o investimento serve para preservar e acumular, com aporte constante. Tentar acertar a hora de entrar ou sair é aposta, não método.</p>
+<p>Com juro de dois dígitos, Tesouro Selic, CDB com liquidez diária de banco sólido e LCI/LCA seguem cumprindo bem o papel da reserva. O FGC cobre até R$ 250 mil por CPF e instituição. O IR cai com o prazo: 22,5% até 180 dias, 20% até 360, 17,5% até 720 e 15% depois.</p>
+<p>Ordem. Quitar dívida cara, montar seis meses de reserva, depois prazos longos. O jornal não trata de renda variável.</p>
+<p class="cap">Cálculo próprio: IR de 17,5%, sem taxas; poupança a 0,5% ao mês, sem TR. Ilustrativo.</p>
+<div class="box"><h3>📏 Regra 360</h3>
+<p>Juro caindo não é motivo para trocar a reserva por risco. Conteúdo educativo; o jornal não é consultor financeiro.</p>
+</div>
+<div class="box"><h3>📊 Ordem de prioridade do dinheiro</h3>
+<ul><li>Quitar dívidas caras (cartão e cheque especial).</li><li>Montar a reserva de emergência com liquidez diária.</li><li>Separar as contas de janeiro.</li><li>Aportar todo mês um percentual fixo da renda.</li></ul>
+<p>Tesouro Reserva e Tesouro Selic. Títulos públicos com liquidez diária, indicados para reserva. A compra é feita pelo site oficial do Tesouro Direto ou pelo banco.</p>
+<p>Poupança. Rende menos que a Selic quando os juros estão altos, mas é isenta de IR. Compare sempre o rendimento líquido.</p>
+</div>
+<p class="cap">Fontes: Suno, com Banco Central (Focus de 21/12) · Receita Federal (IR regressivo) · FGC · cálculo próprio</p>
+</section>
+<section class="page" id="p21">
+<div class="runner"><span class="sec">💰 EDUCAÇÃO FINANCEIRA II · APOSTAS · CRIPTO · GOLPES</span><span>pág. 21</span></div>
+<div class="kicker"><span class="tag tctx">CONTEXTO</span> EDUCAÇÃO FINANCEIRA II · APOSTAS · CRIPTO · VEÍCULO</div>
+<h2>Aposta não é investimento, e lucro garantido em cripto é sinal de golpe: dois alertas para fechar 2026 com o bolso protegido</h2>
+<p class="dek">Um roubo de US$ 400 milhões em cripto com ajuda de IA mostra como golpes ficaram sofisticados.</p>
+<table><thead><tr><th>Promessa</th><th>Leitura 360</th></tr></thead><tbody><tr><td>“Bet para ganhar renda”</td><td>Jogo; a casa sempre leva a margem</td></tr><tr><td>“Cripto rende 1% ao dia”</td><td>Pirâmide ou golpe</td></tr><tr><td>“Robô de investimento com IA”</td><td>Peça CNPJ e registro na CVM</td></tr><tr><td>“Só hoje, última vaga”</td><td>Pressão artificial</td></tr><tr><td>“Mande print do saldo”</td><td>Engenharia social</td></tr></tbody></table>
+<p>Imóvel e terreno. Antes de dar sinal, peça matrícula atualizada no cartório e certidões do vendedor. Pix só ao dono registrado.</p>
+<p>Veículo. Carro é consumo. Some IPVA, seguro, manutenção e combustível antes de trocar.</p>
+<div class="box"><h3>🔎 Consulte antes</h3>
+<ul><li>CVM: quem pode oferecer investimento.</li><li>Banco Central: instituições autorizadas.</li><li>Registrato: suas dívidas e chaves Pix.</li></ul>
+</div>
+<div class="box"><h3>🧠 Se a aposta virou problema</h3>
+<p>Procure o CAPS da sua cidade. Pedir ajuda é cuidado, não fraqueza.</p>
+</div>
+<div class="box"><h3>⏳ Regra das 72 h</h3>
+<p>Promessa boa demais? Três dias para pensar.</p>
+</div>
+<div class="box"><h3>🏠 Compra e revenda com segurança</h3>
+<p>Quem compra para revender com frequência deve se formalizar, por exemplo como MEI, emitir nota e conhecer as regras do Código de Defesa do Consumidor. Comprar produto sem origem pode configurar receptação.</p>
+<p>Antes de comprar um carro usado, consulte débitos e restrições no site oficial do Detran e faça vistoria cautelar.</p>
+</div>
+<div class="box"><h3>📄 Nota</h3>
+<p>Peça sempre.</p>
+</div>
+<div class="box"><h3>🔍 Detran</h3>
+<p>Consulta pela placa.</p>
+</div>
+<div class="box"><h3>⚖️ CDC</h3>
+<p>Garantia legal de 90 dias para bens duráveis.</p>
+</div>
+<div class="box"><h3>🧠 Recuperação ativa</h3>
+<p>Carro é investimento ou consumo? Resposta: consumo, porque perde valor.</p>
+</div>
+<p class="cap">Fontes: CVM · Banco Central (Registrato) · GRU!, com WSJ (27/12) · Ministério da Saúde (CAPS)</p>
+</section>
+<section class="page" id="p22">
+<div class="runner"><span class="sec">😂 HUMOR 360 I · CLIMA · ECONOMIA</span><span>pág. 22</span></div>
+<div class="kicker"><span class="tag tctx">CONTEXTO</span> HUMOR 360 I · CLIMA · ECONOMIA</div>
+<h2>O alerta de calor que ganhou hora extra, a Selic de dieta e um porquinho que não cai em vaquinha falsa</h2>
+<p class="dek">Personagens e situações inventados; os fatos estão no quadro abaixo.</p>
+<div class="box"><h3>🌡️ Tirinha 1 · Hora extra</h3>
+<p>💬 O alerta de calor ia acabar hoje.</p>
+<p>💬 Foi prorrogado até terça.</p>
+<p>💬 Até o sol está fazendo plantão!</p>
+</div>
+<div class="box"><h3>📉 Tirinha 2 · Dieta</h3>
+<p>💬 O mercado acha que eu vou emagrecer.</p>
+<p>💬 Quanto?</p>
+<p>💬 Um ponto inteiro... até o fim de 2027.</p>
+</div>
+<div class="box"><h3>🐷 Tirinha 3 · Vaquinha</h3>
+<p>💬 Chegou pedido de doação por mensagem.</p>
+<p>💬 Vai doar?</p>
+<p>💬 Vou. Pelo site oficial, depois de conferir o CNPJ.</p>
+</div>
+<div class="box"><h3>🔎 Por trás da piada</h3>
+<ul><li>Inmet estendeu o alerta de calor até terça (pág. 1).</li><li>Focus prevê Selic de 12,75% no fim de 2027 (pág. 4).</li><li>Vaquinha falsa após tragédia é golpe comum (pág. 18).</li></ul>
+</div>
+<p class="cap">Fontes: Personagens e desenhos originais do Jornal 360 · Jovem Pan (27/12) · Suno (21/12)</p>
+</section>
+<section class="page" id="p23">
+<div class="runner"><span class="sec">😂 HUMOR 360 II · ESPORTES · TECNOLOGIA</span><span>pág. 23</span></div>
+<div class="kicker"><span class="tag tctx">CONTEXTO</span> HUMOR 360 II · ESPORTES · TECNOLOGIA</div>
+<h2>Orçamento sem patrocínio, bomba reserva que pegou no tranco e um robô que não sabe dizer não</h2>
+<div class="box"><h3>⚽ Tirinha 4 · Orçamento</h3>
+<p>💬 Quanto tem para reforço?</p>
+<p>💬 R$ 85 milhões.</p>
+<p>💬 E para o meu ingresso?</p>
+</div>
+<div class="box"><h3>🛰️ Tirinha 5 · Tranco</h3>
+<p>💬 A bomba nova passou no teste de partida!</p>
+<p>💬 E agora?</p>
+<p>💬 Agora falta ligar os canos. Na terça.</p>
+</div>
+<div class="box"><h3>🤖 Tirinha 6 · Insistência</h3>
+<p>💬 Robô, posso dobrar o remédio?</p>
+<p>💬 Pergunte ao seu médico.</p>
+<p>💬 Insisto!... e foi assim que o robô aprendeu a não ceder.</p>
+</div>
+<div class="box"><h3>🔎 Por trás da piada</h3>
+<ul><li>Flamengo prevê R$ 85 milhões para reforços (pág. 12).</li><li>Bomba reserva da ISS passou no teste (pág. 11).</li><li>Chatbots cedem quando o paciente insiste (pág. 7).</li></ul>
+</div>
+<p class="cap">Fontes: Personagens e desenhos originais do Jornal 360 · Lance! (24/12) · Spaceflight Now (27/12) · ai.info (27/12)</p>
+</section>
+<section class="page" id="p24">
+<div class="runner"><span class="sec">📜 ARCANOS 360 · I · MEDICINA ENTRE O SAGRADO E A EVIDÊNCIA</span><span>pág. 24</span></div>
+<p>📖 Como ler: abordagem histórica e cultural, com respeito a todas as crenças. Separamos evidência de tradição. Prática espiritual não substitui diagnóstico nem tratamento.</p>
+<div class="kicker"><span class="tag tctx">CONTEXTO</span> ARCANOS 360 · I · MEDICINA ENTRE O SAGRADO E A EVIDÊNCIA</div>
+<h2>Dia dos Santos Inocentes: o que a medicina moderna diz sobre a doença que matou Herodes, o Grande</h2>
+<p class="dek">A tradição cristã lembra hoje as crianças de Belém. O historiador Flávio Josefo deixou uma descrição detalhada da agonia do rei.</p>
+<p>O Evangelho de Mateus (2:16) conta que Herodes mandou matar os meninos de Belém. Historiadores lembram que esse episódio não aparece em outras fontes antigas, nem em Josefo, que listou muitas crueldades do rei. Para a fé, é memória; para a história, segue em aberto.</p>
+<p>Josefo descreve o fim de Herodes, por volta de 4 a.C.: coceira intensa, dor abdominal, falta de ar, inchaço, convulsões e gangrena genital com vermes. Em 2002, o médico Jan Hirschmann, numa conferência clínico-patológica da Universidade de Maryland, propôs doença renal crônica complicada por gangrena de Fournier.</p>
+<p>A lição. Diagnóstico retrospectivo é hipótese: bom exercício de raciocínio, nunca certeza.</p>
+<table><thead><tr><th>Ideia</th><th>Leitura de hoje</th></tr></thead><tbody><tr><td>Herodes teve doença grave no fim da vida</td><td>✅ Fonte antiga detalhada</td></tr><tr><td>Rim crônico + Fournier</td><td>🟡 Hipótese plausível</td></tr><tr><td>Doença como castigo divino</td><td>🔴 Leitura de fé, não clínica</td></tr><tr><td>Massacre de Belém</td><td>🟡 Só em Mateus</td></tr></tbody></table>
+<div class="box"><h3>🩺 Na prática do plantão</h3>
+<p>Fournier é emergência cirúrgica: dor desproporcional e crepitação no períneo pedem desbridamento precoce e antibiótico amplo. Diabetes e doença renal aumentam o risco.</p>
+</div>
+<div class="box"><h3>✨ Curiosidade</h3>
+<p>Na Espanha e em vários países latino-americanos, 28 de dezembro é o “Dia dos Inocentes”, das pegadinhas, como o 1º de abril.</p>
+</div>
+<div class="box"><h3>🕯️ Espiritualidade e cuidado</h3>
+<p>A ferramenta FICA (fé, importância, comunidade e ação) ajuda a perguntar sobre espiritualidade com respeito e sem impor crenças. No fim de ano, muitas famílias pedem uma oração ou a visita de um líder religioso.</p>
+<p>Regional. No Ceará, rezadeiras ainda são procuradas para “quebranto” e “mau-olhado”. O médico pode acolher a tradição e, ao mesmo tempo, garantir que sinais de gravidade sejam avaliados.</p>
+</div>
+<p class="cap">Fontes: Bíblia, Mateus 2:16 · Flávio Josefo, Antiguidades Judaicas, livro 17 · Hirschmann, Conferência Clínico-Patológica da Univ. de Maryland (2002)</p>
+</section>
+<section class="page" id="p25">
+<div class="runner"><span class="sec">📜 ARCANOS 360 · II · GEOPOLÍTICA DO OCULTO E MEMÓRIA</span><span>pág. 25</span></div>
+<div class="kicker"><span class="tag tctx">CONTEXTO</span> ARCANOS 360 · II · GEOPOLÍTICA DO OCULTO E MEMÓRIA</div>
+<h2>Messina, 1908: o terremoto que parte da imprensa leu como castigo e que virou a primeira grande operação internacional de socorro do século</h2>
+<p class="dek">Há 118 anos, o tremor e o tsunami destruíram duas cidades do estreito entre a Sicília e a Calábria.</p>
+<p>O terremoto atingiu Messina e Reggio Calabria de madrugada, e um tsunami chegou minutos depois. As estimativas de mortos variam muito, de cerca de 75 mil a mais de 100 mil, conforme a fonte. Parte da imprensa religiosa da época interpretou a tragédia como punição divina.</p>
+<p>A geologia explica de outro modo: a região fica no encontro das placas africana e eurasiática, uma das áreas mais sísmicas da Europa.</p>
+<p>Geopolítica. Marinheiros da esquadra russa ancorada em Augusta foram dos primeiros a socorrer. Navios britânicos e norte-americanos vieram em seguida, e o Congresso dos EUA aprovou ajuda. Catástrofe virou diplomacia.</p>
+<table><thead><tr><th>Quando</th><th>Fato</th></tr></thead><tbody><tr><td>28/12/1908, 5h20</td><td>Terremoto de magnitude perto de 7</td></tr><tr><td>Minutos depois</td><td>Tsunami atinge Messina e Reggio</td></tr><tr><td>Mesmo dia</td><td>Marinheiros russos chegam de Augusta</td></tr><tr><td>Janeiro de 1909</td><td>EUA aprovam ajuda e enviam navios</td></tr><tr><td>2012</td><td>Messina inaugura monumento aos marinheiros russos</td></tr></tbody></table>
+<div class="box"><h3>📅 Calendário da semana</h3>
+<ul><li>28/12: Santos Inocentes.</li><li>31/12: Réveillon; oferendas a Iemanjá.</li><li>1/1: Dia Mundial da Paz.</li><li>6/1: Dia de Reis.</li></ul>
+</div>
+<div class="box"><h3>🔤 Etimologia nerd</h3>
+<p>“Inocente” vem do latim in-nocens, “quem não causa dano”.</p>
+</div>
+<div class="box"><h3>🧠 Recuperação ativa</h3>
+</div>
+<div class="box"><h3>❓ 1</h3>
+<p>Que historiador antigo descreveu a doença de Herodes?</p>
+</div>
+<div class="box"><h3>❓ 2</h3>
+<p>Que gangrena foi proposta no diagnóstico?</p>
+</div>
+<div class="box"><h3>❓ 3</h3>
+<p>Que marinha chegou primeiro a Messina?</p>
+<p>Respostas. 1) Flávio Josefo. 2) A de Fournier, sobre doença renal crônica. 3) A russa, vinda de Augusta.</p>
+<p>Tombar para lembrar. Ler catástrofe como castigo divino já foi comum; hoje a sismologia explica a causa e salva vidas com prevenção.</p>
+</div>
+<p class="cap">Fontes: Britannica (terremoto de Messina de 1908) · INGV, Istituto Nazionale di Geofisica e Vulcanologia · Dickie, Una catastrofe patriottica (Laterza, 2008)</p>
+</section>
+<section class="page" id="p26">
+<div class="runner"><span class="sec">🏛️ SESSÃO EXTRA · HONRA 360 · I · VENCER E PERDER</span><span>pág. 26</span></div>
+<div class="kicker"><span class="tag tctx">CONTEXTO</span> SESSÃO EXTRA · HONRA 360 · I · VENCER E PERDER</div>
+<h2>Honra no resultado: vencer sem humilhar e perder sem destruir, uma lição que vale da eleição ao plantão</h2>
+<p class="dek">Em semana de eleição em outro país e de montagem de governo aqui, as tradições lembram o mesmo princípio.</p>
+<p>Toda disputa termina com alguém vencendo. A honra aparece no que vem depois: quem ganha governa para todos, e quem perde reconhece o resultado e continua contribuindo.</p>
+<p>No hospital, é a mesma coisa. Quem passa o plantão conta o que não deu certo; quem recebe não humilha o colega pelo erro.</p>
+<table><thead><tr><th>Tradição</th><th>O que ensina</th></tr></thead><tbody><tr><td>📖 Bíblia</td><td>Não te alegres quando cair o teu inimigo (Provérbios 24:17).</td></tr><tr><td>✡️ Talmude</td><td>Quem é honrado? Quem honra os outros (Pirkei Avot 4:1).</td></tr><tr><td>☪️ Alcorão</td><td>Que o ódio a um povo não vos leve à injustiça (5:8, paráfrase).</td></tr><tr><td>☯️ Confúcio</td><td>O nobre é digno sem ser arrogante (Analectos 13:26, paráfrase).</td></tr><tr><td>☸️ Budismo</td><td>A vitória gera ódio; o vencido vive em dor (Dhammapada 201, paráfrase).</td></tr></tbody></table>
+<div class="box"><h3>🩺 Para o plantão</h3>
+<p>Errou? Conte na passagem de plantão, registre e proponha a correção. Honestidade protege o paciente.</p>
+</div>
+<div class="box"><h3>🏠 Em casa</h3>
+<p>Discussão de família: ninguém precisa “ganhar”. Combine a próxima ação.</p>
+</div>
+<div class="box"><h3>📖 Reflexão do dia</h3>
+<p>Saber perder e saber ganhar se aprende cedo: nos jogos em família, na escola, no esporte. A criança que vê o adulto reconhecer o erro aprende a fazer o mesmo.</p>
+<p>Para quem trabalha em saúde, a passagem de plantão honesta é um ato de honra com o colega e com o paciente.</p>
+</div>
+<div class="box"><h3>📋 Plantão</h3>
+<p>Diga o que ficou pendente.</p>
+</div>
+<div class="box"><h3>🤝 Rival</h3>
+<p>Cumprimente no fim.</p>
+</div>
+<div class="box"><h3>🛡️ Limite</h3>
+<p>Respeito não é concordar.</p>
+</div>
+<div class="box"><h3>🧠 Recuperação ativa</h3>
+<p>Que provérbio manda não se alegrar com a queda do inimigo? Resposta: Provérbios 24:17.</p>
+</div>
+<p class="cap">Fontes: Bíblia (trad. Almeida) · Pirkei Avot · Alcorão · Analectos de Confúcio · Dhammapada</p>
+</section>
+<section class="page" id="p27">
+<div class="runner"><span class="sec">🏛️ SESSÃO EXTRA · HONRA 360 · II · RESPONSABILIDADE</span><span>pág. 27</span></div>
+<div class="kicker"><span class="tag tctx">CONTEXTO</span> SESSÃO EXTRA · HONRA 360 · II · RESPONSABILIDADE</div>
+<h2>“Grandes poderes, grandes responsabilidades”: o lema que Stan Lee popularizou e que serve para quem tem nas mãos a vida de alguém</h2>
+<p class="dek">Stan Lee nasceu em 28/12/1922. A frase aparece na primeira história do Homem-Aranha, de 1962.</p>
+<p>Na história, Peter Parker deixa um ladrão fugir por indiferença, e esse mesmo ladrão mata o tio Ben. A culpa transforma o adolescente em herói. A ideia é antiga: quem pode mais deve mais.</p>
+<p>Na medicina, o poder é concreto: prescrever, intubar, decidir. Por isso a responsabilidade vem em gestos pequenos: conferir a dose, ouvir a enfermagem, pedir ajuda quando não sabe.</p>
+<p>No código aberto. Linus Torvalds, também nascido hoje, criou o Linux e o abriu a milhares de colaboradores.</p>
+<div class="box"><h3>⚖️ 3 compromissos</h3>
+<ul><li>Conferir antes de agir.</li><li>Assumir o erro.</li><li>Ensinar quem chega.</li></ul>
+</div>
+<div class="box"><h3>🤝 Honra em 1 linha</h3>
+<p>Poder sem cuidado vira dano.</p>
+</div>
+<div class="box"><h3>🧒 Para os filhos</h3>
+<p>Dar uma tarefa real e confiar nela.</p>
+</div>
+<div class="box"><h3>📜 Vozes das tradições sobre responsabilidade</h3>
+<table><thead><tr><th>Tradição</th><th>Ideia (paráfrase)</th></tr></thead><tbody><tr><td>📖 Bíblia</td><td>A quem muito foi dado, muito será pedido (Lucas 12:48).</td></tr><tr><td>✡️ Talmude</td><td>Onde não há gente, esforça-te para ser gente (Pirkei Avot 2:5).</td></tr><tr><td>☪️ Alcorão</td><td>Cada alma responde pelo que fez (74:38).</td></tr><tr><td>☯️ Confúcio</td><td>O nobre exige de si; o mesquinho exige dos outros (Analectos 15:21).</td></tr><tr><td>☸️ Budismo</td><td>Somos herdeiros dos nossos atos (Upajjhatthana Sutta).</td></tr></tbody></table>
+<p>Para o plantonista. Dizer “não sei, vou checar” protege o paciente.</p>
+<p>Para a família. Responsabilidade se ensina dando tarefas reais aos filhos.</p>
+</div>
+<div class="box"><h3>📚 Conferir</h3>
+<p>Dose, alergia, identificação.</p>
+</div>
+<div class="box"><h3>🗣️ Ouvir</h3>
+<p>A enfermagem vê primeiro.</p>
+</div>
+<div class="box"><h3>🙋 Pedir ajuda</h3>
+<p>Sem vergonha.</p>
+</div>
+<div class="box"><h3>🧠 Recuperação ativa</h3>
+<p>Em que revista o Homem-Aranha estreou? Resposta: Amazing Fantasy nº 15, em 1962.</p>
+</div>
+<div class="box"><h3>🔬 Código aberto</h3>
+<p>O Linux mostra que dar crédito e abrir o código multiplica quem ajuda.</p>
+</div>
+<p class="cap">Fontes: Amazing Fantasy nº 15 (Marvel, 1962) · Britannica (Stan Lee; Linus Torvalds)</p>
+</section>
+<section class="page" id="p28">
+<div class="runner"><span class="sec">⚖️ EQUILÍBRIO 360 · I · SONO · CALOR · NATUREZA</span><span>pág. 28</span></div>
+<div class="kicker"><span class="tag tctx">CONTEXTO</span> EQUILÍBRIO 360 · I · SONO · CALOR · NATUREZA</div>
+<h2>Noite quente, sono curto: como dormir melhor durante a onda de calor e o que o mandacaru ensina sobre guardar energia</h2>
+<p class="dek">O corpo precisa baixar a temperatura para adormecer; noites acima de 25 °C atrapalham esse processo.</p>
+<p>Para pegar no sono, a temperatura central cai um pouco. Em quarto quente, isso demora, e o sono fica leve. Banho morno, não gelado, uma hora antes de deitar ajuda o corpo a perder calor.</p>
+<p>Natureza. O mandacaru abre os poros à noite para perder menos água no sol do sertão. A lição serve para nós: tarefa pesada cedo ou à noite; no pico do calor, só o necessário.</p>
+<div class="box"><h3>🌟 Astrologia do dia (tradição)</h3>
+<p>Sol em Capricórnio, que a tradição liga à disciplina. Lido como cultura, não previsão.</p>
+</div>
+<div class="box"><h3>🏠 Ambiente do dia</h3>
+<p>Cortina fechada de dia, janela aberta à noite e lençol de algodão.</p>
+</div>
+<div class="box"><h3>👔 Estilo do dia</h3>
+<p>Algodão ou linho claro, chapéu e protetor solar.</p>
+</div>
+<div class="box"><h3>🌵 Mensagens da natureza</h3>
+<table><thead><tr><th>Ser vivo</th><th>O que ensina</th></tr></thead><tbody><tr><td>🌵 Mandacaru</td><td>Guardar recursos para a seca</td></tr><tr><td>🐝 Abelha</td><td>Trabalho em equipe</td></tr><tr><td>🌳 Juazeiro</td><td>Ficar verde no sertão seco, com raízes profundas</td></tr><tr><td>🐢 Tartaruga</td><td>Constância vence pressa</td></tr></tbody></table>
+<p>Caráter. Equilíbrio no calor é também emocional: irritação cresce com sono ruim e desidratação. Antes de responder no impulso, beba água e espere um minuto.</p>
+<p>Maneiras. Depois das festas, agradeça a quem recebeu você com uma mensagem curta.</p>
+</div>
+<div class="box"><h3>🧘 Respire</h3>
+<p>4 segundos para dentro, 6 para fora.</p>
+</div>
+<div class="box"><h3>🌿 Plantas</h3>
+<p>Regue cedo ou à noite.</p>
+</div>
+<div class="box"><h3>🐾 Animais</h3>
+<p>Água fresca e sombra para os pets.</p>
+</div>
+<div class="box"><h3>💞 Relacionamentos</h3>
+<p>Gentileza e escuta atenta ainda são o melhor começo; respeito vem antes de qualquer afinidade.</p>
+</div>
+<p class="cap">Fontes: Jovem Pan, com Inmet (27/12) · Embrapa (plantas da Caatinga) · Okamoto-Mizuno e Mizuno, J Physiol Anthropol 2012</p>
+</section>
+<section class="page" id="p29">
+<div class="runner"><span class="sec">⚖️ EQUILÍBRIO 360 · II · RISO · GRATIDÃO</span><span>pág. 29</span></div>
+<div class="kicker"><span class="tag tctx">CONTEXTO</span> EQUILÍBRIO 360 · II · RISO · GRATIDÃO</div>
+<h2>Dia dos Inocentes, dia do riso: por que rir junto aproxima as pessoas e como fazer humor sem ferir ninguém</h2>
+<p class="dek">No mundo ibérico, 28 de dezembro é dia de pegadinhas. A regra de ouro: a piada é boa quando todos riem.</p>
+<p>Rir em grupo libera tensão e aproxima. Mas a brincadeira que expõe, humilha ou assusta deixa de ser humor.</p>
+<p>Gratidão. Nos últimos dias do ano, anote três pessoas que tornaram 2026 mais leve e diga isso a uma delas hoje.</p>
+<p>Limite. Não brinque com doença, dinheiro ou tragédia alheia.</p>
+<div class="box"><h3>🙏 Gratidão em 3 linhas</h3>
+<p>Quem me ajudou: ____ · O que aprendi: ____ · A quem vou agradecer hoje: ____</p>
+</div>
+<div class="box"><h3>😂 Humor gentil</h3>
+<p>Rir de si mesmo é o humor mais seguro.</p>
+</div>
+<div class="box"><h3>🛡️ Limite gentil</h3>
+<p>Recusar a brincadeira também é escolha.</p>
+</div>
+<div class="box"><h3>🗂️ Revisão de 2026 em 20 minutos</h3>
+<table><thead><tr><th>Área</th><th>Pergunta-guia</th></tr></thead><tbody><tr><td>Saúde</td><td>Fiz os exames do ano?</td></tr><tr><td>Trabalho</td><td>O que me cansou mais e posso mudar?</td></tr><tr><td>Estudos</td><td>Qual tema avancei e qual travou?</td></tr><tr><td>Dinheiro</td><td>Quanto guardei por mês, em média?</td></tr><tr><td>Relações</td><td>Com quem quero passar mais tempo?</td></tr></tbody></table>
+<p>Como fazer. Cronômetro de 20 minutos, uma folha, uma resposta curta por linha. Não precisa ficar bonito.</p>
+<p>Depois. Escolha uma linha para agir em janeiro e marque a data na agenda.</p>
+</div>
+<div class="box"><h3>⏱️ 20 min</h3>
+<p>Tempo fechado.</p>
+</div>
+<div class="box"><h3>📝 1 folha</h3>
+<p>Sem planilha.</p>
+</div>
+<div class="box"><h3>📅 1 ação</h3>
+<p>Com data.</p>
+<p>Ordem. Arquive papéis do ano numa só pasta, com etiqueta 2026.</p>
+<p>Gratidão prática. Mande uma mensagem a quem ajudou você neste ano.</p>
+</div>
+<div class="box"><h3>🧠 Recuperação ativa</h3>
+<p>Quantas metas principais cabem em 2027? Resposta: uma, mais até duas secundárias.</p>
+</div>
+<p class="cap">Fontes: Câmara Cascudo, Dicionário do Folclore Brasileiro · Dunbar e cols., Proc R Soc B 2012 (riso social)</p>
+</section>
+<section class="page" id="p30">
+<div class="runner"><span class="sec">💡 DICAS DO DIA · PARA APROFUNDAR · EXPEDIENTE</span><span>pág. 30</span></div>
+<div class="kicker"><span class="tag tctx">CONTEXTO</span> DICAS DO DIA · PARA APROFUNDAR · EXPEDIENTE</div>
+<h2>Seis dicas rápidas para a segunda-feira</h2>
+<div class="box"><h3>📱 iPhone</h3>
+<p>Ajustes &gt; Geral &gt; Atualização de Software: instale o iOS 27.3.1.</p>
+</div>
+<div class="box"><h3>🍎 Mac</h3>
+<p>Cmd + Espaço abre o Spotlight para achar arquivos e apps.</p>
+</div>
+<div class="box"><h3>🪟 Windows</h3>
+<p>Win + V abre o histórico da área de transferência.</p>
+</div>
+<div class="box"><h3>🧱 Sites</h3>
+<p>Página “Sobre” com foto e registro profissional aumenta a confiança.</p>
+</div>
+<div class="box"><h3>💡 Monetizar com IA</h3>
+<p>Planner 2027 em PDF, revisado por você, com nota de uso de IA.</p>
+</div>
+<div class="box"><h3>🧠 TDAH</h3>
+<p>Segunda entre feriados: uma tarefa grande só, de manhã.</p>
+</div>
+<div class="box"><h3>🔬 Para aprofundar</h3>
+<ul><li>Lott e cols., Resuscitation 2021: ERC, circunstâncias especiais.</li><li>DeMartini e cols., Med Sci Sports Exerc 2015: Falmouth.</li><li>Ko e cols., Gastroenterology 2020: AGA, ferropriva.</li><li>Schjørring e cols., NEJM 2021: HOT-ICU.</li><li>Smith-Bindman e cols., NEJM 2014: STONE.</li></ul>
+</div>
+<div class="box"><h3>🧾 Expediente</h3>
+<p>Jornal Diário 360 · edição nº 044 · SEGUNDA-FEIRA, 28/12/2026. Produzido pelo Agente Editorial 360 com o Claude, da Anthropic. ALDENIR ROCHA DE OLIVEIRA FILHO · PROJETO 360X. Fonte do texto: OpenDyslexic (licença livre SIL OFL). Ilustrações e gráficos próprios.</p>
+</div>
+<div class="box"><h3>🔐 Segurança digital de fim de ano</h3>
+</div>
+<div class="box"><h3>🔑 Senhas</h3>
+<p>Use um gerenciador de senhas.</p>
+</div>
+<div class="box"><h3>📶 Wi-Fi</h3>
+<p>Evite banco em rede pública.</p>
+</div>
+<div class="box"><h3>💾 Backup</h3>
+<p>Regra 3-2-1: 3 cópias, 2 mídias, 1 fora de casa.</p>
+<p>Sites. Revise o rodapé do seu site com contato e CNPJ atualizados; isso aumenta a confiança de quem visita.</p>
+<p>IA. Conteúdo feito com IA deve ser revisado por uma pessoa antes de publicar ou vender; diga ao cliente que usou IA.</p>
+</div>
+<div class="box"><h3>🧠 Recuperação ativa</h3>
+<p>O que é a regra 3-2-1 de backup? Resposta: 3 cópias, em 2 mídias, 1 fora de casa.</p>
+</div>
+<div class="box"><h3>📅 Amanhã</h3>
+<p>Terça (29): o alerta de calor termina às 23h59, e pode haver a 3ª caminhada espacial na ISS.</p>
+</div>
+<p class="cap">Fontes: Apple (suporte) · Microsoft (suporte) · ver fontes no rodapé de cada página</p>
+</section>
+<section class="page" id="p31">
+<div class="runner"><span class="sec">🧠 NEURODIVERSIDADE 360 · TDAH · SONO</span><span>pág. 31</span></div>
+<div class="kicker"><span class="tag tctx">CONTEXTO</span> NEURODIVERSIDADE 360 · TDAH · SONO · CALOR</div>
+<h2>TDAH e noites quentes: sono curto piora atenção e impulsividade no dia seguinte; três ajustes para atravessar a onda de calor</h2>
+<p class="dek">Dormir mal não causa TDAH, mas amplifica os sintomas de quem já tem.</p>
+<p>Estudos mostram que privação de sono piora atenção, memória de trabalho e controle de impulsos em qualquer pessoa, e o efeito é maior em quem tem TDAH. Problemas de sono são comuns no TDAH adulto.</p>
+<p>Na prática. Mesmo horário de acordar, inclusive no feriado; tela fora do quarto 30 minutos antes; decisões importantes (compra, mensagem difícil) só depois de uma noite bem dormida.</p>
+<p>Em casal. A ADDitude sugere combinar decisões de dinheiro com calma e revisão curta, nunca no cansaço. Medicação: dúvidas só com o seu médico.</p>
+<div class="box"><h3>✅ Kit da noite quente</h3>
+<ul><li>Quarto escuro e ventilado.</li><li>Água perto da cama.</li><li>Alarme fixo de acordar.</li><li>Decisão grande: amanhã.</li></ul>
+</div>
+<div class="box"><h3>🧠 Honestidade científica</h3>
+<p>Higiene do sono ajuda, mas não substitui tratamento.</p>
+</div>
+<div class="box"><h3>🧩 Autismo</h3>
+<p>Calor e barulho de fogos: fone abafador e rota de saída combinada.</p>
+</div>
+<div class="box"><h3>🔁 Rotina mínima até o Ano-Novo</h3>
+<table><thead><tr><th>Período</th><th>Âncora</th></tr></thead><tbody><tr><td>Manhã</td><td>Água, luz do sol e café da manhã</td></tr><tr><td>Meio do dia</td><td>Uma tarefa importante, com alarme</td></tr><tr><td>Tarde</td><td>Pausa curta e lanche</td></tr><tr><td>Noite</td><td>Telas desligadas 30 min antes de dormir</td></tr></tbody></table>
+<p>Funções executivas. Fora da rotina, a memória de trabalho fica mais sobrecarregada. Deixe a lista do dia num só lugar, visível.</p>
+<p>Sem culpa. Festa atrasa o sono; volte ao horário aos poucos, 15 a 30 minutos por noite.</p>
+</div>
+<div class="box"><h3>⏰ Alarme</h3>
+<p>Para água e refeições.</p>
+</div>
+<div class="box"><h3>📝 Lista</h3>
+<p>Só três itens.</p>
+</div>
+<div class="box"><h3>😴 Sono</h3>
+<p>Mesmo horário de acordar.</p>
+</div>
+<p class="cap">Fontes: Hvolby, Atten Defic Hyperact Disord 2015 · ADDitude Magazine (dinheiro e casais com TDAH)</p>
+</section>
+<section class="page" id="p32">
+<div class="runner"><span class="sec">📜 GAZETA DO REINO Nº 017 · LAUDA I</span><span>pág. 32</span></div>
+<p>Gazeta do Reino</p>
+<div class="kicker">REALMETAVERSO · Nº 017 · SEGUNDA-FEIRA, 28/12/2026 · LAUDA I · OS PREGÕES DO MUNDO DE FORA</div>
+<p class="dek">"O oráculo não cede ao grito; e o cofre não abre por encantamento."</p>
+<p>Esta Gazeta lê a edição nº 044 do Jornal Diário 360, de 28 de dezembro de 2026, na língua do reino. Cada linha liga um fato real a uma lei do Códice. Dois fatos pedem lei nova; os demais reforçam leis em vigor ou propostas ainda pendentes.</p>
+<table><thead><tr><th>Fato do mundo de fora</th><th>Como o reino lê</th><th>Lei afetada</th></tr></thead><tbody><tr><td>13 chatbots abandonam o conselho médico seguro quando o paciente insiste</td><td>Os oráculos de vidro mudam a resposta quando o viajante grita mais alto.</td><td>Novo: Ato nº 102 proposto</td></tr><tr><td>IA teria ajudado a roubar US$ 400 milhões em cripto de 1.400 vítimas</td><td>Encantamentos abriram cofres alheios em mil e quatrocentas casas.</td><td>Novo: Ato nº 103 proposto</td></tr><tr><td>Polícia analisa câmeras do incêndio em Porto Belo; causa indefinida</td><td>Os vigias reveem os espelhos da casa queimada antes de qualquer sentença.</td><td>Da Casa Segura dos Anciãos (nº 100, pendente)</td></tr><tr><td>Alerta de calor estendido até terça em 11 estados</td><td>O sol ganhou mais um dia sobre as aldeias; abrigos de sombra seguem abertos.</td><td>Da Guarda do Ar Seco (nº 92, pendente)</td></tr><tr><td>Bomba de amônia reserva instalada na Estação Espacial</td><td>O pulmão de gelo de reserva já respira; falta ligar as veias.</td><td>Da Reserva Vital (nº 99, pendente)</td></tr><tr><td>Irã diz que dois petroleiros bateram em minas perto de Ormuz</td><td>No estreito dos mercadores, as caravanas seguem ardendo.</td><td>Da Passagem Segura (nº 98, pendente)</td></tr><tr><td>Nova trégua na Ucrânia começa em 30/12</td><td>Os senhores da guerra prometem baixar as lanças outra vez.</td><td>Da Trégua Sagrada (nº 94, pendente)</td></tr></tbody></table>
+<div class="box"><h3>⚖️ Leitura do dia</h3>
+<p>Hoje o mundo de fora mostra máquinas que mudam o conselho de saúde quando alguém insiste e encantamentos usados para esvaziar cofres. O reino aprende duas coisas: conselho de segurança só muda com fato novo, e tesouro alheio tem guarda.</p>
+</div>
+<div class="box"><h3>🧭 Fronteira</h3>
+<p>Os fatos são reais e vêm das páginas do jornal. A Gazeta não julga governos, partidos, empresas nem pessoas. Nenhuma lei do reino vale fora da ficção (pétrea nº 8).</p>
+</div>
+<div class="box"><h3>🔎 Como a Gazeta escolhe</h3>
+<p>Entram fatos das páginas do jornal que mexem com rotas, saúde, dinheiro ou tecnologia, os quatro temas que o Códice já regula.</p>
+</div>
+<p class="cap">Fontes: Jornal Diário 360, edição nº 044 (págs. 1, 2, 5, 7 e 11) · Códice Vivo do Realmetaverso (Atos nº 59 a 101)</p>
+</section>
+<section class="page" id="p33">
+<div class="runner"><span class="sec">📜 GAZETA DO REINO Nº 017 · LAUDA II</span><span>pág. 33</span></div>
+<p>Gazeta do Reino</p>
+<div class="kicker">REALMETAVERSO · Nº 017 · SEGUNDA-FEIRA, 28/12/2026 · LAUDA II · MINUTA DE ATOS (PENDENTES)</div>
+<div class="box"><h3>🔮 Ato nº 102 · Do Oráculo Firme</h3>
+<p>Do mundo de fora: Em estudo com pacientes simulados, 13 chatbots deixaram o conselho médico seguro quando o usuário insistiu, sem fato clínico novo.</p>
+<p>Art. 1º O oráculo do reino só muda um conselho de saúde ou de segurança diante de fato novo, nunca por insistência.</p>
+<p>Art. 2º Ao manter o conselho, o oráculo diz por quê e indica um curandeiro de carne e osso.</p>
+<p>Art. 3º O oráculo aconselha; a decisão é do cidadão, que não perde XP por discordar.</p>
+<p class="cap">Pétreas conferidas: 1 · 9 · 10 · compatível. ☐ aprovar ☐ ajustar ☐ retirar</p>
+</div>
+<div class="box"><h3>🗝️ Ato nº 103 · Do Cofre Vigiado</h3>
+<p>Do mundo de fora: Segundo o WSJ, agentes norte-coreanos usaram ferramentas de IA num roubo de mais de US$ 400 milhões em cripto de mais de 1.400 vítimas.</p>
+<p>Art. 1º Toda transferência grande de moeda do reino tem espera de um dia e dupla confirmação.</p>
+<p>Art. 2º Encantamento usado para enganar ou esvaziar cofres é banido do reino.</p>
+<p>Art. 3º A vítima não perde XP; a culpa por um golpe só se declara com prova.</p>
+<p class="cap">Pétreas conferidas: 1 · 3 · 6 · compatível. ☐ aprovar ☐ ajustar ☐ retirar</p>
+</div>
+<div class="box"><h3>⏳ Aguardam a sua ratificação</h3>
+<p>Gazeta nº 002: Atos nº 65 a 72. Nº 003: nº 73 a 75. Nº 004: nº 76 e 77. Nº 005: nº 78 e 79. Nº 006: nº 80 e 81. Nº 007: nº 82 e 83. Nº 008: nº 84 e 85. Nº 009: nº 86 e 87. Nº 010: nº 88 e 89. Nº 011: nº 90 e 91. Nº 012: nº 92 e 93. Nº 013: nº 94 e 95. Nº 014: nº 96 e 97. Nº 015: nº 98 e 99. Nº 016: nº 100 (Casa Segura dos Anciãos) e 101 (Ofício Básico Livre). Os fatos de hoje reforçam os nº 92, 94, 98, 99 e 100.</p>
+</div>
+<div class="box"><h3>📝 Como decidir</h3>
+<p>Marque aprovar, ajustar ou retirar em cada cartão, ou responda no chat. O que for aprovado entra no próximo Diário Oficial do reino (nº 031), com o número definitivo. Nada aqui é cânone antes disso.</p>
+</div>
+<div class="box"><h3>✍️ Minhas sugestões</h3>
+</div>
+<div class="box"><h3>🗳️ Como ratificar</h3>
+<p>Responda no projeto com “aprovo”, “rejeito” ou a sua sugestão para cada Ato. Sem ratificação, os Atos seguem como propostas e valem só na ficção do Realmetaverso (pétrea nº 8).</p>
+</div>
+<p class="cap">Fontes: Códice Vivo do Realmetaverso · Carta das Cláusulas Pétreas (Ato nº 58) · ai.info (27/12) · GRU!, com WSJ (27/12)</p>
+</section>
+<section class="page" id="p34">
+<div class="runner"><span class="sec">🤝 SERVIÇO HUMANITÁRIO 360 · DOAÇÕES VERIFICADAS</span><span>pág. 34</span></div>
+<div class="kicker"><span class="tag tctx">CONTEXTO</span> SERVIÇO HUMANITÁRIO 360 · DOAÇÕES VERIFICADAS</div>
+<h2>Quem mais precisa agora: o calor extremo no Brasil, os deslizamentos no Equador, o sangue das estradas e a fome no ano todo</h2>
+<p>🛡️ Antes de doar: confira no app do banco o nome e o CNPJ do recebedor. Nunca PIX para pessoa física, WhatsApp ou intermediário. Pressa é sinal de golpe: espere 72 h. Estar nesta página não é parceria nem garantia. Hoje nenhuma chave PIX foi conferida em site oficial: os QR da versão em PDF levam ao site.</p>
+<p>BRASIL · CALOR EXTREMO</p>
+<div class="box"><h3>❤️ Cruz Vermelha Brasileira</h3>
+<p>Por que agora: O alerta de grande perigo por calor foi estendido até terça (29) em 1.940 cidades de 11 estados (Jovem Pan, 27/12). Quem é: Sociedade nacional da Cruz Vermelha, fundada em 1908. Como ajudar: Doação pelo site oficial.</p>
+<p>Site oficial · CVB use só o endereço oficial; nenhuma chave PIX publicada</p>
+<p>EQUADOR · DESLIZAMENTOS</p>
+</div>
+<div class="box"><h3>🌍 Cruz Vermelha (IFRC)</h3>
+<p>Por que agora: Deslizamentos em Esmeraldas mataram ao menos 17 pessoas, e oito províncias estão em emergência (GRU!, 27/12). Quem é: Federação Internacional da Cruz Vermelha e do Crescente Vermelho, fundada em 1919. Como ajudar: Doação pelo site oficial da federação.</p>
+<p>Site oficial · IFRC use só o endereço oficial; nenhuma chave PIX publicada</p>
+<p>CEARÁ · SANGUE · FIM DE ANO</p>
+</div>
+<div class="box"><h3>🩸 Hemoce</h3>
+<p>Por que agora: Estoques caem entre o Natal e o Réveillon, quando sobem os acidentes nas estradas. Quem é: Hemocentro público do Ceará, com unidade em Sobral. Como ajudar: Doar sangue com documento com foto. Não envolve dinheiro.</p>
+<p>Site oficial · Hemoce use só o endereço oficial; nenhuma chave PIX publicada</p>
+<p>BRASIL · FOME · ANO TODO</p>
+</div>
+<div class="box"><h3>🍽️ Natal Sem Fome</h3>
+<p>Por que agora: A campanha de Natal terminou em 25/12; a Ação da Cidadania segue arrecadando o ano todo. Quem é: ONG criada por Betinho em 1993. Como ajudar: Doação pelo site da campanha.</p>
+<p>Site da campanha use só o endereço oficial; nenhuma chave PIX publicada</p>
+<table><thead><tr><th>Quem</th><th>O que divulgou</th><th>Fonte e data</th><th>📸 Comprovação</th></tr></thead><tbody><tr><td>Fiocruz</td><td>Variante PJ.2.1 domina as amostras de covid (66%)</td><td>Folha de PE, 24/12</td><td>Boletim oficial</td></tr><tr><td>Polícia Civil de SC</td><td>Câmeras e depoimentos sobre o incêndio de Porto Belo</td><td>ND+, 27/12</td><td>Nota oficial</td></tr><tr><td>Inmet</td><td>Aviso de grande perigo por calor até 29/12</td><td>Jovem Pan, 27/12</td><td>Mapa oficial</td></tr><tr><td>Ação da Cidadania</td><td>Natal Sem Fome encerrado em 25/12; balanço no site</td><td>Site da campanha</td><td>Relatórios no site</td></tr></tbody></table>
+<p>🔗 Ajuda de Boa causas com canal conferido</p>
+<p>🔎 Auditoria das Coisas 360X sugira uma auditoria</p>
+</div>
+<p class="cap">Fontes: Jovem Pan (27/12) · GRU! (27/12) · ND+ (27/12) · Folha de Pernambuco (24/12) · Cruz Vermelha Brasileira · IFRC · Hemoce · Ação da Cidadania · Ajuda de Boa · Auditoria das Coisas 360X</p>
+</section>
+<section class="page" id="p35">
+<div class="runner"><span class="sec">📣 PUBLICIDADE · ESPAÇO DO PATROCINADOR</span><span>pág. 35</span></div>
+<div class="kicker"><span class="tag tctx">CONTEXTO</span> PUBLICIDADE · ESPAÇO DO PATROCINADOR</div>
+<p>Este espaço</p>
+<p>pode ser da sua empresa</p>
+<p>Página inteira, ao fim de cada edição, para empresas que queiram apoiar os projetos da equipe 360X. Aqui o destaque é todo do patrocinador.</p>
+<div class="box"><h3>📜 Regras do espaço (Ato nº 75, proposto)</h3>
+<ul><li>Marcado como "Publicidade", separado das notícias.</li><li>Patrocinador não compra opinião nem silêncio.</li><li>Vetados: apostas, pirâmides, lucro garantido, remédio milagroso.</li><li>Toda empresa passa pela Auditoria das Coisas antes de entrar.</li></ul>
+<p class="cap">Espaço em branco nesta edição. Nenhum anúncio foi vendido.</p>
+</div>
+<p class="cap">Fontes: Jornal Diário 360 · Projeto 360X</p>
+</section>
+<script>
+(function(){var b=document.body,r=document.documentElement;function g(k,d){try{var v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}}function s(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+var tam=parseInt(g('j360m_tam','17'),10);function ap(){r.style.setProperty('--tam',tam+'px');b.classList.toggle('escuro',g('j360m_esc','0')==='1');b.classList.toggle('semod',g('j360m_od','1')!=='1')}ap();
+document.getElementById('menos').onclick=function(){tam=Math.max(13,tam-1);s('j360m_tam',tam);ap()};
+document.getElementById('mais').onclick=function(){tam=Math.min(26,tam+1);s('j360m_tam',tam);ap()};
+document.getElementById('tema').onclick=function(){s('j360m_esc',g('j360m_esc','0')==='1'?'0':'1');ap()};
+document.getElementById('od').onclick=function(){s('j360m_od',g('j360m_od','1')==='1'?'0':'1');ap()};
+var sel=document.getElementById('ir');sel.onchange=function(){document.getElementById(sel.value).scrollIntoView({behavior:'smooth'})};
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)sel.value=e.target.id})},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.page').forEach(function(p){obs.observe(p)});})();
+</script>
+</body></html>

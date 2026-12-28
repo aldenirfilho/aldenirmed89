@@ -320,15 +320,15 @@ class AccessiblePwaTests(unittest.TestCase):
         stations_start = home.index('id="estacoes"')
         modules_start = home.index('id="modulos"')
         pipeline_start = home.index('id="pipeline"')
-        self.assertLess(portal_start, stations_start)
-        self.assertLess(stations_start, modules_start)
-        self.assertLess(modules_start, pipeline_start)
+        self.assertLess(modules_start, stations_start)
+        self.assertLess(stations_start, portal_start)
+        self.assertLess(portal_start, pipeline_start)
         self.assertEqual(
-            home[portal_start:stations_start].count('class="module-card'),
+            home[portal_start:home.index('id="campo-total"')].count('class="module-card'),
             2,
         )
         self.assertEqual(
-            home[stations_start:modules_start].count('class="module-card'),
+            home[stations_start:home.index('id="mapa"')].count('class="module-card'),
             2,
         )
         self.assertEqual(

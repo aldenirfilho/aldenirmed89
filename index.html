@@ -2671,6 +2671,7 @@ html.a11y-reduce-motion :is(.reveal,.reveal-l,.phase,.pipeline-step){opacity:1!i
     </a>
     <button class="nav-menu-toggle" id="navMenuToggle" type="button" aria-expanded="false" aria-controls="siteNavMenu"><span aria-hidden="true">☰</span> Menu</button>
     <div class="nav-links nav-menu" id="siteNavMenu" role="navigation" aria-label="Navegação principal">
+      <a href="blog-plantao/index.html" class="nav-highlight">🩺 Blog de Plantão</a>
       <a href="#comece">🏠 Início</a>
       <details class="nav-group">
         <summary>🩺 Clínica</summary>
@@ -2722,8 +2723,7 @@ html.a11y-reduce-motion :is(.reveal,.reveal-l,.phase,.pipeline-step){opacity:1!i
         </div>
       </details>
       <a href="#apps-360" class="nav-highlight">📱 Apps 360</a>
-      <a href="#jornal-360" class="nav-highlight">📰 Jornal 360</a>
-      <a href="blog-plantao/index.html" class="nav-highlight">🩺 Blog de Plantão</a>
+      <a href="jornal-360/index.html">📰 Jornal 360</a>
       <a href="#canal-youtube" class="nav-highlight">▶️ Aulas no YouTube</a>
       <details class="nav-group">
         <summary>🌐 360X</summary>
@@ -2975,7 +2975,15 @@ html.a11y-reduce-motion :is(.reveal,.reveal-l,.phase,.pipeline-step){opacity:1!i
     .bp360-updated{margin:6px 0 0;font:500 13px var(--font-mono,monospace);opacity:.8}
     .bp360-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
     .bp360-list a{display:block;height:100%;padding:16px 18px;border:1px solid var(--border,rgba(255,255,255,.12));border-radius:14px;background:var(--bg2,rgba(255,255,255,.03));color:inherit;text-decoration:none}
-    .bp360-list li:first-child a{border-color:var(--cyan,#2dd4ff)}
+    .bp360-list li:first-child a{border-color:var(--cyan,#2dd4ff);background:linear-gradient(160deg,color-mix(in srgb,var(--cyan,#2dd4ff) 12%,transparent),var(--bg2,rgba(255,255,255,.03)))}
+    .bp360-list li:first-child b{font-size:clamp(20px,2.4vw,28px);line-height:1.2}
+    .bp360-list li:first-child small{font-size:16px}
+    @media (min-width:1000px){.bp360-list{grid-template-columns:repeat(4,minmax(0,1fr))}.bp360-list li:first-child{grid-column:span 2;grid-row:span 2}}
+    @media (min-width:620px) and (max-width:999px){.bp360-list{grid-template-columns:repeat(2,minmax(0,1fr))}.bp360-list li:first-child{grid-column:1/-1}}
+    .blog-plantao-360x .section-title{font-size:clamp(1.9rem,4.4vw,3rem)}
+    .bp360-topics{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+    .bp360-topics a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border:1px solid var(--border,rgba(255,255,255,.18));border-radius:999px;color:inherit;text-decoration:none;font-weight:600;font-size:14px}
+    .bp360-topics a:hover,.bp360-topics a:focus-visible{border-color:var(--cyan,#2dd4ff);color:var(--cyan,#2dd4ff)}
     .bp360-list a:hover,.bp360-list a:focus-visible{border-color:var(--cyan,#2dd4ff)}
     .bp360-list .bp-thumb{display:block;width:100%;height:auto;border-radius:8px;margin-bottom:12px}.bp360-list time{display:block;font:500 12px var(--font-mono,monospace);color:var(--cyan,#2dd4ff)}
     .bp360-list b{display:block;margin:6px 0 4px;font-size:17px;line-height:1.3}
@@ -2994,6 +3002,7 @@ html.a11y-reduce-motion :is(.reveal,.reveal-l,.phase,.pipeline-step){opacity:1!i
         <a class="s360-link" href="https://associados-aldenirmed-360x.aldenirmed.chatgpt.site/?canal=blog#boletim" rel="noreferrer"><span aria-hidden="true">✉</span> Boletim gratuito do blog</a>
       </div>
     </div>
+    <ul class="bp360-topics" aria-label="Buscar posts por tema"><li><a href="blog-plantao/index.html?tag=sepse">Sepse</a></li><li><a href="blog-plantao/index.html?tag=ventilacao-mecanica">Ventilação mecânica</a></li><li><a href="blog-plantao/index.html?tag=via-aerea">Via aérea</a></li><li><a href="blog-plantao/index.html?tag=drogas-vasoativas">Drogas vasoativas</a></li><li><a href="blog-plantao/index.html?tag=neurointensivismo">Neurointensivismo</a></li><li><a href="blog-plantao/index.html?tag=plaquetas">Plaquetas e transfusão</a></li><li><a href="blog-plantao/index.html?tag=nutricao-parenteral">Nutrição parenteral</a></li></ul>
     <!-- BLOGPLANTAO:INICIO (gerado por scripts_admin/build_blog_plantao.py) -->
     <p class="bp360-updated">Último post: 21 dez 2026 · 07h38 · 17 posts publicados</p>
     <ul class="bp360-list" aria-label="Posts mais recentes do Blog de Plantão"><li><a href="blog-plantao/ia-e-a-primeira-vaga/index.html"><img class="bp-thumb" src="blog-plantao/ia-e-a-primeira-vaga/img/mini.webp" alt="" width="448" height="252" loading="lazy" decoding="async"/><time datetime="2026-12-21T07:38-03:00">🕒 21 dez 2026 · 07h38 · Trabalho e educação médica</time><b>A primeira vaga na era da IA — quem vai formar o próximo plantonista? <span class="bp360-new">NOVO</span></b><small>A IA pode redigir uma passagem de plantão em segundos. O que acontece com o raciocínio que o residente treinava ao escrever? Dados do Brasil e dos EUA e um exercício de cinco minutos para preceptores.</small></a></li><li><a href="blog-plantao/tiamina-vitamina-k-na-npt/index.html"><img class="bp-thumb" src="blog-plantao/tiamina-vitamina-k-na-npt/img/mini.webp" alt="" width="448" height="252" loading="lazy" decoding="async"/><time datetime="2026-12-17T10:30-03:00">🕒 17 dez 2026 · 10h30 · Terapia nutricional</time><b>Tiamina e vitamina K na nutrição parenteral: como prescrever sem esquecer nenhuma das duas</b><small>O polivitamínico diário na bolsa cobre a manutenção de tiamina, mas o Cerne-12 não contém vitamina K. No risco de realimentação, a tiamina vai em dose alta antes de ligar a nutrição parenteral; a vitamina K é prescrita à parte quando o polivitamínico não a traz, com cuidado na via venosa.</small></a></li><li><a href="blog-plantao/nutricao-parenteral-na-uti/index.html"><img class="bp-thumb" src="blog-plantao/nutricao-parenteral-na-uti/img/mini.webp" alt="" width="448" height="252" loading="lazy" decoding="async"/><time datetime="2026-12-16T10:00-03:00">🕒 16 dez 2026 · 10h00 · Terapia nutricional</time><b>Nutrição parenteral na UTI: quando indicar, quanto dar, quais exames pedir e como não errar</b><small>A dieta enteral continua sendo a primeira escolha. A parenteral entra quando o intestino não pode ser usado (desde cedo no desnutrido grave, entre o 3º e o 7º dia no bem nutrido) ou como suplemento quando a enteral não passa de 60% da meta. Comece devagar, com tiamina e eletrólitos corrigidos, evite excesso de calorias na fase aguda e monitore glicemia, fósforo, potássio, magnésio, triglicerídeos e fígado.</small></a></li><li><a href="blog-plantao/calprotectina-fecal-na-uti/index.html"><img class="bp-thumb" src="blog-plantao/calprotectina-fecal-na-uti/img/mini.webp" alt="" width="448" height="252" loading="lazy" decoding="async"/><time datetime="2026-12-13T23:55-03:00">🕒 13 dez 2026 · 23h55 · Gastroenterologia crítica</time><b>Calprotectina fecal na UTI: quando pedir, quando não pedir e como não se enganar com o resultado</b><small>Calprotectina fecal mede neutrófilo na luz intestinal: é sensível para inflamação da mucosa, mas não diz a causa. Na UTI ela quase nunca decide conduta aguda. Tem papel real na colite aguda grave da DII (prognóstico de resgate e colectomia), como apoio na GVHD intestinal e, com cautela, na gravidade do C. difficile. Não substitui toxina/PCR, tomografia nem endoscopia.</small></a></li><li><a href="blog-plantao/acinetobacter-crab-sulbactam-unasyn/index.html"><img class="bp-thumb" src="blog-plantao/acinetobacter-crab-sulbactam-unasyn/img/mini.webp" alt="" width="448" height="252" loading="lazy" decoding="async"/><time datetime="2026-12-13T23:10-03:00">🕒 13 dez 2026 · 23h10 · Infectologia crítica</time><b>Acinetobacter baumannii resistente a carbapenêmico (CRAB) na UTI: como usar o Unasyn em dose alta, polimixina B e as novas opções</b><small>CRAB se trata com regime baseado em sulbactam. Onde houver, sulbactam-durlobactam com carbapenêmico é o preferido (IDSA 2026). No Brasil, o caminho realista é ampicilina-sulbactam em dose alta (9 g a cada 8 horas em 4 horas, com 9 g/dia de sulbactam) associada a um segundo agente ativo, em geral polimixina B, e sem somar meropenem à polimixina como estratégia isolada.</small></a></li></ul>
@@ -3017,6 +3026,9 @@ html.a11y-reduce-motion :is(.reveal,.reveal-l,.phase,.pipeline-step){opacity:1!i
   </script>
 </section>
 
+<!-- ── VIDEOAULA DE APRESENTAÇÃO DO SITE: a seção do vídeo entra entre os marcadores abaixo ── -->
+<!-- VIDEOAULA:START --><!-- VIDEOAULA:END -->
+
 <!-- ── COMECE POR AQUI (AldenirMed 360X) ───────────── -->
 <section class="start-360x" id="comece" aria-labelledby="comece-heading">
   <div class="shell">
@@ -3024,15 +3036,15 @@ html.a11y-reduce-motion :is(.reveal,.reveal-l,.phase,.pipeline-step){opacity:1!i
       <div>
         <div class="section-label">// navegação rápida</div>
         <h2 class="section-title" id="comece-heading">Comece por aqui 🧭</h2>
-        <p class="section-sub">Explore o acervo, os apps, o jornal e os projetos 360X.</p>
+        <p class="section-sub">Vá direto ao módulo, à calculadora, ao simulador ou ao treino de que você precisa agora.</p>
       </div>
     </div>
     <div class="hub-tiles">
       <a class="hub-tile" href="#modulos" style="--tile-accent:var(--red)" data-search-route data-search-kind="Navegação rápida"><span class="hub-tile-icon" aria-hidden="true">🩺</span><strong>Módulos clínicos</strong><span>AVC, SCA, sepse, RCP, ECG, TCE, hematologia, reumatologia e mais.</span><em>abrir módulos →</em></a>
       <a class="hub-tile" href="questoes/index.html" style="--tile-accent:var(--yellow)" data-search-route data-search-kind="Navegação rápida"><span class="hub-tile-icon" aria-hidden="true">🏆</span><strong>Treino TEMI e R3</strong><span>Simulador, 800 questões com imagens, desafios e mnemônicos.</span><em>treinar →</em></a>
       <a class="hub-tile" href="03_Calculadoras_E_Apps/index.html" style="--tile-accent:var(--cyan)" data-search-route data-search-kind="Navegação rápida"><span class="hub-tile-icon" aria-hidden="true">🧮</span><strong>Calculadoras de plantão</strong><span>Vasoativas, SAPS 3, RenalDose, ventilação e gasometria.</span><em>calcular →</em></a>
+      <a class="hub-tile is-new" href="01_Modulos_Clinicos/Ventilacao_Mecanica/respirasense/index.html" style="--tile-accent:var(--green)" data-search-route data-search-title="Simuladores de ventilação mecânica" data-search-kind="Simulador" data-search-terms="simulador ventilacao mecanica vm sdra assincronias curvas peep driving pressure respirasense respiracrit"><span class="hub-tile-icon" aria-hidden="true">🫁</span><strong>Simuladores de ventilação</strong><span>Curvas, SDRA, assincronias e ajustes do ventilador no RespiraSense.</span><em>simular →</em></a>
       <a class="hub-tile" href="02_Biblioteca_IA_Engine/index.html" style="--tile-accent:var(--violet)" data-search-route data-search-kind="Navegação rápida"><span class="hub-tile-icon" aria-hidden="true">📚</span><strong>Biblioteca e evidências</strong><span>Acervo, UpDown, Radar científico e diretório de fontes.</span><em>pesquisar →</em></a>
-      <a class="hub-tile is-new" href="#jornal-360" style="--tile-accent:var(--yellow)" data-search-route data-search-title="Jornal Diário 360" data-search-kind="Jornal diário" data-search-terms="jornal noticias manchetes pilulas arcanos esportes futebol financas educacao financeira humor tirinhas honra equilibrio pdf"><span class="hub-tile-icon" aria-hidden="true">📰</span><strong>Jornal Diário 360</strong><span>30 páginas por dia: notícias, pílulas, esportes, finanças, humor, honra e equilíbrio.</span><em>ler a edição de hoje →</em></a>
       <a class="hub-tile is-new" href="#apps-360" style="--tile-accent:var(--green)" data-search-route data-search-title="Apps 360: Códice 360X e FocusAI 360X" data-search-kind="Aplicativos" data-search-terms="apps aplicativos codice flashcards focusai leitor extensao chrome"><span class="hub-tile-icon" aria-hidden="true">📱</span><strong>Apps 360</strong><span>Códice 360X de flashcards e FocusAI Reader 360X.</span><em>abrir apps →</em></a>
       <a class="hub-tile" href="#downloads" style="--tile-accent:var(--cyan)" data-search-route data-search-title="Central de downloads" data-search-kind="Downloads" data-search-terms="baixar download instalar mac windows iphone zip"><span class="hub-tile-icon" aria-hidden="true">⬇️</span><strong>Downloads</strong><span>Instale no Mac, Windows ou iPhone e baixe os apps 360X.</span><em>baixar →</em></a>
       <a class="hub-tile" href="ecossistema/index.html#sites-publicos" style="--tile-accent:var(--violet)" data-search-route data-search-kind="Navegação rápida"><span class="hub-tile-icon" aria-hidden="true">🌐</span><strong>Universo 360X</strong><span>Projetos, mapa visual, neurodiversidade e auditoria UTI.</span><em>explorar →</em></a>
@@ -3040,179 +3052,53 @@ html.a11y-reduce-motion :is(.reveal,.reveal-l,.phase,.pipeline-step){opacity:1!i
   </div>
 </section>
 
-<section id="saude-digital" class="digital-focus" aria-labelledby="digital-focus-heading">
-  <div class="shell">
-    <div class="digital-focus-panel">
-      <div class="digital-focus-guide">
-        <h2 id="digital-focus-heading" class="section-title">Saúde Digital, Harmonia e Foco</h2>
-        <p class="digital-focus-lead">Escolha uma tarefa, reduza as interrupções e reserve um momento para fazer uma pausa.</p>
-        <ol class="digital-focus-steps" role="list">
-          <li><div><strong>Escolha um objetivo pequeno</strong><p>Leia um tópico, confira uma referência ou resolva uma questão.</p></div></li>
-          <li><div><strong>Reduza as interrupções</strong><p>Silencie os avisos que podem esperar e mantenha ativos os alertas importantes.</p></div></li>
-          <li><div><strong>Faça uma pausa e marque a retomada</strong><p>Anote de onde quer continuar e faça uma pausa breve longe da tela.</p></div></li>
-        </ol>
-        <div class="digital-focus-tools">
-          <button class="view-toggle" type="button" data-a11y="motion" aria-pressed="false" hidden>Reduzir animações<span class="digital-focus-motion-active" aria-hidden="true"> · Ativado</span></button>
-          <a href="ecossistema/neurodiversidade-tdah/">Recursos de neurodiversidade <span aria-hidden="true">→</span></a>
-        </div>
-        <details class="digital-focus-source">
-          <summary>Por que silenciar avisos?</summary>
-          <p>Em um experimento, receber notificações de celular prejudicou o desempenho em uma tarefa de atenção, mesmo sem usar o aparelho. <a href="https://pubmed.ncbi.nlm.nih.gov/26121498/">Stothart e cols., 2015</a>.</p>
-        </details>
-      </div>
-      <div class="digital-focus-side">
-        <div class="digital-focus-session" data-focus-session hidden>
-          <h3>Temporizador de foco</h3>
-          <p>Escolha o tempo que cabe agora. A contagem é silenciosa.</p>
-          <div class="digital-focus-duration">
-            <label for="digital-focus-duration">Duração</label>
-            <select id="digital-focus-duration" class="view-select">
-              <option value="5">5 minutos</option>
-              <option value="15" selected>15 minutos</option>
-              <option value="25">25 minutos</option>
-            </select>
-          </div>
-          <div class="digital-focus-clock" role="timer" aria-label="Tempo restante" aria-live="off">15:00</div>
-          <div class="digital-focus-actions">
-            <button type="button" class="digital-focus-start" data-focus-start>Iniciar</button>
-            <button type="button" class="view-toggle" data-focus-reset disabled>Reiniciar</button>
-          </div>
-          <p class="digital-focus-status" role="status"></p>
-        </div>
-        <img class="home-editorial-image" src="assets/home-visuals/foco-mesa-de-estudo-480.webp"
-             srcset="assets/home-visuals/foco-mesa-de-estudo-480.webp 480w, assets/home-visuals/foco-mesa-de-estudo-960.webp 960w"
-             sizes="auto, (max-width: 940px) calc(100vw - 80px), 480px" width="960" height="540"
-             loading="lazy" decoding="async" alt="Mesa de estudo iluminada, com caderno aberto e celular virado para baixo."/>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── JORNAL DIÁRIO 360 (bloco gerado por scripts_admin/build_jornal_360.py) ── -->
-<!-- Canal no YouTube: conexão do site com as aulas; a lista completa é gerada em canal/ (26/12/2026). -->
-<section id="canal-youtube" aria-labelledby="canal-youtube-title"><div class="shell">
-  <div class="section-intro"><span class="section-tag">Canal AldenirMed89 · Videoaulas</span><h2 id="canal-youtube-title" class="section-title">▶️ Aulas no YouTube, com apostila e slides</h2><p class="section-desc">Assista no canal e baixe aqui o material de cada aula, em PDF e sem cadastro. Conteúdo educacional em revisão médica.</p></div>
-  <div class="neuro-resource-grid">
-    <a class="neuro-resource-card" href="canal/index.html" data-search-route data-search-title="Aulas do canal no YouTube" data-search-kind="Videoaulas" data-search-terms="youtube canal video videoaula aula apostila slides pdf baixar gasometria sepse choque sam flashcards"><div class="neuro-resource-icon" aria-hidden="true">⬇️</div><h3>Todas as aulas e downloads</h3><p>Cada vídeo do canal ao lado da apostila e dos slides.</p><span class="neuro-resource-link">Abrir as aulas →</span></a>
-    <a class="neuro-resource-card" href="canal/index.html#trilha-uti"><div class="neuro-resource-icon" aria-hidden="true">🫁</div><h3>UTI e Clínica Médica</h3><p>Gasometria, sepse, choque obstrutivo e SAM, com casos fictícios.</p><span class="neuro-resource-link">Estudar por tema →</span></a>
-    <a class="neuro-resource-card" href="https://www.youtube.com/@aldenirmed89" target="_blank" rel="noopener noreferrer"><div class="neuro-resource-icon" aria-hidden="true">▶️</div><h3>Canal AldenirMed89</h3><p>Inscreva-se para receber as próximas aulas.</p><span class="neuro-resource-link">Ir para o canal ↗</span></a>
-  </div>
-</div></section>
-
-<section class="jornal-360x" id="jornal-360" aria-labelledby="jornal-heading">
-  <div class="shell">
-    <div class="s360-head">
-      <div>
-        <div class="section-label">// divulgação diária · radar 360 circunstancial</div>
-        <h2 class="section-title" id="jornal-heading">Jornal Diário 360 📰</h2>
-        <p class="section-sub">As notícias do dia em leitura TDAH-friendly, em 30 páginas e oito cadernos: notícias, Pílulas do Dia para a UTI e a prova de título, Esportes 360, educação financeira, Humor 360, Honra 360, Equilíbrio 360 e Arcanos 360. Cada edição sai em PDF e em HTML para ler no celular.</p>
-      </div>
-      <a class="s360-link" href="jornal-360/index.html">🗂️ Todas as edições →</a>
-    </div>
-    <div class="j360-home">
-      <!-- JORNAL360:INICIO (gerado por scripts_admin/build_jornal_360.py) -->
-      <article class="j360-home-latest" aria-labelledby="j360HomeLatest">
-        <span class="j360-home-kicker">📰 Edição nº 027 · terça-feira, 8 de dezembro de 2026</span>
-        <h3 id="j360HomeLatest">Tema do dia: Ajuste fiscal de R$ 78,4 bi, véspera de Copom e dia da padroeira de Sobral; AVC e trombose no plantão</h3>
-        <ul class="j360-home-headlines"><li>Governo anuncia ajuste que corta R$ 78,4 bilhões em 2027 e sobe a CSLL dos bancos para 25%</li><li>Ibovespa perde os 170 mil pontos; Focus vê inflação de 5,18% e Copom decide amanhã</li><li>Sobral celebra a padroeira; Prefeitura abre processo sobre o contrato da Santa Casa</li><li>Palmeiras é pentacampeão da Copa do Brasil; Vila Real perde a final da Fares Lopes</li></ul>
-        <ul class="j360-home-pills" aria-label="Pílulas de estudo da edição"><li><b>🏆 TEMI</b> AVC isquêmico na UTI (trombólise, trombectomia, DAWN, DEFUSE-3)</li><li><b>🩺 R3</b> TVP e TEP no ambulatório (Wells, D-dímero pela idade, AMPLIFY)</li><li><b>🔊 POCUS</b> TVP por compressão em 2 pontos</li><li><b>🫀 ECG</b> Ondas T cerebrais</li><li><b>🫁 VM</b> Ventilação no neurocrítico</li></ul>
-        <div class="j360-files"><a class="j360-file j360-file-jornal" href="https://github.com/aldenirfilho/aldenirmed89/blob/main/jornal-360/edicoes/Jornal_Diario_360_2026-12-08.pdf" target="_blank" rel="noopener" type="application/pdf"><span aria-hidden="true">📄</span> Jornal completo<small>PDF · 1,9 MB</small></a><a class="j360-file j360-file-leitura" href="jornal-360/leitura/2026-12-08/index.html"><span aria-hidden="true">📱</span> Ler no celular<small>HTML · iPhone</small></a><a class="j360-file j360-file-pilulas" href="https://github.com/aldenirfilho/aldenirmed89/blob/main/jornal-360/edicoes/Pilulas_do_Dia_360_2026-12-08.pdf" target="_blank" rel="noopener" type="application/pdf"><span aria-hidden="true">💊</span> Pílulas do Dia<small>PDF · 786 KB</small></a><a class="j360-file j360-file-esportes" href="https://github.com/aldenirfilho/aldenirmed89/blob/main/jornal-360/edicoes/Esportes_360_2026-12-08.pdf" target="_blank" rel="noopener" type="application/pdf"><span aria-hidden="true">⚽</span> Esportes 360<small>PDF · 865 KB</small></a><a class="j360-file j360-file-financas" href="https://github.com/aldenirfilho/aldenirmed89/blob/main/jornal-360/edicoes/Financas_e_Humor_360_2026-12-08.pdf" target="_blank" rel="noopener" type="application/pdf"><span aria-hidden="true">💰</span> Finanças e Humor<small>PDF · 962 KB</small></a><a class="j360-file j360-file-arcanos" href="https://github.com/aldenirfilho/aldenirmed89/blob/main/jornal-360/edicoes/Arcanos_360_Sessao_Extra_2026-12-08.pdf" target="_blank" rel="noopener" type="application/pdf"><span aria-hidden="true">🔮</span> Arcanos 360<small>PDF · 700 KB</small></a><a class="j360-file j360-file-honra" href="https://github.com/aldenirfilho/aldenirmed89/blob/main/jornal-360/edicoes/Honra_e_Equilibrio_360_2026-12-08.pdf" target="_blank" rel="noopener" type="application/pdf"><span aria-hidden="true">🏛️</span> Honra e Equilíbrio<small>PDF · 946 KB</small></a><a class="j360-file j360-file-neuro" href="https://github.com/aldenirfilho/aldenirmed89/blob/main/jornal-360/edicoes/Neurodiversidade_360_2026-12-08.pdf" target="_blank" rel="noopener" type="application/pdf"><span aria-hidden="true">🧠</span> Neurodiversidade 360<small>PDF · 699 KB</small></a><a class="j360-file j360-file-humanitario" href="https://github.com/aldenirfilho/aldenirmed89/blob/main/jornal-360/edicoes/Servico_Humanitario_360_2026-12-08.pdf" target="_blank" rel="noopener" type="application/pdf"><span aria-hidden="true">🤝</span> Serviço Humanitário 360<small>PDF · 760 KB</small></a></div>
-      </article>
-      <aside class="j360-home-archive" aria-label="Edições anteriores do Jornal Diário 360">
-        <h3>🗂️ Edições anteriores</h3>
-        <ul><li><a href="jornal-360/index.html#edicao-026"><b>05/12/2026</b><span>nº 026 · Sábado de espera: ajuste fiscal adiado para segunda, Bolsa −3,56% na semana e dólar a R$ 5,70; Justiça manda Sobral repassar R$ 2,57 mi do SUS à Santa Casa; Vila Real na final da Fares Lopes; nas Pílulas, estado de mal epiléptico e reconciliação medicamentosa</span></a></li><li><a href="jornal-360/index.html#edicao-025"><b>04/12/2026</b><span>nº 025 · Pacote fiscal de R$ 70 bi, dólar a R$ 5,69 e PIB em queda; rim no plantão</span></a></li><li><a href="jornal-360/index.html#edicao-024"><b>02/12/2026</b><span>nº 024 · Quarta de PIB e de rodada final: IBGE divulga o 3º trimestre com prévias negativas, Alckmin confirmado na futura Segurança Pública, HIV/aids em tripla queda e dez jogos decidem a Série B; nas Pílulas, PCR intra-hospitalar e SCA sem supra</span></a></li><li><a href="jornal-360/index.html#edicao-023"><b>01/12/2026</b><span>nº 023 · Terça do Dia Mundial de Luta contra a AIDS: Conitec barra a PrEP injetável no SUS pelo preço, Eunício é velado no Congresso, Sobral corta gratificações e a Bolsa fecha novembro com +6,21%; nas Pílulas, nutrição no crítico e obesidade com GLP-1</span></a></li></ul>
-        <a class="j360-home-all" href="jornal-360/index.html">Ver todas as edições e o índice de pílulas →</a>
-      </aside>
-      <section class="j360-home-cadernos-wrap" aria-labelledby="j360HomeCadernos">
-        <h3 id="j360HomeCadernos">🧭 Cadernos da edição de hoje · 30 páginas</h3>
-        <ul class="j360-home-cadernos"><li><a class="j360-home-cadernos-item is-noticias" href="jornal-360/leitura/2026-12-08/index.html"><span class="j360-home-cadernos-icon" aria-hidden="true">🗞️</span><span class="j360-home-cadernos-text"><b>Notícias</b><small>Brasil, Ceará, Sobral e mundo, com gráficos próprios</small></span></a></li><li><a class="j360-home-cadernos-item is-pilulas" href="https://github.com/aldenirfilho/aldenirmed89/blob/main/jornal-360/edicoes/Pilulas_do_Dia_360_2026-12-08.pdf" target="_blank" rel="noopener" type="application/pdf"><span class="j360-home-cadernos-icon" aria-hidden="true">💊</span><span class="j360-home-cadernos-text"><b>Pílulas do Dia</b><small>TEMI, R3, POCUS, ECG e ventilação mecânica</small></span></a></li><li><a class="j360-home-cadernos-item is-esportes" href="https://github.com/aldenirfilho/aldenirmed89/blob/main/jornal-360/edicoes/Esportes_360_2026-12-08.pdf" target="_blank" rel="noopener" type="application/pdf"><span class="j360-home-cadernos-icon" aria-hidden="true">⚽</span><span class="j360-home-cadernos-text"><b>Esportes 360</b><small>futebol do Brasil com tabela, Sobral, Ceará e Nordeste, mundo e motor, feminino e quadras</small></span></a></li><li><a class="j360-home-cadernos-item is-financas" href="https://github.com/aldenirfilho/aldenirmed89/blob/main/jornal-360/edicoes/Financas_e_Humor_360_2026-12-08.pdf" target="_blank" rel="noopener" type="application/pdf"><span class="j360-home-cadernos-icon" aria-hidden="true">💰</span><span class="j360-home-cadernos-text"><b>Educação financeira</b><small>renda fixa, imóvel e veículo, e como não cair em golpe</small></span></a></li><li><a class="j360-home-cadernos-item is-humor" href="https://github.com/aldenirfilho/aldenirmed89/blob/main/jornal-360/edicoes/Financas_e_Humor_360_2026-12-08.pdf" target="_blank" rel="noopener" type="application/pdf"><span class="j360-home-cadernos-icon" aria-hidden="true">😄</span><span class="j360-home-cadernos-text"><b>Humor 360</b><small>tirinhas e charge com personagens originais</small></span></a></li><li><a class="j360-home-cadernos-item is-honra" href="https://github.com/aldenirfilho/aldenirmed89/blob/main/jornal-360/edicoes/Honra_e_Equilibrio_360_2026-12-08.pdf" target="_blank" rel="noopener" type="application/pdf"><span class="j360-home-cadernos-icon" aria-hidden="true">🏛️</span><span class="j360-home-cadernos-text"><b>Honra 360</b><small>a honra em seis tradições, a palavra empenhada e a honra no plantão</small></span></a></li><li><a class="j360-home-cadernos-item is-equilibrio" href="https://github.com/aldenirfilho/aldenirmed89/blob/main/jornal-360/edicoes/Honra_e_Equilibrio_360_2026-12-08.pdf" target="_blank" rel="noopener" type="application/pdf"><span class="j360-home-cadernos-icon" aria-hidden="true">⚖️</span><span class="j360-home-cadernos-text"><b>Equilíbrio 360</b><small>ordem, gratidão, caráter, o céu do dia, plantas, animais e família</small></span></a></li><li><a class="j360-home-cadernos-item is-arcanos" href="https://github.com/aldenirfilho/aldenirmed89/blob/main/jornal-360/edicoes/Arcanos_360_Sessao_Extra_2026-12-08.pdf" target="_blank" rel="noopener" type="application/pdf"><span class="j360-home-cadernos-icon" aria-hidden="true">🔮</span><span class="j360-home-cadernos-text"><b>Arcanos 360</b><small>história da medicina e curiosidades do dia</small></span></a></li></ul>
-      </section>
-      <!-- JORNAL360:FIM -->
-    </div>
-  </div>
-</section>
-
-<!-- ── PORTAIS DA MISSÃO ───────────────────────────── -->
-<section id="portal-upgrade" class="portal-section" aria-labelledby="portal-heading">
+<!-- ── DUAS GRANDES VIAS ───────────────────────────── -->
+<section id="vias" aria-labelledby="vias-heading">
   <div class="shell">
     <div class="reveal section-intro">
-      <div class="section-label">// comissão técnica · comunicação e evolução</div>
-      <h2 class="section-title" id="portal-heading">Comissão técnica AldenirMed 360X 🛰️</h2>
-      <p class="section-sub">O Portal Vivo registra a evolução do sistema. O Centro da Tripulação organiza preferências, métricas agregadas e comunicação protegida — coordenação fora do campo sem interferir no conteúdo clínico.</p>
+      <div class="section-label">// UTI e enfermaria</div>
+      <h2 class="section-title" id="vias-heading">Duas trilhas: terapia intensiva e clínica médica</h2>
+      <p class="section-sub">Escolha a trilha do paciente crítico ou a da enfermaria e do pronto-socorro. O que você aprende em uma ajuda na outra.</p>
     </div>
-    <div class="portal-grid">
+    <div class="vias-grid">
 
-      <a class="module-card portal-card mod-violet reveal" href="17_Portal_Vivo/index.html">
-        <div class="module-icon">🛰️</div>
-        <span class="card-state">Portal opcional</span>
-        <h3>UPGRADE contínuo do AldenirMed 360X</h3>
-        <p>Acompanhe novas ferramentas, correções, sessões atualizadas e marcos de evolução do sistema. O conteúdo clínico e de estudo recebido pelo chat segue para a Estação Radar Diário.</p>
-        <div class="module-tag-row">
-          <span class="module-tag">Evolução da plataforma</span>
-          <span class="module-tag">Histórico operacional</span>
-          <span class="module-tag">UPGRADE</span>
+      <article class="via-card via-intensiva reveal-l" aria-label="Via Medicina Intensiva">
+        <div class="via-icon">🚑</div>
+        <h3>Via 1 — Medicina Intensiva</h3>
+        <p>O eixo do paciente crítico: choque, sepse, ventilação mecânica, neurointensivismo, sedação, IRA, TRS, ECMO e POCUS.</p>
+        <ul>
+          <li>Protocolos beira-leito e checklists de round</li>
+          <li>Mapas de decisão para instabilidade clínica</li>
+          <li>Preparação direcionada para TEMI e flashcards</li>
+        </ul>
+        <div class="chip-row">
+          <span class="chip">🫀 Choque</span>
+          <span class="chip">🫁 VM</span>
+          <span class="chip">🦠 Sepse</span>
+          <span class="chip">🧠 Neuro UTI</span>
+          <span class="chip">💧 IRA / TRS</span>
+          <span class="chip">📡 POCUS</span>
         </div>
-        <span class="module-link" style="color:var(--violet)">Ver upgrades</span>
-      </a>
+      </article>
 
-      <a class="module-card portal-card mod-cyan reveal" href="18_Centro_Tripulacao/index.html">
-        <div class="module-icon">🧑‍🚀</div>
-        <span class="card-state">Portal da tripulação</span>
-        <h3>Centro da Tripulação</h3>
-        <p>Acompanhe o alcance agregado da missão, personalize sua experiência e use o canal de manifestações. O diretório com dados básicos permanece restrito ao comando autenticado.</p>
-        <div class="module-tag-row">
-          <span class="module-tag">Assinatura consentida</span>
-          <span class="module-tag">Métricas agregadas</span>
-          <span class="module-tag">Privacidade</span>
+      <article class="via-card via-interna reveal" aria-label="Via Medicina Interna">
+        <div class="via-icon">🏥</div>
+        <h3>Via 2 — Medicina Interna Avançada</h3>
+        <p>O eixo do internista resolutivo: diagnóstico diferencial, enfermaria, pronto-socorro clínico, multimorbidade e raciocínio longitudinal.</p>
+        <ul>
+          <li>Síndromes clínicas e diagnósticos diferenciais complexos</li>
+          <li>Doenças crônicas, raras e sobreposições clínicas</li>
+          <li>Preparação para R3 e prática de alto desempenho</li>
+        </ul>
+        <div class="chip-row">
+          <span class="chip">❤️ Cardio</span>
+          <span class="chip">🧂 Nefro</span>
+          <span class="chip">🩸 Hemato</span>
+          <span class="chip">🦠 Infecto</span>
+          <span class="chip">🔵 Reumato</span>
+          <span class="chip">🫁 Pneumo</span>
         </div>
-        <span class="module-link" style="color:var(--cyan)">Entrar no centro</span>
-      </a>
-
-    </div>
-  </div>
-</section>
-
-<!-- ── ESTAÇÕES ALDENIRMED89 ───────────────────────── -->
-<section id="estacoes" class="stations-section" aria-labelledby="stations-heading">
-  <div class="shell">
-    <div class="stations-visual-intro reveal">
-      <div>
-        <div class="section-label">// cobertura e leitura do jogo</div>
-        <h2 class="section-title" id="stations-heading">Estações AldenirMed 360X — cobertura total 📡</h2>
-        <p class="section-sub">Duas áreas independentes e coordenadas: o Radar acompanha o que mudou; o Diretório sustenta a checagem de fontes. Nenhuma decisão avança sem cobertura informacional.</p>
-      </div>
-      <img class="home-editorial-image" src="assets/home-visuals/estacoes-biblioteca-medica-480.webp"
-           srcset="assets/home-visuals/estacoes-biblioteca-medica-480.webp 480w, assets/home-visuals/estacoes-biblioteca-medica-960.webp 960w"
-           sizes="auto, (max-width: 760px) calc(100vw - 36px), 430px" width="960" height="540"
-           loading="lazy" decoding="async" alt="Livro aberto em uma mesa de pesquisa numa biblioteca médica iluminada pela janela."/>
-    </div>
-    <div class="stations-grid">
-
-      <a class="module-card station-card mod-cyan reveal" href="15_Radar_Cientifico/index.html">
-        <div class="module-icon">📡</div>
-        <span class="card-state">Estação clínica</span>
-        <h3>Estação Radar Diário</h3>
-        <p>Destino dos conteúdos clínicos, artigos e observações de estudo enviados pelo chat, organizados por data, relevância, fonte e aplicação Turbo TEMI.</p>
-        <div class="module-tag-row">
-          <span class="module-tag">Conteúdo clínico do chat</span>
-          <span class="module-tag">Atualização diária</span>
-          <span class="module-tag">Estudo + TEMI</span>
-        </div>
-        <span class="module-link" style="color:var(--cyan)">Entrar na estação</span>
-      </a>
-
-      <a class="module-card station-card mod-violet reveal" href="16_Diretorio_Medico/index.html">
-        <div class="module-icon">🌐</div>
-        <span class="card-state">Estação de fontes</span>
-        <h3>Estação Diretório Médico</h3>
-        <p>Mais de 250 fontes nacionais e internacionais filtráveis por área, região, prioridade e tipo de acesso.</p>
-        <div class="module-tag-row">
-          <span class="module-tag">Fontes verificáveis</span>
-          <span class="module-tag">Brasil + Ceará</span>
-          <span class="module-tag">POCUS · UTI · IA</span>
-        </div>
-        <span class="module-link" style="color:var(--violet)">Entrar na estação</span>
-      </a>
+      </article>
 
     </div>
   </div>
@@ -3223,35 +3109,14 @@ html.a11y-reduce-motion :is(.reveal,.reveal-l,.phase,.pipeline-step){opacity:1!i
 <section id="modulos" aria-labelledby="mod-heading">
   <div class="shell">
     <div class="reveal section-intro">
-      <div class="section-label">// elenco móvel · função primária + coberturas</div>
-      <h2 class="section-title" id="mod-heading">Módulos e apps AldenirMed 360X — elenco em rotação 🧬</h2>
-      <p class="section-sub">Todos os módulos continuam visíveis e com nomes clínicos claros. Cada ferramenta conserva sua função principal e se conecta às rotas de evidência, decisão, imagem, treino e revisão.</p>
+      <div class="section-label">// UTI · clínica médica avançada</div>
+      <h2 class="section-title" id="mod-heading">Módulos e apps AldenirMed 360X 🧬</h2>
+      <p class="section-sub">Primeiro o paciente crítico, depois a clínica médica avançada e, por fim, o que serve para estudar. Toque no cartão para abrir.</p>
     </div>
+    <style>.module-group-title{grid-column:1/-1;margin:18px 0 0;padding-bottom:8px;border-bottom:1px solid var(--brd);font:800 clamp(1.15rem,2.2vw,1.45rem)/1.25 var(--font-head);color:var(--text)}.module-group-title:first-of-type{margin-top:0}</style>
     <div class="modules-grid">
 
-      <a class="module-card mod-green reveal" href="01_UpDown_Hub/index.html">
-        <div class="module-icon">↕️</div>
-        <h3>UpDown Hub</h3>
-        <p>O coração do sistema. Artigos e diretrizes transformados em hipertexto médico com flashcards, mnemônicos e questões TEMI.</p>
-        <div class="module-tag-row">
-          <span class="module-tag">10 documentos</span>
-          <span class="module-tag">AVC · CAD · LES</span>
-          <span class="module-tag">Markdown canônico</span>
-        </div>
-        <span class="module-link" style="color:var(--green)">Abrir hub</span>
-      </a>
-
-      <a class="module-card mod-violet reveal" href="02_Biblioteca_IA_Engine/index.html">
-        <div class="module-icon">📚</div>
-        <h3>Biblioteca IA</h3>
-        <p>Acervo de referências (PDF, DOCX) com busca por especialidade — o insumo bruto para produção de conteúdo.</p>
-        <div class="module-tag-row">
-          <span class="module-tag">18 acervos</span>
-          <span class="module-tag">Sepse · VM · Cardio</span>
-          <span class="module-tag">Motor de busca</span>
-        </div>
-        <span class="module-link" style="color:var(--violet)">Explorar acervo</span>
-      </a>
+      <h3 class="module-group-title">🏥 Terapia intensiva e emergência</h3>
 
       <a class="module-card mod-cyan reveal" href="03_Calculadoras_E_Apps/index.html">
         <div class="module-icon">🧮</div>
@@ -3289,167 +3154,16 @@ html.a11y-reduce-motion :is(.reveal,.reveal-l,.phase,.pipeline-step){opacity:1!i
         <span class="module-link" style="color:var(--cyan)">Abrir RespiraCrit</span>
       </a>
 
-      <a id="hepatite-alcool" class="module-card mod-yellow reveal" data-haa-home-card href="01_Modulos_Clinicos/Hepatite_Alcool_Associada/index.html">
-        <div class="module-icon">🟠</div>
-        <h3>Hepatite associada ao álcool</h3>
-        <p>Critérios NIAAA, mecanismo, abordagem inicial, prednisolona, suporte e Atlas visual com os principais escores.</p>
+      <a class="module-card mod-yellow reveal" href="01_Modulos_Clinicos/Sepse_Choque_Septico/index.html">
+        <div class="module-icon">🦠</div>
+        <h3>Sepse e Choque Séptico</h3>
+        <p>Reconhecimento, relógio terapêutico, antimicrobianos, controle do foco, hemodinâmica, suporte orgânico e recuperação em 60 pranchas clínicas.</p>
         <div class="module-tag-row">
-          <span class="module-tag">10 mapas 16:9</span>
-          <span class="module-tag">5 escores</span>
-          <span class="module-tag">Turbo TEMI 360 X</span>
+          <span class="module-tag">Primeiros 10 minutos</span>
+          <span class="module-tag">60 pranchas</span>
+          <span class="module-tag">SSC 2026</span>
         </div>
-        <span class="module-link" style="color:var(--yellow)">Abrir hepatologia</span>
-      </a>
-
-      <a id="doencas-geneticas" class="module-card mod-violet reveal" data-genetics-home-card href="01_Modulos_Clinicos/Doencas_Geneticas/index.html">
-        <div class="module-icon">🧬</div>
-        <h3>Doenças genéticas</h3>
-        <p>Noonan, Costello e facomatoses: mecanismos genéticos, reconhecimento clínico e alertas na UTI. Atlas com 10 imagens didáticas.</p>
-        <div class="module-tag-row">
-          <span class="module-tag">Rasopatias · facomatoses</span>
-          <span class="module-tag">10 imagens</span>
-          <span class="module-tag">Turbo TEMI 360X</span>
-        </div>
-        <span class="module-link" style="color:var(--violet)">Explorar doenças genéticas</span>
-      </a>
-
-      <a class="module-card mod-red reveal" href="01_Modulos_Clinicos/TCE_Grave_CRASH/index.html">
-        <div class="module-icon">🧠</div>
-        <h3>TCE grave · CRASH</h3>
-        <p>Ressuscitação neuroprotetora, PIC e herniação, sedação/despertar, oito assincronias, resgate respiratório e toxicologia.</p>
-        <div class="module-tag-row">
-          <span class="module-tag">Hora zero</span>
-          <span class="module-tag">PIC · PPC · SDRA</span>
-          <span class="module-tag">Prévia em revisão</span>
-        </div>
-        <span class="module-link" style="color:var(--red)">Abrir protocolo</span>
-      </a>
-
-      <a id="avc-turbo-temi" class="module-card mod-red reveal" href="01_Modulos_Clinicos/AVC_Turbo_TEMI/index.html">
-        <div class="module-icon">🧠</div>
-        <h3>AVC agudo · Turbo TEMI</h3>
-        <p>Isquêmico, HIC e HSA: primeiros minutos, reperfusão, NIHSS item a item, Fisher/Hunt–Hess/WFNS, 16 roteiros de deterioração, 17 fichas e laboratório TEMI. Edição 1.1 auditada.</p>
-        <div class="module-tag-row">
-          <span class="module-tag">NIHSS · ICH Score · WFNS</span>
-          <span class="module-tag">25 questões · 30 flashcards</span>
-          <span class="module-tag">Prévia em revisão</span>
-        </div>
-        <span class="module-link" style="color:var(--red)">Abrir módulo</span>
-      </a>
-
-      <a id="semiologia-neurologica" class="module-card mod-cyan reveal" href="24_Semiologia/index.html">
-        <div class="module-icon">🩺</div><h3>Semiologia</h3>
-        <p>Aprenda a examinar, reconhecer padrões e integrar os achados. Semiologia Neurológica, Cardiovascular e Abdominal com atlas humano, auscultas, casos e revisão contínua.</p>
-        <div class="module-tag-row"><span class="module-tag">Neurológica</span><span class="module-tag">Cardiovascular · auscultas</span><span class="module-tag">Abdominal · abdome agudo</span></div>
-        <span class="module-link" style="color:var(--cyan)">Explorar Semiologia</span>
-      </a>
-
-      <a class="module-card mod-violet reveal" href="01_Modulos_Clinicos/Delirium_UTI/index.html">
-        <div class="module-icon">🧠</div>
-        <h3>Delirium UTI/Enfermaria</h3>
-        <p>Identificação prática, RASS, CAM-ICU, ICDSC, 4AT, prevenção ABCDEF e escalonamento seguro da agitação refratária.</p>
-        <div class="module-tag-row">
-          <span class="module-tag">4 escalas interativas</span>
-          <span class="module-tag">UTI · Enfermaria</span>
-          <span class="module-tag">Turbo TEMI</span>
-        </div>
-        <span class="module-link" style="color:var(--violet)">Abrir módulo</span>
-      </a>
-
-      <a class="module-card mod-yellow reveal" href="questoes/index.html">
-        <div class="module-icon">🏆</div>
-        <h3>Simulador TEMI</h3>
-        <p>Banco de questões comentadas estilo TEMI/R3. Pegadinhas, diferenciais, condutas de prova e correlação com a prática.</p>
-        <div class="module-tag-row">
-          <span class="module-tag">TEMI · AMIB</span>
-          <span class="module-tag">R3 Clínica Médica</span>
-          <span class="module-tag">Questões comentadas</span>
-        </div>
-        <span class="module-link" style="color:var(--yellow)">Iniciar simulado</span>
-      </a>
-
-      <a class="module-card mod-blue reveal" href="05_Midia_E_Feed/index.html">
-        <div class="module-icon">🖼️</div>
-        <h3>Card Feed Médico</h3>
-        <p>Feed visual de cards 1080×1920, infográficos, algoritmos e resumos para celular. PWA — funciona offline.</p>
-        <div class="module-tag-row">
-          <span class="module-tag">PWA offline</span>
-          <span class="module-tag">Cards 1080×1920</span>
-          <span class="module-tag">Infográficos</span>
-        </div>
-        <span class="module-link" style="color:#6aa9ff">Ver cards</span>
-      </a>
-
-      <a class="module-card mod-cyan reveal" href="04_Ebooks_Intensiva_Clinica/index.html">
-        <div class="module-icon">📘</div>
-        <h3>Ebooks Intensiva &amp; Clínica</h3>
-        <p>Diretório para ebooks, manuais, guias longos e compêndios de Terapia Intensiva e Clínica Médica Interna.</p>
-        <div class="module-tag-row">
-          <span class="module-tag">PDF · DOCX · EPUB</span>
-          <span class="module-tag">UTI · Enfermaria</span>
-          <span class="module-tag">Baixar e visualizar</span>
-        </div>
-        <span class="module-link">Abrir ebooks</span>
-      </a>
-
-      <a class="module-card mod-yellow reveal" href="07_Questoes_Comentadas/index.html">
-        <div class="module-icon">🧠</div>
-        <h3>Questões Comentadas</h3>
-        <p>Espaço para simulados, casos clínicos, bancos de questões, respostas comentadas e treino direcionado TEMI/R3.</p>
-        <div class="module-tag-row">
-          <span class="module-tag">TEMI · R3</span>
-          <span class="module-tag">CSV · Anki</span>
-          <span class="module-tag">Casos comentados</span>
-        </div>
-        <span class="module-link">Treinar questões</span>
-      </a>
-
-      <a class="module-card mod-green reveal" href="08_Transcricoes/index.html">
-        <div class="module-icon">🎙️</div>
-        <h3>Transcrições</h3>
-        <p>Biblioteca para transcrições de aulas, vídeos, podcasts, reuniões, discussões clínicas e notas longas pesquisáveis.</p>
-        <div class="module-tag-row">
-          <span class="module-tag">TXT · MD · DOCX</span>
-          <span class="module-tag">Aulas e reuniões</span>
-          <span class="module-tag">Busca por tema</span>
-        </div>
-        <span class="module-link">Ver transcrições</span>
-      </a>
-
-      <a class="module-card mod-violet reveal" href="09_POCUS_Hub/index.html">
-        <div class="module-icon">🔊</div>
-        <h3>POCUS Hub</h3>
-        <p>Central de POCUS com aulas, vídeos, artigos, imagens, modelos de USG, dicas práticas e links interativos de estudo.</p>
-        <div class="module-tag-row">
-          <span class="module-tag">USG beira-leito</span>
-          <span class="module-tag">Vídeos · imagens</span>
-          <span class="module-tag">HTML e links</span>
-        </div>
-        <span class="module-link">Abrir POCUS</span>
-      </a>
-
-      <a class="module-card mod-cyan reveal" href="22_Microparticulas_Ativas_ACRA/index.html">
-        <div class="module-icon">🧬</div>
-        <h3>Micropartículas Ativas ACRA</h3>
-        <p>Pilotos clínicos em unidades curtas e interativas: essência, mecanismo, decisão, caso, armadilhas, recuperação ativa e retomada espaçada.</p>
-        <div class="module-tag-row">
-          <span class="module-tag">Piloto POCUS</span>
-          <span class="module-tag">ACRA v1.0</span>
-          <span class="module-tag">Turbo TEMI · TDAH</span>
-        </div>
-        <span class="module-link">Iniciar aprendizagem ativa</span>
-      </a>
-
-      <a class="module-card mod-cyan reveal" href="01_Modulos_Clinicos/Dermatologia_Critica/index.html">
-        <div class="module-icon">🧴</div>
-        <h3>Dermatologia Crítica</h3>
-        <p>Reconhecimento precoce e manejo hospitalar de SJS/TEN, DRESS, AGEP e eritrodermia, com relógio de ação e critérios de UTI.</p>
-        <div class="module-tag-row">
-          <span class="module-tag">Triagem 60 s</span>
-          <span class="module-tag">SCORTEN</span>
-          <span class="module-tag">UTI · transferência</span>
-        </div>
-        <span class="module-link">Identificar e agir</span>
+        <span class="module-link">Abrir módulo</span>
       </a>
 
       <a class="module-card mod-red reveal" href="01_Modulos_Clinicos/RCP_Turbo_TEMI/index.html">
@@ -3488,76 +3202,52 @@ html.a11y-reduce-motion :is(.reveal,.reveal-l,.phase,.pipeline-step){opacity:1!i
         <span class="module-link">Reconhecer e decidir</span>
       </a>
 
-      <a class="module-card mod-cyan reveal" href="01_Modulos_Clinicos/Almanaque_ECG/index.html">
-        <div class="module-icon">🫀</div>
-        <h3>Almanaque ECG 360 × Turbo TEMI</h3>
-        <p>Sessenta modelos visuais pesquisáveis para comparar parada, isquemia, bloqueios, dispositivos, toxicologia, arritmias e distúrbios sistêmicos.</p>
+      <a id="avc-turbo-temi" class="module-card mod-red reveal" href="01_Modulos_Clinicos/AVC_Turbo_TEMI/index.html">
+        <div class="module-icon">🧠</div>
+        <h3>AVC agudo · Turbo TEMI</h3>
+        <p>Isquêmico, HIC e HSA: primeiros minutos, reperfusão, NIHSS item a item, Fisher/Hunt–Hess/WFNS, 16 roteiros de deterioração, 17 fichas e laboratório TEMI. Edição 1.1 auditada.</p>
         <div class="module-tag-row">
-          <span class="module-tag">60 traçados</span>
-          <span class="module-tag">Busca por derivação</span>
-          <span class="module-tag">Comparação lado a lado</span>
+          <span class="module-tag">NIHSS · ICH Score · WFNS</span>
+          <span class="module-tag">25 questões · 30 flashcards</span>
+          <span class="module-tag">Prévia em revisão</span>
         </div>
-        <span class="module-link">Buscar e comparar ECG</span>
+        <span class="module-link" style="color:var(--red)">Abrir módulo</span>
       </a>
 
-      <a class="module-card mod-red reveal" href="13_RenalDose_Antimicrobianos/index.html">
-        <div class="module-icon">💊</div>
-        <h3>RenalDose ICU</h3>
-        <p>Tutorial e calculadora para <strong>ajuste de antimicrobianos em função renal</strong> (UTI adulto). CKD-EPI 2021, Cockcroft-Gault, KDIGO CKD 2024. Sanford 55ª + UpToDate.</p>
+      <a class="module-card mod-red reveal" href="01_Modulos_Clinicos/TCE_Grave_CRASH/index.html">
+        <div class="module-icon">🧠</div>
+        <h3>TCE grave · CRASH</h3>
+        <p>Ressuscitação neuroprotetora, PIC e herniação, sedação/despertar, oito assincronias, resgate respiratório e toxicologia.</p>
         <div class="module-tag-row">
-          <span class="module-tag">41 antimicrobianos</span>
-          <span class="module-tag">CKD-EPI · CG</span>
-          <span class="module-tag">HD · CRRT · SLED</span>
+          <span class="module-tag">Hora zero</span>
+          <span class="module-tag">PIC · PPC · SDRA</span>
+          <span class="module-tag">Prévia em revisão</span>
         </div>
-        <span class="module-link">Abrir RenalDose ICU</span>
+        <span class="module-link" style="color:var(--red)">Abrir protocolo</span>
       </a>
 
-      <a class="module-card mod-violet reveal" href="14_SAPS3_Calculator/index.html">
-        <div class="module-icon">📊</div>
-        <h3>SAPS 3 Calculator</h3>
-        <p>Estimativa de <strong>mortalidade hospitalar na admissão UTI</strong> com 20 variáveis em 3 caixas. Equação <strong>global + customizada CSA</strong> (Brasil/Am. Sul). Base: Metnitz/Moreno 2005.</p>
+      <a class="module-card mod-violet reveal" href="01_Modulos_Clinicos/Delirium_UTI/index.html">
+        <div class="module-icon">🧠</div>
+        <h3>Delirium UTI/Enfermaria</h3>
+        <p>Identificação prática, RASS, CAM-ICU, ICDSC, 4AT, prevenção ABCDEF e escalonamento seguro da agitação refratária.</p>
         <div class="module-tag-row">
-          <span class="module-tag">20 variáveis · 3 boxes</span>
-          <span class="module-tag">Eq. Geral + CSA 🇧🇷</span>
-          <span class="module-tag">Janela ±1h</span>
-        </div>
-        <span class="module-link">Abrir SAPS 3</span>
-      </a>
-
-      <a class="module-card mod-red reveal" href="01_Modulos_Clinicos/Hematologia_Critica/index.html">
-        <div class="module-icon">🩸</div>
-        <h3>Hematologia Crítica</h3>
-        <p>PTT/MAT, HLH/MAS, LPA/CIVD e diagnósticos raros com trilha Plantão 60 s, casos e revisão Turbo TEMI.</p>
-        <div class="module-tag-row">
-          <span class="module-tag">16 emergências</span>
-          <span class="module-tag">Diagnóstico difícil</span>
-          <span class="module-tag">TDAH-friendly</span>
-        </div>
-        <span class="module-link">Abrir plataforma</span>
-      </a>
-
-      <a class="module-card mod-green reveal" href="01_Modulos_Clinicos/Reumatologia_Critica/index.html">
-        <div class="module-icon">🧬</div>
-        <h3>Reumatologia Crítica</h3>
-        <p>Pulmão–rim, SAF catastrófica, crise renal esclerodérmica, MAS/HLH, LES grave, DPI-RP e via aérea.</p>
-        <div class="module-tag-row">
-          <span class="module-tag">19 emergências</span>
-          <span class="module-tag">7 scores guiados</span>
+          <span class="module-tag">4 escalas interativas</span>
+          <span class="module-tag">UTI · Enfermaria</span>
           <span class="module-tag">Turbo TEMI</span>
         </div>
-        <span class="module-link">Abrir plataforma</span>
+        <span class="module-link" style="color:var(--violet)">Abrir módulo</span>
       </a>
 
-      <a class="module-card mod-yellow reveal" href="01_Modulos_Clinicos/Sepse_Choque_Septico/index.html">
-        <div class="module-icon">🦠</div>
-        <h3>Sepse e Choque Séptico</h3>
-        <p>Reconhecimento, relógio terapêutico, antimicrobianos, controle do foco, hemodinâmica, suporte orgânico e recuperação em 60 pranchas clínicas.</p>
+      <a class="module-card mod-violet reveal" href="09_POCUS_Hub/index.html">
+        <div class="module-icon">🔊</div>
+        <h3>POCUS Hub</h3>
+        <p>Central de POCUS com aulas, vídeos, artigos, imagens, modelos de USG, dicas práticas e links interativos de estudo.</p>
         <div class="module-tag-row">
-          <span class="module-tag">Primeiros 10 minutos</span>
-          <span class="module-tag">60 pranchas</span>
-          <span class="module-tag">SSC 2026</span>
+          <span class="module-tag">USG beira-leito</span>
+          <span class="module-tag">Vídeos · imagens</span>
+          <span class="module-tag">HTML e links</span>
         </div>
-        <span class="module-link">Abrir módulo</span>
+        <span class="module-link">Abrir POCUS</span>
       </a>
 
       <a class="module-card mod-cyan reveal" href="01_Modulos_Clinicos/Infectologia_Critica/index.html">
@@ -3588,6 +3278,56 @@ html.a11y-reduce-motion :is(.reveal,.reveal-l,.phase,.pipeline-step){opacity:1!i
         <span class="module-link">Abrir seção independente</span>
       </a>
 
+      <a class="module-card mod-red reveal" href="13_RenalDose_Antimicrobianos/index.html">
+        <div class="module-icon">💊</div>
+        <h3>RenalDose ICU</h3>
+        <p>Tutorial e calculadora para <strong>ajuste de antimicrobianos em função renal</strong> (UTI adulto). CKD-EPI 2021, Cockcroft-Gault, KDIGO CKD 2024. Sanford 55ª + UpToDate.</p>
+        <div class="module-tag-row">
+          <span class="module-tag">41 antimicrobianos</span>
+          <span class="module-tag">CKD-EPI · CG</span>
+          <span class="module-tag">HD · CRRT · SLED</span>
+        </div>
+        <span class="module-link">Abrir RenalDose ICU</span>
+      </a>
+
+      <a class="module-card mod-violet reveal" href="14_SAPS3_Calculator/index.html">
+        <div class="module-icon">📊</div>
+        <h3>SAPS 3 Calculator</h3>
+        <p>Estimativa de <strong>mortalidade hospitalar na admissão UTI</strong> com 20 variáveis em 3 caixas. Equação <strong>global + customizada CSA</strong> (Brasil/Am. Sul). Base: Metnitz/Moreno 2005.</p>
+        <div class="module-tag-row">
+          <span class="module-tag">20 variáveis · 3 boxes</span>
+          <span class="module-tag">Eq. Geral + CSA 🇧🇷</span>
+          <span class="module-tag">Janela ±1h</span>
+        </div>
+        <span class="module-link">Abrir SAPS 3</span>
+      </a>
+
+      <h3 class="module-group-title">🩺 Clínica médica avançada</h3>
+
+      <a class="module-card mod-red reveal" href="01_Modulos_Clinicos/Hematologia_Critica/index.html">
+        <div class="module-icon">🩸</div>
+        <h3>Hematologia Crítica</h3>
+        <p>PTT/MAT, HLH/MAS, LPA/CIVD e diagnósticos raros com trilha Plantão 60 s, casos e revisão Turbo TEMI.</p>
+        <div class="module-tag-row">
+          <span class="module-tag">16 emergências</span>
+          <span class="module-tag">Diagnóstico difícil</span>
+          <span class="module-tag">TDAH-friendly</span>
+        </div>
+        <span class="module-link">Abrir plataforma</span>
+      </a>
+
+      <a class="module-card mod-green reveal" href="01_Modulos_Clinicos/Reumatologia_Critica/index.html">
+        <div class="module-icon">🧬</div>
+        <h3>Reumatologia Crítica</h3>
+        <p>Pulmão–rim, SAF catastrófica, crise renal esclerodérmica, MAS/HLH, LES grave, DPI-RP e via aérea.</p>
+        <div class="module-tag-row">
+          <span class="module-tag">19 emergências</span>
+          <span class="module-tag">7 scores guiados</span>
+          <span class="module-tag">Turbo TEMI</span>
+        </div>
+        <span class="module-link">Abrir plataforma</span>
+      </a>
+
       <a class="module-card mod-blue reveal" href="01_Modulos_Clinicos/Pneumologia_Critica/index.html">
         <div class="module-icon">🫁</div>
         <h3>Pneumologia Crítica</h3>
@@ -3598,6 +3338,159 @@ html.a11y-reduce-motion :is(.reveal,.reveal-l,.phase,.pipeline-step){opacity:1!i
           <span class="module-tag">Turbo TEMI</span>
         </div>
         <span class="module-link">Abrir módulo interativo</span>
+      </a>
+
+      <a id="hepatite-alcool" class="module-card mod-yellow reveal" data-haa-home-card href="01_Modulos_Clinicos/Hepatite_Alcool_Associada/index.html">
+        <div class="module-icon">🟠</div>
+        <h3>Hepatite associada ao álcool</h3>
+        <p>Critérios NIAAA, mecanismo, abordagem inicial, prednisolona, suporte e Atlas visual com os principais escores.</p>
+        <div class="module-tag-row">
+          <span class="module-tag">10 mapas 16:9</span>
+          <span class="module-tag">5 escores</span>
+          <span class="module-tag">Turbo TEMI 360 X</span>
+        </div>
+        <span class="module-link" style="color:var(--yellow)">Abrir hepatologia</span>
+      </a>
+
+      <a class="module-card mod-cyan reveal" href="01_Modulos_Clinicos/Dermatologia_Critica/index.html">
+        <div class="module-icon">🧴</div>
+        <h3>Dermatologia Crítica</h3>
+        <p>Reconhecimento precoce e manejo hospitalar de SJS/TEN, DRESS, AGEP e eritrodermia, com relógio de ação e critérios de UTI.</p>
+        <div class="module-tag-row">
+          <span class="module-tag">Triagem 60 s</span>
+          <span class="module-tag">SCORTEN</span>
+          <span class="module-tag">UTI · transferência</span>
+        </div>
+        <span class="module-link">Identificar e agir</span>
+      </a>
+
+      <a id="doencas-geneticas" class="module-card mod-violet reveal" data-genetics-home-card href="01_Modulos_Clinicos/Doencas_Geneticas/index.html">
+        <div class="module-icon">🧬</div>
+        <h3>Doenças genéticas</h3>
+        <p>Noonan, Costello e facomatoses: mecanismos genéticos, reconhecimento clínico e alertas na UTI. Atlas com 10 imagens didáticas.</p>
+        <div class="module-tag-row">
+          <span class="module-tag">Rasopatias · facomatoses</span>
+          <span class="module-tag">10 imagens</span>
+          <span class="module-tag">Turbo TEMI 360X</span>
+        </div>
+        <span class="module-link" style="color:var(--violet)">Explorar doenças genéticas</span>
+      </a>
+
+      <a id="semiologia-neurologica" class="module-card mod-cyan reveal" href="24_Semiologia/index.html">
+        <div class="module-icon">🩺</div><h3>Semiologia</h3>
+        <p>Aprenda a examinar, reconhecer padrões e integrar os achados. Semiologia Neurológica, Cardiovascular e Abdominal com atlas humano, auscultas, casos e revisão contínua.</p>
+        <div class="module-tag-row"><span class="module-tag">Neurológica</span><span class="module-tag">Cardiovascular · auscultas</span><span class="module-tag">Abdominal · abdome agudo</span></div>
+        <span class="module-link" style="color:var(--cyan)">Explorar Semiologia</span>
+      </a>
+
+      <a class="module-card mod-cyan reveal" href="01_Modulos_Clinicos/Almanaque_ECG/index.html">
+        <div class="module-icon">🫀</div>
+        <h3>Almanaque ECG 360 × Turbo TEMI</h3>
+        <p>Sessenta modelos visuais pesquisáveis para comparar parada, isquemia, bloqueios, dispositivos, toxicologia, arritmias e distúrbios sistêmicos.</p>
+        <div class="module-tag-row">
+          <span class="module-tag">60 traçados</span>
+          <span class="module-tag">Busca por derivação</span>
+          <span class="module-tag">Comparação lado a lado</span>
+        </div>
+        <span class="module-link">Buscar e comparar ECG</span>
+      </a>
+
+      <a class="module-card mod-cyan reveal" href="22_Microparticulas_Ativas_ACRA/index.html">
+        <div class="module-icon">🧬</div>
+        <h3>Micropartículas Ativas ACRA</h3>
+        <p>Pilotos clínicos em unidades curtas e interativas: essência, mecanismo, decisão, caso, armadilhas, recuperação ativa e retomada espaçada.</p>
+        <div class="module-tag-row">
+          <span class="module-tag">Piloto POCUS</span>
+          <span class="module-tag">ACRA v1.0</span>
+          <span class="module-tag">Turbo TEMI · TDAH</span>
+        </div>
+        <span class="module-link">Iniciar aprendizagem ativa</span>
+      </a>
+
+      <h3 class="module-group-title">📚 Estudo, prova de título e acervo</h3>
+
+      <a class="module-card mod-yellow reveal" href="questoes/index.html">
+        <div class="module-icon">🏆</div>
+        <h3>Simulador TEMI</h3>
+        <p>Banco de questões comentadas estilo TEMI/R3. Pegadinhas, diferenciais, condutas de prova e correlação com a prática.</p>
+        <div class="module-tag-row">
+          <span class="module-tag">TEMI · AMIB</span>
+          <span class="module-tag">R3 Clínica Médica</span>
+          <span class="module-tag">Questões comentadas</span>
+        </div>
+        <span class="module-link" style="color:var(--yellow)">Iniciar simulado</span>
+      </a>
+
+      <a class="module-card mod-yellow reveal" href="07_Questoes_Comentadas/index.html">
+        <div class="module-icon">🧠</div>
+        <h3>Questões Comentadas</h3>
+        <p>Espaço para simulados, casos clínicos, bancos de questões, respostas comentadas e treino direcionado TEMI/R3.</p>
+        <div class="module-tag-row">
+          <span class="module-tag">TEMI · R3</span>
+          <span class="module-tag">CSV · Anki</span>
+          <span class="module-tag">Casos comentados</span>
+        </div>
+        <span class="module-link">Treinar questões</span>
+      </a>
+
+      <a class="module-card mod-green reveal" href="01_UpDown_Hub/index.html">
+        <div class="module-icon">↕️</div>
+        <h3>UpDown Hub</h3>
+        <p>O coração do sistema. Artigos e diretrizes transformados em hipertexto médico com flashcards, mnemônicos e questões TEMI.</p>
+        <div class="module-tag-row">
+          <span class="module-tag">10 documentos</span>
+          <span class="module-tag">AVC · CAD · LES</span>
+          <span class="module-tag">Markdown canônico</span>
+        </div>
+        <span class="module-link" style="color:var(--green)">Abrir hub</span>
+      </a>
+
+      <a class="module-card mod-violet reveal" href="02_Biblioteca_IA_Engine/index.html">
+        <div class="module-icon">📚</div>
+        <h3>Biblioteca IA</h3>
+        <p>Acervo de referências (PDF, DOCX) com busca por especialidade — o insumo bruto para produção de conteúdo.</p>
+        <div class="module-tag-row">
+          <span class="module-tag">18 acervos</span>
+          <span class="module-tag">Sepse · VM · Cardio</span>
+          <span class="module-tag">Motor de busca</span>
+        </div>
+        <span class="module-link" style="color:var(--violet)">Explorar acervo</span>
+      </a>
+
+      <a class="module-card mod-cyan reveal" href="04_Ebooks_Intensiva_Clinica/index.html">
+        <div class="module-icon">📘</div>
+        <h3>Ebooks Intensiva &amp; Clínica</h3>
+        <p>Diretório para ebooks, manuais, guias longos e compêndios de Terapia Intensiva e Clínica Médica Interna.</p>
+        <div class="module-tag-row">
+          <span class="module-tag">PDF · DOCX · EPUB</span>
+          <span class="module-tag">UTI · Enfermaria</span>
+          <span class="module-tag">Baixar e visualizar</span>
+        </div>
+        <span class="module-link">Abrir ebooks</span>
+      </a>
+
+      <a class="module-card mod-green reveal" href="08_Transcricoes/index.html">
+        <div class="module-icon">🎙️</div>
+        <h3>Transcrições</h3>
+        <p>Biblioteca para transcrições de aulas, vídeos, podcasts, reuniões, discussões clínicas e notas longas pesquisáveis.</p>
+        <div class="module-tag-row">
+          <span class="module-tag">TXT · MD · DOCX</span>
+          <span class="module-tag">Aulas e reuniões</span>
+          <span class="module-tag">Busca por tema</span>
+        </div>
+        <span class="module-link">Ver transcrições</span>
+      </a>
+
+      <a class="module-card mod-blue reveal" href="05_Midia_E_Feed/index.html">
+        <div class="module-icon">🖼️</div>
+        <h3>Card Feed Médico</h3>
+        <p>Feed visual de cards 1080×1920, infográficos, algoritmos e resumos para celular. PWA — funciona offline.</p>
+        <div class="module-tag-row">
+          <span class="module-tag">PWA offline</span>
+          <span class="module-tag">Cards 1080×1920</span>
+          <span class="module-tag">Infográficos</span>
+        </div>
+        <span class="module-link" style="color:#6aa9ff">Ver cards</span>
       </a>
 
       <a class="module-card mod-violet reveal" href="radar-biblico-3min/index.html">
@@ -3629,6 +3522,24 @@ html.a11y-reduce-motion :is(.reveal,.reveal-l,.phase,.pipeline-step){opacity:1!i
 </section>
 
 <!-- ── DECK DE MISSÕES CRÍTICAS ───────────────────── -->
+
+<!-- Auditoria UTI 360X: seção integrada, sem substituir módulos existentes. -->
+<section id="auditoria-uti" class="section" aria-labelledby="auditoria-uti-title">
+  <div class="uti360x-intro">
+    <span class="section-tag">Turbo TEMI 360X · Gestão e transparência</span>
+    <h2 id="auditoria-uti-title">Auditoria UTI</h2>
+    <p>Do preço do equipamento ao custo por paciente-dia. Consulte o catálogo, explore os cenários e revise as evidências de uma compra.</p>
+    <div class="uti360x-actions"><a class="uti360x-primary" href="ecossistema/auditoria-uti/">Abrir painel de Auditoria UTI →</a><a href="https://github.com/aldenirfilho/aldenirmed89/tree/main/ecossistema/auditoria-uti" target="_blank" rel="noopener noreferrer">Documentação no GitHub</a></div>
+    <p class="uti360x-notice"><strong>Base documental parcial:</strong> 32 dos 140 itens possuem preço elegível. Sem atualização automática BPS/PNCP. Alertas indicam revisão; não comprovam superfaturamento.</p>
+  </div>
+  <div class="uti360x-features" aria-label="Recursos do painel">
+    <div><strong>140 itens</strong><span>Equipamentos, medicamentos e materiais.</span></div>
+    <div><strong>10 / 20 / 30 leitos</strong><span>Cenários de orçamento e paciente-dia.</span></div>
+    <div><strong>Triagem de preços</strong><span>Fontes, equivalência e amostra mínima.</span></div>
+    <div><strong>Excel incorporado</strong><span>Planilha original disponível no painel.</span></div>
+  </div>
+</section>
+
 <div class="critical-grid" role="group" aria-label="Plataformas clínicas críticas">
 <!-- ── HEMATOLOGIA CRÍTICA ────────────────────────── -->
 <section id="hematologia" class="hema-section" aria-labelledby="hema-heading">
@@ -3755,82 +3666,20 @@ html.a11y-reduce-motion :is(.reveal,.reveal-l,.phase,.pipeline-step){opacity:1!i
 </section>
 </div><!-- /critical-grid -->
 
-<!-- ── DUAS GRANDES VIAS ───────────────────────────── -->
-<section id="vias" aria-labelledby="vias-heading">
-  <div class="shell">
-    <div class="reveal section-intro">
-      <div class="section-label">// dois corredores · um único sistema</div>
-      <h2 class="section-title" id="vias-heading">Amplitude clínica pelos dois lados ↔️</h2>
-      <p class="section-sub">Medicina Intensiva e Medicina Interna preservam suas competências, mas trocam cobertura continuamente para evitar silos e pontos cegos.</p>
-    </div>
-    <div class="vias-grid">
-
-      <article class="via-card via-intensiva reveal-l" aria-label="Via Medicina Intensiva">
-        <div class="via-icon">🚑</div>
-        <h3>Via 1 — Medicina Intensiva</h3>
-        <p>O eixo do paciente crítico: choque, sepse, ventilação mecânica, neurointensivismo, sedação, IRA, TRS, ECMO e POCUS.</p>
-        <ul>
-          <li>Protocolos beira-leito e checklists de round</li>
-          <li>Mapas de decisão para instabilidade clínica</li>
-          <li>Preparação direcionada para TEMI e flashcards</li>
-        </ul>
-        <div class="chip-row">
-          <span class="chip">🫀 Choque</span>
-          <span class="chip">🫁 VM</span>
-          <span class="chip">🦠 Sepse</span>
-          <span class="chip">🧠 Neuro UTI</span>
-          <span class="chip">💧 IRA / TRS</span>
-          <span class="chip">📡 POCUS</span>
-        </div>
-      </article>
-
-      <article class="via-card via-interna reveal" aria-label="Via Medicina Interna">
-        <div class="via-icon">🏥</div>
-        <h3>Via 2 — Medicina Interna Avançada</h3>
-        <p>O eixo do internista resolutivo: diagnóstico diferencial, enfermaria, pronto-socorro clínico, multimorbidade e raciocínio longitudinal.</p>
-        <ul>
-          <li>Síndromes clínicas e diagnósticos diferenciais complexos</li>
-          <li>Doenças crônicas, raras e sobreposições clínicas</li>
-          <li>Preparação para R3 e prática de alto desempenho</li>
-        </ul>
-        <div class="chip-row">
-          <span class="chip">❤️ Cardio</span>
-          <span class="chip">🧂 Nefro</span>
-          <span class="chip">🩸 Hemato</span>
-          <span class="chip">🦠 Infecto</span>
-          <span class="chip">🔵 Reumato</span>
-          <span class="chip">🫁 Pneumo</span>
-        </div>
-      </article>
-
-    </div>
+<section id="paradoxos-inexoraveis" class="section" aria-labelledby="paradoxos-title">
+  <div class="uti360x-intro">
+    <span class="section-tag">Projeto 360X Brasil · estudo propositivo</span>
+    <h2 id="paradoxos-title">⚖️ Paradoxos Inexoráveis</h2>
+    <p><strong>O tamanho dos recursos. O valor das escolhas.</strong> Quanto custaria levar UTI e cuidado ao neurodesenvolvimento para perto de casa na Ásia, na África e na América do Sul, comparado ao que o mundo gasta com defesa, mercados e memória RAM.</p>
+    <p>A obra da rede nas três regiões (<strong>≈ US$ 160 bi</strong>) equivale a <strong>58 dias</strong> de uma referência anual de defesa de US$ 1 trilhão. A obra do Brasil equivale a <strong>2 dias</strong>.</p>
+    <div class="uti360x-actions"><a class="uti360x-primary" href="https://aldenirfilho.github.io/PARADOXOS-INEXORAVEIS/" target="_blank" rel="noopener noreferrer">Abrir o site Paradoxos Inexoráveis →</a><a href="https://aldenirfilho.github.io/PARADOXOS-INEXORAVEIS/#simulador" target="_blank" rel="noopener noreferrer">🎛️ Simulador de cenários</a><a href="https://aldenirfilho.github.io/intensivahub/flashcards/#paradoxos" target="_blank" rel="noopener noreferrer">🎴 Aba no Códice 360X</a></div>
+    <p class="uti360x-notice"><strong>Cenário ilustrativo:</strong> valores do material do autor (data-base 10/10/2026), não auditados e sem validação clínica ou regulatória. Estoque não é caixa, e o gargalo real é ter equipe.</p>
   </div>
-</section>
-
-<!-- ── KNOWLEDGE MAP ───────────────────────────────── -->
-<section id="mapa" class="map-section" aria-labelledby="map-heading">
-  <div class="shell">
-    <div class="reveal section-intro">
-      <div class="section-label">// linhas de passe do conhecimento</div>
-      <h2 class="section-title" id="map-heading">Mapa vivo de cobertura total 🕸️⚽</h2>
-      <p class="section-sub">Cada nó é uma página real; cada aresta mostra uma cobertura possível entre conteúdos. O mapa é gerado de <code>data/connections.json</code> e atualizado a cada publicação. Filtre, destaque a vizinhança e abra a rota necessária.</p>
-    </div>
-
-    <div class="map-toolbar reveal">
-      <input id="mapSearch" class="map-search" type="search" placeholder="🔎 Buscar nó no mapa…" aria-label="Buscar no mapa"/>
-      <div class="map-filters" id="mapFilters" role="group" aria-label="Filtrar ramos do mapa"></div>
-    </div>
-
-    <p class="map-scroll-hint">Deslize para o lado ou use as setas do teclado com o mapa em foco.</p>
-    <div class="map-scroll" role="region" aria-label="Mapa de conexões com rolagem horizontal" tabindex="0">
-    <div id="mapa-graph" class="map-container" role="region" aria-label="Mapa visual de conexões do conhecimento médico">
-      <svg class="map-lines" id="mapLines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
-      <div class="map-nodes" id="mapNodes"></div>
-      <div class="graph-loading" id="mapLoading">🧠 Carregando Mapa Vivo…</div>
-    </div>
-    </div><!-- /map-scroll -->
-    <div class="map-legend" id="mapLegend"></div>
-    <div class="map-howto">⚽ A abertura mostra a estrutura essencial. Ative Tópicos, Temas, Desafios, Mnemônicos ou Arquivos para ampliar o campo; a busca consulta todo o mapa.</div>
+  <div class="uti360x-features" aria-label="Números do estudo">
+    <div><strong>R$ 17,4 mi</strong><span>Obra por território de ~150 mil pessoas: 1 mini-UTI de 10 leitos + 4 centros de neurodiversidade.</span></div>
+    <div><strong>45.926 pacotes</strong><span>Ásia, África e América do Sul, com 459.260 leitos de UTI.</span></div>
+    <div><strong>183.704 centros</strong><span>Diagnóstico precoce de TDAH e outros transtornos do neurodesenvolvimento.</span></div>
+    <div><strong>US$ 97 bi</strong><span>Um trimestre de receita do setor de memória RAM citado no estudo.</span></div>
   </div>
 </section>
 
@@ -3933,6 +3782,89 @@ html.a11y-reduce-motion :is(.reveal,.reveal-l,.phase,.pipeline-step){opacity:1!i
   </div>
 </section>
 
+<!-- Canal no YouTube: conexão do site com as aulas; a lista completa é gerada em canal/ (26/12/2026). -->
+<section id="canal-youtube" aria-labelledby="canal-youtube-title"><div class="shell">
+  <div class="section-intro"><span class="section-tag">Canal AldenirMed89 · Videoaulas</span><h2 id="canal-youtube-title" class="section-title">▶️ Aulas no YouTube, com apostila e slides</h2><p class="section-desc">Assista no canal e baixe aqui o material de cada aula, em PDF e sem cadastro. Conteúdo educacional em revisão médica.</p></div>
+  <div class="neuro-resource-grid">
+    <a class="neuro-resource-card" href="canal/index.html" data-search-route data-search-title="Aulas do canal no YouTube" data-search-kind="Videoaulas" data-search-terms="youtube canal video videoaula aula apostila slides pdf baixar gasometria sepse choque sam flashcards"><div class="neuro-resource-icon" aria-hidden="true">⬇️</div><h3>Todas as aulas e downloads</h3><p>Cada vídeo do canal ao lado da apostila e dos slides.</p><span class="neuro-resource-link">Abrir as aulas →</span></a>
+    <a class="neuro-resource-card" href="canal/index.html#trilha-uti"><div class="neuro-resource-icon" aria-hidden="true">🫁</div><h3>UTI e Clínica Médica</h3><p>Gasometria, sepse, choque obstrutivo e SAM, com casos fictícios.</p><span class="neuro-resource-link">Estudar por tema →</span></a>
+    <a class="neuro-resource-card" href="https://www.youtube.com/@aldenirmed89" target="_blank" rel="noopener noreferrer"><div class="neuro-resource-icon" aria-hidden="true">▶️</div><h3>Canal AldenirMed89</h3><p>Inscreva-se para receber as próximas aulas.</p><span class="neuro-resource-link">Ir para o canal ↗</span></a>
+  </div>
+</div></section>
+
+<!-- ── ESTAÇÕES ALDENIRMED89 ───────────────────────── -->
+<section id="estacoes" class="stations-section" aria-labelledby="stations-heading">
+  <div class="shell">
+    <div class="stations-visual-intro reveal">
+      <div>
+        <div class="section-label">// evidência e fontes</div>
+        <h2 class="section-title" id="stations-heading">Estações AldenirMed 360X: evidência e fontes 📡</h2>
+        <p class="section-sub">O Radar mostra o que mudou na literatura. O Diretório reúne as fontes para você conferir antes de decidir.</p>
+      </div>
+      <img class="home-editorial-image" src="assets/home-visuals/estacoes-biblioteca-medica-480.webp"
+           srcset="assets/home-visuals/estacoes-biblioteca-medica-480.webp 480w, assets/home-visuals/estacoes-biblioteca-medica-960.webp 960w"
+           sizes="auto, (max-width: 760px) calc(100vw - 36px), 430px" width="960" height="540"
+           loading="lazy" decoding="async" alt="Livro aberto em uma mesa de pesquisa numa biblioteca médica iluminada pela janela."/>
+    </div>
+    <div class="stations-grid">
+
+      <a class="module-card station-card mod-cyan reveal" href="15_Radar_Cientifico/index.html">
+        <div class="module-icon">📡</div>
+        <span class="card-state">Estação clínica</span>
+        <h3>Estação Radar Diário</h3>
+        <p>Destino dos conteúdos clínicos, artigos e observações de estudo enviados pelo chat, organizados por data, relevância, fonte e aplicação Turbo TEMI.</p>
+        <div class="module-tag-row">
+          <span class="module-tag">Conteúdo clínico do chat</span>
+          <span class="module-tag">Atualização diária</span>
+          <span class="module-tag">Estudo + TEMI</span>
+        </div>
+        <span class="module-link" style="color:var(--cyan)">Entrar na estação</span>
+      </a>
+
+      <a class="module-card station-card mod-violet reveal" href="16_Diretorio_Medico/index.html">
+        <div class="module-icon">🌐</div>
+        <span class="card-state">Estação de fontes</span>
+        <h3>Estação Diretório Médico</h3>
+        <p>Mais de 250 fontes nacionais e internacionais filtráveis por área, região, prioridade e tipo de acesso.</p>
+        <div class="module-tag-row">
+          <span class="module-tag">Fontes verificáveis</span>
+          <span class="module-tag">Brasil + Ceará</span>
+          <span class="module-tag">POCUS · UTI · IA</span>
+        </div>
+        <span class="module-link" style="color:var(--violet)">Entrar na estação</span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── KNOWLEDGE MAP ───────────────────────────────── -->
+<section id="mapa" class="map-section" aria-labelledby="map-heading">
+  <div class="shell">
+    <div class="reveal section-intro">
+      <div class="section-label">// conexões entre temas</div>
+      <h2 class="section-title" id="map-heading">Mapa vivo do conhecimento 🕸️</h2>
+      <p class="section-sub">Cada nó é uma página real; cada aresta mostra uma cobertura possível entre conteúdos. O mapa é gerado de <code>data/connections.json</code> e atualizado a cada publicação. Filtre, destaque a vizinhança e abra a rota necessária.</p>
+    </div>
+
+    <div class="map-toolbar reveal">
+      <input id="mapSearch" class="map-search" type="search" placeholder="🔎 Buscar nó no mapa…" aria-label="Buscar no mapa"/>
+      <div class="map-filters" id="mapFilters" role="group" aria-label="Filtrar ramos do mapa"></div>
+    </div>
+
+    <p class="map-scroll-hint">Deslize para o lado ou use as setas do teclado com o mapa em foco.</p>
+    <div class="map-scroll" role="region" aria-label="Mapa de conexões com rolagem horizontal" tabindex="0">
+    <div id="mapa-graph" class="map-container" role="region" aria-label="Mapa visual de conexões do conhecimento médico">
+      <svg class="map-lines" id="mapLines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="map-nodes" id="mapNodes"></div>
+      <div class="graph-loading" id="mapLoading">🧠 Carregando Mapa Vivo…</div>
+    </div>
+    </div><!-- /map-scroll -->
+    <div class="map-legend" id="mapLegend"></div>
+    <div class="map-howto">⚽ A abertura mostra a estrutura essencial. Ative Tópicos, Temas, Desafios, Mnemônicos ou Arquivos para ampliar o campo; a busca consulta todo o mapa.</div>
+  </div>
+</section>
+
 <!-- ── APPS 360 ───────────────────────────────────── -->
 <section class="apps-360x" id="apps-360" aria-labelledby="apps-360-heading">
   <div class="shell">
@@ -3940,7 +3872,7 @@ html.a11y-reduce-motion :is(.reveal,.reveal-l,.phase,.pipeline-step){opacity:1!i
       <div>
         <div class="section-label">// aplicativos conectados</div>
         <h2 class="section-title" id="apps-360-heading">Apps 360 📱</h2>
-        <p class="section-sub">Aplicativos do ecossistema 360X conectados à plataforma: estude com o Códice 360X, leia com o FocusAI e acompanhe o Jornal Diário 360.</p>
+        <p class="section-sub">Aplicativos do ecossistema 360X conectados à plataforma: estude com o Códice 360X e leia com o FocusAI.</p>
       </div>
       <a class="s360-link" href="apps/index.html">📱 Hub de apps clínicos →</a>
     </div>
@@ -3961,15 +3893,6 @@ html.a11y-reduce-motion :is(.reveal,.reveal-l,.phase,.pipeline-step){opacity:1!i
         <div class="app360-actions">
           <a class="is-primary" href="apps/focusai-360/index.html" data-search-route data-search-title="FocusAI Reader 360X · leitor TDAH e dislexia" data-search-kind="App 360" data-search-terms="focusai leitor extensao chrome tdah dislexia opendyslexic transcricao pdf">Conhecer e instalar</a>
           <a href="downloads/FocusAI-Reader-360X-v8.0.0.zip" download>⬇️ ZIP · 1,2 MB</a>
-        </div>
-      </article>
-      <article class="app360-card is-featured" style="--app-accent:var(--cyan)">
-        <div class="app360-top"><span class="app360-icon" aria-hidden="true">📰</span><div><h3>Jornal Diário 360</h3><small>Edição diária em PDF</small></div></div>
-        <p>Manchetes do dia, pílulas TEMI, R3, POCUS, ECG e ventilação mecânica e a coluna Arcanos 360, com índice de estudo por edição.</p>
-        <ul class="app360-tags"><li>Diário</li><li>Pílulas</li><li>OpenDyslexic</li></ul>
-        <div class="app360-actions">
-          <a class="is-primary" href="jornal-360/index.html" data-search-route data-search-title="Jornal Diário 360 · edições em PDF" data-search-kind="Jornal diário" data-search-terms="jornal diario noticias pilulas arcanos pdf edicoes">Ler o jornal</a>
-          <a href="jornal-360/index.html#indice-pilulas">💊 Índice de pílulas</a>
         </div>
       </article>
       <article class="app360-card is-featured" style="--app-accent:var(--cyan)">
@@ -4159,21 +4082,6 @@ html.a11y-reduce-motion :is(.reveal,.reveal-l,.phase,.pipeline-step){opacity:1!i
             </a>
           </div>
         </article>
-        <article class="download-card" data-app-download="jornal">
-          <div class="download-platform">
-            <span class="download-icon" aria-hidden="true">📰</span>
-            <div><small>PDF diário</small><h3>Jornal Diário 360</h3></div>
-          </div>
-          <p>Jornal completo, Pílulas do Dia e Arcanos 360 das últimas edições.</p>
-          <div class="download-actions">
-            <a class="download-action primary" href="jornal-360/index.html">
-              <span>Edições em PDF</span><span>ABRIR →</span>
-            </a>
-            <a class="download-action secondary" href="jornal-360/index.html#indice-pilulas">
-              <span>Índice de pílulas</span><span>ESTUDO →</span>
-            </a>
-          </div>
-        </article>
         <article class="download-card" data-app-download="identidade">
           <div class="download-platform">
             <span class="download-icon" aria-hidden="true">🎨</span>
@@ -4204,6 +4112,63 @@ html.a11y-reduce-motion :is(.reveal,.reveal-l,.phase,.pipeline-step){opacity:1!i
   </div>
 </section>
 
+<section id="saude-digital" class="digital-focus" aria-labelledby="digital-focus-heading">
+  <div class="shell">
+    <div class="digital-focus-panel">
+      <div class="digital-focus-guide">
+        <h2 id="digital-focus-heading" class="section-title">Saúde Digital, Harmonia e Foco</h2>
+        <p class="digital-focus-lead">Escolha uma tarefa, reduza as interrupções e reserve um momento para fazer uma pausa.</p>
+        <ol class="digital-focus-steps" role="list">
+          <li><div><strong>Escolha um objetivo pequeno</strong><p>Leia um tópico, confira uma referência ou resolva uma questão.</p></div></li>
+          <li><div><strong>Reduza as interrupções</strong><p>Silencie os avisos que podem esperar e mantenha ativos os alertas importantes.</p></div></li>
+          <li><div><strong>Faça uma pausa e marque a retomada</strong><p>Anote de onde quer continuar e faça uma pausa breve longe da tela.</p></div></li>
+        </ol>
+        <div class="digital-focus-tools">
+          <button class="view-toggle" type="button" data-a11y="motion" aria-pressed="false" hidden>Reduzir animações<span class="digital-focus-motion-active" aria-hidden="true"> · Ativado</span></button>
+          <a href="ecossistema/neurodiversidade-tdah/">Recursos de neurodiversidade <span aria-hidden="true">→</span></a>
+        </div>
+        <details class="digital-focus-source">
+          <summary>Por que silenciar avisos?</summary>
+          <p>Em um experimento, receber notificações de celular prejudicou o desempenho em uma tarefa de atenção, mesmo sem usar o aparelho. <a href="https://pubmed.ncbi.nlm.nih.gov/26121498/">Stothart e cols., 2015</a>.</p>
+        </details>
+      </div>
+      <div class="digital-focus-side">
+        <div class="digital-focus-session" data-focus-session hidden>
+          <h3>Temporizador de foco</h3>
+          <p>Escolha o tempo que cabe agora. A contagem é silenciosa.</p>
+          <div class="digital-focus-duration">
+            <label for="digital-focus-duration">Duração</label>
+            <select id="digital-focus-duration" class="view-select">
+              <option value="5">5 minutos</option>
+              <option value="15" selected>15 minutos</option>
+              <option value="25">25 minutos</option>
+            </select>
+          </div>
+          <div class="digital-focus-clock" role="timer" aria-label="Tempo restante" aria-live="off">15:00</div>
+          <div class="digital-focus-actions">
+            <button type="button" class="digital-focus-start" data-focus-start>Iniciar</button>
+            <button type="button" class="view-toggle" data-focus-reset disabled>Reiniciar</button>
+          </div>
+          <p class="digital-focus-status" role="status"></p>
+        </div>
+        <img class="home-editorial-image" src="assets/home-visuals/foco-mesa-de-estudo-480.webp"
+             srcset="assets/home-visuals/foco-mesa-de-estudo-480.webp 480w, assets/home-visuals/foco-mesa-de-estudo-960.webp 960w"
+             sizes="auto, (max-width: 940px) calc(100vw - 80px), 480px" width="960" height="540"
+             loading="lazy" decoding="async" alt="Mesa de estudo iluminada, com caderno aberto e celular virado para baixo."/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── OUTROS PROJETOS 360X (recolhível; as âncoras abrem o bloco pelo assets/home-360x.js) ── -->
+<section class="backstage-360x" id="outros-projetos" aria-labelledby="outros-projetos-heading">
+  <div class="shell">
+    <details class="backstage-details" id="outrosProjetosDetails">
+      <summary>
+        <span class="section-label">// além da medicina</span>
+        <span class="backstage-title" id="outros-projetos-heading">🌐 Outros projetos 360X: neurodiversidade, Realmetaverso, Mensagens que Importam, Mistérios Antigos e Ajuda de Boa</span>
+        <span class="backstage-hint">abrir ▾</span>
+      </summary>
 <!-- Conexão editorial 360X: vitrine pública, sem alterar as rotas clínicas. -->
 <section class="universe-360x" id="universo-360x" aria-labelledby="universe-360x-heading">
   <div class="shell">
@@ -4229,35 +4194,7 @@ html.a11y-reduce-motion :is(.reveal,.reveal-l,.phase,.pipeline-step){opacity:1!i
   </div>
 </section>
 
-<!-- Mistérios Antigos 360X: setor de cultura e ciência, sem relação com as rotas clínicas. -->
-<section id="misterios-antigos-360x" aria-labelledby="misterios-antigos-title"><div class="shell">
-  <div class="section-intro"><span class="section-tag">Universo 360X · Ciência, história e fé</span><h2 id="misterios-antigos-title" class="section-title">🗝️ Mistérios Antigos 360X</h2><p class="section-desc">Fósseis, extinções, sítios anteriores à escrita, tecnologias da Antiguidade, escritas indecifradas e Salomão, com selos de evidência que separam consenso, debate e tradição.</p></div>
-  <div class="neuro-resource-grid">
-    <a class="neuro-resource-card" href="ecossistema/misterios-antigos/" data-search-route data-search-title="Mistérios Antigos 360X · setor" data-search-kind="Universo 360X" data-search-terms="misterios antigos fosseis dinossauros extincao salomao escritas indecifradas codice eras perdidas"><div class="neuro-resource-icon" aria-hidden="true">🗝️</div><h3>O setor</h3><p>Entrada do setor com as oito subseções, os selos de evidência e os PDFs dos três volumes e dos Dinossauros do Ceará.</p><span class="neuro-resource-link">Abrir o setor →</span></a>
-    <a class="neuro-resource-card" href="ecossistema/misterios-antigos/codice-eras-perdidas/"><div class="neuro-resource-icon" aria-hidden="true">🦖</div><h3>Códice das Eras Perdidas</h3><p>109 dossiês em 11 livros, do Araripe a Anticítera, com perguntas abertas e testes decisivos.</p><span class="neuro-resource-link">Ler os dossiês →</span></a>
-    <a class="neuro-resource-card" href="ecossistema/misterios-antigos/mapa-mundi/"><div class="neuro-resource-icon" aria-hidden="true">🗺️</div><h3>Mapa-múndi dos mistérios</h3><p>70 lugares num mapa interativo, com filtros por livro e as rotas das sete trilhas.</p><span class="neuro-resource-link">Explorar o mapa →</span></a>
-    <a class="neuro-resource-card" href="ecossistema/misterios-antigos/atlas-escritas/"><div class="neuro-resource-icon" aria-hidden="true">🔐</div><h3>Atlas das escritas</h3><p>17 escritas, do Linear A ao Voynich, com obstáculos, hipóteses e um laboratório para contar sinais.</p><span class="neuro-resource-link">Abrir o atlas →</span></a>
-    <a class="neuro-resource-card" href="ecossistema/misterios-antigos/salomao/"><div class="neuro-resource-icon" aria-hidden="true">👑</div><h3>Salomão</h3><p>Sete camadas, do texto bíblico à Maçonaria, e o Templo desenhado em escala.</p><span class="neuro-resource-link">Estudar Salomão →</span></a>
-    <a class="neuro-resource-card" href="ecossistema/misterios-antigos/flashcards-quiz/"><div class="neuro-resource-icon" aria-hidden="true">🧠</div><h3>Flashcards e quiz</h3><p>70 cartas e 35 questões por trilha, prontas para o Códice de estudo 360X.</p><span class="neuro-resource-link">Testar o que aprendeu →</span></a>
-    <a class="neuro-resource-card" href="ecossistema/misterios-antigos/eras-esquecidas/" data-search-route data-search-title="As Eras Esquecidas · Volume III" data-search-kind="Universo 360X" data-search-terms="sete maravilhas biblioteca de alexandria civilizacoes extintas historia apagada alexandre o grande tolerancia roma cartago"><div class="neuro-resource-icon" aria-hidden="true">🕯️</div><h3>As Eras Esquecidas</h3><p>Sete Maravilhas que sumiram, bibliotecas queimadas, civilizações extintas e o Princípio de Alexandre.</p><span class="neuro-resource-link">Abrir o Volume III →</span></a>
-    <a class="neuro-resource-card" href="ecossistema/misterios-antigos/buscador/" data-search-route data-search-title="Buscador das Sociedades Esquecidas" data-search-kind="Universo 360X" data-search-terms="buscador sociedades esquecidas civilizacoes perdidas misterios antigos mitos reptilianos sambaquis"><div class="neuro-resource-icon" aria-hidden="true">🔎</div><h3>Buscador das Sociedades Esquecidas</h3><p>270 verbetes com evidências e o legado bom de povos apagados, maravilhas e enigmas.</p><span class="neuro-resource-link">Buscar →</span></a>
-    <a class="neuro-resource-card" href="ecossistema/misterios-antigos/dinossauros-do-ceara/" data-search-route data-search-title="Os Dinossauros do Ceará" data-search-kind="Universo 360X" data-search-terms="dinossauros ceara araripe cariri santana do cariri irritator aratasaurus ubirajara santanaraptor mirischia angaturama fosseis"><div class="neuro-resource-icon" aria-hidden="true">🦕</div><h3>Os Dinossauros do Ceará</h3><p>Os fósseis da Chapada do Araripe em dossiês ilustrados, com mapa, escala, quiz e PDF.</p><span class="neuro-resource-link">Conhecer →</span></a>
-  </div>
-</div></section>
-
 <!-- Neurodiversidade e TDAH: apresentação e links, sem novas condutas clínicas. -->
-<section id="shop-ajuda-de-boa" class="section" aria-labelledby="shop-ajuda-heading" style="max-width:var(--page-max,1400px);margin:0 auto;padding:48px var(--page-gutter,24px);scroll-margin-top:140px">
-  <span class="section-tag">Ecossistema 360X · impacto social e ambiental</span>
-  <h2 id="shop-ajuda-heading" class="section-title">Shop Ajuda de Boa 💚</h2>
-  <p class="section-sub">Uma vitrine de causas para escolher como ajudar: explore instituições, salve favoritos e monte sua cesta de planejamento. A carteira organiza seus registros no próprio navegador.</p>
-  <div class="uti360x-actions">
-    <a class="uti360x-primary" href="https://shop-ajuda-de-boa.aldenirmed.chatgpt.site" target="_blank" rel="noopener noreferrer" data-search-route data-search-title="Shop Ajuda de Boa · causas sociais e ambientais" data-search-kind="Projeto 360X" data-search-terms="ajuda de boa shop solidariedade causas doacao cesta carteira">Abrir o Shop Ajuda de Boa →</a>
-    <a href="https://shop-ajuda-de-boa.aldenirmed.chatgpt.site/auditoria.html" target="_blank" rel="noopener noreferrer">Roteiro para auditoria no Claude ↗</a>
-    <a href="ecossistema/codice-projetos/">Ver no Códice de projetos →</a>
-  </div>
-  <p class="section-sub">Contribuições pelos canais das instituições. A cesta não cobra valores; os registros pessoais não confirmam pagamento. Carteiras de outros endereços não são importadas automaticamente.</p>
-</section>
-
 <section id="neurodiversidade-tdah" aria-labelledby="neurodiversidade-title"><div class="shell">
   <div class="section-intro"><span class="section-tag">Ecossistema 360X · Aprendizagem acessível</span><h2 id="neurodiversidade-title" class="section-title">Neurodiversidade e TDAH</h2><p class="section-desc">Uma área própria para conectar o AldenirMed 360X ao projeto DiversaMente e às iniciativas FOCO CLARO e TDAH 360.</p></div>
   <div class="neuro-resource-grid">
@@ -4286,36 +4223,35 @@ html.a11y-reduce-motion :is(.reveal,.reveal-l,.phase,.pipeline-step){opacity:1!i
   </div>
 </div></section>
 
-<!-- Auditoria UTI 360X: seção integrada, sem substituir módulos existentes. -->
-<section id="auditoria-uti" class="section" aria-labelledby="auditoria-uti-title">
-  <div class="uti360x-intro">
-    <span class="section-tag">Turbo TEMI 360X · Gestão e transparência</span>
-    <h2 id="auditoria-uti-title">Auditoria UTI</h2>
-    <p>Do preço do equipamento ao custo por paciente-dia. Consulte o catálogo, explore os cenários e revise as evidências de uma compra.</p>
-    <div class="uti360x-actions"><a class="uti360x-primary" href="ecossistema/auditoria-uti/">Abrir painel de Auditoria UTI →</a><a href="https://github.com/aldenirfilho/aldenirmed89/tree/main/ecossistema/auditoria-uti" target="_blank" rel="noopener noreferrer">Documentação no GitHub</a></div>
-    <p class="uti360x-notice"><strong>Base documental parcial:</strong> 32 dos 140 itens possuem preço elegível. Sem atualização automática BPS/PNCP. Alertas indicam revisão; não comprovam superfaturamento.</p>
+<!-- Mistérios Antigos 360X: setor de cultura e ciência, sem relação com as rotas clínicas. -->
+<section id="misterios-antigos-360x" aria-labelledby="misterios-antigos-title"><div class="shell">
+  <div class="section-intro"><span class="section-tag">Universo 360X · Ciência, história e fé</span><h2 id="misterios-antigos-title" class="section-title">🗝️ Mistérios Antigos 360X</h2><p class="section-desc">Fósseis, extinções, sítios anteriores à escrita, tecnologias da Antiguidade, escritas indecifradas e Salomão, com selos de evidência que separam consenso, debate e tradição.</p></div>
+  <div class="neuro-resource-grid">
+    <a class="neuro-resource-card" href="ecossistema/misterios-antigos/" data-search-route data-search-title="Mistérios Antigos 360X · setor" data-search-kind="Universo 360X" data-search-terms="misterios antigos fosseis dinossauros extincao salomao escritas indecifradas codice eras perdidas"><div class="neuro-resource-icon" aria-hidden="true">🗝️</div><h3>O setor</h3><p>Entrada do setor com as oito subseções, os selos de evidência e os PDFs dos três volumes e dos Dinossauros do Ceará.</p><span class="neuro-resource-link">Abrir o setor →</span></a>
+    <a class="neuro-resource-card" href="ecossistema/misterios-antigos/codice-eras-perdidas/"><div class="neuro-resource-icon" aria-hidden="true">🦖</div><h3>Códice das Eras Perdidas</h3><p>109 dossiês em 11 livros, do Araripe a Anticítera, com perguntas abertas e testes decisivos.</p><span class="neuro-resource-link">Ler os dossiês →</span></a>
+    <a class="neuro-resource-card" href="ecossistema/misterios-antigos/mapa-mundi/"><div class="neuro-resource-icon" aria-hidden="true">🗺️</div><h3>Mapa-múndi dos mistérios</h3><p>70 lugares num mapa interativo, com filtros por livro e as rotas das sete trilhas.</p><span class="neuro-resource-link">Explorar o mapa →</span></a>
+    <a class="neuro-resource-card" href="ecossistema/misterios-antigos/atlas-escritas/"><div class="neuro-resource-icon" aria-hidden="true">🔐</div><h3>Atlas das escritas</h3><p>17 escritas, do Linear A ao Voynich, com obstáculos, hipóteses e um laboratório para contar sinais.</p><span class="neuro-resource-link">Abrir o atlas →</span></a>
+    <a class="neuro-resource-card" href="ecossistema/misterios-antigos/salomao/"><div class="neuro-resource-icon" aria-hidden="true">👑</div><h3>Salomão</h3><p>Sete camadas, do texto bíblico à Maçonaria, e o Templo desenhado em escala.</p><span class="neuro-resource-link">Estudar Salomão →</span></a>
+    <a class="neuro-resource-card" href="ecossistema/misterios-antigos/flashcards-quiz/"><div class="neuro-resource-icon" aria-hidden="true">🧠</div><h3>Flashcards e quiz</h3><p>70 cartas e 35 questões por trilha, prontas para o Códice de estudo 360X.</p><span class="neuro-resource-link">Testar o que aprendeu →</span></a>
+    <a class="neuro-resource-card" href="ecossistema/misterios-antigos/eras-esquecidas/" data-search-route data-search-title="As Eras Esquecidas · Volume III" data-search-kind="Universo 360X" data-search-terms="sete maravilhas biblioteca de alexandria civilizacoes extintas historia apagada alexandre o grande tolerancia roma cartago"><div class="neuro-resource-icon" aria-hidden="true">🕯️</div><h3>As Eras Esquecidas</h3><p>Sete Maravilhas que sumiram, bibliotecas queimadas, civilizações extintas e o Princípio de Alexandre.</p><span class="neuro-resource-link">Abrir o Volume III →</span></a>
+    <a class="neuro-resource-card" href="ecossistema/misterios-antigos/buscador/" data-search-route data-search-title="Buscador das Sociedades Esquecidas" data-search-kind="Universo 360X" data-search-terms="buscador sociedades esquecidas civilizacoes perdidas misterios antigos mitos reptilianos sambaquis"><div class="neuro-resource-icon" aria-hidden="true">🔎</div><h3>Buscador das Sociedades Esquecidas</h3><p>270 verbetes com evidências e o legado bom de povos apagados, maravilhas e enigmas.</p><span class="neuro-resource-link">Buscar →</span></a>
+    <a class="neuro-resource-card" href="ecossistema/misterios-antigos/dinossauros-do-ceara/" data-search-route data-search-title="Os Dinossauros do Ceará" data-search-kind="Universo 360X" data-search-terms="dinossauros ceara araripe cariri santana do cariri irritator aratasaurus ubirajara santanaraptor mirischia angaturama fosseis"><div class="neuro-resource-icon" aria-hidden="true">🦕</div><h3>Os Dinossauros do Ceará</h3><p>Os fósseis da Chapada do Araripe em dossiês ilustrados, com mapa, escala, quiz e PDF.</p><span class="neuro-resource-link">Conhecer →</span></a>
   </div>
-  <div class="uti360x-features" aria-label="Recursos do painel">
-    <div><strong>140 itens</strong><span>Equipamentos, medicamentos e materiais.</span></div>
-    <div><strong>10 / 20 / 30 leitos</strong><span>Cenários de orçamento e paciente-dia.</span></div>
-    <div><strong>Triagem de preços</strong><span>Fontes, equivalência e amostra mínima.</span></div>
-    <div><strong>Excel incorporado</strong><span>Planilha original disponível no painel.</span></div>
+</div></section>
+
+<section id="shop-ajuda-de-boa" class="section" aria-labelledby="shop-ajuda-heading" style="max-width:var(--page-max,1400px);margin:0 auto;padding:48px var(--page-gutter,24px);scroll-margin-top:140px">
+  <span class="section-tag">Ecossistema 360X · impacto social e ambiental</span>
+  <h2 id="shop-ajuda-heading" class="section-title">Shop Ajuda de Boa 💚</h2>
+  <p class="section-sub">Uma vitrine de causas para escolher como ajudar: explore instituições, salve favoritos e monte sua cesta de planejamento. A carteira organiza seus registros no próprio navegador.</p>
+  <div class="uti360x-actions">
+    <a class="uti360x-primary" href="https://shop-ajuda-de-boa.aldenirmed.chatgpt.site" target="_blank" rel="noopener noreferrer" data-search-route data-search-title="Shop Ajuda de Boa · causas sociais e ambientais" data-search-kind="Projeto 360X" data-search-terms="ajuda de boa shop solidariedade causas doacao cesta carteira">Abrir o Shop Ajuda de Boa →</a>
+    <a href="https://shop-ajuda-de-boa.aldenirmed.chatgpt.site/auditoria.html" target="_blank" rel="noopener noreferrer">Roteiro para auditoria no Claude ↗</a>
+    <a href="ecossistema/codice-projetos/">Ver no Códice de projetos →</a>
   </div>
+  <p class="section-sub">Contribuições pelos canais das instituições. A cesta não cobra valores; os registros pessoais não confirmam pagamento. Carteiras de outros endereços não são importadas automaticamente.</p>
 </section>
-<section id="paradoxos-inexoraveis" class="section" aria-labelledby="paradoxos-title">
-  <div class="uti360x-intro">
-    <span class="section-tag">Projeto 360X Brasil · estudo propositivo</span>
-    <h2 id="paradoxos-title">⚖️ Paradoxos Inexoráveis</h2>
-    <p><strong>O tamanho dos recursos. O valor das escolhas.</strong> Quanto custaria levar UTI e cuidado ao neurodesenvolvimento para perto de casa na Ásia, na África e na América do Sul, comparado ao que o mundo gasta com defesa, mercados e memória RAM.</p>
-    <p>A obra da rede nas três regiões (<strong>≈ US$ 160 bi</strong>) equivale a <strong>58 dias</strong> de uma referência anual de defesa de US$ 1 trilhão. A obra do Brasil equivale a <strong>2 dias</strong>.</p>
-    <div class="uti360x-actions"><a class="uti360x-primary" href="https://aldenirfilho.github.io/PARADOXOS-INEXORAVEIS/" target="_blank" rel="noopener noreferrer">Abrir o site Paradoxos Inexoráveis →</a><a href="https://aldenirfilho.github.io/PARADOXOS-INEXORAVEIS/#simulador" target="_blank" rel="noopener noreferrer">🎛️ Simulador de cenários</a><a href="https://aldenirfilho.github.io/intensivahub/flashcards/#paradoxos" target="_blank" rel="noopener noreferrer">🎴 Aba no Códice 360X</a></div>
-    <p class="uti360x-notice"><strong>Cenário ilustrativo:</strong> valores do material do autor (data-base 10/10/2026), não auditados e sem validação clínica ou regulatória. Estoque não é caixa, e o gargalo real é ter equipe.</p>
-  </div>
-  <div class="uti360x-features" aria-label="Números do estudo">
-    <div><strong>R$ 17,4 mi</strong><span>Obra por território de ~150 mil pessoas: 1 mini-UTI de 10 leitos + 4 centros de neurodiversidade.</span></div>
-    <div><strong>45.926 pacotes</strong><span>Ásia, África e América do Sul, com 459.260 leitos de UTI.</span></div>
-    <div><strong>183.704 centros</strong><span>Diagnóstico precoce de TDAH e outros transtornos do neurodesenvolvimento.</span></div>
-    <div><strong>US$ 97 bi</strong><span>Um trimestre de receita do setor de memória RAM citado no estudo.</span></div>
+
+    </details>
   </div>
 </section>
 
@@ -4362,6 +4298,7 @@ html.a11y-reduce-motion :is(.reveal,.reveal-l,.phase,.pipeline-step){opacity:1!i
     </div>
   </div>
 </section>
+
 <!-- ── BASTIDORES DO SISTEMA (recolhível; conteúdo preservado) ── -->
 <section class="backstage-360x" id="bastidores" aria-labelledby="bastidores-heading">
   <div class="shell">
@@ -4371,6 +4308,46 @@ html.a11y-reduce-motion :is(.reveal,.reveal-l,.phase,.pipeline-step){opacity:1!i
         <span class="backstage-title" id="bastidores-heading">⚙️ Como a plataforma funciona: Campo Total, circulação do conhecimento, roadmap e visitas</span>
         <span class="backstage-hint">abrir ▾</span>
       </summary>
+<!-- ── PORTAIS DA MISSÃO ───────────────────────────── -->
+<section id="portal-upgrade" class="portal-section" aria-labelledby="portal-heading">
+  <div class="shell">
+    <div class="reveal section-intro">
+      <div class="section-label">// comissão técnica · comunicação e evolução</div>
+      <h2 class="section-title" id="portal-heading">Comissão técnica AldenirMed 360X 🛰️</h2>
+      <p class="section-sub">O Portal Vivo registra a evolução do sistema. O Centro da Tripulação organiza preferências, métricas agregadas e comunicação protegida — coordenação fora do campo sem interferir no conteúdo clínico.</p>
+    </div>
+    <div class="portal-grid">
+
+      <a class="module-card portal-card mod-violet reveal" href="17_Portal_Vivo/index.html">
+        <div class="module-icon">🛰️</div>
+        <span class="card-state">Portal opcional</span>
+        <h3>UPGRADE contínuo do AldenirMed 360X</h3>
+        <p>Acompanhe novas ferramentas, correções, sessões atualizadas e marcos de evolução do sistema. O conteúdo clínico e de estudo recebido pelo chat segue para a Estação Radar Diário.</p>
+        <div class="module-tag-row">
+          <span class="module-tag">Evolução da plataforma</span>
+          <span class="module-tag">Histórico operacional</span>
+          <span class="module-tag">UPGRADE</span>
+        </div>
+        <span class="module-link" style="color:var(--violet)">Ver upgrades</span>
+      </a>
+
+      <a class="module-card portal-card mod-cyan reveal" href="18_Centro_Tripulacao/index.html">
+        <div class="module-icon">🧑‍🚀</div>
+        <span class="card-state">Portal da tripulação</span>
+        <h3>Centro da Tripulação</h3>
+        <p>Acompanhe o alcance agregado da missão, personalize sua experiência e use o canal de manifestações. O diretório com dados básicos permanece restrito ao comando autenticado.</p>
+        <div class="module-tag-row">
+          <span class="module-tag">Assinatura consentida</span>
+          <span class="module-tag">Métricas agregadas</span>
+          <span class="module-tag">Privacidade</span>
+        </div>
+        <span class="module-link" style="color:var(--cyan)">Entrar no centro</span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
 <!-- ── CAMPO TOTAL 4–3–3 ─────────────────────────── -->
 <section class="total-football-section" id="campo-total" aria-labelledby="campo-total-heading">
   <div class="shell">
@@ -4606,6 +4583,7 @@ html.a11y-reduce-motion :is(.reveal,.reveal-l,.phase,.pipeline-step){opacity:1!i
   </div>
 </section>
 
+<script>/* O Jornal saiu da página inicial: links antigos para #jornal-360 vão para a seção própria. */(()=>{const go=()=>{if(location.hash==="#jornal-360")location.replace(new URL("jornal-360/index.html",document.baseURI));};addEventListener("hashchange",go);go();})();</script>
 </main><!-- /main -->
 
 <!-- ── FOOTER ──────────────────────────────────────── -->

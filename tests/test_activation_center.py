@@ -134,13 +134,12 @@ class ActivationCenterTests(unittest.TestCase):
     def test_home_preserves_taxonomy_and_links_to_the_hub(self) -> None:
         portal_start = self.home.index('id="portal-upgrade"')
         stations_start = self.home.index('id="estacoes"')
-        modules_start = self.home.index('id="modulos"')
         self.assertEqual(
-            self.home[portal_start:stations_start].count('class="module-card'),
+            self.home[portal_start:self.home.index('id="campo-total"')].count('class="module-card'),
             2,
         )
         self.assertEqual(
-            self.home[stations_start:modules_start].count('class="module-card'),
+            self.home[stations_start:self.home.index('id="mapa"')].count('class="module-card'),
             2,
         )
         self.assertIn("Roadmap operacional", self.home)

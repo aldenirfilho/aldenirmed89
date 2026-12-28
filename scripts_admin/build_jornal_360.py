@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera a página pública do Jornal Diário 360 e o bloco da página inicial.
+"""Gera a página pública do Jornal Diário 360 (seção própria, fora da página inicial).
 
 Fonte única: ``jornal-360/data/edicoes.json``.
 
@@ -7,7 +7,8 @@ Como publicar uma nova edição (passo a passo curto):
   1. Copie os PDFs da edição para ``jornal-360/edicoes/``
      (Jornal_Diario_360_AAAA-MM-DD.pdf, Pilulas_do_Dia_360_AAAA-MM-DD.pdf e
      Arcanos_360_Sessao_Extra_AAAA-MM-DD.pdf).
-  2. Acrescente a edição no INÍCIO da lista ``edicoes`` do JSON.
+  2. Acrescente a edição no INÍCIO da lista ``edicoes`` do JSON (dias ainda sem PDF
+     podem ficar em ``acervoManchetes``; saem da lista quando a edição entra).
   3. Rode ``python3 scripts_admin/build_jornal_360.py``.
   4. Confira com ``python3 scripts_admin/build_jornal_360.py --check``.
 
@@ -33,9 +34,6 @@ PAGE = ROOT / "jornal-360/index.html"
 EDITIONS_DIR = ROOT / "jornal-360/edicoes"
 # PDFs servidos pelo repositório público (fora do artefato do Pages desde 30/11/2026).
 PDF_BASE = "https://github.com/aldenirfilho/aldenirmed89/blob/main/jornal-360/edicoes/"
-HOME = ROOT / "index.html"
-HOME_START = "<!-- JORNAL360:INICIO (gerado por scripts_admin/build_jornal_360.py) -->"
-HOME_END = "<!-- JORNAL360:FIM -->"
 PILL_ORDER = ("TEMI", "R3", "POCUS", "ECG", "VM")
 PILL_ICONS = {"TEMI": "🏆", "R3": "🩺", "POCUS": "🔊", "ECG": "🫀", "VM": "🫁"}
 FILE_LABELS = (
@@ -287,6 +285,25 @@ def edition_article(edition: dict, featured: bool) -> str:
     </article>"""
 
 
+def headline_archive(data: dict) -> str:
+    """Manchetes de edições cujo PDF ainda não está no repositório (chave ``acervoManchetes``)."""
+
+    published = {edition["data"] for edition in data["edicoes"]}
+    rows = "".join(
+        f'<li><b>{esc(short_date(item))} · nº {item["numero"]:03d}</b> {esc(item["manchetes"])}</li>'
+        for item in data.get("acervoManchetes", [])
+        if item["data"] not in published
+    )
+    if not rows:
+        return ""
+    return f"""
+      <details class="j360-corrections" id="manchetes-recentes">
+        <summary>🗞️ Manchetes das edições recentes sem PDF nesta página</summary>
+        <p>O PDF destas edições ainda não foi publicado aqui; ficam as manchetes de cada dia.</p>
+        <ul>{rows}</ul>
+      </details>"""
+
+
 def study_index(editions: list[dict]) -> str:
     head = "".join(f'<th scope="col">{PILL_ICONS[k]} {k}</th>' for k in PILL_ORDER)
     rows = []
@@ -364,7 +381,7 @@ background:var(--surf2);text-decoration:none;font-weight:700;line-height:1.2}
 .j360-arcanos li b{display:block;font:600 .72rem var(--mono);color:var(--violet);letter-spacing:.1em;text-transform:uppercase}
 .j360-pills li{display:grid;grid-template-columns:86px 1fr;gap:8px;align-items:start}
 .j360-pills b{font:700 .8rem var(--mono);color:var(--cyan);white-space:nowrap}
-.j360-corrections{margin-top:12px;border:1px dashed var(--brd);border-radius:12px;padding:8px 14px}
+.j360-corrections{margin:12px 0;border:1px dashed var(--brd);border-radius:12px;padding:8px 14px}
 .j360-corrections summary{cursor:pointer;font-weight:700;color:var(--gold)}
 .j360-corrections ul{margin:8px 0 2px;padding-left:18px}
 .j360-edition>details>summary{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:14px 18px;cursor:pointer;list-style:none}
@@ -428,7 +445,7 @@ def render_page(data: dict) -> str:
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Jornal Diário 360 · AldenirMed 360X</title>
-<meta name="description" content="Jornal Diário 360: 30 páginas por dia com notícias, pílulas de estudo (TEMI, R3, POCUS, ECG e VM), Esportes 360, educação financeira, Humor 360, Honra 360, Equilíbrio 360 e Arcanos 360, com as {count} edições mais recentes em PDF."/>
+<meta name="description" content="Jornal Diário 360: notícias, pílulas de estudo (TEMI, R3, POCUS, ECG e VM), Esportes 360, educação financeira, Humor 360, Honra 360, Equilíbrio 360 e Arcanos 360, com as {count} edições mais recentes em PDF."/>
 <meta name="theme-color" content="#020b1f"/>
 <meta name="color-scheme" content="dark light"/>
 <link rel="icon" type="image/x-icon" href="../assets/icons/360x-v1/favicon.ico" sizes="64x64"/>
@@ -453,7 +470,7 @@ def render_page(data: dict) -> str:
       <a href="#anteriores">🗂️ Edições</a>
       <a href="#indice-pilulas">💊 Pílulas</a>
       <a href="#sobre">ℹ️ Sobre</a>
-      <a href="../index.html#jornal-360">↩ Início</a>
+      <a href="../index.html">↩ Início</a>
     </nav>
     <button id="j360Dyslexic" type="button" aria-pressed="false" title="Ler com a fonte OpenDyslexic">Aa OpenDyslexic</button>
   </div>
@@ -463,7 +480,7 @@ def render_page(data: dict) -> str:
     <div class="wrap">
       <span class="kicker">Radar 360 Circunstancial · modo 360X Turbo · TEMI</span>
       <h1>📰 Jornal <span>Diário 360</span></h1>
-      <p class="lead">As notícias do dia em leitura TDAH-friendly, com pílulas de estudo para a UTI e a prova de título e a coluna Arcanos 360. Cada edição traz o jornal completo de 30 páginas, as Pílulas do Dia e os cadernos extras em PDF, além da versão em HTML para ler no celular. O <a href="app/index.html">app Jornal 360</a> guarda o acervo completo.</p>
+      <p class="lead">As notícias do dia em leitura TDAH-friendly, com pílulas de estudo para a UTI e a prova de título e a coluna Arcanos 360. Cada edição traz o jornal completo, as Pílulas do Dia e os cadernos extras em PDF, além da versão em HTML para ler no celular. O <a href="app/index.html">app Jornal 360</a> guarda o acervo completo.</p>
       <ul class="chips" aria-label="Destaques">
         <li>🗓️ Última edição: {esc(short_date(latest))} · nº {latest['numero']:03d}</li>
         <li>🗂️ {count} edições no arquivo</li>
@@ -480,13 +497,13 @@ def render_page(data: dict) -> str:
   <section class="band" id="cadernos" aria-labelledby="cadernos-title">
     <div class="wrap">
       <h2 class="band-title" id="cadernos-title">🧭 Cadernos da edição</h2>
-      <p class="lead">Cada edição de 30 páginas tem oito cadernos. Toque em um deles para abrir o da edição de {esc(short_date(latest))}.</p>
+      <p class="lead">Cada edição tem oito cadernos. Toque em um deles para abrir o da edição de {esc(short_date(latest))}.</p>
       {cadernos_list(latest, "./", "j360-cadernos")}
     </div>
   </section>
   <section class="band" id="anteriores" aria-labelledby="anteriores-title">
     <div class="wrap">
-      <h2 class="band-title" id="anteriores-title">🗂️ Edições anteriores</h2>{previous}
+      <h2 class="band-title" id="anteriores-title">🗂️ Edições anteriores</h2>{headline_archive(data)}{previous}
     </div>
   </section>
   <section class="band" id="indice-pilulas" aria-labelledby="indice-title">
@@ -520,54 +537,12 @@ def render_page(data: dict) -> str:
 """
 
 
-def render_home_block(data: dict) -> str:
-    editions = data["edicoes"]
-    latest = editions[0]
-    headlines = "".join(f"<li>{esc(item)}</li>" for item in latest["manchetes"][:4])
-    pills = "".join(
-        f'<li><b>{PILL_ICONS[key]} {key}</b> {esc(latest["pilulas"][key])}</li>'
-        for key in PILL_ORDER
-    )
-    previous = "".join(
-        f'<li><a href="jornal-360/index.html#{anchor(edition)}">'
-        f'<b>{esc(short_date(edition))}</b><span>nº {edition["numero"]:03d} · {esc(edition["temaDoDia"])}</span></a></li>'
-        for edition in editions[1:5]
-    )
-    return f"""{HOME_START}
-      <article class="j360-home-latest" aria-labelledby="j360HomeLatest">
-        <span class="j360-home-kicker">📰 Edição nº {latest['numero']:03d} · {esc(long_date(latest))}</span>
-        <h3 id="j360HomeLatest">Tema do dia: {esc(latest['temaDoDia'])}</h3>
-        <ul class="j360-home-headlines">{headlines}</ul>
-        <ul class="j360-home-pills" aria-label="Pílulas de estudo da edição">{pills}</ul>
-        {file_buttons(latest, "jornal-360/", compact=False)}
-      </article>
-      <aside class="j360-home-archive" aria-label="Edições anteriores do Jornal Diário 360">
-        <h3>🗂️ Edições anteriores</h3>
-        <ul>{previous}</ul>
-        <a class="j360-home-all" href="jornal-360/index.html">Ver todas as edições e o índice de pílulas →</a>
-      </aside>
-      <section class="j360-home-cadernos-wrap" aria-labelledby="j360HomeCadernos">
-        <h3 id="j360HomeCadernos">🧭 Cadernos da edição de hoje · 30 páginas</h3>
-        {cadernos_list(latest, "jornal-360/", "j360-home-cadernos")}
-      </section>
-      {HOME_END}"""
-
-
-def apply_home(html_text: str, block: str) -> str:
-    start = html_text.find(HOME_START)
-    end = html_text.find(HOME_END)
-    if start < 0 or end < 0 or end < start:
-        raise SystemExit("index.html: marcadores JORNAL360 ausentes")
-    return html_text[:start] + block + html_text[end + len(HOME_END):]
-
-
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--check", action="store_true", help="falha se os arquivos gerados estiverem desatualizados")
     args = parser.parse_args()
     data = load()
     page = render_page(data)
-    home = apply_home(HOME.read_text(encoding="utf-8"), render_home_block(data))
     app_json = render_app_json(data) if APP_JSON.parent.is_dir() else None
     if args.check:
         stale = []
@@ -575,8 +550,6 @@ def main() -> int:
             stale.append(str(APP_JSON.relative_to(ROOT)))
         if not PAGE.is_file() or PAGE.read_text(encoding="utf-8") != page:
             stale.append(str(PAGE.relative_to(ROOT)))
-        if HOME.read_text(encoding="utf-8") != home:
-            stale.append("index.html (bloco JORNAL360)")
         if stale:
             print("❌ Jornal Diário 360 desatualizado: " + ", ".join(stale))
             print("   Rode: python3 scripts_admin/build_jornal_360.py")
@@ -584,7 +557,6 @@ def main() -> int:
         print(f"✅ Jornal Diário 360 em dia: {len(data['edicoes'])} edição(ões).")
         return 0
     PAGE.write_text(page, encoding="utf-8")
-    HOME.write_text(home, encoding="utf-8")
     if app_json is not None:
         APP_JSON.write_text(app_json, encoding="utf-8")
     present = sum(

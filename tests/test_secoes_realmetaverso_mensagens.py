@@ -25,7 +25,7 @@ class SecoesRealmetaversoMensagensTest(unittest.TestCase):
         self.assertIn(f'href="{RMV_URL}"', HOME)
         self.assertIn('href="mensagens-que-importam/index.html"', HOME)
         order = [HOME.index('id="neurodiversidade-tdah"'), HOME.index('id="realmetaverso"'),
-                 HOME.index('id="mensagens-que-importam"'), HOME.index('id="auditoria-uti"')]
+                 HOME.index('id="mensagens-que-importam"'), HOME.index('id="creditos-autor"')]
         self.assertEqual(order, sorted(order))
 
     def test_pages_link_their_sites_and_each_other(self):
