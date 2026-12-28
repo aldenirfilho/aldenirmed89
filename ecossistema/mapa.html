@@ -56,8 +56,8 @@
         <label class="search-field" for="mapSearch">
           <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg>
           <span class="sr-only">Buscar projeto por nome ou assunto</span>
-          <input id="mapSearch" type="search" placeholder="Buscar projeto ou assunto…" autocomplete="off" aria-controls="mapNodes projectList">
-          <span class="search-hint" aria-hidden="true">Explorar</span>
+          <input id="mapSearch" type="search" maxlength="150" enterkeyhint="go" placeholder="Buscar projeto ou assunto…" autocomplete="off" aria-controls="mapNodes projectList">
+          <span class="search-hint" aria-hidden="true">Enter ↵</span>
         </label>
         <div class="view-switch" role="group" aria-label="Visualização dos projetos">
           <button id="mapView" type="button" aria-pressed="true" aria-controls="graphPanel"><svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17"><path d="m5 5 10 3M5 5l3 10m7-7-7 7"></path><circle cx="5" cy="5" r="2"></circle><circle cx="15" cy="8" r="2"></circle><circle cx="8" cy="15" r="2"></circle></svg>Mapa</button>
@@ -112,7 +112,11 @@
         </div>
 
         <aside id="mapDetails" class="map-details" aria-labelledby="detailTitle">
-          <div class="detail-heading"><span class="detail-indicator" aria-hidden="true"></span>UM PROJETO DE CADA VEZ</div>
+          <div class="detail-heading" id="detailOverview"><span class="detail-indicator" aria-hidden="true"></span>UM PROJETO DE CADA VEZ</div>
+          <div class="detail-heading detail-tools" id="detailTools" hidden>
+            <button type="button" id="returnProject" aria-controls="mapNodes projectList">← Voltar ao mapa</button>
+            <button type="button" id="returnSearch" aria-controls="mapSearch">Nova busca</button>
+          </div>
           <div id="detailBody" class="detail-body">
             <p class="detail-kicker">VISÃO DO CONJUNTO</p>
             <h2 id="detailTitle" class="detail-title">Sua próxima descoberta começa aqui.</h2>
@@ -141,25 +145,19 @@
             <li><a href="https://aldenirfilho.github.io/aldenirmed89/ecossistema/auditoria-uti/" target="_blank" rel="noopener noreferrer">Auditoria UTI · Turbo TEMI 360X <span aria-hidden="true">↗</span></a></li>
             <li><a href="https://aldenirfilho.github.io/antigravity-consultas/" target="_blank" rel="noopener noreferrer">Antigravity · Educação Médica <span aria-hidden="true">↗</span></a></li>
             <li><a href="https://aldenirfilho.github.io/aldenirmed89/ecossistema/agentes-habilidades/" target="_blank" rel="noopener noreferrer">Agentes e Habilidades · Catálogo 2026 <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://aldenirfilho.github.io/neurodiversidade-brasil/" target="_blank" rel="noopener noreferrer">DiversaMente <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://aldenirfilho.github.io/aldenirmed89/blog-plantao/" target="_blank" rel="noopener noreferrer">Blog de Plantão UTI <span aria-hidden="true">↗</span></a></li>
           </ul>
         </section>
         <section aria-labelledby="linksNature">
           <h3 id="linksNature"><span class="category-dot category-dot--nature" aria-hidden="true"></span>Ciência e natureza</h3>
           <ul>
-            <li><a href="https://aldenirfilho.github.io/aldenirmed89/ecossistema/ram-espelho-cerebro/" target="_blank" rel="noopener noreferrer">RAM, espelho e cérebro · Conexões 360X <span aria-hidden="true">↗</span></a></li>
-            <li><a href="https://aldenirfilho.github.io/aldenirmed89/ecossistema/misterios-antigos/" target="_blank" rel="noopener noreferrer">Mistérios Antigos 360X · Setor <span aria-hidden="true">↗</span></a></li>
-            <li><a href="https://aldenirfilho.github.io/aldenirmed89/ecossistema/misterios-antigos/codice-eras-perdidas/" target="_blank" rel="noopener noreferrer">Códice das Eras Perdidas · Mistérios Antigos 360X <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://aldenirfilho.github.io/projeto-360x-mundo/" target="_blank" rel="noopener noreferrer">Mundo 360X <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://aldenirfilho.github.io/neurodiversidade-brasil/" target="_blank" rel="noopener noreferrer">DiversaMente <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://aldenirfilho.github.io/realmetaverso/" target="_blank" rel="noopener noreferrer">Realmetaverso <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://aldenirfilho.github.io/biblia-sem-jaula-365/blog/" target="_blank" rel="noopener noreferrer">Bíblia sem Jaula 365 <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://aldenirfilho.github.io/bussola-da-honra-site/" target="_blank" rel="noopener noreferrer">Bússola da Honra <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://aldenirfilho.github.io/aldenirmed89/mensagens-que-importam/" target="_blank" rel="noopener noreferrer">Mensagens que Importam <span aria-hidden="true">↗</span></a></li>
-          <li><a href="https://aldenirfilho.github.io/aldenirmed89/blog-plantao/" target="_blank" rel="noopener noreferrer">Blog de Plantão UTI <span aria-hidden="true">↗</span></a></li>
             <li><a href="https://aldenirfilho.github.io/atlas-vivo-360x-pages/" target="_blank" rel="noopener noreferrer">Atlas Vivo 360X · Plantas <span aria-hidden="true">↗</span></a></li>
             <li><a href="https://aldenirfilho.github.io/atlas-vivo-360x-animais/" target="_blank" rel="noopener noreferrer">Animalia 360X <span aria-hidden="true">↗</span></a></li>
             <li><a href="https://aldenirfilho.github.io/aldenirmed89/apps/bolsa-ajuda-fauna/" target="_blank" rel="noopener noreferrer">Bolsa de Ajuda · Fauna 360° <span aria-hidden="true">↗</span></a></li>
             <li><a href="https://aldenirfilho.github.io/atlas-vivo-360x-rochas/" target="_blank" rel="noopener noreferrer">Geo 360X <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://aldenirfilho.github.io/aldenirmed89/ecossistema/ram-espelho-cerebro/" target="_blank" rel="noopener noreferrer">RAM, espelho e cérebro · Conexões 360X <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://aldenirfilho.github.io/aldenirmed89/ecossistema/misterios-antigos/codice-eras-perdidas/" target="_blank" rel="noopener noreferrer">Códice das Eras Perdidas · Mistérios Antigos 360X <span aria-hidden="true">↗</span></a></li>
           </ul>
         </section>
         <section aria-labelledby="linksCulture">
@@ -173,6 +171,12 @@
             <li><a href="https://aldenirfilho.github.io/INTUICAO-DECISIONAL/" target="_blank" rel="noopener noreferrer">Intuição · Guia Decisional <span aria-hidden="true">↗</span></a></li>
             <li><a href="https://aldenir-life-archive-360-demo.aldenirmed.chatgpt.site/" target="_blank" rel="noopener noreferrer">Life Archive 360 · Demonstração <span aria-hidden="true">↗</span></a></li>
             <li><a href="https://aldenirfilho.github.io/dragonballlegadoeterno/" target="_blank" rel="noopener noreferrer">Dragon Ball · Edição GitHub <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://aldenirfilho.github.io/aldenirmed89/ecossistema/misterios-antigos/" target="_blank" rel="noopener noreferrer">Mistérios Antigos 360X · Setor <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://aldenirfilho.github.io/projeto-360x-mundo/" target="_blank" rel="noopener noreferrer">Mundo 360X <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://aldenirfilho.github.io/realmetaverso/" target="_blank" rel="noopener noreferrer">Realmetaverso <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://aldenirfilho.github.io/biblia-sem-jaula-365/blog/" target="_blank" rel="noopener noreferrer">Bíblia sem Jaula 365 <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://aldenirfilho.github.io/bussola-da-honra-site/" target="_blank" rel="noopener noreferrer">Bússola da Honra <span aria-hidden="true">↗</span></a></li>
+            <li><a href="https://aldenirfilho.github.io/aldenirmed89/mensagens-que-importam/" target="_blank" rel="noopener noreferrer">Mensagens que Importam <span aria-hidden="true">↗</span></a></li>
           </ul>
         </section>
         <section aria-labelledby="linksCivic">

@@ -1,7 +1,7 @@
 "use strict";
 
 const CACHE_PREFIX = "antigravity-root-";
-const CACHE_NAME = `${CACHE_PREFIX}v71`;
+const CACHE_NAME = `${CACHE_PREFIX}v72`;
 // Índices mutáveis precisam refletir o último acervo, mantendo fallback offline.
 const LIBRARY_MANIFEST_PATHS = new Set([
   "biblioteca_catalogo.json",
@@ -42,11 +42,19 @@ const SHELL_ASSETS = [
   "./assets/aldenirmed89-mystic.css",
   "./assets/home-360x.css",
   "./assets/home-360x.js",
+  "./assets/site-navigation.js",
+  "./assets/site-navigation.css",
   "./assets/digital-focus.css",
   "./assets/digital-focus.js",
   "./assets/brand-360x/identity.css",
   "./assets/brand-360x/codice-aeroespacial.css",
   "./assets/brand-360x/logo-360x.webp",
+  "./ecossistema/index.html",
+  "./ecossistema/assets/styles.css?v=turbo-360x-20261228",
+  "./ecossistema/assets/app.js?v=20261228",
+  "./canal/index.html",
+  "./canal/data/aulas.json",
+  "./assets/icons/aldenirmed89-aerospace-orbital-192.png",
   "./ecossistema/painel.html",
   "./ecossistema/assets/painel.css",
   "./ecossistema/assets/painel.js",
@@ -98,8 +106,6 @@ const WARM_ASSETS = [
   "./18_Centro_Tripulacao/assets/daily-metrics.js?v=20261218",
   "./18_Centro_Tripulacao/assets/share.js",
   "./18_Centro_Tripulacao/data/daily-visits.json",
-  "./assets/site-navigation.css",
-  "./assets/site-navigation.js",
   "./02_Biblioteca_IA_Engine/data/biblioteca_ingestao_20260911.json",
   "./02_Biblioteca_IA_Engine/assets/local-folders.mjs?v=7de1bbf2284d29e5",
   "./02_Biblioteca_IA_Engine/assets/private-study-schema.mjs?v=56324c4420b8ed2a",
@@ -138,7 +144,6 @@ const WARM_ASSETS = [
   "./01_Modulos_Clinicos/Neuro_Semiologia_Topografica/index.html",
   "./01_Modulos_Clinicos/Neuro_Semiologia_Topografica/redirect.js",
   "./data/site_manifest.json",
-  "./ecossistema/index.html",
   "./ecossistema/assets/styles.css",
   "./ecossistema/assets/app.js",
   "./15_Radar_Cientifico/index.html",
@@ -389,7 +394,11 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(CACHE_NAME);
-      await cache.addAll(SHELL_ASSETS);
+      // Revalidar o núcleo nesta versão, inclusive nomes de arquivo sem versão.
+      const core = SHELL_ASSETS.map(path =>
+        new Request(new URL(path, self.registration.scope), { cache: "reload" })
+      );
+      await cache.addAll(core);
       await Promise.allSettled(
         WARM_ASSETS.map((asset) => cache.add(asset))
       );
@@ -412,33 +421,55 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-async function networkFirst(request, cachedPage) {
+// Falhas locais de armazenamento não devem descartar uma resposta válida da rede.
+async function saveResponse(request, response) {
+  try {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.put(request, response.clone());
+  } catch (_) {
+    // Sem espaço ou acesso ao armazenamento. A resposta original segue para a página.
+  }
+}
+
+async function cachedResponse(request) {
+  try {
+    const cache = await caches.open(CACHE_NAME);
+    return await cache.match(request);
+  } catch (_) {
+    return undefined;
+  }
+}
+
+async function networkFirst(request, url) {
   try {
     const response = await fetch(request);
-    if (response.ok) {
-      const cache = await caches.open(CACHE_NAME);
-      await cache.put(request, response.clone());
-    }
+    // Consultas e identificadores pertencem à navegação, não às chaves do cache.
+    if (response.ok && !url.search) await saveResponse(request, response);
     return response;
-  } catch (_) {
-    return (
-      (await caches.match(request)) ||
-      (cachedPage && await caches.match(cachedPage)) ||
-      (await caches.match("./offline.html"))
-    );
+  } catch (error) {
+    // O navegador mantém a consulta para a página estática aplicar os filtros.
+    const page = new URL(url.href);
+    page.search = "";
+    page.hash = "";
+    const cached = await cachedResponse(page.href);
+    if (cached) return cached;
+    if (page.pathname.endsWith("/")) {
+      const index = await cachedResponse(new URL("index.html", page).href);
+      if (index) return index;
+    }
+    const offline = await cachedResponse("./offline.html");
+    if (offline) return offline;
+    throw error;
   }
 }
 
 async function cacheFirst(request) {
   if (request.headers.has("range")) return fetch(request);
-  const cached = await caches.match(request);
+  const cached = await cachedResponse(request);
   if (cached) return cached;
 
   const response = await fetch(request);
-  if (response.ok && response.type === "basic") {
-    const cache = await caches.open(CACHE_NAME);
-    await cache.put(request, response.clone());
-  }
+  if (response.ok && response.type === "basic") await saveResponse(request, response);
   return response;
 }
 
@@ -447,14 +478,13 @@ function networkOnlyDownload(request) {
 }
 
 async function freshManifest(request) {
-  const cache = await caches.open(CACHE_NAME);
   try {
     const response = await fetch(request, { cache: "no-store" });
     if (!response.ok) throw new Error("Manifest unavailable");
-    await cache.put(request, response.clone());
+    await saveResponse(request, response);
     return response;
   } catch (error) {
-    const cached = await cache.match(request);
+    const cached = await cachedResponse(request);
     if (cached) return cached;
     throw error; // A manifest request must never receive the HTML offline page.
   }
@@ -479,6 +509,7 @@ self.addEventListener("fetch", (event) => {
       url.pathname.endsWith("/15_Radar_Cientifico/data/radar-history.json") ||
       url.pathname.endsWith("/data/site-analytics.json") ||
       url.pathname.startsWith(new URL("18_Centro_Tripulacao/feeds/", self.registration.scope).pathname) ||
+      url.pathname.endsWith("/canal/data/aulas.json") ||
       url.pathname.endsWith("/blog-plantao/data/posts.json") ||
       url.pathname.endsWith("/blog-plantao/data/posts.en.json") ||
       url.pathname.endsWith("/18_Centro_Tripulacao/data/daily-visits.json") ||
@@ -499,11 +530,7 @@ self.addEventListener("fetch", (event) => {
   }
 
   if (request.mode === "navigate") {
-    const temiPage = new URL(TEMI_800_PAGE, self.registration.scope);
-    // A busca abre a questão pela query, mas só a página canônica vem no pré-cache.
-    const cachedPage = url.pathname === temiPage.pathname && url.searchParams.has("qid")
-      ? temiPage.href : undefined;
-    event.respondWith(networkFirst(request, cachedPage));
+    event.respondWith(networkFirst(request, url));
     return;
   }
 

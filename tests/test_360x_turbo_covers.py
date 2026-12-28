@@ -46,7 +46,7 @@ class TurboCoversTests(unittest.TestCase):
         self.assertIn('prefers-reduced-motion:reduce',css)
         self.assertIn('object-fit:contain',css)
         self.assertIn('html[data-theme="light"] .site-card',css)
-        self.assertIn('styles.css?v=turbo-360x-20261022',(PAGE/'index.html').read_text())
+        self.assertIn('styles.css?v=turbo-360x-20261228',(PAGE/'index.html').read_text())
     def test_new_public_art_is_registered_with_evidence(self):
         registry=json.loads((ROOT/'data/editorial/registry.json').read_text())
         item=next(i for i in registry['items'] if i['id']=='universo-360x-capas-turbo-20261022')
