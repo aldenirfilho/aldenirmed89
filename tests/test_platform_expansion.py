@@ -119,14 +119,14 @@ class AccessiblePwaTests(unittest.TestCase):
         self.assertIn('name="apple-mobile-web-app-capable" content="yes"', home)
         # Marca visível atualizada para AldenirMed 360X em 16/11/2026 (pedido do autor).
         self.assertIn('name="apple-mobile-web-app-title" content="AldenirMed 360X"', home)
-        self.assertIn('const CACHE_NAME = `${CACHE_PREFIX}v71`', worker)
+        self.assertIn('const CACHE_NAME = `${CACHE_PREFIX}v72`', worker)
         self.assertIn("await self.skipWaiting()", worker)
         self.assertIn("await self.clients.claim()", worker)
         range_guard = 'if (request.headers.has("range")) return fetch(request);'
         self.assertIn(range_guard, worker)
         self.assertLess(
             worker.index(range_guard),
-            worker.index("const cached = await caches.match(request);"),
+            worker.index("const cached = await cachedResponse(request);"),
         )
         self.assertIn('new URL("./downloads/", self.registration.scope)', worker)
         self.assertIn('cache: "no-store"', worker)

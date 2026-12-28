@@ -82,11 +82,14 @@
   }
 
   function matchingProjects() {
-    const query = fold(state.query);
-    return state.projects.filter((project) =>
-      (state.category === "all" || categoryFor(project).id === state.category) &&
-      (!query || fold([project.title, project.originalTitle, project.description, project.subtitle, project.category].join(" ")).includes(query))
-    );
+    const words = fold(state.query).split(/[\s·/–—-]+/).filter(Boolean);
+    return state.projects.filter((project) => {
+      if (state.category !== "all" && categoryFor(project).id !== state.category) return false;
+      if (!words.length) return true;
+      const content = fold([project.id, project.title, project.originalTitle, project.short, project.description,
+        project.subtitle, project.category].join(" "));
+      return words.every((word) => content.includes(word));
+    });
   }
 
   function externalLink(project, className, short = false) {
@@ -99,15 +102,19 @@
     return link;
   }
 
-  function updateHash() {
+  function updateHash(rememberProject = false) {
     const params = new URLSearchParams();
     if (state.selected) params.set("projeto", state.selected);
     if (state.category !== "all") params.set("area", state.category);
     if (state.query) params.set("busca", state.query);
     if (state.view === "list") params.set("vista", "lista");
+    else if (matchMedia("(max-width: 700px)").matches) params.set("vista", "mapa");
     const hash = params.toString();
-    try { history.replaceState(null, "", `${location.pathname}${location.search}${hash ? `#${hash}` : ""}`); }
-    catch (_) { /* Pré-visualizações locais podem não permitir History API. */ }
+    try {
+      const url = `${location.pathname}${location.search}${hash ? `#${hash}` : ""}`;
+      if (rememberProject) history.pushState(null, "", url);
+      else history.replaceState(null, "", url);
+    } catch (_) { /* Pré-visualizações locais podem não permitir History API. */ }
   }
 
   function readHash() {
@@ -115,7 +122,8 @@
     state.selected = state.projects.some((project) => project.id === params.get("projeto")) ? params.get("projeto") : null;
     state.category = state.categories.some((category) => category.id === params.get("area")) ? params.get("area") : "all";
     state.query = clean(params.get("busca"), 150);
-    if (params.has("vista")) state.view = params.get("vista") === "lista" ? "list" : "map";
+    state.view = params.has("vista") ? (params.get("vista") === "lista" ? "list" : "map")
+      : (matchMedia("(max-width: 700px)").matches ? "list" : "map");
     if (state.selected && !matchingProjects().some((project) => project.id === state.selected)) {
       state.category = "all"; state.query = "";
     }
@@ -156,19 +164,29 @@
   function focusDetails() {
     const heading = byId("detailTitle");
     heading.focus({preventScroll: true});
-    if (matchMedia("(max-width: 1080px)").matches) byId("mapDetails").scrollIntoView({block: "start", behavior: "auto"});
+    byId("mapDetails").scrollIntoView({block: "start", behavior: "auto"});
+  }
+
+  function focusProject(id) {
+    const item = byId(state.view === "list" ? `row-${id}` : `node-${id}`);
+    if (!item) return;
+    if (state.view === "map") revealNode(id);
+    item.focus({preventScroll: true});
+    item.scrollIntoView({block: "center", behavior: "auto"});
   }
 
   function selectProject(id, focusDetail = false) {
     if (!state.projects.some((project) => project.id === id)) return;
+    const rememberProject = state.selected !== id;
     state.selected = id;
     let refit = false;
     if (!matchingProjects().some((project) => project.id === id)) {
       state.category = "all"; state.query = ""; byId("mapSearch").value = ""; refit = true;
     }
     render(refit);
-    updateHash();
-    if (focusDetail || matchMedia("(max-width: 1080px)").matches) focusDetails();
+    updateHash(rememberProject);
+    if (focusDetail || matchMedia("(max-width: 1080px)").matches ||
+        byId("detailTitle").getBoundingClientRect().top < 0) focusDetails();
   }
 
   function reset() {
@@ -185,6 +203,7 @@
       row.style.setProperty("--category-color", categoryColor(categoryFor(project)));
       const button = make("button", null, "project-row-button");
       button.type = "button";
+      button.id = `row-${project.id}`;
       button.dataset.project = project.id;
       button.setAttribute("aria-pressed", String(state.selected === project.id));
       button.setAttribute("aria-controls", "detailBody");
@@ -220,9 +239,9 @@
         svg("text", {class: "node-title", x: 14, y: 23}, title),
         svg("text", {class: "node-subtitle", x: 14, y: 41}, subtitle));
     }
-    group.addEventListener("click", action);
+    group.addEventListener("click", () => action(false));
     group.addEventListener("keydown", (event) => {
-      if (["Enter", " "].includes(event.key)) { event.preventDefault(); event.stopPropagation(); action(); }
+      if (["Enter", " "].includes(event.key)) { event.preventDefault(); event.stopPropagation(); action(true); }
       else if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(event.key)) {
         event.preventDefault(); event.stopPropagation(); focusNeighbor(key, event.key);
       }
@@ -259,7 +278,7 @@
         const active = project.id === state.selected;
         edgePath(`M${x + 105} 240 L${x + 105} 251 Q${x + 105} 260 ${x + 96} 260 L${x - 12} 260 Q${x - 22} 260 ${x - 22} 270 L${x - 22} ${y + 17.5} Q${x - 22} ${y + 27.5} ${x - 12} ${y + 27.5} L${x} ${y + 27.5}`,
           active ? "map-edge--active" : state.selected && !related.has(project.id) ? "map-edge--muted" : "", categoryColor(category));
-        const group = node(project.id, "project", x, y, 210, 55, project.short, project.subtitle, category, () => selectProject(project.id));
+        const group = node(project.id, "project", x, y, 210, 55, project.short, project.subtitle, category, (keyboard) => selectProject(project.id, keyboard));
         group.setAttribute("aria-label", `${project.title}, ${project.category}, conhecer projeto`);
         if (state.selected && !active && !related.has(project.id)) group.classList.add("is-muted");
       });
@@ -306,13 +325,19 @@
       if (primary * sign > 5 && candidate < score) { best = id; score = candidate; }
     });
     if (best) {
-      const position = state.positions.get(best);
+      revealNode(best);
       byId(`node-${best}`).focus({preventScroll: true});
-      if (position.x < state.box.x || position.x + position.w > state.box.x + state.box.w || position.y < state.box.y || position.y + position.h > state.box.y + state.box.h) {
-        state.box.x = position.x + position.w / 2 - state.box.w / 2;
-        state.box.y = position.y + position.h / 2 - state.box.h / 2;
-        applyBox();
-      }
+      byId(`node-${best}`).scrollIntoView({block: "nearest"});
+    }
+  }
+
+  function revealNode(id) {
+    const position = state.positions.get(id);
+    if (position && (position.x < state.box.x || position.x + position.w > state.box.x + state.box.w ||
+        position.y < state.box.y || position.y + position.h > state.box.y + state.box.h)) {
+      state.box.x = position.x + position.w / 2 - state.box.w / 2;
+      state.box.y = position.y + position.h / 2 - state.box.h / 2;
+      applyBox();
     }
   }
 
@@ -320,6 +345,8 @@
     const holder = byId("detailBody");
     holder.replaceChildren();
     const project = selectedProject();
+    if (byId("detailOverview")) byId("detailOverview").hidden = Boolean(project);
+    if (byId("detailTools")) byId("detailTools").hidden = !project;
     const heading = make("h2", project ? project.title : state.category === "all" ? "Sua próxima descoberta começa aqui." : state.categories.find((category) => category.id === state.category).title, "detail-title");
     heading.id = "detailTitle"; heading.tabIndex = -1;
     if (!project) {
@@ -332,7 +359,12 @@
         button.style.setProperty("--category-color", categoryColor(category));
         const dot = make("span", null, "category-dot"); dot.setAttribute("aria-hidden", "true");
         button.append(dot, make("span", category.title), make("small", String(state.projects.filter((item) => item.category === category.title).length)));
-        button.addEventListener("click", () => { filterCategory(category.id); focusDetails(); });
+        button.addEventListener("click", () => {
+          filterCategory(category.id);
+          const first = matchingProjects()[0];
+          if (first) focusProject(first.id);
+          else byId("mapSearch").focus();
+        });
         choices.append(button);
       });
       holder.append(choices, make("p", "Selecione um projeto para descobrir afinidades e abrir seu site. A lista oferece os mesmos caminhos.", "detail-note"));
@@ -381,6 +413,7 @@
   }
 
   function syncView() {
+    if (byId("returnProject")) byId("returnProject").textContent = state.view === "list" ? "← Voltar à lista" : "← Voltar ao mapa";
     byId("graphPanel").hidden = state.view !== "map";
     byId("listPanel").hidden = state.view !== "list";
     byId("mapView").setAttribute("aria-pressed", String(state.view === "map"));
@@ -395,7 +428,9 @@
     renderFilters(); renderGraph(projects); renderList(projects); renderDetails(); syncView();
     const areas = new Set(projects.map((project) => project.category)).size;
     byId("mapCount").textContent = `${projects.length} de ${state.projects.length} projetos · ${areas} ${areas === 1 ? "área" : "áreas"}${state.selected ? ` · ${selectedProject().title} selecionado` : ""}`;
-    byId("mapHelp").textContent = state.selected ? "Tracejadas: afinidades do projeto selecionado. Arraste para mover." : "Selecione um projeto. Arraste para mover; use +/− para ampliar.";
+    byId("mapHelp").textContent = state.selected && state.affinities
+      ? "As linhas tracejadas mostram afinidades. Arraste para mover."
+      : "Selecione um projeto. Arraste para mover e use +/− para ampliar.";
     if (refit) fit();
     syncThemeButton();
   }
@@ -475,8 +510,20 @@
   }
 
   function bindControls() {
+    byId("returnProject")?.addEventListener("click", () => focusProject(state.selected));
+    byId("returnSearch")?.addEventListener("click", () => {
+      reset();
+      byId("mapSearch").focus();
+    });
     byId("mapSearch").addEventListener("input", (event) => {
       state.query = clean(event.target.value, 150); state.selected = null; render(true); updateHash();
+    });
+    byId("mapSearch").addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" || event.isComposing || !state.ready) return;
+      event.preventDefault();
+      const results = matchingProjects();
+      if (results.length === 1) selectProject(results[0].id, true);
+      else if (results.length) focusProject(results[0].id);
     });
     byId("mapReset").addEventListener("click", reset);
     byId("mapTheme").addEventListener("click", () => {
@@ -486,13 +533,17 @@
     byId("mapView").addEventListener("click", () => { state.view = "map"; syncView(); updateHash(); });
     byId("listView").addEventListener("click", () => { state.view = "list"; syncView(); updateHash(); });
     byId("mapRelatedToggle").addEventListener("change", (event) => {
-      state.affinities = event.target.checked; renderGraph(matchingProjects());
+      state.affinities = event.target.checked; render();
     });
     byId("mapZoomIn").addEventListener("click", () => zoom(1.2));
     byId("mapZoomOut").addEventListener("click", () => zoom(1 / 1.2));
     byId("mapFit").addEventListener("click", fit);
     window.addEventListener("hashchange", () => {
-      if (state.ready) { readHash(); render(true); if (state.selected) focusDetails(); }
+      if (!state.ready || (location.hash && !location.hash.includes("="))) return;
+      const previous = state.selected;
+      readHash(); render(true);
+      if (state.selected) focusDetails();
+      else if (previous) focusProject(previous);
     });
     bindMapMovement(); syncThemeButton();
   }
@@ -506,7 +557,7 @@
       const [directory, metadata] = await Promise.all(responses.map((response) => response.json()));
       loadData(directory, metadata);
       state.ready = true; readHash(); render(true);
-      byId("mapFallback").open = false;
+      byId("mapFallback").open = location.hash === "#mapFallback";
       if (state.selected) focusDetails();
     } catch (_) {
       byId("mapError").textContent = "O mapa não carregou. Você pode abrir todos os projetos pelos links abaixo ou recarregar a página.";

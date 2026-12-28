@@ -320,7 +320,7 @@ class WeeklyProtectiveReviewTests(unittest.TestCase):
         self.assertIn("issues: write", workflow)
         self.assertIn("persist-credentials: false", workflow)
         self.assertIn("weekly_protective_review.py", workflow)
-        self.assertIn("upload-artifact@v4", workflow)
+        self.assertIn("upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2", workflow)
         self.assertIn("retention-days: 90", workflow)
         self.assertIn(
             "[Laudo semanal] Revisão protetiva ",

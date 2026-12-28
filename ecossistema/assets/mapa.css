@@ -181,6 +181,10 @@ h1 em { font-family: Georgia, "Times New Roman", serif; font-weight: 400; color:
 
 .map-details { display: flex; flex-direction: column; min-width: 0; background: var(--detail-surface); border-left: 1px solid var(--map360-line); }
 .detail-heading { display: flex; align-items: center; gap: 8px; min-height: 58px; padding: 12px 25px; border-bottom: 1px solid var(--line-soft); color: var(--subtle); font-size: 9px; letter-spacing: 1.55px; }
+.map-details { scroll-margin-top: 12px; }
+.map-details .detail-tools { justify-content: space-between; flex-wrap: wrap; padding: 6px 18px; }
+.detail-tools button { min-height: 44px; padding: 0 4px; color: var(--map360-accent); font-size: 13px; font-weight: 500; background: transparent; border: 0; }
+.detail-tools button:hover { text-decoration: underline; }
 .detail-indicator { width: 5px; height: 5px; background: var(--map360-accent); border-radius: 50%; }
 .detail-body { flex: 1; padding: 32px 26px 28px; overflow-wrap: anywhere; }
 .detail-kicker { margin: 0 0 14px; color: var(--category-color, var(--map360-accent)); font-size: 10px; font-weight: 500; letter-spacing: 1.5px; }
@@ -218,6 +222,7 @@ h1 em { font-family: Georgia, "Times New Roman", serif; font-weight: 400; color:
 .project-row { display: flex; align-items: stretch; gap: 16px; padding: 3px 0; border-bottom: 1px solid var(--line-soft); }
 .project-row-button { display: flex; flex: 1; align-items: center; gap: 11px; min-width: 0; min-height: 67px; padding: 10px 4px; border: 0; background: transparent; text-align: left; font-size: 13px; line-height: 1.5; }
 .project-row-button strong { font-weight: 500; }
+.project-row-button span { overflow-wrap: anywhere; }
 .project-row-button small { display: block; color: var(--map360-muted); font-size: 10px; }
 .project-row-button:hover, .project-row.is-selected .project-row-button { color: var(--map360-accent); }
 .project-row-link { align-self: center; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; min-width: 44px; padding: 5px 10px; color: var(--map360-muted); font-size: 11px; text-decoration: none; white-space: nowrap; }
@@ -300,6 +305,7 @@ h1 em { font-family: Georgia, "Times New Roman", serif; font-weight: 400; color:
   .map-explorer { padding-top: 18px; }
   .explorer-toolbar { flex-wrap: wrap; gap: 12px; }
   .search-field { width: 100%; }
+  .search-field input { font-size: 16px; }
   .search-hint { display: none; }
   .view-switch { width: 100%; }
   .view-switch button { flex: 1; min-height: 44px; }
