@@ -1,5 +1,10 @@
 # Changelog — RespiraSense ICU
 
+## v3.4.0
+
+- Versão em inglês em `en/`, gerada da página em português por `scripts_admin/build_english_respira.py`: mesmas contas, só o texto muda.
+- Botão de troca de idioma e uso offline nas duas línguas.
+
 ## v3.3.0
 
 - Campo vazio deixa de contar como zero: acabam os falsos alertas de choque e hipoxemia.

@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<!-- gerado por scripts_admin/build_english_respira.py a partir de respiracrit.html; edite a página em português e data/i18n/respira.en.json -->
+<base href="../">
+<link rel="canonical" href="https://aldenirfilho.github.io/aldenirmed89/01_Modulos_Clinicos/Ventilacao_Mecanica/en/respiracrit.html">
+<link rel="alternate" hreflang="pt-BR" href="https://aldenirfilho.github.io/aldenirmed89/01_Modulos_Clinicos/Ventilacao_Mecanica/respiracrit.html">
+<link rel="alternate" hreflang="en" href="https://aldenirfilho.github.io/aldenirmed89/01_Modulos_Clinicos/Ventilacao_Mecanica/en/respiracrit.html">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="theme-color" content="#060a0f"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<title>RespiraCrit — Smart Respiratory Support | Dr. Aldenir Rocha</title>
+<script>
+(() => {
+  try {
+    const saved = JSON.parse(localStorage.getItem('antigravity:a11y:v1') || '{}');
+    const prefs = saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {};
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    const statusMeta = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+    if (prefs.contrast === true) {
+      document.documentElement.classList.add('a11y-contrast');
+      document.documentElement.style.colorScheme = 'dark';
+      themeMeta.content = '#000000';
+      statusMeta.content = 'black-translucent';
+    } else if (
+      prefs.theme === 'light' ||
+      (prefs.theme === 'system' && matchMedia('(prefers-color-scheme: light)').matches) ||
+      (!['dark', 'light', 'system'].includes(prefs.theme) && prefs.clarity === true)
+    ) {
+      document.documentElement.classList.add('a11y-light');
+      document.documentElement.style.colorScheme = 'light';
+      themeMeta.content = '#ffffff';
+      statusMeta.content = 'default';
+    }
+  } catch (_) {
+    // Preferência inválida não deve impedir a abertura do módulo.
+  }
+})();
+</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&family=Syne:wght@400;600;700;800&display=swap');
+:root {
+  color-scheme:dark;
+  --bg:#060a0f;--s1:#0b1018;--s2:#111820;--s3:#18222e;--border:#1e2d3d;
+  --border2:#2a3f55;--text:#c8d8e8;--muted:#5a7a95;--dim:#3a5570;
+  --acc:#00d4ff;--acc2:#00ff88;--acc3:#ff6b35;--acc4:#b44fff;--warn:#ffc107;--danger:#ff4757;
+  --chart-bg:#18222e;--chart-grid:#1e2d3d;--chart-text:#00d4ff;--chart-muted:#5a7a95;
+  --chart-pressure:#00d4ff;--chart-flow:#00ff88;--chart-volume:#b44fff;
+  --chart-loop:#ffc107;--chart-loop-grid:rgba(255,193,7,0.2);
+  --font:'JetBrains Mono',monospace;--syne:'Syne',sans-serif;
+  --r:6px;--r2:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:13px;line-height:1.6;min-height:100vh;overflow-x:hidden}
+::-webkit-scrollbar{width:4px;height:4px}::-webkit-scrollbar-track{background:var(--s1)}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+
+/* HEADER */
+.hdr{background:var(--s1);border-bottom:1px solid var(--border);padding:10px 20px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:200}
+.hdr-logo{font-family:var(--syne);font-size:18px;font-weight:800;color:var(--acc);letter-spacing:-0.02em;white-space:nowrap}
+.hdr-logo span{color:var(--acc2)}
+.hdr-sub{font-size:10px;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase}
+.hdr-spacer{flex:1}
+.hdr-badge{font-size:10px;padding:3px 10px;border-radius:20px;border:1px solid;letter-spacing:0.05em}
+.badge-live{border-color:var(--acc2);color:var(--acc2);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+.badge-temi{border-color:var(--acc4);color:var(--acc4)}
+
+/* NAV TABS */
+.nav{background:var(--s1);border-bottom:1px solid var(--border);display:flex;overflow-x:auto;gap:0;padding:0 20px}
+.nav-tab{padding:10px 18px;font-family:var(--font);font-size:11px;color:var(--muted);border:none;background:transparent;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;letter-spacing:0.05em;transition:all 0.15s}
+.nav-tab:hover{color:var(--text)}
+.nav-tab.active{color:var(--acc);border-bottom-color:var(--acc)}
+
+/* PANELS */
+.panel{display:none;padding:16px 20px;min-height:calc(100vh - 100px)}
+.panel.active{display:block}
+
+/* GRID LAYOUTS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.gcols{display:grid;grid-template-columns:340px 1fr;gap:14px}
+.gcols3{display:grid;grid-template-columns:280px 1fr 320px;gap:12px}
+
+/* CARDS */
+.card{background:var(--s1);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden}
+.card-head{padding:10px 14px;background:var(--s2);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted)}
+.card-head .icon{font-size:13px}
+.card-head .htitle{color:var(--text);font-size:11px;font-weight:500}
+.card-body{padding:14px}
+
+/* INPUTS */
+.inp-group{margin-bottom:10px}
+.inp-label{font-size:10px;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.inp-label .unit{color:var(--dim);font-size:9px}
+.inp{width:100%;background:var(--s2);border:1px solid var(--border);border-radius:var(--r);padding:7px 10px;color:var(--text);font-family:var(--font);font-size:13px;outline:none;transition:border-color 0.15s}
+.inp:focus{border-color:var(--acc)}
+.inp-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.inp-row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+select.inp{cursor:pointer}
+select.inp option{background:var(--s2)}
+
+/* METRIC CARDS */
+.metric{background:var(--s2);border:1px solid var(--border);border-radius:var(--r);padding:10px 12px;text-align:center}
+.metric-val{font-size:22px;font-weight:600;font-family:var(--syne)}
+.metric-lbl{font-size:9px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-top:2px}
+.metric-status{font-size:9px;margin-top:3px;padding:1px 8px;border-radius:20px;display:inline-block}
+.ok{color:var(--acc2);background:rgba(0,255,136,0.08);border:1px solid rgba(0,255,136,0.2)}
+.warn{color:var(--warn);background:rgba(255,193,7,0.08);border:1px solid rgba(255,193,7,0.2)}
+.danger{color:var(--danger);background:rgba(255,71,87,0.08);border:1px solid rgba(255,71,87,0.2)}
+.info{color:var(--acc);background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2)}
+.purple{color:var(--acc4);background:rgba(180,79,255,0.08);border:1px solid rgba(180,79,255,0.2)}
+
+/* CONDUCT BOX */
+.conduct-box{border-radius:var(--r2);padding:14px 16px;margin-bottom:10px;border-left:3px solid}
+.conduct-escalate{background:rgba(255,71,87,0.06);border-color:var(--danger)}
+.conduct-maintain{background:rgba(255,193,7,0.06);border-color:var(--warn)}
+.conduct-deescalate{background:rgba(0,255,136,0.06);border-color:var(--acc2)}
+.conduct-action{background:rgba(0,212,255,0.06);border-color:var(--acc)}
+.conduct-title{font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px}
+.conduct-items{list-style:none}
+.conduct-items li{padding:3px 0;font-size:12px;display:flex;align-items:flex-start;gap:8px}
+.conduct-items li::before{content:'→';color:var(--acc);flex-shrink:0;margin-top:1px}
+
+/* BUTTONS */
+.btn{padding:8px 16px;border-radius:var(--r);border:1px solid;font-family:var(--font);font-size:11px;cursor:pointer;letter-spacing:0.05em;transition:all 0.15s}
+.btn-acc{background:rgba(0,212,255,0.1);border-color:var(--acc);color:var(--acc)}
+.btn-acc:hover{background:rgba(0,212,255,0.2)}
+.btn-green{background:rgba(0,255,136,0.1);border-color:var(--acc2);color:var(--acc2)}
+.btn-green:hover{background:rgba(0,255,136,0.2)}
+.btn-danger{background:rgba(255,71,87,0.1);border-color:var(--danger);color:var(--danger)}
+.btn-danger:hover{background:rgba(255,71,87,0.2)}
+.btn-purple{background:rgba(180,79,255,0.1);border-color:var(--acc4);color:var(--acc4)}
+.btn-purple:hover{background:rgba(180,79,255,0.2)}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+/* ALERT BOXES */
+.alert{border-radius:var(--r);padding:10px 12px;font-size:12px;line-height:1.6;margin-bottom:8px}
+.alert-danger{background:rgba(255,71,87,0.1);border:1px solid rgba(255,71,87,0.3);color:#ff8a94}
+.alert-warn{background:rgba(255,193,7,0.1);border:1px solid rgba(255,193,7,0.3);color:#ffd54f}
+.alert-ok{background:rgba(0,255,136,0.08);border:1px solid rgba(0,255,136,0.25);color:#66ffb2}
+.alert-info{background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.25);color:#66e8ff}
+.alert-purple{background:rgba(180,79,255,0.08);border:1px solid rgba(180,79,255,0.25);color:#cf9fff}
+
+/* TABLE */
+table{width:100%;border-collapse:collapse;font-size:11px}
+th{background:var(--s2);padding:7px 10px;text-align:left;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border)}
+td{padding:7px 10px;border-bottom:1px solid var(--border);color:var(--text)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--s2)}
+
+/* SCALE BARS */
+.scalebar{height:8px;border-radius:4px;background:var(--s3);overflow:hidden;margin-top:4px}
+.scalefill{height:100%;border-radius:4px;transition:width 0.5s}
+
+/* WAVEFORM SVG */
+.waveform-container{background:var(--s2);border:1px solid var(--border);border-radius:var(--r);padding:8px;overflow:hidden}
+canvas{display:block;width:100%}
+
+/* FORMULA CARDS */
+.formula-card{background:var(--s2);border:1px solid var(--border);border-radius:var(--r);padding:12px;margin-bottom:8px}
+.formula-name{font-size:11px;color:var(--acc);font-weight:600;margin-bottom:4px}
+.formula-eq{font-family:var(--font);font-size:12px;color:var(--text);background:var(--s3);padding:6px 10px;border-radius:var(--r);border-left:2px solid var(--acc);margin:4px 0}
+.formula-note{font-size:10px;color:var(--muted);margin-top:3px}
+
+/* BERLIN STAGES */
+.berlin-bar{display:flex;border-radius:var(--r);overflow:hidden;margin:8px 0;height:28px}
+.berlin-mild{background:rgba(255,193,7,0.3);flex:1;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--warn)}
+.berlin-mod{background:rgba(255,107,53,0.3);flex:1;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--acc3)}
+.berlin-sev{background:rgba(255,71,87,0.3);flex:1;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--danger)}
+.berlin-marker{position:absolute;width:2px;background:white;height:28px;transition:left 0.5s}
+
+/* SUPPORT LADDER */
+.ladder{display:flex;flex-direction:column;gap:4px}
+.ladder-item{padding:7px 12px;border-radius:var(--r);border:1px solid var(--border);font-size:11px;display:flex;align-items:center;gap:8px;transition:all 0.2s}
+.ladder-item.active{border-color:var(--acc);background:rgba(0,212,255,0.08);color:var(--acc)}
+.ladder-item.past{border-color:var(--acc2);background:rgba(0,255,136,0.05);color:var(--acc2);opacity:0.7}
+.ladder-item.future{opacity:0.4}
+.ladder-dot{width:8px;height:8px;border-radius:50%;background:var(--dim);flex-shrink:0}
+.ladder-item.active .ladder-dot{background:var(--acc)}
+.ladder-item.past .ladder-dot{background:var(--acc2)}
+
+/* ASSINCRONIA DIAGNOSE */
+.async-card{background:var(--s2);border:1px solid var(--border);border-radius:var(--r2);padding:14px;margin-bottom:8px}
+.async-name{font-size:12px;font-weight:600;color:var(--acc3);margin-bottom:4px}
+.async-criteria{font-size:11px;color:var(--muted);margin-bottom:6px}
+.async-action{font-size:11px;color:var(--acc2)}
+
+.section-title{font-family:var(--syne);font-size:14px;font-weight:700;color:var(--text);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.sep{height:1px;background:var(--border);margin:14px 0}
+
+.tag{font-size:9px;padding:1px 7px;border-radius:20px;border:1px solid;display:inline-block;margin-right:4px}
+.tag-mode{border-color:var(--acc4);color:var(--acc4)}
+.tag-invasive{border-color:var(--danger);color:var(--danger)}
+.tag-noninv{border-color:var(--warn);color:var(--warn)}
+.tag-ok{border-color:var(--acc2);color:var(--acc2)}
+
+.gaso-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+
+.support-level{font-family:var(--syne);font-size:24px;font-weight:800}
+.support-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em}
+
+.ai-box{background:var(--s2);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;margin-top:12px}
+.ai-box-head{padding:8px 14px;background:rgba(0,212,255,0.06);border-bottom:1px solid var(--border);font-size:10px;color:var(--acc);letter-spacing:0.1em;text-transform:uppercase;display:flex;align-items:center;gap:6px}
+.ai-box-body{padding:14px}
+.ai-out{font-size:12px;line-height:1.8;color:var(--text);white-space:pre-wrap;min-height:40px}
+.ai-typing{color:var(--muted);font-size:11px}
+.cursor{display:inline-block;width:7px;height:13px;background:var(--acc);animation:pulse 0.8s infinite;vertical-align:middle;margin-left:2px}
+
+.clarity-toggle{
+  min-height:44px;padding:7px 12px;border-radius:16px;border:1px solid var(--border2);
+  background:var(--s2);color:var(--text);font:600 11px var(--font);cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap
+}
+.clarity-toggle:hover{border-color:var(--acc);color:var(--acc)}
+.clarity-toggle[aria-pressed="true"]{border-color:var(--acc);background:rgba(0,212,255,0.12);color:var(--acc)}
+:where(a,button,input,select,[tabindex]):focus-visible{outline:3px solid var(--warn);outline-offset:3px}
+
+html.a11y-light{
+  color-scheme:light;
+  --bg:#ffffff;--s1:#f7fafc;--s2:#edf4f8;--s3:#e3edf3;
+  --border:#71869a;--border2:#536b7d;--text:#102a43;--muted:#536b7d;--dim:#526779;
+  --acc:#006b7d;--acc2:#087a55;--acc3:#a33c14;--acc4:#5946c7;
+  --warn:#855400;--danger:#b4233f;
+  --chart-bg:#ffffff;--chart-grid:#71869a;--chart-text:#102a43;--chart-muted:#536b7d;
+  --chart-pressure:#006b7d;--chart-flow:#087a55;--chart-volume:#5946c7;
+  --chart-loop:#855400;--chart-loop-grid:#71869a;
+}
+html.a11y-light body{background:#fff}
+html.a11y-light .hdr,html.a11y-light .nav{background:#fff;border-color:#71869a}
+html.a11y-light .card{box-shadow:0 10px 28px rgba(16,42,67,0.08)}
+html.a11y-light .ok{color:#087a55;background:#e7f8f1;border-color:#087a55}
+html.a11y-light .warn{color:#855400;background:#fff4d6;border-color:#855400}
+html.a11y-light .danger{color:#b4233f;background:#fff0f3;border-color:#b4233f}
+html.a11y-light .info{color:#006b7d;background:#e5f7fa;border-color:#006b7d}
+html.a11y-light .purple{color:#5946c7;background:#f2efff;border-color:#5946c7}
+html.a11y-light .conduct-escalate{background:#fff0f3}
+html.a11y-light .conduct-maintain{background:#fff4d6}
+html.a11y-light .conduct-deescalate{background:#e7f8f1}
+html.a11y-light .conduct-action{background:#e5f7fa}
+html.a11y-light .btn-acc{background:#e5f7fa}
+html.a11y-light .btn-green{background:#e7f8f1}
+html.a11y-light .btn-danger{background:#fff0f3}
+html.a11y-light .btn-purple{background:#f2efff}
+html.a11y-light .alert-danger{background:#fff0f3;border-color:#b4233f;color:#8a1730}
+html.a11y-light .alert-warn{background:#fff4d6;border-color:#855400;color:#6b4300}
+html.a11y-light .alert-ok{background:#e7f8f1;border-color:#087a55;color:#065f46}
+html.a11y-light .alert-info{background:#e5f7fa;border-color:#006b7d;color:#005466}
+html.a11y-light .alert-purple{background:#f2efff;border-color:#5946c7;color:#4635a7}
+html.a11y-light .berlin-mild{background:#fff4d6}
+html.a11y-light .berlin-mod{background:#ffeadf}
+html.a11y-light .berlin-sev{background:#fff0f3}
+html.a11y-light .berlin-marker{background:#102a43}
+html.a11y-light .ladder-item.active,html.a11y-light .ai-box-head{background:#e5f7fa}
+html.a11y-light .ladder-item.past{background:#e7f8f1;opacity:1}
+html.a11y-light .ladder-item.future{opacity:0.7}
+html.a11y-light .badge-live{animation:none}
+html.a11y-light .clarity-toggle[aria-pressed="true"]{background:#e5f7fa}
+html.a11y-light :where(a,button,input,select,[tabindex]):focus-visible{outline-color:#855400}
+
+html.a11y-contrast{
+  color-scheme:dark;
+  --bg:#000;--s1:#000;--s2:#080808;--s3:#101010;--border:#fff;--border2:#fff;
+  --text:#fff;--muted:#fff;--dim:#fff;--acc:#00ffff;--acc2:#7fff7f;
+  --acc3:#ffb347;--acc4:#e0aaff;--warn:#ffff00;--danger:#ff8080;
+  --chart-bg:#000;--chart-grid:#fff;--chart-text:#fff;--chart-muted:#fff;
+  --chart-pressure:#00ffff;--chart-flow:#7fff7f;--chart-volume:#e0aaff;
+  --chart-loop:#ffff00;--chart-loop-grid:#fff;
+}
+html.a11y-contrast body,html.a11y-contrast .hdr,html.a11y-contrast .nav{background:#000}
+html.a11y-contrast :where(a,button,input,select,[tabindex]):focus-visible{outline:3px solid #ffff00;outline-offset:3px}
+
+html.print-light{
+  color-scheme:light;
+  --bg:#fff;--s1:#fff;--s2:#f7fafc;--s3:#edf4f8;--border:#71869a;--border2:#536b7d;
+  --text:#102a43;--muted:#536b7d;--dim:#526779;--acc:#006b7d;--acc2:#087a55;
+  --acc3:#a33c14;--acc4:#5946c7;--warn:#855400;--danger:#b4233f;
+  --chart-bg:#fff;--chart-grid:#71869a;--chart-text:#102a43;--chart-muted:#536b7d;
+  --chart-pressure:#006b7d;--chart-flow:#087a55;--chart-volume:#5946c7;
+  --chart-loop:#855400;--chart-loop-grid:#71869a;
+}
+
+@media print{
+  html,html.a11y-light,html.a11y-contrast,html.print-light,body{background:#fff!important;color:#102a43!important}
+  .nav,.clarity-toggle{display:none!important}
+  .hdr{position:static!important;background:#fff!important;border-color:#71869a!important}
+  .panel{padding:10px 0}
+  .card,.metric,.formula-card,.async-card,.ai-box,.waveform-container{
+    background:#fff!important;color:#102a43!important;box-shadow:none!important;
+    border-color:#71869a!important;break-inside:avoid;page-break-inside:avoid
+  }
+  .card-head,th{background:#edf4f8!important;color:#102a43!important}
+  td{color:#102a43!important;border-color:#71869a!important}
+  .alert-danger{background:#fff0f3!important;border-color:#b4233f!important;color:#8a1730!important}
+  .alert-warn{background:#fff4d6!important;border-color:#855400!important;color:#6b4300!important}
+  .alert-ok{background:#e7f8f1!important;border-color:#087a55!important;color:#065f46!important}
+  .alert-info{background:#e5f7fa!important;border-color:#006b7d!important;color:#005466!important}
+  .alert-purple{background:#f2efff!important;border-color:#5946c7!important;color:#4635a7!important}
+  .btn-row{display:none!important}
+  canvas{background:#fff!important;max-width:100%!important}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+@media(max-width:900px){.gcols,.gcols3,.g3,.g4{grid-template-columns:1fr}.g2{grid-template-columns:1fr}}
+@media(max-width:600px){
+  .hdr{align-items:flex-start;flex-wrap:wrap;padding:10px 12px}
+  .hdr-spacer{display:none}
+  .hdr>a{display:block;flex:1 1 40%;text-align:center}
+  .nav{padding:0 8px}
+  .panel{padding:12px}
+  .gaso-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .inp-row3{grid-template-columns:1fr}
+  .inp{font-size:16px;min-height:44px}
+  .card-body{overflow-x:auto}
+  .btn-row .btn{flex:1 1 140px;min-height:44px}
+}
+/* Ficha VG70 embutida, desmame e estados sem dado */
+.metric-status.info{color:var(--muted);border:1px solid var(--border)}
+#async-guide{overflow-x:auto}#panel-assincronias .g2>div{min-width:0}
+.vgm-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-bottom:12px}
+.vgm-form label{display:grid;gap:4px;color:var(--text);font-size:13px}
+.vgm-form select{background:var(--s3);color:var(--text);border:1px solid var(--border2);border-radius:var(--r);padding:8px;font:inherit;font-size:16px;min-height:44px}
+#vg70-mini{font-size:14px;line-height:1.6}#vg70-mini table{margin:10px 0}#vg70-mini ol{padding-left:20px;margin:10px 0}#vg70-mini a{color:var(--acc)}#vg70-mini th,#vg70-mini td{font-size:14px;text-transform:none;letter-spacing:0;color:var(--text)}
+.tre-check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:13px;cursor:pointer}.tre-check input{flex:none;width:20px;height:20px}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div style="display:flex; align-items:center; gap:10px;">
+    <img src="../../assets/img/logo.png" alt="Logo" style="width: 32px; height: 32px; border-radius: 6px; border: 1px solid var(--border); object-fit: cover;">
+    <div>
+      <div class="hdr-logo">Respira<span>Crit</span></div>
+      <div class="hdr-sub">Smart Respiratory Support · ICU</div>
+    </div>
+  </div>
+  <div class="hdr-spacer"></div>
+  <button class="clarity-toggle" id="clarity-toggle" type="button" aria-pressed="false" aria-label="Turn on light view with white background" title="Turn on light view">
+    <span aria-hidden="true">☀️</span><span class="clarity-label">Light view</span>
+  </button>
+  <a href="respiracrit.html" hreflang="pt-BR" lang="pt-BR" style="font-size:11px; font-family:var(--font); color:var(--text); text-decoration:none; padding:6px 12px; background:var(--s2); border:1px solid var(--border); border-radius:16px; transition:0.2s;">🌐 Português</a>
+  <a href="../../en/index.html" style="font-size:11px; font-family:var(--font); color:var(--text); text-decoration:none; padding:6px 12px; background:var(--s2); border:1px solid var(--border); border-radius:16px; transition:0.2s;">← Back to the Hub</a>
+</div>
+
+<div class="nav">
+  <button class="nav-tab active" onclick="showPanel('gasometria')">📊 Blood gas</button>
+  <button class="nav-tab" onclick="showPanel('suporte')">🎚️ Support ladder</button>
+  <button class="nav-tab" onclick="showPanel('vm')">🫁 Protective ventilation</button>
+  <button class="nav-tab" onclick="showPanel('assincronias')">⚡ Asynchronies</button>
+  <button class="nav-tab" onclick="showPanel('sara')">🔴 ARDS</button>
+  <button class="nav-tab" onclick="showPanel('formulas')">📐 Formulas</button>
+  <button class="nav-tab" onclick="showPanel('referencia')">📋 Quick reference</button>
+  <button class="nav-tab" onclick="showPanel('desmame')">🌤️ Weaning / SBT</button>
+  <button class="nav-tab" onclick="showPanel('vg70')">🖥️ Set up on the VG70</button>
+  <a href="respirasense/en/index.html" class="nav-tab" style="text-decoration:none; color:var(--acc4); font-weight:bold; border-left: 1px solid var(--border); padding-left: 15px; display:inline-flex; align-items:center;">🔌 RespiraSense plugin ↗</a>
+</div>
+
+<!-- ======= PANEL 1: GASOMETRIA ======= -->
+<div class="panel active" id="panel-gasometria">
+  <div class="gcols">
+    <div>
+      <div class="card" style="margin-bottom:12px">
+        <div class="card-head"><span class="icon">🩸</span><span class="htitle">Blood gas data</span></div>
+        <div class="card-body">
+          <div class="inp-row3">
+            <div class="inp-group"><div class="inp-label">pH <span class="unit">7.35–7.45</span></div><input class="inp" id="g-ph" type="number" step="0.01" value="7.35" oninput="analyzeGas()"/></div>
+            <div class="inp-group"><div class="inp-label">PaCO₂ <span class="unit">mmHg</span></div><input class="inp" id="g-pco2" type="number" value="45" oninput="analyzeGas()"/></div>
+            <div class="inp-group"><div class="inp-label">PaO₂ <span class="unit">mmHg</span></div><input class="inp" id="g-po2" type="number" value="75" oninput="analyzeGas()"/></div>
+          </div>
+          <div class="inp-row3">
+            <div class="inp-group"><div class="inp-label">HCO₃ <span class="unit">mEq/L</span></div><input class="inp" id="g-hco3" type="number" value="24" oninput="analyzeGas()"/></div>
+            <div class="inp-group"><div class="inp-label">BE <span class="unit">mEq/L</span></div><input class="inp" id="g-be" type="number" value="0" step="0.1" oninput="analyzeGas()"/></div>
+            <div class="inp-group"><div class="inp-label">Lactate <span class="unit">mmol/L</span></div><input class="inp" id="g-lac" type="number" value="1.2" step="0.1" oninput="analyzeGas()"/></div>
+          </div>
+          <div class="inp-row">
+            <div class="inp-group"><div class="inp-label">SaO₂ <span class="unit">%</span></div><input class="inp" id="g-sao2" type="number" value="97" oninput="analyzeGas()"/></div>
+            <div class="inp-group"><div class="inp-label">FiO₂ <span class="unit">fraction</span></div><input class="inp" id="g-fio2" type="number" value="0.21" step="0.01" min="0.21" max="1.0" oninput="analyzeGas()"/></div>
+          </div>
+          <div class="inp-row">
+            <div class="inp-group"><div class="inp-label">Hgb <span class="unit">g/dL</span></div><input class="inp" id="g-hgb" type="number" value="13" step="0.1" oninput="analyzeGas()"/></div>
+            <div class="inp-group"><div class="inp-label">Temp <span class="unit">°C</span></div><input class="inp" id="g-temp" type="number" value="37" step="0.1" oninput="analyzeGas()"/></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="icon">⚙️</span><span class="htitle">Current ventilatory data</span></div>
+        <div class="card-body">
+          <div class="inp-row">
+            <div class="inp-group"><div class="inp-label">Current support</div>
+              <select class="inp" id="g-modo" onchange="analyzeGas()">
+                <option value="aa">Room air</option>
+                <option value="cn">Nasal cannula O₂</option>
+                <option value="mn">Simple mask</option>
+                <option value="mr">Venturi mask</option>
+                <option value="mnr">Non-rebreather mask</option>
+                <option value="cnaf">HFNC / high-flow oxygen</option>
+                <option value="vni">NIV (BiPAP/CPAP)</option>
+                <option value="vm">Invasive MV</option>
+              </select>
+            </div>
+            <div class="inp-group"><div class="inp-label">Predicted body weight <span class="unit">kg</span></div><input class="inp" id="g-peso" type="number" value="70" oninput="analyzeGas()"/></div>
+          </div>
+          <div class="inp-row" id="vm-params-mini" style="display:none">
+            <div class="inp-group"><div class="inp-label">PEEP <span class="unit">cmH₂O</span></div><input class="inp" id="g-peep" type="number" value="5" oninput="analyzeGas()"/></div>
+            <div class="inp-group"><div class="inp-label">VT <span class="unit">mL</span></div><input class="inp" id="g-vc" type="number" value="420" oninput="analyzeGas()"/></div>
+          </div>
+          <div class="inp-row" id="vm-params-mini2" style="display:none">
+            <div class="inp-group"><div class="inp-label">Plateau P <span class="unit">cmH₂O</span></div><input class="inp" id="g-pplat" type="number" value="26" oninput="analyzeGas()"/></div>
+            <div class="inp-group"><div class="inp-label">Peak P <span class="unit">cmH₂O</span></div><input class="inp" id="g-ppico" type="number" value="30" oninput="analyzeGas()"/></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <!-- DERIVED METRICS -->
+      <div class="gaso-grid" id="gaso-metrics"></div>
+
+      <!-- INTERPRETATION -->
+      <div id="gas-interpretation"></div>
+
+      <!-- CONDUCT -->
+      <div id="gas-conduct"></div>
+      <div class="btn-row" style="margin:0 0 12px">
+        <button class="btn btn-acc" type="button" onclick="useGasEverywhere()">↪ Use these data in the other tabs</button>
+        <button class="btn btn-acc" type="button" onclick="copySummary('gas')">📋 Copy summary</button>
+      </div>
+      <p id="gas-msg" role="status" style="font-size:12px;margin-bottom:10px"></p>
+
+      <!-- AI: integration intentionally disabled until a protected backend exists -->
+      <div class="ai-box">
+        <div class="ai-box-head">🔒 AI assistant — protected integration</div>
+        <div class="ai-box-body">
+          <div class="ai-out" id="gas-ai-out">Feature temporarily disabled: No clinical data were transmitted by this page. Use the rule-based interpretation above and confirm management in the clinical context.</div>
+          <div class="btn-row" style="margin-top:10px">
+            <button class="btn btn-acc" type="button" disabled title="Requires an authenticated backend and a privacy policy">AI analysis unavailable</button>
+            <button class="btn btn-purple" type="button" disabled title="Requires an authenticated backend and a privacy policy">AI management unavailable</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= PANEL 2: ESCADA DE SUPORTE ======= -->
+<div class="panel" id="panel-suporte">
+  <div class="g2">
+    <div>
+      <div class="card">
+        <div class="card-head"><span class="icon">📊</span><span class="htitle">Patient parameters</span></div>
+        <div class="card-body">
+          <div class="inp-row">
+            <div class="inp-group"><label class="inp-label" for="s-sup">Current support</label>
+              <select class="inp" id="s-sup" onchange="evalSupport()">
+                <option value="aa">Room air</option><option value="cn">Nasal cannula O₂</option><option value="mn">Simple mask</option><option value="mr">Venturi mask</option><option value="mnr">Non-rebreather mask</option><option value="cnaf">HFNC</option><option value="vni">NIV</option><option value="vm">Invasive MV</option>
+              </select>
+            </div>
+            <div class="inp-group"><label class="inp-label" for="s-hc">Hypercapnia risk</label>
+              <select class="inp" id="s-hc" onchange="evalSupport()"><option value="0">No: SpO₂ 94–98%</option><option value="1">Yes (COPD etc.): 88–92%</option></select>
+            </div>
+          </div>
+          <div class="inp-row">
+            <div class="inp-group"><div class="inp-label">SpO₂ / SaO₂ <span class="unit">%</span></div><input class="inp" id="s-spo2" type="number" value="94" oninput="evalSupport()"/></div>
+            <div class="inp-group"><div class="inp-label">Current FiO₂ <span class="unit">%</span></div><input class="inp" id="s-fio2p" type="number" value="21" oninput="evalSupport()"/></div>
+          </div>
+          <div class="inp-row">
+            <div class="inp-group"><div class="inp-label">RR <span class="unit">rpm</span></div><input class="inp" id="s-fr" type="number" value="20" oninput="evalSupport()"/></div>
+            <div class="inp-group"><div class="inp-label">Accessory muscle use</div>
+              <select class="inp" id="s-umacc" onchange="evalSupport()">
+                <option value="0">None</option>
+                <option value="1">Mild</option>
+                <option value="2">Moderate</option>
+                <option value="3">Severe</option>
+              </select>
+            </div>
+          </div>
+          <div class="inp-row">
+            <div class="inp-label" style="margin-bottom:4px">Level of consciousness</div>
+          </div>
+          <select class="inp" id="s-cons" onchange="evalSupport()" style="margin-bottom:10px">
+            <option value="4">Awake and oriented</option>
+            <option value="3">Confused / disoriented</option>
+            <option value="2">Drowsy / obtunded</option>
+            <option value="1">Unresponsive</option>
+          </select>
+          <div class="inp-row">
+            <div class="inp-group"><div class="inp-label">PaO₂/FiO₂ (P/F)</div><input class="inp" id="s-pf" type="number" value="300" oninput="evalSupport()"/></div>
+            <div class="inp-group"><div class="inp-label">pH</div><input class="inp" id="s-ph2" type="number" value="7.38" step="0.01" oninput="evalSupport()"/></div>
+          </div>
+          <div class="inp-row">
+            <div class="inp-group"><div class="inp-label">PaCO₂</div><input class="inp" id="s-pco22" type="number" value="42" oninput="evalSupport()"/></div>
+            <div class="inp-group"><div class="inp-label">Lactate</div><input class="inp" id="s-lac2" type="number" value="1.2" step="0.1" oninput="evalSupport()"/></div>
+          </div>
+          <div class="inp-group">
+            <div class="inp-label">Airway protection</div>
+            <select class="inp" id="s-va" onchange="evalSupport()">
+              <option value="1">Preserved (coughing, swallowing)</option>
+              <option value="0">Impaired / absent</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <div class="card-head"><span class="icon">🎯</span><span class="htitle">Current support</span></div>
+        <div class="card-body" id="support-current-detail"></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card" style="margin-bottom:12px">
+        <div class="card-head"><span class="icon">🎚️</span><span class="htitle">Respiratory support ladder</span></div>
+        <div class="card-body">
+          <div class="ladder" id="support-ladder"></div>
+        </div>
+      </div>
+
+      <div id="support-decision"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= PANEL 3: VM PROTETORA ======= -->
+<div class="panel" id="panel-vm">
+  <div class="gcols3">
+    <div>
+      <div class="card" style="margin-bottom:12px">
+        <div class="card-head"><span class="icon">⚙️</span><span class="htitle">Ventilator parameters</span></div>
+        <div class="card-body">
+          <div class="inp-group"><div class="inp-label">Ventilation mode</div>
+            <select class="inp" id="vm-modo" onchange="calcVM()">
+              <option value="VCV">VCV — Volume control</option>
+              <option value="PCV">PCV — Pressure control</option>
+              <option value="PSV">PSV — Pressure support</option>
+              <option value="SIMV">SIMV + PS</option>
+              <option value="APRV">APRV / Bi-Level</option>
+              <option value="HFOV">HFOV (high-frequency oscillatory)</option>
+            </select>
+          </div>
+          <div class="inp-row">
+            <div class="inp-group"><div class="inp-label">Height <span class="unit">cm</span></div><input class="inp" id="vm-alt" type="number" value="170" oninput="calcVM()"/></div>
+            <div class="inp-group"><div class="inp-label">Sex</div>
+              <select class="inp" id="vm-sex" onchange="calcVM()"><option value="M">M</option><option value="F">F</option></select>
+            </div>
+          </div>
+          <div class="inp-row">
+            <div class="inp-group"><div class="inp-label">Set VT <span class="unit">mL</span></div><input class="inp" id="vm-vc" type="number" value="420" oninput="calcVM()"/></div>
+            <div class="inp-group"><div class="inp-label">RR <span class="unit">rpm</span></div><input class="inp" id="vm-fr" type="number" value="16" oninput="calcVM()"/></div>
+          </div>
+          <div class="inp-row">
+            <div class="inp-group"><div class="inp-label">PEEP <span class="unit">cmH₂O</span></div><input class="inp" id="vm-peep" type="number" value="8" oninput="calcVM()"/></div>
+            <div class="inp-group"><div class="inp-label">FiO₂ <span class="unit">0.21–1.0</span></div><input class="inp" id="vm-fio2" type="number" value="0.5" step="0.01" oninput="calcVM()"/></div>
+          </div>
+          <div class="inp-row">
+            <div class="inp-group"><div class="inp-label">Plateau P <span class="unit">cmH₂O</span></div><input class="inp" id="vm-pplat" type="number" value="26" oninput="calcVM()"/></div>
+            <div class="inp-group"><div class="inp-label">Peak P <span class="unit">cmH₂O</span></div><input class="inp" id="vm-ppico" type="number" value="30" oninput="calcVM()"/></div>
+          </div>
+          <div class="inp-row">
+            <div class="inp-group"><div class="inp-label">Ti <span class="unit">s</span></div><input class="inp" id="vm-ti" type="number" value="1.0" step="0.1" oninput="calcVM()"/></div>
+            <div class="inp-group"><div class="inp-label">Pressure support <span class="unit">cmH₂O</span></div><input class="inp" id="vm-ps" type="number" value="10" oninput="calcVM()"/></div>
+          </div>
+          <div class="inp-row">
+            <div class="inp-group"><label class="inp-label" for="vm-autopeep">Measured auto-PEEP <span class="unit">cmH₂O</span></label><input class="inp" id="vm-autopeep" type="number" placeholder="not measured" oninput="calcVM()"/></div>
+            <div class="inp-group"><label class="inp-label" for="vm-pinsp">Pinsp above PEEP <span class="unit">PCV</span></label><input class="inp" id="vm-pinsp" type="number" value="16" oninput="calcVM()"/></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-title">📊 Ventilation safety metrics</div>
+      <div class="g4" id="vm-metrics" style="margin-bottom:14px"></div>
+
+      <div id="vm-safety-alerts" style="margin-bottom:14px"></div>
+
+      <div class="card" style="margin-bottom:12px">
+        <div class="card-head"><span class="icon">🎯</span><span class="htitle">PEEP/FiO₂ table — ARDSNet</span></div>
+        <div class="card-body" style="overflow-x:auto">
+          <table id="peep-fio2-table">
+            <thead><tr><th>FiO₂</th><th>PEEP (Low)</th><th>PEEP (High)</th><th>Status</th></tr></thead>
+            <tbody id="peep-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="vm-conduct"></div>
+
+      <div class="card" style="margin-top:12px">
+        <div class="card-head"><span class="icon">🧮</span><span class="htitle">Which RR reaches the target PaCO₂?</span></div>
+        <div class="card-body">
+          <div class="inp-row">
+            <div class="inp-group"><label class="inp-label" for="vm-co2">Current PaCO₂ <span class="unit">mmHg</span></label><input class="inp" id="vm-co2" type="number" oninput="calcRate()"/></div>
+            <div class="inp-group"><label class="inp-label" for="vm-co2t">Target PaCO₂ <span class="unit">mmHg</span></label><input class="inp" id="vm-co2t" type="number" oninput="calcRate()"/></div>
+          </div>
+          <div id="vm-rate" role="status" style="font-size:13px"></div>
+        </div>
+      </div>
+      <div class="btn-row" style="margin-top:12px"><button class="btn btn-acc" type="button" onclick="copySummary('vm')">📋 Copy ventilation summary</button><button class="btn btn-acc" type="button" onclick="showPanel('vg70')">🖥️ See how to set it on the VG70</button></div>
+      <p id="vm-msg" role="status" style="font-size:12px"></p>
+    </div>
+
+    <div>
+      <div class="card" style="margin-bottom:12px">
+        <div class="card-head"><span class="icon">📈</span><span class="htitle">Ventilator waveforms</span></div>
+        <div class="card-body">
+          <div style="margin-bottom:6px;font-size:10px;color:var(--muted);display:flex;gap:8px">
+            <button class="btn btn-acc" style="font-size:9px;padding:3px 8px" data-wave-type="pressao" aria-pressed="true" onclick="drawCurve('pressao')">P × t</button>
+            <button class="btn btn-acc" style="font-size:9px;padding:3px 8px" data-wave-type="fluxo" aria-pressed="false" onclick="drawCurve('fluxo')">F × t</button>
+            <button class="btn btn-acc" style="font-size:9px;padding:3px 8px" data-wave-type="volume" aria-pressed="false" onclick="drawCurve('volume')">V × t</button>
+            <button class="btn btn-acc" style="font-size:9px;padding:3px 8px" data-wave-type="pvloop" aria-pressed="false" onclick="drawCurve('pvloop')">P-V loop</button>
+          </div>
+          <canvas id="wave-canvas" width="600" height="220" role="img" aria-labelledby="wave-label" aria-label="Pressure-time curve; values update with the ventilator parameters." style="width:100%;border-radius:var(--r);background:var(--s3)">Ventilator curve calculated from the parameters entered.</canvas>
+          <div style="text-align:center;font-size:9px;color:var(--muted);margin-top:4px" id="wave-label">Pressure × Time curve</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="icon">🔢</span><span class="htitle">Predicted weight + targets</span></div>
+        <div class="card-body" id="vm-targets"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= PANEL 4: ASSINCRONIAS ======= -->
+<div class="panel" id="panel-assincronias">
+  <div class="g2">
+    <div>
+      <div class="card" style="margin-bottom:12px">
+        <div class="card-head"><span class="icon">🔍</span><span class="htitle">Identify asynchrony — enter parameters</span></div>
+        <div class="card-body">
+          <div class="inp-row">
+            <div class="inp-group"><div class="inp-label">Ventilation mode</div>
+              <select class="inp" id="a-modo" onchange="diagAsync()">
+                <option>VCV</option><option>PCV</option><option>PSV</option><option>SIMV</option>
+              </select>
+            </div>
+            <div class="inp-group"><div class="inp-label">Machine RR <span class="unit">rpm</span></div><input class="inp" id="a-frmaq" type="number" value="16" oninput="diagAsync()"/></div>
+          </div>
+          <div class="inp-row">
+            <div class="inp-group"><div class="inp-label">Total RR (with effort)</div><input class="inp" id="a-frtot" type="number" value="20" oninput="diagAsync()"/></div>
+            <div class="inp-group"><div class="inp-label">Machine Ti <span class="unit">s</span></div><input class="inp" id="a-timaq" type="number" value="1.0" step="0.1" oninput="diagAsync()"/></div>
+          </div>
+          <div class="inp-row">
+            <div class="inp-group"><div class="inp-label">Estimated neural Ti <span class="unit">s</span></div><input class="inp" id="a-tineural" type="number" value="0.8" step="0.1" oninput="diagAsync()"/></div>
+            <div class="inp-group"><div class="inp-label">PEEP <span class="unit">cmH₂O</span></div><input class="inp" id="a-peep" type="number" value="5" oninput="diagAsync()"/></div>
+          </div>
+          <div class="inp-row">
+            <div class="inp-group"><div class="inp-label">Trigger sens.</div>
+              <select class="inp" id="a-trig" onchange="diagAsync()">
+                <option value="flow">Flow (default)</option>
+                <option value="press">Pressure</option>
+              </select>
+            </div>
+            <div class="inp-group"><div class="inp-label">Peak flow <span class="unit">L/min</span></div><input class="inp" id="a-pflow" type="number" value="60" oninput="diagAsync()"/></div>
+          </div>
+          <div>
+            <div class="inp-label" style="margin-bottom:6px">Findings seen on the waveform</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+              <label style="display:flex;align-items:center;gap:6px;font-size:11px;cursor:pointer"><input type="checkbox" id="a-duplo" onchange="diagAsync()"> Double triggering</label>
+              <label style="display:flex;align-items:center;gap:6px;font-size:11px;cursor:pointer"><input type="checkbox" id="a-reverso" onchange="diagAsync()"> Exp. flow does not reach zero</label>
+              <label style="display:flex;align-items:center;gap:6px;font-size:11px;cursor:pointer"><input type="checkbox" id="a-tardio" onchange="diagAsync()"> Late cycling</label>
+              <label style="display:flex;align-items:center;gap:6px;font-size:11px;cursor:pointer"><input type="checkbox" id="a-precoce" onchange="diagAsync()"> Early cycling</label>
+              <label style="display:flex;align-items:center;gap:6px;font-size:11px;cursor:pointer"><input type="checkbox" id="a-falha" onchange="diagAsync()"> Missed trigger</label>
+              <label style="display:flex;align-items:center;gap:6px;font-size:11px;cursor:pointer"><input type="checkbox" id="a-autop" onchange="diagAsync()"> Suspected auto-PEEP</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="icon">📸</span><span class="htitle">Waveform photo analysis</span></div>
+        <div class="card-body">
+          <div style="border:1px dashed var(--border2);border-radius:var(--r);padding:20px;text-align:center;cursor:pointer" onclick="document.getElementById('curve-img').click()">
+            <div style="font-size:24px;margin-bottom:6px">📷</div>
+            <div style="font-size:11px;color:var(--muted)">Click to attach a photo of the ventilator waveform</div>
+            <input type="file" id="curve-img" accept="image/*" style="display:none" onchange="analyzeCurvePhoto(this)"/>
+          </div>
+          <div id="curve-photo-result" style="margin-top:10px"></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-title">⚡ Asynchrony diagnosis</div>
+      <div id="async-results"></div>
+
+      <div class="sep"></div>
+      <div class="section-title">📚 Asynchrony guide</div>
+      <div id="async-guide"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= PANEL 5: SARA ======= -->
+<div class="panel" id="panel-sara">
+  <div class="gcols">
+    <div>
+      <div class="card" style="margin-bottom:12px">
+        <div class="card-head"><span class="icon">🔴</span><span class="htitle">Berlin criteria — ARDS</span></div>
+        <div class="card-body">
+          <div class="inp-group">
+            <div class="inp-label">Onset</div>
+            <select class="inp" id="b-inst" onchange="evalSARA()">
+              <option value="1">Acute (&lt;7 days from clinical insult)</option>
+              <option value="0">Chronic / uncertain</option>
+            </select>
+          </div>
+          <div class="inp-group">
+            <div class="inp-label">X-ray / CT</div>
+            <select class="inp" id="b-rx" onchange="evalSARA()">
+              <option value="1">Unexplained bilateral infiltrates</option>
+              <option value="0">Unilateral or explainable</option>
+            </select>
+          </div>
+          <div class="inp-group">
+            <div class="inp-label">Origin</div>
+            <select class="inp" id="b-orig" onchange="evalSARA()">
+              <option value="1">Non-cardiogenic (no HF / PAWP &lt;18)</option>
+              <option value="0">Cardiogenic / fluid overload</option>
+            </select>
+          </div>
+          <div class="inp-row">
+            <div class="inp-group"><div class="inp-label">PaO₂ <span class="unit">mmHg</span></div><input class="inp" id="b-po2" type="number" value="75" oninput="evalSARA()"/></div>
+            <div class="inp-group"><div class="inp-label">FiO₂ <span class="unit">fraction</span></div><input class="inp" id="b-fio2" type="number" value="0.5" step="0.01" oninput="evalSARA()"/></div>
+          </div>
+          <div class="inp-row">
+            <div class="inp-group"><div class="inp-label">Current PEEP <span class="unit">cmH₂O</span></div><input class="inp" id="b-peep" type="number" value="8" oninput="evalSARA()"/></div>
+            <div class="inp-group"><div class="inp-label">Calculated P/F</div><input class="inp" id="b-pf" readonly style="color:var(--acc)"/></div>
+          </div>
+          <div class="btn-row"><button class="btn btn-acc" onclick="evalSARA()">Assess ARDS</button></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><span class="icon">🎯</span><span class="htitle">Rescue interventions</span></div>
+        <div class="card-body">
+          <div class="inp-row">
+            <div class="inp-group"><div class="inp-label">Current P/F</div><input class="inp" id="r-pf" type="number" value="150" oninput="evalRescue()"/></div>
+            <div class="inp-group"><div class="inp-label">Hours in current position</div><input class="inp" id="r-hrs" type="number" value="0" oninput="evalRescue()"/></div>
+          </div>
+          <div class="inp-group">
+            <div class="inp-label">Vasopressor dose</div>
+            <select class="inp" id="r-vasp" onchange="evalRescue()">
+              <option value="0">No vasopressor</option>
+              <option value="1">Low dose (&lt;0.25 mcg/kg/min)</option>
+              <option value="2">High dose (≥0.25 mcg/kg/min)</option>
+            </select>
+          </div>
+          <div id="rescue-recommendations" style="margin-top:10px"></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div id="sara-result" style="margin-bottom:14px"></div>
+      <div id="sara-protocol"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= PANEL: DESMAME ======= -->
+<div class="panel" id="panel-desmame">
+  <div class="g2">
+    <div class="card">
+      <div class="card-head"><span class="icon">✅</span><span class="htitle">Ready for the trial?</span></div>
+      <div class="card-body" id="tre-ready"></div>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:12px">
+        <div class="card-head"><span class="icon">🧮</span><span class="htitle">Rapid shallow breathing index (RR/VT)</span></div>
+        <div class="card-body">
+          <div class="inp-row">
+            <div class="inp-group"><label class="inp-label" for="t-fr">Spontaneous RR <span class="unit">rpm</span></label><input class="inp" id="t-fr" type="number" oninput="evalTRE()"/></div>
+            <div class="inp-group"><label class="inp-label" for="t-vc">Spontaneous VT <span class="unit">mL</span></label><input class="inp" id="t-vc" type="number" oninput="evalTRE()"/></div>
+          </div>
+          <div id="tre-rsbi"></div>
+        </div>
+      </div>
+      <div id="tre-result"></div>
+      <div class="conduct-box conduct-maintain">
+        <div class="conduct-title">How to run the trial</div>
+        <ul class="conduct-items">
+          <li>PSV with support of 5–7 and PEEP of 0–5 cmH₂O, for 30–60 min (AMIB/SBPT 2025)</li>
+          <li>Stop if RR &gt;35, SpO₂ &lt;90%, HR &gt;140, SBP &gt;180 or &lt;90, agitation, sweating or reduced consciousness</li>
+          <li>Passed: return to the previous settings for about 1 h before extubation</li>
+          <li>High risk of failure: plan NIV or HFNC right after extubation</li>
+          <li>Failed: rest in a comfortable mode, treat the cause and repeat the next day</li>
+          <li>On the VG70: Main Menu → SPONT/CPAP+PSV → Psupp and PEEP → Accept, with apnea and backup PCV set</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= PANEL: VG70 ======= -->
+<div class="panel" id="panel-vg70">
+  <div class="card">
+    <div class="card-head"><span class="icon">🖥️</span><span class="htitle">From calculation to button: VG70 ventilator</span></div>
+    <div class="card-body">
+      <p style="margin-bottom:12px">Uses the height, sex, FiO₂ and compliance from the Protective ventilation tab.</p>
+      <div id="vg70-mini"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======= PANEL 6: FÓRMULAS ======= -->
+<div class="panel" id="panel-formulas">
+  <div class="g3" id="formulas-content"></div>
+</div>
+
+<!-- ======= PANEL 7: REFERÊNCIA RÁPIDA ======= -->
+<div class="panel" id="panel-referencia">
+  <div class="g2" id="ref-content"></div>
+</div>
+
+<script src="vg70/vg70-core.js"></script>
+<script src="vg70/vg70-mini.js"></script>
+<script>
+const A11Y_PREFERENCES_KEY = 'antigravity:a11y:v1';
+const DARK_THEME_COLOR = '#060a0f';
+const LIGHT_THEME_COLOR = '#ffffff';
+const CONTRAST_THEME_COLOR = '#000000';
+let activeWaveType = 'pressao';
+
+function parseA11yPreferences(raw) {
+  try {
+    const parsed = JSON.parse(raw || '{}');
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+  } catch (_) {
+    return {};
+  }
+}
+
+function readA11yPreferences() {
+  try {
+    return parseA11yPreferences(localStorage.getItem(A11Y_PREFERENCES_KEY));
+  } catch (_) {
+    return {};
+  }
+}
+
+let respiracritA11yPreferences = readA11yPreferences();
+function respiraCritClarityEnabled(preferences) {
+  if (preferences.contrast === true) return false;
+  if (preferences.theme === 'light') return true;
+  if (preferences.theme === 'dark') return false;
+  if (preferences.theme === 'system') {
+    return matchMedia('(prefers-color-scheme: light)').matches;
+  }
+  return preferences.clarity === true;
+}
+
+function applyRespiraCritTheme({persist = false} = {}) {
+  const root = document.documentElement;
+  const contrastActive = respiracritA11yPreferences.contrast === true;
+  const clarityActive = respiraCritClarityEnabled(respiracritA11yPreferences);
+  const button = document.getElementById('clarity-toggle');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const statusMeta = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+
+  root.classList.toggle('a11y-light', clarityActive);
+  root.classList.toggle('a11y-contrast', contrastActive);
+  root.style.colorScheme = clarityActive ? 'light' : 'dark';
+  themeMeta?.setAttribute('content', clarityActive ? LIGHT_THEME_COLOR : contrastActive ? CONTRAST_THEME_COLOR : DARK_THEME_COLOR);
+  statusMeta?.setAttribute('content', clarityActive ? 'default' : 'black-translucent');
+
+  if (button) {
+    button.setAttribute('aria-pressed', String(clarityActive));
+    button.setAttribute('aria-label', clarityActive ? 'Return to dark space mode' : 'Turn on light view with white background');
+    button.title = clarityActive ? 'Return to dark space mode' : 'Turn on light view';
+    button.querySelector('[aria-hidden="true"]').textContent = clarityActive ? '🌙' : '☀️';
+    button.querySelector('.clarity-label').textContent = clarityActive ? 'Space mode' : 'Light view';
+  }
+
+  if (persist) {
+    try {
+      localStorage.setItem(A11Y_PREFERENCES_KEY, JSON.stringify(respiracritA11yPreferences));
+    } catch (_) {
+      // O suporte respiratório permanece funcional sem armazenamento local.
+    }
+  }
+  const canvas = document.getElementById('wave-canvas');
+  if (canvas?.dataset.drawn === 'true') drawCurve(activeWaveType);
+}
+
+document.getElementById('clarity-toggle')?.addEventListener('click', () => {
+  const current = readA11yPreferences();
+  const clarityActive = respiraCritClarityEnabled(current);
+  respiracritA11yPreferences = {
+    ...current,
+    clarity: !clarityActive,
+    theme: clarityActive ? 'dark' : 'light'
+  };
+  if (respiracritA11yPreferences.clarity) respiracritA11yPreferences.contrast = false;
+  applyRespiraCritTheme({persist: true});
+});
+
+window.addEventListener('storage', (event) => {
+  if (event.key !== A11Y_PREFERENCES_KEY) return;
+  respiracritA11yPreferences = parseA11yPreferences(event.newValue);
+  applyRespiraCritTheme();
+});
+const respiracritSystemTheme = matchMedia('(prefers-color-scheme: light)');
+const handleRespiraCritSystemThemeChange = () => {
+  respiracritA11yPreferences = readA11yPreferences();
+  if (respiracritA11yPreferences.theme === 'system') applyRespiraCritTheme();
+};
+if (respiracritSystemTheme.addEventListener) {
+  respiracritSystemTheme.addEventListener('change', handleRespiraCritSystemThemeChange);
+} else {
+  respiracritSystemTheme.addListener?.(handleRespiraCritSystemThemeChange);
+}
+
+window.addEventListener('beforeprint', () => {
+  document.documentElement.classList.add('print-light');
+  drawCurve(activeWaveType);
+});
+
+window.addEventListener('afterprint', () => {
+  document.documentElement.classList.remove('print-light');
+  drawCurve(activeWaveType);
+});
+
+applyRespiraCritTheme();
+
+// ============ UTILITIES ============
+function showPanel(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  document.querySelector(`.nav-tab[onclick*="'${id}'"]`)?.classList.add('active');
+  if(id==='desmame') evalTRE();
+  if(id==='vg70') renderVG70();
+  if(id==='vm') calcVM();
+  if(id==='assincronias') {diagAsync(); buildAsyncGuide();}
+  if(id==='formulas') buildFormulas();
+  if(id==='referencia') buildRef();
+  if(id==='suporte') evalSupport();
+  if(id==='sara') evalSARA();
+}
+
+// Campo vazio vira NaN: nenhuma comparação com NaN dispara alerta e a tela mostra "—"
+function num(id) { return parseFloat(document.getElementById(id).value); }
+function show(v, d = 0) { return Number.isFinite(v) ? v.toFixed(d) : '—'; }
+
+function statusClass(val, ok_low, ok_high, warn_low, warn_high) {
+  if(val>=ok_low && val<=ok_high) return 'ok';
+  if(val>=warn_low && val<=warn_high) return 'warn';
+  return 'danger';
+}
+
+function metricCard(val, lbl, status, unit) {
+  if(val==='—' && unit!=='check data') return `<div class="metric"><div class="metric-val" style="color:var(--muted)">—</div><div class="metric-lbl">${lbl}</div><span class="metric-status info">No data</span></div>`;
+  return `<div class="metric"><div class="metric-val" style="color:${status==='ok'?'var(--acc2)':status==='warn'?'var(--warn)':'var(--danger)'}">${val}<span style="font-size:11px;color:var(--muted);margin-left:3px">${unit||''}</span></div><div class="metric-lbl">${lbl}</div><span class="metric-status ${status}">${status==='ok'?'Normal':status==='warn'?'Attention':'Critical'}</span></div>`;
+}
+
+// ============ GASOMETRIA ============
+function analyzeGas() {
+  const pH = num('g-ph'), pco2 = num('g-pco2'), po2 = num('g-po2'), hco3 = num('g-hco3');
+  const be = num('g-be'), lac = num('g-lac'), sao2 = num('g-sao2'), fio2 = num('g-fio2'), hgb = num('g-hgb');
+  const modo = document.getElementById('g-modo').value;
+  const emVM = modo==='vm';
+
+  // Show/hide VM mini params
+  const showVM = modo==='vm';
+  document.getElementById('vm-params-mini').style.display = showVM?'grid':'none';
+  document.getElementById('vm-params-mini2').style.display = showVM?'grid':'none';
+
+  // Sem os cinco dados essenciais não há interpretação: nunca completar com valor "normal"
+  const faltam = [['pH',pH],['PaCO₂',pco2],['PaO₂',po2],['HCO₃',hco3],['FiO₂',fio2]].filter(x=>!(x[1]>0)).map(x=>x[0]);
+  const fio2Invalida = fio2>1 || fio2<0.21;
+  if(faltam.length || fio2Invalida) {
+    document.getElementById('gaso-metrics').innerHTML='';
+    document.getElementById('gas-conduct').innerHTML='';
+    document.getElementById('gas-interpretation').innerHTML=`<div class="alert alert-warn">${faltam.length?`Fill in to interpret: ${faltam.join(', ')}.`:'FiO₂ as a fraction, from 0.21 to 1.0. Example: 50% = 0.50.'}</div>`;
+    return;
+  }
+
+  // CALCULATED VALUES
+  const pf = Math.round(po2 / fio2);
+  const pao2_expected = (713 * fio2) - (pco2 / 0.8);
+  const aa_grad = Math.round(pao2_expected - po2);
+  // Gradiente negativo é fisiologicamente impossível: os dados informados não combinam
+  const aaInvalid = aa_grad < 0;
+  const cao2 = ((1.34 * hgb * (sao2/100)) + (0.003 * po2)); // NaN se faltar Hb ou SaO₂
+  const calculatedPH = 6.1 + Math.log10(hco3 / (0.03 * pco2));
+  const gasInconsistent = !Number.isFinite(calculatedPH) || Math.abs(calculatedPH - pH) > 0.05;
+
+  // ACID-BASE
+  let ab_diag = '';
+  let ab_color = 'var(--acc2)';
+  let comp_note = '';
+  if(gasInconsistent) {
+    ab_color='var(--danger)';
+    ab_diag = 'Inconsistent blood gas data — check the entry';
+    comp_note = Number.isFinite(calculatedPH)
+      ? `pH calculated by Henderson–Hasselbalch: ${calculatedPH.toFixed(2)}; difference >0.05 from the pH entered.`
+      : 'Could not verify the consistency between pH, PaCO₂ and HCO₃.';
+  } else if(pH<7.35) {
+    ab_color='var(--danger)';
+    if(pco2>45 && hco3<22) ab_diag = 'Mixed acidosis';
+    else if(pco2>45) ab_diag = 'Respiratory acidosis';
+    else if(hco3<22) ab_diag = 'Metabolic acidosis';
+    else ab_diag = 'Acidemia of undefined cause — check data';
+  } else if(pH>7.45) {
+    ab_color='var(--warn)';
+    if(pco2<35 && hco3>26) ab_diag = 'Mixed alkalosis';
+    else if(pco2<35) ab_diag = 'Respiratory alkalosis';
+    else if(hco3>26) ab_diag = 'Metabolic alkalosis';
+    else ab_diag = 'Alkalemia of undefined cause — check data';
+  } else if(pco2>45 || pco2<35 || hco3<22 || hco3>26) {
+    ab_color='var(--warn)';
+    ab_diag = 'Normal pH with abnormal PaCO₂ or HCO₃ — mixed or compensated disorder';
+    comp_note = 'Check anion gap, history and previous blood gas.';
+  } else {
+    ab_diag = 'Normal acid-base balance';
+  }
+
+  // COMPENSATION CHECK
+  if(!gasInconsistent && pH<7.35 && pco2>45) {
+    // HCO₃ esperado sobe 1 (aguda) a 3,5 (crônica) mEq/L para cada 10 mmHg de PaCO₂ acima de 40
+    const agudo = 24 + (pco2-40)*0.1, cronico = 24 + (pco2-40)*0.35;
+    comp_note = `Expected HCO₃: ${agudo.toFixed(0)} if acute, ${cronico.toFixed(0)} if chronic. ` + (hco3 < agudo-2 ? 'Below expected: associated metabolic acidosis.' : hco3 > cronico+2 ? 'Above expected: associated metabolic alkalosis.' : hco3 <= agudo+2 ? 'Acute pattern.' : hco3 >= cronico-2 ? 'Chronic pattern.' : 'Between acute and chronic: acute-on-chronic or in transition.');
+  }
+  if(!gasInconsistent && pH<7.35 && hco3<22) {
+    const winter = 1.5*hco3 + 8;
+    comp_note = `Expected PaCO₂ (Winter): ${(winter-2).toFixed(0)}–${(winter+2).toFixed(0)} mmHg. ` + (pco2>winter+2 ? 'Above expected: associated respiratory acidosis.' : pco2<winter-2 ? 'Below expected: associated respiratory alkalosis.' : 'Adequate respiratory compensation.');
+  }
+
+  // P/F CLASSIFICATION
+  let pf_class='';
+  if(pf>300) pf_class='<span class="ok metric-status">Above 300</span>';
+  else if(pf>200) pf_class='<span class="warn metric-status">Mild hypoxemia 201–300</span>';
+  else if(pf>100) pf_class='<span class="metric-status" style="color:var(--acc3);background:rgba(255,107,53,0.1);border:1px solid rgba(255,107,53,0.3)">Moderate hypoxemia 101–200</span>';
+  else pf_class='<span class="danger metric-status">Severe hypoxemia ≤100</span>';
+
+  // LACTATO
+  let lac_class='ok';
+  if(lac>2) lac_class='warn';
+  if(lac>4) lac_class='danger';
+
+  // METRICS RENDER
+  const metrics = document.getElementById('gaso-metrics');
+  metrics.innerHTML =
+    metricCard(pH.toFixed(2), 'pH', pH>=7.35&&pH<=7.45?'ok':pH<7.25||pH>7.55?'danger':'warn', '') +
+    metricCard(pco2, 'PaCO₂', pco2>=35&&pco2<=45?'ok':pco2<30||pco2>55?'danger':'warn', 'mmHg') +
+    metricCard(po2, 'PaO₂', po2>=80?'ok':po2>=60?'warn':'danger', 'mmHg') +
+    metricCard(hco3, 'HCO₃', hco3>=22&&hco3<=26?'ok':hco3<16||hco3>30?'danger':'warn', 'mEq/L') +
+    metricCard(pf, 'P/F ratio', pf>=300?'ok':pf>=200?'warn':'danger', '') +
+    metricCard(show(lac,1), 'Lactate', lac_class, 'mmol/L') +
+    metricCard(aaInvalid?'—':aa_grad, 'A-a gradient', aaInvalid?'warn':aa_grad<=20?'ok':aa_grad<=35?'warn':'danger', aaInvalid?'check data':'mmHg') +
+    metricCard(show(cao2,1), 'CaO₂', cao2>=17?'ok':cao2>=14?'warn':'danger', 'mL/dL');
+
+  // INTERPRETATION
+  const interp = document.getElementById('gas-interpretation');
+  interp.innerHTML = `
+    <div class="card" style="margin-bottom:10px">
+      <div class="card-head"><span class="icon">🧪</span><span class="htitle">Interpretation</span></div>
+      <div class="card-body">
+        <div style="font-size:14px;font-weight:600;color:${ab_color};margin-bottom:4px">${ab_diag}</div>
+        ${comp_note?`<div style="font-size:11px;color:var(--muted);margin-bottom:6px">${comp_note}</div>`:''}
+        <div style="margin-bottom:4px">P/F: <b>${pf}</b> ${pf_class}</div>
+        <div style="font-size:11px;color:var(--muted)">A-a gradient: ${aaInvalid?'not calculated':`${aa_grad} mmHg (normal 0–20)`} · CaO₂: ${show(cao2,1)} mL/dL · P/F alone does not diagnose ARDS</div>
+        ${aaInvalid?`<div class="alert alert-warn" style="margin-top:8px">⚠️ PaO₂ incompatible with the FiO₂ entered: the A-a gradient would be negative. Check PaO₂, PaCO₂ and FiO₂ before interpreting oxygenation.</div>`:''}
+        ${be<-4?`<div class="alert alert-warn" style="margin-top:8px">⚠️ Base Excess ${be}: significant base deficit — look for a metabolic cause</div>`:''}
+        ${lac>2?`<div class="alert alert-danger" style="margin-top:8px">🔴 High lactate (${lac}) — tissue hypoperfusion? Shock? Sepsis?</div>`:''}
+        ${pH<7.20||pH>7.60?`<div class="alert alert-danger" style="margin-top:8px">🚨 CRITICAL pH (${pH.toFixed(2)}) — confirm the sample and assess immediately!</div>`:''}
+      </div>
+    </div>`;
+
+  // CONDUCT
+  const conduct = document.getElementById('gas-conduct');
+  let actions = [];
+  let level = 'maintain';
+  let titleOverride = '';
+
+  if(gasInconsistent) {
+    level=(pH<7.20 || pH>7.60)?'escalate':'maintain';
+    titleOverride=(pH<7.20 || pH>7.60)
+      ? '🔴 CONFIRM BLOOD GAS AND ASSESS IMMEDIATELY'
+      : '🟠 CHECK DATA BEFORE ACTING';
+    actions.push('pH, PaCO₂ and HCO₃ are incompatible by the Henderson–Hasselbalch equation: check the entry and confirm the blood gas');
+    if(pH<7.20 || pH>7.60) actions.push('pH entered is in the critical range: do not wait for data correction to assess the patient and the sample quality');
+  } else if(pf<100 || (pH<7.20 || pH>7.60) || (pH<7.25 && pco2>55) || po2<55) {
+    level='escalate';
+    if(pf<150) actions.push('P/F <150: consider PRONE positioning if on MV (≥16h/day, PROSEVA)');
+    if(pH<7.20 || pH>7.60) actions.push('Extreme pH: confirm the sample and start immediate assessment of the cause in the clinical context');
+    if(pH<7.25 && pco2>55) actions.push(emVM ? 'Severe respiratory acidosis: increase RR first, watching auto-PEEP; VT only if Pplat ≤30 and ΔP ≤15' : 'Severe respiratory acidosis: immediate NIV if not contraindicated, reassess in 1 h; intubate if it fails or consciousness declines');
+    if(po2<55) actions.push(emVM ? 'Severe hypoxemia: increase FiO₂ and titrate PEEP (ARDSNet table)' : 'Severe hypoxemia: increase FiO₂ now and escalate support; prepare the airway if there is no rapid response');
+    if(pf<150 && emVM) actions.push('Neuromuscular blockade for up to 48 h: consider if protective ventilation fails with adequate sedation');
+    if(pf<80 && emVM) actions.push('Optimized and still P/F <80: discuss VV-ECMO with a referral center');
+  } else if(aaInvalid) {
+    titleOverride='🟠 CHECK DATA BEFORE ACTING';
+    actions.push('PaO₂ incompatible with the FiO₂ entered (negative A-a gradient): check PaO₂, PaCO₂ and FiO₂ before deciding on support');
+  } else if(pf>=300 && pH>=7.35 && pH<=7.45 && !(lac>=2)) {
+    level='deescalate';
+    if(modo==='aa') { level='maintain'; titleOverride='🟢 NO BLOOD GAS INDICATION FOR SUPPORT'; actions.push('Gas exchange preserved on room air: decide by clinical picture and trend'); }
+    else {
+      actions.push('Blood gas within targets: consider reducing support');
+      actions.push(emVM ? 'Daily awakening and spontaneous breathing trial: see the Weaning / SBT tab' : 'Reduce FiO₂ or flow in steps, keeping SpO₂ on target');
+    }
+  } else {
+    actions.push('Keep current settings — monitor the trend');
+    if(pco2>50) actions.push(emVM ? 'Hypercapnia: tolerate if pH >7.25, except with intracranial hypertension' : 'Hypercapnia off the ventilator: compare with baseline and look for fatigue; if pH <7.35, consider NIV');
+    if(po2<60) actions.push(emVM ? 'Hypoxemia: optimize FiO₂ and PEEP' : 'Hypoxemia: adjust O₂ to the SpO₂ target');
+    if(lac>2) actions.push('High lactate: look for hypoperfusion, sepsis, drugs and liver dysfunction');
+  }
+
+  const boxClass = level==='escalate'?'conduct-escalate':level==='deescalate'?'conduct-deescalate':'conduct-maintain';
+  const boxTitle = titleOverride || (level==='escalate'?'🔴 ESCALATE SUPPORT':level==='deescalate'?'🟢 REDUCE SUPPORT / WEAN':'🟡 MAINTAIN — MONITOR');
+
+  conduct.innerHTML = `<div class="conduct-box ${boxClass}">
+    <div class="conduct-title">${boxTitle}</div>
+    <ul class="conduct-items">${actions.map(a=>`<li>${a}</li>`).join('')}</ul>
+  </div>`;
+}
+
+// ============ SUPPORT LADDER ============
+const SUPPORT_LEVELS = [
+  {id:'aa', label:'Room air', fio2:'21%', desc:'SpO₂ target according to hypercapnia risk', tags:[]},
+  {id:'cn', label:'Nasal cannula O₂', fio2:'24–44%', desc:'1–6 L/min → FiO₂ ≈ 21%+(4×L/min)', tags:['noninv']},
+  {id:'mn', label:'Simple mask', fio2:'40–60%', desc:'5–10 L/min', tags:['noninv']},
+  {id:'mr', label:'Venturi mask', fio2:'24–60%', desc:'Precise FiO₂, set by color', tags:['noninv']},
+  {id:'mnr', label:'Non-rebreather mask', fio2:'60–95%', desc:'10–15 L/min with reservoir', tags:['noninv']},
+  {id:'cnaf', label:'HFNC / high-flow oxygen therapy', fio2:'21–100%', desc:'Flow 30–60 L/min, functional PEEP ~1 cmH₂O/10L', tags:['noninv']},
+  {id:'vni', label:'NIV — BiPAP/CPAP', fio2:'21–100%', desc:'COPD with acidosis, acute cardiogenic edema', tags:['noninv']},
+  {id:'vm', label:'Invasive MV — intubation', fio2:'21–100%', desc:'Full airway control + protective ventilation', tags:['invasive']},
+];
+
+function evalSupport() {
+  const spo2 = num('s-spo2'), fio2p = num('s-fio2p'), fr = num('s-fr'), pf = num('s-pf');
+  const ph = num('s-ph2'), pco2 = num('s-pco22'), lac = num('s-lac2');
+  const umacc = parseInt(document.getElementById('s-umacc').value, 10);
+  const cons = parseInt(document.getElementById('s-cons').value, 10);
+  const va = parseInt(document.getElementById('s-va').value, 10); // 0 = via aérea comprometida
+  const riscoCO2 = document.getElementById('s-hc').value==='1';
+  const [alvoMin, alvoMax] = riscoCO2 ? [88,92] : [94,98];
+  const currentIdx = SUPPORT_LEVELS.findIndex(x => x.id===document.getElementById('s-sup').value);
+  const vazios = [['SpO₂',spo2],['RR',fr],['P/F',pf],['pH',ph],['PaCO₂',pco2],['lactate',lac]].filter(x=>!Number.isFinite(x[1])).map(x=>x[0]);
+  const rox = fio2p>0 && fr>0 ? (spo2/(fio2p/100))/fr : NaN;
+
+  // SCORING: soma didática deste app, sem validação externa. Máximo de 23 pontos.
+  let score = 0;
+  if(spo2<alvoMin-4) score+=3;
+  else if(spo2<alvoMin) score+=1;
+  if(fr>30) score+=2;
+  else if(fr>25) score+=1;
+  if(umacc>=2) score+=2;
+  else if(umacc===1) score+=1;
+  if(cons<=2) score+=3;
+  if(pf<100) score+=3;
+  else if(pf<200) score+=2;
+  else if(pf<300) score+=1;
+  if(ph<7.25) score+=3;
+  else if(ph<7.35) score+=1;
+  if(pco2>55 && !(ph>=7.35)) score+=2;
+  if(lac>4) score+=2;
+  else if(lac>2) score+=1;
+  if(va===0) score+=3;
+
+  // RECOMMEND
+  let recIdx = currentIdx;
+  let action = 'maintain';
+  const acidoseResp = ph<7.35 && pco2>45;
+  if(currentIdx===7) action='in-vm';
+  else if(va===0 || cons===1 || score>=10 || (currentIdx===6 && ph<7.25)) { recIdx=7; action='escalate-vm'; }
+  else if(acidoseResp) { recIdx=6; action = currentIdx===6 ? 'maintain' : 'escalate'; }
+  else if(score>=5) { recIdx=Math.max(currentIdx,5); action = recIdx>currentIdx ? 'escalate' : 'maintain'; }
+  else if(score>=3) { recIdx=Math.min(currentIdx+1,5); if(currentIdx>=5) recIdx=currentIdx; action = recIdx>currentIdx ? 'escalate' : 'maintain'; }
+  else if(score<=1 && currentIdx>0 && !vazios.length) { recIdx=currentIdx-1; action='deescalate'; }
+
+  // RENDER LADDER
+  const ladder = document.getElementById('support-ladder');
+  ladder.innerHTML = SUPPORT_LEVELS.map((s,i) => {
+    let cls = 'future';
+    if(i===recIdx) cls='active';
+    else if(i<recIdx) cls='past';
+    const tagHtml = s.tags.map(t=>`<span class="tag tag-${t}">${t==='invasive'?'Invasive':'Non-invasive'}</span>`).join('');
+    return `<div class="ladder-item ${cls}">
+      <div class="ladder-dot"></div>
+      <div style="flex:1">
+        <div style="font-size:12px;font-weight:500">${s.label} <span style="color:var(--muted);font-size:10px">${s.fio2}</span></div>
+        <div style="font-size:10px;color:var(--muted)">${s.desc}</div>
+      </div>
+      ${tagHtml}
+      ${i===recIdx?'<span style="color:var(--acc);font-size:11px">← RECOMMENDED</span>':''}
+    </div>`;
+  }).join('');
+
+  // DECISION BOX
+  const dec = document.getElementById('support-decision');
+  let title, box='conduct-maintain', itens=[];
+  if(action==='escalate-vm') {
+    box='conduct-escalate'; title='🚨 ASSESS FOR INTUBATION NOW';
+    if(va===0) itens.push('Unprotected airway: indication for intubation');
+    if(cons===1) itens.push('Unresponsive: protect the airway and look for a reversible cause (glucose, opioid, hypercapnia)');
+    if(currentIdx===6 && ph<7.25) itens.push('Persistent acidosis on NIV: NIV failure');
+    if(pf<100) itens.push('P/F &lt;100: high risk of non-invasive support failure');
+    itens.push('Resuscitate before intubating: fluids and vasopressor ready if SBP is low');
+    itens.push('Preoxygenate with NIV or HFNC 60 L/min for at least 3 min');
+    itens.push('RSI: etomidate 0.3 mg/kg or ketamine 1–2 mg/kg + succinylcholine 1.5 mg/kg or rocuronium 1.2 mg/kg. Reduce the hypnotic dose in shock');
+  } else if(action==='in-vm') {
+    title='🫁 ALREADY ON INVASIVE MV'; itens=['Adjust in the Protective ventilation tab','Assess readiness every day in the Weaning / SBT tab'];
+  } else if(action==='escalate') {
+    box='conduct-escalate'; title=`🔴 ESCALATE SUPPORT → ${SUPPORT_LEVELS[recIdx].label}`;
+    itens=[`Titrate O₂ to SpO₂ ${alvoMin}–${alvoMax}%`];
+    if(acidoseResp) itens.push('Acidosis with hypercapnia: NIV improves ventilation; O₂ alone does not. Check contraindications');
+    if(fr>25) itens.push('High RR: assess effort, pain, fever and acidosis');
+    itens.push('Define the failure criterion now and reassess in 1 h');
+  } else if(action==='deescalate') {
+    box='conduct-deescalate'; title=`🟢 REDUCE SUPPORT → ${SUPPORT_LEVELS[recIdx].label}`;
+    itens=['Reduce FiO₂ and flow in steps','Reassess SpO₂, RR and effort in 30 min'];
+  } else {
+    title='🟡 MAINTAIN SUPPORT AND REASSESS'; itens=[`Target SpO₂ ${alvoMin}–${alvoMax}%`, score>=3 ? 'Signs of severity persist: reassess in 1 h with a defined failure criterion' : 'Reassess in 4–6 h, or sooner if worsening'];
+  }
+  if(currentIdx===5 && Number.isFinite(rox)) itens.push(`ROX ${rox.toFixed(2)}: ${rox>=4.88?'≥4.88 favors continuing HFNC':rox<3.85?'&lt;3.85 suggests failure, especially after 12 h':'intermediate zone, repeat in 1–2 h'}`);
+  if(spo2>alvoMax && fio2p>21) itens.push(`SpO₂ above ${alvoMax}%: reduce O₂`);
+  if(vazios.length) itens.push(`Without ${vazios.join(', ')}: the sum may be underestimated`);
+  const msg=`<div class="conduct-box ${box}"><div class="conduct-title">${title}</div><ul class="conduct-items">${itens.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+  dec.innerHTML=msg;
+
+  // CURRENT DETAIL
+  document.getElementById('support-current-detail').innerHTML=`
+    <div class="g2">
+      <div class="metric"><div class="metric-val" style="color:${spo2>=alvoMin?'var(--acc2)':spo2>=alvoMin-4?'var(--warn)':'var(--danger)'}">${show(spo2)}%</div><div class="metric-lbl">SpO₂</div></div>
+      <div class="metric"><div class="metric-val" style="color:${fr<=20?'var(--acc2)':fr<=25?'var(--warn)':'var(--danger)'}">${show(fr)}</div><div class="metric-lbl">RR /min</div></div>
+    </div>
+    <div style="margin-top:8px;font-size:11px;color:var(--muted)">Severity sum: <b style="color:${score<=2?'var(--acc2)':score<=5?'var(--warn)':'var(--danger)'}">${score}/23</b>. Educational and not validated: does not replace clinical assessment.</div>`;
+}
+
+// ============ VM PROTETORA ============
+// Faixas das duas tabelas FiO₂/PEEP da ARDS Network
+const PEEP_FIO2 = [
+  {fio2:0.3, low:[5, 5], high:[5, 14]},
+  {fio2:0.4, low:[5, 8], high:[14, 16]},
+  {fio2:0.5, low:[8, 10], high:[16, 18]},
+  {fio2:0.6, low:[10, 10], high:[20, 20]},
+  {fio2:0.7, low:[10, 14], high:[20, 20]},
+  {fio2:0.8, low:[14, 14], high:[20, 22]},
+  {fio2:0.9, low:[14, 18], high:[22, 22]},
+  {fio2:1.0, low:[18, 24], high:[22, 24]}
+];
+
+function calcVM() {
+  const modo = document.getElementById('vm-modo').value;
+  const alt = num('vm-alt'), vc = num('vm-vc'), fr = num('vm-fr'), fio2 = num('vm-fio2');
+  const sex = document.getElementById('vm-sex').value;
+  const pplat = num('vm-pplat'), ppico = num('vm-ppico'), ti = num('vm-ti'), pinsp = num('vm-pinsp');
+  const peepSet = num('vm-peep'), autoPeep = num('vm-autopeep');
+  const peep = peepSet + (autoPeep>0 ? autoPeep : 0); // PEEP total
+  const passivo = modo==='VCV' || modo==='PCV';
+
+  // PESO PREDITO
+  const ibw = sex==='M' ? 50 + 0.91*(alt-152.4) : 45.5 + 0.91*(alt-152.4);
+  const vc_ideal_low = Math.round(ibw*4);
+  const vc_ideal_high = Math.round(ibw*6);
+  const vc_mkg = show(vc/ibw,1);
+
+  // DERIVED
+  const dp = pplat - peep; // driving pressure
+  const te = (60/fr) - ti;
+  const mv = vc*fr/1000;
+  const crs_r = dp>0 ? Math.round(vc/dp) : NaN; // complacência estática
+  // VCV: 0,098·FR·VC·(Ppico − ½ΔP). PCV: 0,098·FR·VC·(PEEP + ΔPinsp).
+  const mp_r = modo==='PCV' ? 0.098*fr*(vc/1000)*(peepSet+pinsp) : modo==='VCV' && dp>0 ? 0.098*fr*(vc/1000)*(ppico-dp/2) : NaN;
+
+  // SAFETY CHECKS
+  const alerts = [];
+  if(modo==='APRV' || modo==='HFOV') alerts.push({cls:'warn', msg:'The calculations on this screen apply to VCV and PCV. In APRV and HFOV, use the targets specific to the mode.'});
+  else if(!passivo) alerts.push({cls:'warn', msg:'With patient effort, Pplat, ΔP and compliance can mislead. Measure in a passive patient.'});
+  if(dp<=0) alerts.push({cls:'danger', msg:'Pplat less than or equal to total PEEP: check the values.'});
+  if(ppico<pplat) alerts.push({cls:'danger', msg:'Ppeak lower than Pplat: check the values.'});
+  if(fio2>1 || fio2<0.21) alerts.push({cls:'danger', msg:'FiO₂ as a fraction, from 0.21 to 1.0.'});
+  if(vc/ibw>8) alerts.push({cls:'danger', msg:`VT ${vc_mkg} mL/kg predicted body weight: above 8. Reduce.`});
+  else if(vc/ibw>6.5) alerts.push({cls:'warn', msg:`VT ${vc_mkg} mL/kg predicted body weight. In ARDS, initial target of 6 (range 4–8).`});
+  if(pplat>30) alerts.push({cls:'danger', msg:`Pplat ${pplat} cmH₂O > 30 — risk of barotrauma and volutrauma. Reduce VT and measure auto-PEEP.`});
+  if(dp>15) alerts.push({cls:'danger', msg:`Driving Pressure ${dp} cmH₂O > 15 — associated with higher mortality in ARDS. Reduce VT or retitrate PEEP.`});
+  if(ppico-pplat>10) alerts.push({cls:'warn', msg:`High peak-plateau ΔP (${ppico-pplat} cmH₂O) — increased resistance? Check secretions, bronchospasm.`});
+  if(mp_r>17) alerts.push({cls:'warn', msg:`Mechanical power ${show(mp_r,1)} J/min > 17: higher risk of ventilator-induced lung injury (VILI).`});
+  if(ti>1.5) alerts.push({cls:'warn', msg:`Long Ti (${ti}s) — risk of asynchrony (late cycling). Check the patient.`});
+  if(te<=0) alerts.push({cls:'danger', msg:'The Ti does not fit this RR: no time is left to exhale.'});
+  else if(te<0.8) alerts.push({cls:'danger', msg:`Very short Te (${te.toFixed(1)}s) — risk of auto-PEEP and air trapping!`});
+
+  // METRICS
+  const vmm = document.getElementById('vm-metrics');
+  vmm.innerHTML =
+    metricCard(vc_mkg,'VT / predicted weight', vc/ibw<=6.5?'ok':vc/ibw<=8?'warn':'danger','mL/kg') +
+    metricCard(show(pplat),'Plateau P', pplat<=28?'ok':pplat<=30?'warn':'danger','cmH₂O') +
+    metricCard(show(dp),'Driving P', dp<=13?'ok':dp<=15?'warn':'danger','cmH₂O') +
+    metricCard(show(crs_r),'Compliance', crs_r>=50?'ok':crs_r>=30?'warn':'danger','mL/cmH₂O') +
+    metricCard(show(mv,1),'VE', mv>=5&&mv<=10?'ok':'warn','L/min') +
+    metricCard(show(mp_r,1),'Mech. power', mp_r<=12?'ok':mp_r<=17?'warn':'danger','J/min') +
+    metricCard(show(te,1),'Te', te>=1?'ok':te>=0.5?'warn':'danger','s') +
+    metricCard(te>0?`1:${(te/ti).toFixed(1)}`:'—','I:E ratio', te/ti>=1.5?'ok':te/ti>=1?'warn':'danger','');
+
+  // ALERTS
+  const sal = document.getElementById('vm-safety-alerts');
+  sal.innerHTML = alerts.map(a=>`<div class="alert alert-${a.cls}">${a.cls==='danger'?'🚨':'⚠️'} ${a.msg}</div>`).join('');
+
+  // PEEP TABLE
+  const tbody = document.getElementById('peep-table-body');
+  tbody.innerHTML = PEEP_FIO2.map(row => {
+    const isCurrent = Math.abs(row.fio2-fio2)<0.05;
+    const inRange = peepSet>=row.low[0] && peepSet<=row.high[1];
+    const faixa = v => v[0]===v[1] ? v[0] : v.join('–');
+    return `<tr style="${isCurrent?'background:rgba(0,212,255,0.08)':''}">
+      <td>${(row.fio2*100).toFixed(0)}%${isCurrent?` <span class="tag tag-ok">CURRENT</span>`:''}</td>
+      <td>${faixa(row.low)} cmH₂O</td>
+      <td>${faixa(row.high)} cmH₂O</td>
+      <td><span class="metric-status ${isCurrent&&!inRange?'danger':isCurrent?'ok':'info'}">${isCurrent&&!inRange?'Off target':isCurrent?'OK':'-'}</span></td>
+    </tr>`;
+  }).join('');
+
+  // TARGETS
+  document.getElementById('vm-targets').innerHTML=`
+    <div class="g2">
+      <div><div style="font-size:10px;color:var(--muted)">Predicted weight (PBW)</div><div style="font-size:20px;font-weight:700;color:var(--acc)">${show(ibw,1)} kg</div></div>
+      <div><div style="font-size:10px;color:var(--muted)">Protective target VT</div><div style="font-size:16px;font-weight:600;color:var(--acc2)">${show(vc_ideal_low)}–${show(vc_ideal_high)} mL</div></div>
+    </div>
+    <div class="sep"></div>
+    <div style="font-size:11px;color:var(--muted);line-height:2">
+      <div>Current VT: <b style="color:${vc/ibw<=6.5?'var(--acc2)':'var(--danger)'}">${show(vc)} mL (${vc_mkg} mL/kg)</b></div>
+      <div>I:E ratio: <b style="color:var(--text)">${show(ti,1)} s : ${show(te,1)} s</b></div>
+      <div>Compliance: <b style="color:var(--text)">${show(crs_r)} mL/cmH₂O</b></div>
+    </div>`;
+
+  // VM CONDUCT
+  const vmc = document.getElementById('vm-conduct');
+  let vm_actions = [];
+  if(dp>15) vm_actions.push('🔴 Critical driving pressure: optimize PEEP (incremental PEEP trial) and/or reduce VT');
+  if(pplat>30) vm_actions.push('🔴 Pplat >30: reduce VT in steps of 1 mL/kg down to 4 mL/kg');
+  if(crs_r<25) vm_actions.push('⚠️ Very low compliance: retitrate PEEP and consider prone positioning. Avoid prolonged recruitment maneuvers');
+  if(mp_r>17) vm_actions.push('⚠️ High mechanical power: reduce RR and ΔP, if the blood gas allows');
+  if(vm_actions.length===0) vm_actions.push(Number.isFinite(dp) && Number.isFinite(vc/ibw) ? (vc/ibw>6.5 ? '⚠️ Pressures on target, but VT is above 6 mL/kg: reduce if ARDS' : '✅ Parameters within protective targets') : '⚠️ Missing data: measure Pplat to conclude');
+  vmc.innerHTML=`<div class="conduct-box ${vm_actions[0].startsWith('🔴')?'conduct-escalate':vm_actions[0].startsWith('✅')?'conduct-deescalate':'conduct-maintain'}">
+    <div class="conduct-title">MV — Recommended adjustments</div>
+    <ul class="conduct-items">${vm_actions.map(a=>`<li>${a}</li>`).join('')}</ul>
+  </div>`;
+
+  drawCurve(activeWaveType);
+  calcRate();
+}
+
+// FR nova = FR × PaCO₂ atual ÷ PaCO₂ alvo (VC, espaço morto e produção de CO₂ estáveis)
+function calcRate() {
+  const out = document.getElementById('vm-rate'), fr = num('vm-fr'), atual = num('vm-co2'), alvo = num('vm-co2t'), ti = num('vm-ti');
+  if(!(fr>0 && atual>0 && alvo>0)) { out.textContent='Fill in both PaCO₂ values. Uses the RR entered above.'; return; }
+  const bruta = fr*atual/alvo, nova = Math.min(35, Math.max(6, Math.round(bruta))), te = 60/nova - ti;
+  out.innerHTML = `<b>RR ≈ ${nova} /min</b> (calculation: ${bruta.toFixed(1)}). ${bruta>35?'Went above 35: reduce dead space and review the pH target. ':''}${te>0?`With the current Ti, ${te.toFixed(1)} s are left to exhale. `:te<=0?'The current Ti does not fit this RR. ':''}Check that expiratory flow reaches zero and repeat the blood gas in 20–30 min.`;
+}
+
+// ============ WAVEFORM DRAWING ============
+function drawCurve(type) {
+  activeWaveType = type;
+  const canvas = document.getElementById('wave-canvas');
+  const ctx = canvas.getContext('2d');
+  const W=canvas.width, H=canvas.height;
+  const styles = getComputedStyle(document.documentElement);
+  const chartColor = name => styles.getPropertyValue(name).trim();
+  const palette = {
+    background:chartColor('--chart-bg'),
+    grid:chartColor('--chart-grid'),
+    text:chartColor('--chart-text'),
+    muted:chartColor('--chart-muted'),
+    pressure:chartColor('--chart-pressure'),
+    flow:chartColor('--chart-flow'),
+    volume:chartColor('--chart-volume'),
+    loop:chartColor('--chart-loop'),
+    loopGrid:chartColor('--chart-loop-grid')
+  };
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle=palette.background;
+  ctx.fillRect(0,0,W,H);
+  canvas.dataset.drawn = 'true';
+
+  // Grid
+  ctx.strokeStyle=palette.grid; ctx.lineWidth=0.5;
+  for(let i=0;i<W;i+=40){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i,H);ctx.stroke();}
+  for(let i=0;i<H;i+=30){ctx.beginPath();ctx.moveTo(0,i);ctx.lineTo(W,i);ctx.stroke();}
+
+  const pplat = num('vm-pplat'), ppico = num('vm-ppico'), peep = num('vm-peep'), autoPeep = num('vm-autopeep');
+  const vc = num('vm-vc'), ti = num('vm-ti'), fr = num('vm-fr');
+  const modo = document.getElementById('vm-modo').value;
+  const label = document.getElementById('wave-label');
+  // Mesmo pulmão dos números digitados: complacência e resistência saem da Pplat e da Ppico
+  const dp = pplat - peep - (autoPeep>0 ? autoPeep : 0);
+  const c = vc/dp, res = Math.max(1, (ppico-pplat)/(vc/1000/ti));
+  const wave = window.VG70Core && dp>0 && ppico>=pplat ? VG70Core.waves({mode:modo==='PCV'?'PCV':'VCV', vt:vc, pinsp:num('vm-pinsp'), f:fr, ti, peep, c, r:res}) : null;
+  const names = {pressao:['Pressure × Time','p','pressure','cmH₂O'], fluxo:['Flow × Time','flow','flow','L/min'], volume:['Volume × Time','v','volume','mL'], pvloop:['Pressure × Volume loop','v','loop','mL']};
+  const [name, key, color, unit] = names[type];
+  label.textContent = `${name} curve (${modo==='PCV'?'PCV':'VCV'}, passive patient)`;
+  ctx.font='20px JetBrains Mono, monospace';
+  if(!wave) {
+    ctx.fillStyle=palette.text; ctx.fillText('Ventilator data are missing or do not match.', 14, H/2);
+  } else {
+    const ys = wave[key], xs = type==='pvloop' ? wave.p : wave.t;
+    const lo = Math.min(0,...ys), hi = Math.max(1,...ys), xmax = Math.max(...xs)*(type==='pvloop'?1.05:1);
+    const X = v => 8+v/xmax*(W-16), Y = v => H-14-(v-lo)/(hi-lo)*(H-52);
+    ctx.strokeStyle=type==='pvloop'?palette.loopGrid:palette.muted; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(X(0),Y(0)); ctx.lineTo(X(xmax),Y(0)); ctx.stroke();
+    ctx.strokeStyle=palette[color]; ctx.lineWidth=2.5; ctx.beginPath();
+    ys.forEach((v,k) => ctx[k?'lineTo':'moveTo'](X(xs[k]),Y(v))); ctx.stroke();
+    ctx.fillStyle=palette.text;
+    const L = wave.lung, extra = L.peepi>=1 ? ` · auto-PEEP ~${L.peepi.toFixed(0)}` : '';
+    ctx.fillText(type==='pressao' ? `Peak ${L.ppeak.toFixed(0)} · Plateau ${L.pplat.toFixed(0)} · PEEP ${peep}${extra}` : type==='fluxo' ? `Peak insp. ${Math.max(...ys).toFixed(0)} · exp. ${Math.min(...ys).toFixed(0)} ${unit}${extra}` : `VT ${L.vte.toFixed(0)} ${unit}`, 10, 22);
+  }
+  document.querySelectorAll('[data-wave-type]').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.waveType === type));
+  });
+  const curveDescriptions = {
+    pressao:`Pressure-time curve. Ppeak ${show(ppico)} cmH₂O; Pplat ${show(pplat)} cmH₂O; PEEP ${show(peep)} cmH₂O.`,
+    fluxo:`Flow-time curve. Inspiratory and expiratory phases; rate ${fr} breaths per minute.`,
+    volume:`Volume-time curve. Tidal volume ${vc} mL; rate ${fr} breaths per minute.`,
+    pvloop:`Pressure-volume loop. Ppeak ${ppico} cmH₂O; Pplat ${pplat} cmH₂O; PEEP ${peep} cmH₂O; tidal volume ${vc} mL.`
+  };
+  canvas.setAttribute('aria-label', curveDescriptions[type] || 'Ventilator curve.');
+}
+
+// ============ ASSINCRONIAS ============
+function diagAsync() {
+  const modo = document.getElementById('a-modo').value;
+  const frmaq = num('a-frmaq');
+  const frtot = num('a-frtot');
+  const timaq = num('a-timaq');
+  const tineural = num('a-tineural');
+  const duplo = document.getElementById('a-duplo').checked;
+  const reverso = document.getElementById('a-reverso').checked;
+  const tardio = document.getElementById('a-tardio').checked;
+  const precoce = document.getElementById('a-precoce').checked;
+  const falha = document.getElementById('a-falha').checked;
+  const autop = document.getElementById('a-autop').checked;
+
+  const results = [];
+
+  if(duplo) results.push({
+    name:'Double triggering',
+    severity:'danger',
+    mech:'Neural Ti > ventilator Ti → patient starts a 2nd breath immediately',
+    action:'Increase Ti, increase PS, analgesia/sedation, NMB if severe',
+    consequence:'Effective VT 2x → volutrauma, P-SILI-induced ARDS'
+  });
+  if(falha) results.push({
+    name:'Missed trigger',
+    severity:'warn',
+    mech:'Patient effort not detected → auto-PEEP, low sensitivity, muscle weakness',
+    action:'Check auto-PEEP, increase trigger sensitivity, reduce excessive support, titrated external PEEP (up to ~80% of auto-PEEP)',
+    consequence:'Increased work of breathing, discomfort, muscle fatigue'
+  });
+  if(tardio) results.push({
+    name:'Late cycling',
+    severity:'warn',
+    mech:'Ventilator Ti > neural Ti → exhales against positive pressure',
+    action:'Reduce Ti or increase flow cycling % (PSV: 25→50%), light sedation',
+    consequence:'Auto-PEEP, double triggering, Ti-Te asynchrony'
+  });
+  if(precoce) results.push({
+    name:'Early cycling',
+    severity:'info',
+    mech:'Ventilator Ti < neural Ti → inspiratory effort persists after the machine cycles to expiration',
+    action:'Increase Ti, reduce flow cycling % (PSV: 50→25%), check for leaks',
+    consequence:'Reduced VT, increased respiratory drive, dysphoria'
+  });
+  if(reverso) results.push({
+    name:'Expiratory flow that does not reach zero',
+    severity:'warn',
+    mech:'Auto-PEEP → air trapping → dynamic hyperinflation',
+    action:'Reduce RR, increase Te, reduce VT, check bronchospasm, extrinsic PEEP ≤ intrinsic auto-PEEP',
+    consequence:'Hyperinflation, pneumothorax, hypotension, missed trigger'
+  });
+  if(autop) results.push({
+    name:'Auto-PEEP / Dynamic hyperinflation',
+    severity:'danger',
+    mech:'Te too short for complete exhalation → increased end-expiratory lung volume',
+    action:'Measure auto-PEEP (3–5 s expiratory hold, passive patient), reduce RR, increase Te (I:E 1:3-4), bronchodilators',
+    consequence:'Barotrauma, missed trigger, severe hemodynamic instability'
+  });
+  if(frtot-frmaq>=5) results.push({
+    name:`Increased respiratory drive (spontaneous RR: +${frtot-frmaq} /min)`,
+    severity:'warn',
+    mech:'Total RR much higher than mandatory RR → increased drive → P-SILI',
+    action:'Treat pain, acidosis and hypoxemia; adjust support and sedation. NMB only if protective ventilation fails in severe ARDS',
+    consequence:'P-SILI, self-perpetuating ARDS, difficult weaning'
+  });
+  if(Math.abs(timaq-tineural)>0.4) results.push({
+    name:`Machine vs neural Ti mismatch (Δ ${Math.abs(timaq-tineural).toFixed(1)}s)`,
+    severity:'warn',
+    mech:`Machine Ti (${timaq}s) much ${timaq>tineural?'longer':'shorter'} than neural Ti (~${tineural}s)`,
+    action: timaq>tineural?'Reduce Ti or increase cycling %':'Increase Ti to match neural Ti',
+    consequence:'Double triggering or early cycling with discomfort'
+  });
+
+  const res = document.getElementById('async-results');
+  if(results.length===0) {
+    res.innerHTML=`<div class="alert alert-ok">✅ No asynchrony detected with the parameters entered. Monitor clinically.</div>`;
+    return;
+  }
+  res.innerHTML = results.map(r=>`
+    <div class="async-card">
+      <div class="async-name">${r.name}</div>
+      <div class="async-criteria" style="color:var(--muted);font-size:10px;margin-bottom:4px">Mechanism: ${r.mech}</div>
+      <div class="async-action">→ Action: ${r.action}</div>
+      <div style="font-size:10px;color:var(--acc3);margin-top:3px">⚠️ Consequence: ${r.consequence}</div>
+    </div>`).join('');
+}
+
+function buildAsyncGuide() {
+  const guide = document.getElementById('async-guide');
+  const asyncTypes = [
+    {name:'Double triggering',key:'Neural Ti > ventilator Ti',curve:'Double pressure peak / 2 consecutive VTs',action:'↑ Ti, ↑ PS or ↓ cycling %'},
+    {name:'Missed trigger',key:'Auto-PEEP / low sensitivity',curve:'Visible effort without a delivered breath',action:'↑ sensitivity, treat auto-PEEP, titrated external PEEP'},
+    {name:'Late cycling',key:'Machine Ti > neural Ti',curve:'Negative flow deflection at end of Ti',action:'↓ Ti or ↑ PSV cycling %'},
+    {name:'Early cycling',key:'Machine Ti < neural Ti',curve:'Effort after cycling (inflection)',action:'↑ Ti or ↓ PSV cycling %'},
+    {name:'Auto-PEEP',key:'Insufficient Te',curve:'Flow does not return to zero in expiration',action:'↑ Te, ↓ RR, bronchodilator'},
+    {name:'P-SILI',key:'Excessive neural drive',curve:'Pressure swings during the breath',action:'Treat the cause of the drive, adjust support and sedation'},
+  ];
+  guide.innerHTML=`<table><thead><tr><th>Asynchrony</th><th>Mechanism</th><th>On the waveform</th><th>Action</th></tr></thead><tbody>${
+    asyncTypes.map(a=>`<tr><td style="color:var(--acc3);font-weight:500">${a.name}</td><td style="color:var(--muted)">${a.key}</td><td>${a.curve}</td><td style="color:var(--acc2)">${a.action}</td></tr>`).join('')
+  }</tbody></table>`;
+}
+
+function analyzeCurvePhoto(input) {
+  if(!input.files[0]) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    document.getElementById('curve-photo-result').innerHTML = `
+      <div style="margin-bottom:8px"><img src="${e.target.result}" style="max-width:100%;border-radius:var(--r);border:1px solid var(--border)"/></div>
+      <div class="ai-box"><div class="ai-box-head">🔒 AI waveform analysis</div>
+      <div class="ai-box-body"><div class="ai-out" id="curve-ai-out">The image stays only in this browser. External analysis is disabled until there is an authenticated backend suited to clinical privacy.</div></div></div>`;
+    analyzeCurveWithAI(e.target.result);
+  };
+  reader.readAsDataURL(input.files[0]);
+}
+
+function analyzeCurveWithAI(imgData) {
+  const out = document.getElementById('curve-ai-out');
+  void imgData;
+  out.textContent = 'External analysis disabled for safety. No clinical image was transmitted.';
+}
+
+// ============ SARA ============
+function evalSARA() {
+  const inst = document.getElementById('b-inst').value;
+  const rx = document.getElementById('b-rx').value;
+  const orig = document.getElementById('b-orig').value;
+  const po2 = num('b-po2'), fio2 = num('b-fio2'), peep = num('b-peep');
+  const pfRaw = fio2>=0.21 && fio2<=1 ? po2/fio2 : NaN;
+  const pf = Math.round(pfRaw);
+  document.getElementById('b-pf').value = show(pf);
+
+  const allCriteria = inst==='1'&&rx==='1'&&orig==='1';
+  let stage='', stageColor='var(--muted)', mort='';
+  if(!Number.isFinite(pf)) stage='Enter PaO₂ and FiO₂ (0.21 to 1.0)';
+  else if(!allCriteria) stage='Incomplete criteria';
+  else if(!(peep>=5)) stage='Not classifiable: PEEP or CPAP must be ≥5';
+  else if(pfRaw>300) { stage='No ARDS'; stageColor='var(--acc2)'; }
+  else if(pfRaw>200) { stage='ARDS: MILD'; stageColor='var(--warn)'; mort='~27%'; }
+  else if(pfRaw>100) { stage='ARDS: MODERATE'; stageColor='var(--acc3)'; mort='~32%'; }
+  else { stage='ARDS: SEVERE'; stageColor='var(--danger)'; mort='~45%'; }
+
+  const res = document.getElementById('sara-result');
+  res.innerHTML = `
+    <div class="card">
+      <div class="card-head"><span class="icon">🔴</span><span class="htitle">Berlin 2012 classification</span></div>
+      <div class="card-body">
+        <div style="font-family:var(--syne);font-size:26px;font-weight:800;color:${stageColor};margin-bottom:8px">${stage}</div>
+        <div class="berlin-bar">
+          <div class="berlin-mild">MILD (201–300)</div>
+          <div class="berlin-mod">MODERATE (101–200)</div>
+          <div class="berlin-sev">SEVERE (≤100)</div>
+        </div>
+        <div style="font-size:12px;margin-top:8px">
+          <span style="color:var(--muted)">Current P/F: </span><b style="color:${stageColor}">${show(pf)} mmHg</b>
+          ${mort?`<span style="color:var(--muted);margin-left:12px">Mortality in the Berlin cohort: </span><b style="color:${stageColor}">${mort}</b>`:''}
+        </div>
+        ${!allCriteria?`<div class="alert alert-warn" style="margin-top:8px">⚠️ Incomplete Berlin criteria: check acute onset, bilateral X-ray and non-cardiogenic origin</div>`:''}
+      </div>
+    </div>`;
+
+  const proto = document.getElementById('sara-protocol');
+  if(stage.startsWith('ARDS')) {
+    proto.innerHTML=`
+    <div class="conduct-box conduct-escalate">
+      <div class="conduct-title">📋 ARDS PROTOCOL — ARDSNet · AMIB/SBPT 2025</div>
+      <ul class="conduct-items">
+        <li>Invasive MV when indicated, always with a protective strategy</li>
+        <li>Initial VT 6 mL/kg predicted body weight (range 4–8)</li>
+        <li>Pplat ≤ 30 cmH₂O (target ≤28)</li>
+        <li>Driving Pressure ≤ 15 cmH₂O (target ≤13)</li>
+        <li>PEEP by the ARDSNet table (FiO₂/PEEP)</li>
+        <li>SpO₂ 92–96% (88–92% if at risk of hypercapnia)</li>
+        <li>Permissive hypercapnia (pH ≥ 7.20 tolerable)</li>
+        ${pf<150?'<li>P/F &lt;150 with PEEP ≥5: start PRONE protocol if not contraindicated (PROSEVA)</li>':''}
+        ${pf<150?'<li>NMB is not routine (ROSE): consider for up to 48 h if there is severe asynchrony or protective targets are unachievable with adequate sedation</li>':''}
+        ${pf<100?'<li>P/F &lt;100: consider VV-ECMO after optimization. EOLIA: P/F &lt;80 for &gt;6 h, &lt;50 for &gt;3 h, or pH &lt;7.25 with PaCO₂ ≥60 for &gt;6 h</li>':''}
+      </ul>
+    </div>`;
+  } else {
+    proto.innerHTML='';
+  }
+
+  evalRescue();
+}
+
+function evalRescue() {
+  const pf = num('r-pf');
+  const hrs = num('r-hrs')||0;
+  const vasp = parseInt(document.getElementById('r-vasp').value)||0;
+  const rec = document.getElementById('rescue-recommendations');
+
+  let items = [];
+  if(pf<150) items.push({ok:true,text:'✅ PRONE indicated (P/F <150): position for 16h/day, at least 1 session — PROSEVA 2013'});
+  if(pf<150 && hrs<16) items.push({ok:false,text:`⏱ Complete the prone session: ${(16-hrs).toFixed(0)}h remaining (total ≥16h/session)`});
+  if(pf<150) items.push({ok:false,text:'⚠️ NMB: not routine (ROSE). Consider for up to 48 h if protective ventilation fails with adequate sedation'});
+  if(vasp===2) items.push({ok:false,text:'⚠️ High-dose vasopressor: corticosteroid (Hydrocortisone 200 mg/day) — Sepsis+ARDS'});
+  if(pf<100) items.push({ok:false,text:'🔴 Refractory P/F <100: assess VV-ECMO criteria (P/F <80 for >6 h, <50 for >3 h, or pH <7.25 with PaCO₂ ≥60 for >6 h, already optimized)'});
+  if(pf>=150 && pf<200) items.push({ok:true,text:'P/F 150–199: above the prone cutoff (<150). Optimize protective ventilation and reassess'});
+  if(pf>=200) items.push({ok:true,text:'✅ P/F ≥200: no current indication for aggressive rescue'});
+  if(items.length===0) items.push({ok:true,text:'Enter P/F for recommendations'});
+
+  rec.innerHTML = items.map(i=>`<div class="alert ${i.ok?'alert-ok':'alert-warn'}" style="margin-bottom:6px">${i.text}</div>`).join('');
+}
+
+// ============ FÓRMULAS ============
+function buildFormulas() {
+  const content = document.getElementById('formulas-content');
+  const formulas = [
+    {cat:'Blood gas & Oxygenation', items:[
+      {name:'P/F Ratio',eq:'PaO₂ / FiO₂',note:'ARDS with PEEP ≥5: mild 201–300 | moderate 101–200 | severe ≤100'},
+      {name:'A-a gradient',eq:'(FiO₂ × 713) − (PaCO₂/0.8) − PaO₂',note:'Normal: 4–12 mmHg (young) | Increases with age'},
+      {name:'CaO₂ (Arterial O₂ content)',eq:'(1.34 × Hgb × SaO₂) + (0.003 × PaO₂)',note:'Normal: 18–21 mL/dL'},
+      {name:'DO₂ (O₂ delivery)',eq:'CaO₂ × CO × 10',note:'Normal: 900–1100 mL/min | CO = Cardiac output'},
+      {name:'VO₂ (O₂ consumption)',eq:'(CaO₂ − CvO₂) × CO × 10',note:'Normal: 250–350 mL/min'},
+      {name:'Winter equation (resp. comp.)',eq:'Expected PaCO₂ = 1.5 × HCO₃ + 8 (±2)',note:'If PaCO₂ > expected: mixed acidosis'},
+    ]},
+    {cat:'Mechanical ventilation', items:[
+      {name:'Predicted weight — Male',eq:'PBW = 50 + 0.91 × (height − 152.4)',note:'Use to calculate protective VT (4–6 mL/kg)'},
+      {name:'Predicted weight — Female',eq:'PBW = 45.5 + 0.91 × (height − 152.4)',note:''},
+      {name:'Driving Pressure (DP)',eq:'DP = Pplat − total PEEP',note:'Target ≤15 cmH₂O | ≤13 ideal | Predictor of mortality'},
+      {name:'Static compliance (Crs)',eq:'Crs = VT / (Pplat − total PEEP)',note:'Normal: 50–100 mL/cmH₂O | ARDS: <40'},
+      {name:'Dynamic compliance',eq:'Cdyn = VT / (Ppeak − PEEP)',note:'Lower than Cstat → increased resistance'},
+      {name:'Mechanical power — VCV',eq:'0.098 × RR × VT(L) × (Ppeak − ½ΔP)',note:'>17 J/min was associated with higher mortality; there is no validated target'},
+      {name:'Mechanical power — PCV',eq:'0.098 × RR × VT(L) × (PEEP + Pinsp)',note:'Pinsp measured above PEEP'},
+      {name:'RR for the target PaCO₂',eq:'New RR = RR × current PaCO₂ / target PaCO₂',note:'Valid with stable VT and dead space. Watch auto-PEEP'},
+      {name:'Minute volume',eq:'VE = VT × RR',note:'Normal: 5–8 L/min | ARDS: allow ↑ RR to compensate for ↓ VT'},
+      {name:'I:E ratio',eq:'I:E = Ti : Te',note:'Standard 1:2 | COPD: 1:3–1:4 | ARDS: may vary'},
+      {name:'Auto-PEEP',eq:'Total PEEP on expiratory hold (3–5 s) − set PEEP',note:'Extrinsic PEEP ≤ 80% of intrinsic auto-PEEP'},
+    ]},
+    {cat:'FiO₂ by device', items:[
+      {name:'Nasal cannula (NC)',eq:'FiO₂ = 0.21 + (0.04 × L/min)',note:'1L=24% | 2L=28% | 4L=36% | 6L=44%'},
+      {name:'Venturi mask',eq:'FiO₂ by color: blue 24% | white 28% | yellow 35% | red 40% | green 60%',note:'Precise FiO₂ delivery'},
+      {name:'Non-rebreather mask',eq:'FiO₂ ≈ 60–95%',note:'Flow 10–15 L/min | Reservoir inflated'},
+      {name:'HFNC',eq:'FiO₂ 21–100% | Functional PEEP = flow/10 cmH₂O',note:'Flow 30–60 L/min | ROX index = (SpO₂/FiO₂)/RR'},
+      {name:'NIV BiPAP',eq:'IPAP−EPAP = effective pressure support',note:'IPAP 8–20 | EPAP (PEEP) 4–8 | FiO₂ 21–100%'},
+    ]},
+    {cat:'Scores and criteria', items:[
+      {name:'ROX Index (HFNC)',eq:'(SpO₂/FiO₂) / RR',note:'>4.88 at 12h → low risk of intubation | <3.85 → high chance of intubation'},
+      {name:'HACOR Score (NIV)',eq:'HR+pH+GCS+RR+PaO₂/FiO₂ → score',note:'>5 after 1 h of NIV = high risk of failure'},
+      {name:'Murray Score (ECMO)',eq:'Mean of 0–4 points: P/F, PEEP, compliance and X-ray quadrants',note:'≥3 = severe injury; discuss ECMO with the referral center'},
+      {name:'20-30-40 rule (neuromuscular)',eq:'FVC <20 mL/kg | MIP weaker than −30 cmH₂O | MEP <40 cmH₂O',note:'Alert for ICU and elective intubation; trend and clinical picture matter (Guillain-Barré)'},
+    ]}
+  ];
+
+  content.innerHTML = formulas.map(cat=>`
+    <div>
+      <div class="section-title">${cat.cat}</div>
+      ${cat.items.map(f=>`
+        <div class="formula-card">
+          <div class="formula-name">${f.name}</div>
+          <div class="formula-eq">${f.eq}</div>
+          ${f.note?`<div class="formula-note">ℹ ${f.note}</div>`:''}
+        </div>`).join('')}
+    </div>`).join('');
+}
+
+// ============ REFERÊNCIA RÁPIDA ============
+function buildRef() {
+  const content = document.getElementById('ref-content');
+  content.innerHTML=`
+  <div>
+    <div class="section-title">⚡ Standard parameters — protective ventilation in ARDS</div>
+    <table>
+      <thead><tr><th>Parameter</th><th>Target</th><th>Upper limit</th></tr></thead>
+      <tbody>
+        <tr><td>VT</td><td>6 mL/kg predicted body weight</td><td>4–8 mL/kg</td></tr>
+        <tr><td>Pplat</td><td>≤ 28 cmH₂O</td><td>≤ 30 cmH₂O</td></tr>
+        <tr><td>Driving Pressure</td><td>≤ 13 cmH₂O</td><td>≤ 15 cmH₂O</td></tr>
+        <tr><td>PEEP</td><td>ARDSNet table</td><td>Individualize</td></tr>
+        <tr><td>SpO₂</td><td>92–96%</td><td>88–92% if at risk of CO₂ retention</td></tr>
+        <tr><td>pH</td><td>≥ 7.20</td><td>Permissive hypercapnia</td></tr>
+        <tr><td>RR</td><td>16–35 /min</td><td>Monitor auto-PEEP</td></tr>
+        <tr><td>Mechanical power</td><td>As low as possible</td><td>Alert &gt;17 J/min</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sep"></div>
+    <div class="section-title">🎚️ FiO₂ by device</div>
+    <table>
+      <thead><tr><th>Device</th><th>Flow</th><th>FiO₂</th></tr></thead>
+      <tbody>
+        <tr><td>Nasal cannula</td><td>1–6 L/min</td><td>24–44%</td></tr>
+        <tr><td>Simple mask</td><td>5–10 L/min</td><td>40–60%</td></tr>
+        <tr><td>Venturi blue</td><td>4 L/min</td><td>24%</td></tr>
+        <tr><td>Venturi white</td><td>4 L/min</td><td>28%</td></tr>
+        <tr><td>Venturi yellow</td><td>8 L/min</td><td>35%</td></tr>
+        <tr><td>Venturi red</td><td>10 L/min</td><td>40%</td></tr>
+        <tr><td>Venturi green</td><td>15 L/min</td><td>60%</td></tr>
+        <tr><td>Non-rebreather mask</td><td>10–15 L/min</td><td>60–95%</td></tr>
+        <tr><td>HFNC</td><td>20–60 L/min</td><td>21–100%</td></tr>
+        <tr><td>NIV BiPAP/CPAP</td><td>—</td><td>21–100%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div>
+    <div class="section-title">🔴 Emergency intubation criteria</div>
+    <div class="alert alert-danger">
+      ● SpO₂ &lt;90% refractory to supplemental O₂<br>
+      ● RR &gt;35 /min with muscle fatigue<br>
+      ● pH &lt;7.25 with rising PaCO₂<br>
+      ● Reduced consciousness / GCS &lt;8<br>
+      ● NIV or HFNC failure (ROX &lt;3.85)<br>
+      ● Loss of airway protection<br>
+      ● P/F &lt;100 after support optimization<br>
+      ● Refractory hemodynamic instability
+    </div>
+
+    <div class="sep"></div>
+    <div class="section-title">🩺 PRONE protocol</div>
+    <table>
+      <thead><tr><th>Item</th><th>Criterion/Value</th></tr></thead>
+      <tbody>
+        <tr><td>Indication</td><td>P/F &lt;150 with PEEP ≥5</td></tr>
+        <tr><td>Duration</td><td>≥16h/session</td></tr>
+        <tr><td>Return to supine</td><td>P/F &gt;150 for more than 4 h supine; or drop &gt;20% in 2 consecutive sessions</td></tr>
+        <tr><td>Mortality</td><td>16% vs 32.8% at 28 days (PROSEVA 2013)</td></tr>
+        <tr><td>Contraindications</td><td>Spinal instability, hemoptysis, recent cardiac arrest</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sep"></div>
+    <div class="section-title">⚙️ Rapid sequence intubation (RSI)</div>
+    <table>
+      <thead><tr><th>Drug</th><th>Dose</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>Etomidate</td><td>0.3 mg/kg IV</td><td>Preferred (hemo. stable)</td></tr>
+        <tr><td>Ketamine</td><td>1–2 mg/kg IV</td><td>Bronchospasm / unstable</td></tr>
+        <tr><td>Propofol</td><td>1–2 mg/kg IV</td><td>Avoid if hypotension</td></tr>
+        <tr><td>Succinylcholine</td><td>1.5 mg/kg IV</td><td>Caution: K+, SCI, burns</td></tr>
+        <tr><td>Rocuronium</td><td>1.2 mg/kg IV</td><td>Sugammadex available?</td></tr>
+        <tr><td>Vecuronium</td><td>0.1 mg/kg IV</td><td>Prolonged effect in MG</td></tr>
+      </tbody>
+    </table>
+  </div>`;
+}
+
+// ============ INTEGRAÇÃO ENTRE ABAS ============
+function useGasEverywhere() {
+  const put = (id, v) => { document.getElementById(id).value = Number.isFinite(v) ? v : ''; };
+  const fio2 = num('g-fio2'), pf = num('g-po2')/fio2, modo = document.getElementById('g-modo').value;
+  put('s-spo2', num('g-sao2')); put('s-fio2p', Math.round(fio2*100)); put('s-pf', Math.round(pf)); put('s-ph2', num('g-ph')); put('s-pco22', num('g-pco2')); put('s-lac2', num('g-lac'));
+  document.getElementById('s-sup').value = modo;
+  put('b-po2', num('g-po2')); put('b-fio2', fio2); put('r-pf', Math.round(pf)); put('vm-co2', num('g-pco2'));
+  if(modo==='vm') { put('b-peep', num('g-peep')); put('vm-peep', num('g-peep')); put('vm-vc', num('g-vc')); put('vm-pplat', num('g-pplat')); put('vm-ppico', num('g-ppico')); put('vm-fio2', fio2); }
+  else put('b-peep', NaN);
+  evalSupport(); calcVM(); evalSARA();
+  document.getElementById('gas-msg').textContent = 'Data sent to Support, Ventilation and ARDS. Complete RR, effort and consciousness.';
+}
+
+async function copySummary(kind) {
+  const metrics = document.getElementById(kind==='gas'?'gaso-metrics':'vm-metrics'), conduct = document.getElementById(kind==='gas'?'gas-conduct':'vm-conduct');
+  const lines = [...metrics.querySelectorAll('.metric')].map(m => `${m.querySelector('.metric-lbl').textContent}: ${m.querySelector('.metric-val').textContent}`);
+  const text = ['RespiraCrit: educational support, no patient identification', ...lines, ...[...conduct.querySelectorAll('li')].map(x => `- ${x.textContent}`)].join('\n');
+  const msg = document.getElementById(kind==='gas'?'gas-msg':'vm-msg');
+  try { await navigator.clipboard.writeText(text); msg.textContent='Summary copied.'; } catch(_) { msg.textContent='The browser blocked the copy.'; }
+}
+
+// ============ DESMAME ============
+const TRE_READY = ['Cause of intubation controlled or improving','PaO₂ ≥60 with FiO₂ ≤40% and PEEP ≤8','Hemodynamically stable, no vasopressor or low dose','Awake or easily arousable, with own effort','Effective cough and manageable secretions','No severe disorder of pH, potassium, phosphorus or magnesium'];
+document.getElementById('tre-ready').innerHTML = TRE_READY.map(t=>`<label class="tre-check"><input type="checkbox" onchange="evalTRE()"> <span>${t}</span></label>`).join('');
+function evalTRE() {
+  const marks = [...document.querySelectorAll('#tre-ready input')], ok = marks.filter(x=>x.checked).length;
+  const irrs = num('t-fr')/(num('t-vc')/1000);
+  document.getElementById('tre-rsbi').innerHTML = Number.isFinite(irrs) && irrs>0 ? `<div class="alert alert-${irrs<=105?'ok':'warn'}">${irrs.toFixed(0)} /min/L: ${irrs<=105?'up to 105, favorable':'above 105, higher risk of failure'}. Does not decide alone; the classic cutoff was measured without pressure support.</div>` : '<p style="font-size:12px;color:var(--muted)">Fill in spontaneous RR and VT.</p>';
+  document.getElementById('tre-result').innerHTML = `<div class="alert alert-${ok===marks.length?'ok':'warn'}">${ok===marks.length?'✅ All criteria checked: consider the trial today.':`${ok} of ${marks.length} criteria checked. Treat what is missing and reassess every day.`}</div>`;
+}
+
+// ============ VG70 ============
+let refreshVG70 = null;
+function renderVG70() {
+  if(refreshVG70) { refreshVG70(); return; }
+  const root = document.getElementById('vg70-mini');
+  if(!window.VG70Mini) { root.innerHTML='<a href="vg70/en/index.html">Open the VG70 guide</a>'; return; }
+  refreshVG70 = VG70Mini.mount(root, {guide:'vg70/en/index.html', patient:() => {
+    const dp = num('vm-pplat')-num('vm-peep')-(num('vm-autopeep')||0), hco3 = num('g-hco3');
+    return {sex:document.getElementById('vm-sex').value, height:num('vm-alt'), o2:num('vm-fio2')*100, cstat:dp>0?num('vm-vc')/dp:NaN, hco3};
+  }});
+}
+
+// ============ INIT ============
+analyzeGas();
+evalSupport();
+calcVM();
+buildAsyncGuide();
+evalSARA();
+
+</script>
+</body>
+</html>
