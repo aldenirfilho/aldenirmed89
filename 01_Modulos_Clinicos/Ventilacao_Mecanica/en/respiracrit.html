@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8"/>
 <!-- gerado por scripts_admin/build_english_respira.py a partir de respiracrit.html; edite a página em português e data/i18n/respira.en.json -->
-<base href="../">
 <link rel="canonical" href="https://aldenirfilho.github.io/aldenirmed89/01_Modulos_Clinicos/Ventilacao_Mecanica/en/respiracrit.html">
 <link rel="alternate" hreflang="pt-BR" href="https://aldenirfilho.github.io/aldenirmed89/01_Modulos_Clinicos/Ventilacao_Mecanica/respiracrit.html">
 <link rel="alternate" hreflang="en" href="https://aldenirfilho.github.io/aldenirmed89/01_Modulos_Clinicos/Ventilacao_Mecanica/en/respiracrit.html">
@@ -329,7 +328,7 @@ html.print-light{
 
 <div class="hdr">
   <div style="display:flex; align-items:center; gap:10px;">
-    <img src="../../assets/img/logo.png" alt="Logo" style="width: 32px; height: 32px; border-radius: 6px; border: 1px solid var(--border); object-fit: cover;">
+    <img src="../../../assets/img/logo.png" alt="Logo" style="width: 32px; height: 32px; border-radius: 6px; border: 1px solid var(--border); object-fit: cover;">
     <div>
       <div class="hdr-logo">Respira<span>Crit</span></div>
       <div class="hdr-sub">Smart Respiratory Support · ICU</div>
@@ -339,8 +338,8 @@ html.print-light{
   <button class="clarity-toggle" id="clarity-toggle" type="button" aria-pressed="false" aria-label="Turn on light view with white background" title="Turn on light view">
     <span aria-hidden="true">☀️</span><span class="clarity-label">Light view</span>
   </button>
-  <a href="respiracrit.html" hreflang="pt-BR" lang="pt-BR" style="font-size:11px; font-family:var(--font); color:var(--text); text-decoration:none; padding:6px 12px; background:var(--s2); border:1px solid var(--border); border-radius:16px; transition:0.2s;">🌐 Português</a>
-  <a href="../../en/index.html" style="font-size:11px; font-family:var(--font); color:var(--text); text-decoration:none; padding:6px 12px; background:var(--s2); border:1px solid var(--border); border-radius:16px; transition:0.2s;">← Back to the Hub</a>
+  <a href="../respiracrit.html" hreflang="pt-BR" lang="pt-BR" style="font-size:11px; font-family:var(--font); color:var(--text); text-decoration:none; padding:6px 12px; background:var(--s2); border:1px solid var(--border); border-radius:16px; transition:0.2s;">🌐 Português</a>
+  <a href="../../../en/index.html" style="font-size:11px; font-family:var(--font); color:var(--text); text-decoration:none; padding:6px 12px; background:var(--s2); border:1px solid var(--border); border-radius:16px; transition:0.2s;">← Back to the Hub</a>
 </div>
 
 <div class="nav">
@@ -353,7 +352,7 @@ html.print-light{
   <button class="nav-tab" onclick="showPanel('referencia')">📋 Quick reference</button>
   <button class="nav-tab" onclick="showPanel('desmame')">🌤️ Weaning / SBT</button>
   <button class="nav-tab" onclick="showPanel('vg70')">🖥️ Set up on the VG70</button>
-  <a href="respirasense/en/index.html" class="nav-tab" style="text-decoration:none; color:var(--acc4); font-weight:bold; border-left: 1px solid var(--border); padding-left: 15px; display:inline-flex; align-items:center;">🔌 RespiraSense plugin ↗</a>
+  <a href="../respirasense/en/index.html" class="nav-tab" style="text-decoration:none; color:var(--acc4); font-weight:bold; border-left: 1px solid var(--border); padding-left: 15px; display:inline-flex; align-items:center;">🔌 RespiraSense plugin ↗</a>
 </div>
 
 <!-- ======= PANEL 1: GASOMETRIA ======= -->
@@ -816,8 +815,8 @@ html.print-light{
   <div class="g2" id="ref-content"></div>
 </div>
 
-<script src="vg70/vg70-core.js"></script>
-<script src="vg70/vg70-mini.js"></script>
+<script src="../vg70/vg70-core.js"></script>
+<script src="../vg70/vg70-mini.js"></script>
 <script>
 const A11Y_PREFERENCES_KEY = 'antigravity:a11y:v1';
 const DARK_THEME_COLOR = '#060a0f';
@@ -1792,8 +1791,8 @@ let refreshVG70 = null;
 function renderVG70() {
   if(refreshVG70) { refreshVG70(); return; }
   const root = document.getElementById('vg70-mini');
-  if(!window.VG70Mini) { root.innerHTML='<a href="vg70/en/index.html">Open the VG70 guide</a>'; return; }
-  refreshVG70 = VG70Mini.mount(root, {guide:'vg70/en/index.html', patient:() => {
+  if(!window.VG70Mini) { root.innerHTML='<a href="../vg70/en/index.html">Open the VG70 guide</a>'; return; }
+  refreshVG70 = VG70Mini.mount(root, {guide:'../vg70/en/index.html', patient:() => {
     const dp = num('vm-pplat')-num('vm-peep')-(num('vm-autopeep')||0), hco3 = num('g-hco3');
     return {sex:document.getElementById('vm-sex').value, height:num('vm-alt'), o2:num('vm-fio2')*100, cstat:dp>0?num('vm-vc')/dp:NaN, hco3};
   }});

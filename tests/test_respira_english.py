@@ -40,14 +40,19 @@ class RespiraEnglishTests(unittest.TestCase):
 
     def test_language_switch_and_offline_copy(self) -> None:
         for portuguese, english, back in (
-            ("respiracrit.html", "en/respiracrit.html", "respiracrit.html"),
-            ("respirasense/index.html", "respirasense/en/index.html", "index.html"),
+            ("respiracrit.html", "en/respiracrit.html", "../respiracrit.html"),
+            ("respirasense/index.html", "respirasense/en/index.html", "../index.html"),
         ):
             target = "en/" + Path(portuguese).name
             self.assertIn(f'href="{target}" hreflang="en" lang="en"', (VENT / portuguese).read_text(encoding="utf-8"))
             page = (VENT / english).read_text(encoding="utf-8")
             self.assertIn('<html lang="en">', page)
             self.assertIn(f'href="{back}" hreflang="pt-BR" lang="pt-BR"', page)
+            self.assertNotIn("<base", page)  # o build injeta caminhos relativos à pasta da página
+            links = set(re.findall(r'\s(?:href|src)="([^"#$?]+)"', page)) | set(re.findall(r"'(\.\./vg70/[^']+)'", page))
+            for link in links:
+                if not link.startswith(("http", "data:")):
+                    self.assertTrue(((VENT / english).parent / link).resolve().is_file(), f"{english}: {link}")
             self.assertLess(len(page[: page.lower().index("charset=")].encode()), 1024)
         worker = (VENT / "respirasense/sw.js").read_text(encoding="utf-8")
         for asset in ("index.html", "app.js", "pwa.js", "manifest.webmanifest"):

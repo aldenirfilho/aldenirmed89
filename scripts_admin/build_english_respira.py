@@ -172,13 +172,12 @@ class Translator:
 
 
 def finish_page(html: str, source: str, target: str) -> str:
-    """Idioma, <base>, alternates e troca do seletor de idioma."""
+    """Idioma, alternates, caminhos um nível acima e troca do seletor de idioma."""
     html = html.replace('<html lang="pt-BR">', '<html lang="en">', 1)
     html = re.sub(r'\s*<link rel="(?:canonical|alternate)"[^>]*>', "", html)
     head = (
         f"\n<!-- gerado por scripts_admin/build_english_respira.py a partir de {Path(source).name}; "
         "edite a página em português e data/i18n/respira.en.json -->\n"
-        '<base href="../">\n'
         f'<link rel="canonical" href="{PUBLIC}{target.removesuffix("index.html")}">\n'
         f'<link rel="alternate" hreflang="pt-BR" href="{PUBLIC}{source.removesuffix("index.html")}">\n'
         f'<link rel="alternate" hreflang="en" href="{PUBLIC}{target.removesuffix("index.html")}">'
@@ -186,19 +185,26 @@ def finish_page(html: str, source: str, target: str) -> str:
     # Depois do charset, que precisa ficar nos primeiros 1024 bytes.
     html = re.sub(r'<meta charset="[^"]+"\s*/?>', lambda m: m[0] + head, html, count=1, flags=re.I)
     name = Path(source).name
-    swaps = {
-        f'href="en/{name}" hreflang="en" lang="en"': f'href="{name}" hreflang="pt-BR" lang="pt-BR"',
-        'src="pwa.js"': 'src="en/pwa.js"',
-        'src="app.js"': 'src="en/app.js"',
-        'href="manifest.webmanifest"': 'href="en/manifest.webmanifest"',
-        'href="respirasense/index.html"': 'href="respirasense/en/index.html"',
-        'href="../../../index.html"': 'href="../../../en/index.html"',
-        'href="../../index.html"': 'href="../../en/index.html"',
-        "vg70/index.html": "vg70/en/index.html",
+    html = html.replace(
+        f'href="en/{name}" hreflang="en" lang="en"', f'href="../{name}" hreflang="pt-BR" lang="pt-BR"'
+    )
+    local = {"app.js", "pwa.js", "manifest.webmanifest"}  # têm cópia própria em respirasense/en/
+    english = {
+        "vg70/index.html": "../vg70/en/index.html",
+        "respirasense/index.html": "../respirasense/en/index.html",
+        "../../index.html": "../../../en/index.html",
+        "../../../index.html": "../../../../en/index.html",
     }
-    for old, new in swaps.items():
-        html = html.replace(old, new)
-    return html
+
+    def up(match: re.Match[str]) -> str:
+        path = match[2]
+        if path.startswith(("http", "#", "data:", "$", f"../{name}")) or path in local:
+            return match[0]
+        return match[1] + english.get(path, "../" + path.removeprefix("./")) + match[3]
+
+    html = re.sub(r'(\s(?:href|src)=")([^"]+)(")', up, html)
+    html = re.sub(r'srcset="[^"]+"', lambda m: m[0].replace("./assets/", "../assets/"), html)
+    return html.replace("'vg70/index.html", "'../vg70/en/index.html").replace('"vg70/index.html', '"../vg70/en/index.html')
 
 
 def build() -> tuple[dict[Path, str], Translator]:
@@ -211,7 +217,9 @@ def build() -> tuple[dict[Path, str], Translator]:
         else:
             result = (
                 "/* Gerado por scripts_admin/build_english_respira.py. Edite o arquivo em português. */\n"
-                + translator.script(text).replace("vg70/index.html", "vg70/en/index.html")
+                + translator.script(text)
+                .replace('"../vg70/index.html', '"../../vg70/en/index.html')
+                .replace('"./sw.js"', '"../sw.js"')
             )
         outputs[VENT / target] = result
     return outputs, translator
