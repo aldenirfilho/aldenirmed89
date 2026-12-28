@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "respirasense-icu-";
-const CACHE_NAME = `${CACHE_PREFIX}v3.2.0`;
+const CACHE_NAME = `${CACHE_PREFIX}v3.2.1`;
 const CORE_ASSETS = [
   "./",
   "./index.html",

@@ -2732,6 +2732,7 @@ html.a11y-reduce-motion :is(.reveal,.reveal-l,.phase,.pipeline-step){opacity:1!i
       </details>
       <a href="#apps-360" class="nav-highlight">📱 360 Apps</a>
       <a href="jornal-360/index.html">📰 Journal 360</a>
+      <a href="#videoaula">🎬 Tour the site</a>
       <a href="#canal-youtube" class="nav-highlight">▶️ YouTube lessons</a>
       <details class="nav-group">
         <summary>🌐 360X</summary>
@@ -3034,7 +3035,64 @@ html.a11y-reduce-motion :is(.reveal,.reveal-l,.phase,.pipeline-step){opacity:1!i
 </section>
 
 <!-- ── VIDEOAULA DE APRESENTAÇÃO DO SITE: a seção do vídeo entra entre os marcadores abaixo ── -->
-<!-- VIDEOAULA:START --><!-- VIDEOAULA:END -->
+<!-- VIDEOAULA:START -->
+<section class="videoaula-360x" id="videoaula" aria-labelledby="videoaula-heading">
+  <style>
+    .videoaula-360x{padding:20px 0 40px;scroll-margin-top:140px}
+    .va360-frame{border:1px solid var(--border,rgba(255,255,255,.14));border-radius:16px;overflow:hidden;background:#05080f}
+    .va360-frame video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#05080f}
+    .va360-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0}
+    .va360-bar button,.va360-chapters button{min-height:44px;border:1px solid var(--border,rgba(255,255,255,.18));border-radius:999px;background:transparent;color:inherit;font:600 14px/1.3 inherit;font-family:inherit;padding:8px 16px;cursor:pointer}
+    .va360-bar button[aria-pressed="true"]{border-color:var(--cyan,#2dd4ff);color:var(--cyan,#2dd4ff)}
+    .va360-bar button:focus-visible,.va360-chapters button:focus-visible,.va360-chapters summary:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+    .va360-chapters{margin:12px 0 0;border:1px solid var(--border,rgba(255,255,255,.14));border-radius:14px;padding:4px 16px}
+    .va360-chapters summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+    .va360-chapters ol{list-style:none;margin:4px 0 14px;padding:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr))}
+    .va360-chapters button{width:100%;text-align:left;border-radius:12px;display:flex;gap:10px}
+    .va360-chapters time{color:var(--cyan,#2dd4ff);font-variant-numeric:tabular-nums}
+    .va360-note{margin:12px 0 0;font-size:14px;line-height:1.5;opacity:.8}
+  </style>
+  <div class="shell">
+    <div class="s360-head">
+      <div>
+        <h2 class="section-title" id="videoaula-heading">Tour the site in 20 minutes 🎬</h2>
+        <p class="section-sub">A walk through the whole site: blog, mechanical ventilation simulators, calculators, clinical modules, questions and apps, with a practical way to use it all on shift and while studying.</p>
+      </div>
+    </div>
+    <div class="va360-frame">
+      <video id="va360-video" controls playsinline preload="none" width="1280" height="720" poster="assets/videoaula/videoaula-360x-en.webp" data-chapters="assets/videoaula/videoaula-360x-en.capitulos.json" aria-label="Video tour of the AldenirMed 360X site">
+        <source src="assets/videoaula/videoaula-360x-en.mp4" type="video/mp4"/>
+        <track kind="captions" src="assets/videoaula/videoaula-360x-en.vtt" srclang="en" label="English"/>
+        <a href="assets/videoaula/videoaula-360x-en.mp4">Download the video lesson as MP4</a>
+      </video>
+    </div>
+    <div class="va360-bar" role="group" aria-label="Video speed">
+      <span>Speed</span>
+      <button type="button" data-rate="0.5" aria-pressed="false">0.5× normal voice</button>
+      <button type="button" data-rate="0.75" aria-pressed="false">0.75×</button>
+      <button type="button" data-rate="1" aria-pressed="true">1× fast</button>
+    </div>
+    <details class="va360-chapters" hidden>
+      <summary>Jump to a topic</summary>
+      <ol></ol>
+    </details>
+    <p class="va360-note">Narrated by a neural voice (artificial intelligence). The screens shown are mostly in Portuguese. Study material: it does not replace clinical assessment or your local protocol.</p>
+  </div>
+  <script>
+  (()=>{const v=document.getElementById('va360-video');if(!v)return;const sec=v.closest('section');
+  const rates=[...sec.querySelectorAll('[data-rate]')];
+  const mark=()=>rates.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.rate)===v.playbackRate)));
+  rates.forEach(b=>b.addEventListener('click',()=>{v.defaultPlaybackRate=v.playbackRate=Number(b.dataset.rate);mark();}));
+  v.addEventListener('ratechange',mark);
+  const box=sec.querySelector('.va360-chapters'),list=box.querySelector('ol');
+  fetch(v.dataset.chapters).then(r=>r.ok?r.json():[]).then(items=>{if(!Array.isArray(items)||!items.length)return;
+  items.forEach(([t,title])=>{const li=document.createElement('li'),b=document.createElement('button'),time=document.createElement('time'),label=document.createElement('span');
+  b.type='button';time.textContent=Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');label.textContent=title;b.append(time,label);
+  b.addEventListener('click',()=>{const go=()=>{v.currentTime=t;v.play().catch(()=>{});};if(v.readyState)go();else{v.addEventListener('loadedmetadata',go,{once:true});v.load();}
+  v.scrollIntoView({block:'center'});});li.append(b);list.append(li);});box.hidden=false;}).catch(()=>{});})();
+  </script>
+</section>
+<!-- VIDEOAULA:END -->
 
 <!-- ── COMECE POR AQUI (AldenirMed 360X) ───────────── -->
 <section class="start-360x" id="comece" aria-labelledby="comece-heading">
