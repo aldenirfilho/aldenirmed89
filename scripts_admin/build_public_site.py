@@ -1568,6 +1568,122 @@ def inject_reading_modes(site: Path) -> int:
     return updated
 
 
+SITE_FLOW_MARKER = "aldenirmed-360x-site-flow:v1"
+SITE_FLOW_STYLE = "assets/site-flow/site-flow.css"
+SITE_FLOW_SCRIPT = "assets/site-flow/site-flow.js"
+SITE_FLOW_HOMES = frozenset({"index.html", "en/index.html"})
+# Apps instaláveis e fragmentos: tela própria, sem barra de volta.
+SITE_FLOW_TRAIL_EXCLUDED = (
+    "apps/",
+    "jornal-360/app/",
+    "01_Modulos_Clinicos/Ventilacao_Mecanica/respirasense/",
+)
+# Seção de origem mostrada na barra, do prefixo mais específico ao mais geral.
+SITE_FLOW_SECTIONS = (
+    ("jornal-360/", "Jornal 360", "jornal-360/index.html"),
+    ("01_UpDown_Hub/", "UpDown Hub", "01_UpDown_Hub/index.html"),
+    ("03_Calculadoras_E_Apps/", "Calculadoras UTI", "03_Calculadoras_E_Apps/index.html"),
+    ("24_Semiologia/", "Semiologia", "24_Semiologia/index.html"),
+    ("les-autoanticorpos/", "LES: autoanticorpos", "les-autoanticorpos/index.html"),
+    ("questoes/", "Banco de questões", "questoes/index.html"),
+    ("02_Banco_Questoes_TEMI/", "Banco de questões", "questoes/index.html"),
+    ("02_Biblioteca_IA_Engine/", "Biblioteca", "02_Biblioteca_IA_Engine/index.html"),
+    ("01_Modulos_Clinicos/", "Módulos clínicos", "index.html#modulos"),
+    ("ecossistema/", "Universo 360X", "ecossistema/index.html"),
+)
+# Páginas com medidas próprias que não cabiam no celular (ver site-flow.css).
+SITE_FLOW_FIT = (
+    ("jornal-360/leitura/", "jornal"),
+    ("les-autoanticorpos/les-escada-terapeutica.html", "les"),
+    ("les-autoanticorpos/les-fluxograma-eular-acr-2019.html", "les"),
+    ("les-autoanticorpos/les-anticorpos-mapa-visual.html", "les"),
+    ("01_UpDown_Hub/content/intensiva/cad-dashboard.html", "cad"),
+    ("01_UpDown_Hub/VASCULITES/", "vasculites"),
+    ("03_Calculadoras_E_Apps/vasculites-decision/", "vasculites"),
+)
+
+
+def links_to_home(html: str, relative: str) -> bool:
+    """Diz se a página já tem um link estático para a home."""
+
+    base = posixpath.dirname(relative)
+    home_url = PUBLIC_BASE_URL.rstrip("/")
+    for href in re.findall(r"<a\b[^>]*?\bhref\s*=\s*[\"']([^\"']+)", html, re.I):
+        href = href.split("#", 1)[0].split("?", 1)[0].strip()
+        if not href:
+            continue
+        if href.startswith(home_url):
+            target = href[len(home_url):].strip("/")
+        elif re.match(r"[a-z][a-z0-9+.-]*:|/", href, re.I):
+            continue
+        else:
+            target = posixpath.normpath(posixpath.join(base, href))
+        if target in {"", ".", "index.html"}:
+            return True
+    return False
+
+
+def site_flow_trail(relative: str, root_prefix: str) -> str:
+    links = [("← AldenirMed 360X", "index.html")]
+    for prefix, label, target in SITE_FLOW_SECTIONS:
+        if relative.startswith(prefix):
+            if target != relative:
+                links.append((label, target))
+            break
+    links.append(("Mapa do site", "mapa-do-site.html"))
+    fit = next((name for prefix, name in SITE_FLOW_FIT if relative.startswith(prefix)), "")
+    attribute = f' data-sf-fit="{fit}"' if fit else ""
+    anchors = "".join(
+        f'<a href="{root_prefix}{target}">{label}</a>' for label, target in links
+    )
+    return f'<nav class="sf-trail" aria-label="Voltar ao site"{attribute}>{anchors}</nav>'
+
+
+def inject_site_flow(site: Path) -> tuple[int, int]:
+    """Dá continuidade às páginas internas, só no artefato público.
+
+    Toda página recebe a chegada correta nos links com # e o ajuste de largura
+    no celular. As que não tinham como voltar à home ganham uma barra com a
+    seção de origem. Os arquivos de conteúdo do repositório não mudam.
+    """
+
+    updated = trails = 0
+    for html_path in sorted(site.rglob("*.html")):
+        relative = html_path.relative_to(site).as_posix()
+        if relative in PUBLIC_DOCUMENT_TRANSFORM_EXCLUSIONS or relative in SITE_FLOW_HOMES:
+            continue
+        if relative.startswith(LIBRARY_ROOT_PREFIX + "previews/"):
+            continue
+        html = html_path.read_text(encoding="utf-8")
+        if SITE_FLOW_MARKER in html or csp_blocks_self_scripts(html):
+            continue
+        closing_head = closing_document_tag(html, "head")
+        if closing_head is None:
+            continue
+        root_prefix = posixpath.relpath(".", start=posixpath.dirname(relative) or ".")
+        root_prefix = "" if root_prefix == "." else root_prefix + "/"
+        block = (
+            f"<!-- {SITE_FLOW_MARKER} -->\n"
+            f'<link rel="stylesheet" href="{root_prefix}{SITE_FLOW_STYLE}">\n'
+            f'<script src="{root_prefix}{SITE_FLOW_SCRIPT}" defer></script>\n'
+        )
+        wants_trail = not (
+            relative.startswith(SITE_FLOW_TRAIL_EXCLUDED)
+            or relative.endswith("offline.html")
+            or links_to_home(html, relative)
+        )
+        html = html[:closing_head] + block + html[closing_head:]
+        if wants_trail:
+            opening_body = re.compile(r"<body\b[^>]*>", re.I).search(html, closing_head + len(block))
+            if opening_body:
+                trail = site_flow_trail(relative, root_prefix)
+                html = html[: opening_body.end()] + "\n" + trail + html[opening_body.end():]
+                trails += 1
+        html_path.write_text(html, encoding="utf-8")
+        updated += 1
+    return updated, trails
+
+
 def write_translated_homes(site: Path) -> str:
     """Regera site/<idioma>/index.html a partir da home PT já montada.
 
@@ -1909,6 +2025,7 @@ def build(root: Path, site: Path) -> int:
     enriched = inject_public_metadata(site, analytics_config)
     indexed_urls, _ = write_search_discovery(root, site)
     reading = inject_reading_modes(site)
+    flow, trails = inject_site_flow(site)
     translated_homes = write_translated_homes(site)
     github_downloads = point_large_downloads_to_github(site)
     normalize_permissions(site)
@@ -1919,6 +2036,7 @@ def build(root: Path, site: Path) -> int:
     print(f"🛡️ Atribuição editorial aplicada a {attributed} página(s) HTML.")
     print(f"🔎 Canonical e métricas preparados em {enriched} página(s) HTML.")
     print(f"📖 Modos de leitura (OpenDyslexic, Códice, Pergaminho) em {reading} página(s) HTML.")
+    print(f"🧭 Continuidade entre páginas em {flow} página(s); barra de volta em {trails}.")
     print(f"🗺️ Sitemap público gerado com {indexed_urls} URL(s) canônicas.")
     print(f"🌐 Home bilíngue: versão(ões) traduzida(s) gerada(s) a partir da home PT: {translated_homes}.")
     print(f"📦 Downloads grandes servidos pelo GitHub: {github_downloads} página(s) com link reescrito.")

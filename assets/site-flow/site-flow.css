@@ -1,0 +1,73 @@
+/* AldenirMed 360X · continuidade entre páginas (28/12/2026)
+   Carregado pelo build (scripts_admin/build_public_site.py) nas páginas
+   internas. Três papéis: caminho de volta ao site, chegada certa nos links
+   com # e conteúdo que cabe na tela do celular.
+   Os ajustes de largura usam :where(), com especificidade zero: a regra
+   própria de cada página sempre prevalece. */
+
+/* ── Caminho de volta ──────────────────────────────────────────── */
+.sf-trail{
+  box-sizing:border-box;display:flex;align-items:center;gap:0 18px;overflow-x:auto;scrollbar-width:none;white-space:nowrap;
+  position:relative;z-index:1;width:100%;margin:0;padding:0 max(16px,env(safe-area-inset-left));
+  background:#0B1016;border-bottom:1px solid rgba(237,233,225,.14);
+  font:500 14px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  letter-spacing:normal;text-align:left;text-transform:none
+}
+.sf-trail a{
+  display:inline-flex;flex:none;align-items:center;min-height:44px;padding:0;border:0;background:none;
+  color:#C3C8CE;font:inherit;text-decoration:none
+}
+.sf-trail a:first-child{color:#EDE9E1;font-weight:600}
+.sf-trail a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.sf-trail a:focus-visible{outline:2px solid #D8BD7E;outline-offset:-3px;border-radius:6px}
+@media print{.sf-trail{display:none!important}}
+
+/* ── Celular: nada passa da largura da tela ────────────────────── */
+@media screen and (max-width:760px){
+  :where(.grid,.wrap)>:where(*){min-width:0}
+  :where(article,section,main,.panel,.content)>:where(table){display:block;max-width:100%;overflow-x:auto}
+  :where(pre){max-width:100%;overflow-x:auto}
+  :where(:not(pre)>code,strong,a){overflow-wrap:anywhere}
+  :where(p,li,h1,h2,h3,h4,dd,blockquote){overflow-wrap:break-word}
+}
+
+/* ── Botão "Aa": recolhe enquanto a leitura desce, volta ao subir ── */
+@media screen and (max-width:760px){
+  .rm-ui{transition:transform .22s ease,opacity .22s ease}
+  html.sf-reading .rm-ui:not(:focus-within){transform:translateX(calc(-100% - 16px));opacity:0}
+}
+@media (prefers-reduced-motion:reduce){.rm-ui{transition:none}}
+
+/* ── Ajustes por página (data-sf-fit vem do build) ─────────────── */
+@media screen and (max-width:760px){
+  body:has(>[data-sf-fit="cad"]) .hdr-inner{flex-wrap:wrap;height:auto}
+  body:has(>[data-sf-fit="cad"]) .hdr-pills{flex-wrap:wrap}
+  body:has(>[data-sf-fit="vasculites"]) :is(.grid,.wrap){grid-template-columns:minmax(0,1fr)}
+  body:has(>[data-sf-fit="vasculites"]) .wrap>*{max-width:100%}
+  body:has(>[data-sf-fit="jornal"]) .cred,
+  body:has(>[data-sf-fit="jornal"]) .cred *,
+  body:has(>[data-sf-fit="jornal"]) .foot span:last-child{white-space:normal;flex-shrink:1}
+  body:has(>[data-sf-fit="jornal"]) .hq{overflow-x:auto}
+  body:has(>[data-sf-fit="jornal"]) .qrbox{flex-wrap:wrap;overflow-wrap:anywhere}
+  body:has(>[data-sf-fit="jornal"]) .n3{grid-template-columns:minmax(0,1fr)}
+
+  /* Infográficos de LES: desenhados com 1080 px, agora em uma coluna. */
+  body:has(>[data-sf-fit="les"]){width:auto;height:auto;min-height:0;overflow-x:hidden}
+  body:has(>[data-sf-fit="les"]) .wrapper{height:auto;padding:28px 16px 40px}
+  body:has(>[data-sf-fit="les"]) h1{font-size:36px;letter-spacing:-.02em}
+  body:has(>[data-sf-fit="les"]) :is(.eyebrow,.header .tag,.ladder-title){letter-spacing:.08em;flex-wrap:wrap}
+  body:has(>[data-sf-fit="les"]) :is(.axes-row,.footer,.footer-strip,.tag-row,.always-content h3,.step-header){flex-wrap:wrap}
+  body:has(>[data-sf-fit="les"]) :is(.ab-card,.result-row,.monitor-grid,.rules-grid){grid-template-columns:minmax(0,1fr)}
+  body:has(>[data-sf-fit="les"]) :is(.step-card,.always-content,.monitor-item,.result-mini){min-width:0}
+  body:has(>[data-sf-fit="les"]) :is(.step,.step-card,.always-box,.alert-box,.rules-box){padding:20px 16px}
+  body:has(>[data-sf-fit="les"]) .always-box{flex-direction:column;gap:14px}
+  body:has(>[data-sf-fit="les"]) .keys{grid-template-columns:minmax(0,1fr)}
+  body:has(>[data-sf-fit="les"]) :is(.orb1,.orb2){max-width:100%;left:0;right:0}
+  body:has(>[data-sf-fit="les"]) .ab-card{overflow:hidden}
+  body:has(>[data-sf-fit="les"]) .step-connector{width:44px;padding-top:20px}
+  body:has(>[data-sf-fit="les"]) .step-num-circle{width:36px;height:36px;font-size:15px}
+  body:has(>[data-sf-fit="les"]) .step-block:not(:last-child)::after{left:21px}
+  body:has(>[data-sf-fit="les"]) .drug-item{grid-template-columns:auto minmax(0,1fr)}
+  body:has(>[data-sf-fit="les"]) .drug-when{grid-column:2;text-align:left;white-space:normal}
+  body:has(>[data-sf-fit="les"]) .score-table :is(th,td){padding:8px 6px}
+}

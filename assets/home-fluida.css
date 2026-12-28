@@ -1,0 +1,135 @@
+/* ══════════════════════════════════════════════════════════════
+   AldenirMed 360X · home fluida (28/12/2026)
+   Última camada da home. Não muda a ordem nem esconde conteúdo:
+   dá um ritmo único às seções, um guia para circular por elas e
+   listas mais compactas no celular (o resumo completo segue no post). Vale para todos os temas, porque
+   só usa as variáveis de cor da página.
+   ══════════════════════════════════════════════════════════════ */
+
+:root{--section-space:clamp(44px,5vw,68px);--guide-height:48px}
+
+/* ── Guia da página ────────────────────────────────────────────── */
+html{scroll-padding-top:calc(var(--site-header-height,126px) + var(--guide-height) - 24px)}
+html main :is(section,.critical-grid)[id]{scroll-margin-top:0}
+/* Com overflow-x:hidden no html e no body, o body vira a área de rolagem e o
+   guia não gruda no topo; "clip" corta a sobra lateral sem criar essa área. */
+body{overflow-x:clip}
+body>header{transition:transform .24s ease}
+html.header-away body>header{transform:translateY(-100%)}
+.page-guide{
+  position:sticky;top:var(--site-header-height,126px);z-index:80;
+  background:var(--bg);border-block:1px solid var(--brd);
+  transition:top .24s ease
+}
+html.header-away .page-guide{top:0}
+.page-guide-list{
+  display:flex;gap:2px;max-width:var(--page-max,1400px);height:var(--guide-height);
+  margin:0 auto;padding:0 max(10px,calc(var(--page-gutter,24px) - 12px));
+  list-style:none;overflow-x:auto;overscroll-behavior-inline:contain;
+  scrollbar-width:none;scroll-behavior:smooth
+}
+.page-guide-list::-webkit-scrollbar{display:none}
+.page-guide li{flex:none}
+.page-guide a{
+  position:relative;display:flex;align-items:center;height:100%;padding:0 12px;
+  color:var(--soft);font:500 .86rem/1 var(--font-body);white-space:nowrap
+}
+.page-guide a:hover{color:var(--text)}
+.page-guide a[aria-current]{color:var(--text);font-weight:600}
+.page-guide a[aria-current]::after{
+  content:"";position:absolute;inset:auto 12px 0;height:2px;border-radius:2px;
+  background:var(--gold,var(--cyan))
+}
+.page-guide a:focus-visible{outline:2px solid var(--gold,var(--cyan));outline-offset:-4px}
+
+/* ── Cabeçalho no computador: menu em uma linha ────────────────── */
+@media(min-width:1101px){
+  html .nav{padding-block:8px;row-gap:2px}
+  html .nav-links.nav-menu{gap:0;justify-content:space-between}
+  html[data-theme] .nav-menu>a,html[data-theme] .nav-group>summary{
+    padding:7px clamp(4px,.55vw,12px);font-size:clamp(.76rem,.9vw,.86rem);gap:4px
+  }
+}
+
+/* ── Ritmo e títulos iguais em toda a página ───────────────────── */
+html main>section{padding-block:var(--section-space)}
+html main>section.backstage-360x{padding-block:calc(var(--section-space)*.4)}
+html main>.critical-grid{padding-block:calc(var(--section-space)*.4)}
+html main .section-title,html #auditoria-uti h2,html #paradoxos-inexoraveis h2{
+  text-wrap:balance;margin-top:6px
+}
+html[data-visual-profile^="aerospace"] #auditoria-uti h2,
+html[data-visual-profile^="aerospace"] #paradoxos-inexoraveis h2{
+  font-family:var(--font-codex);font-weight:500;line-height:1.12;letter-spacing:-.015em
+}
+html main .section-sub{max-width:64ch;text-wrap:pretty}
+
+/* Uma superfície contínua: as faixas de cor não cortam mais a leitura. */
+html[data-visual-profile^="aerospace"] main>:is(.temi-section,.dsf-section,.mnem-section,.stations-section,.map-section){
+  background:none;border-block:0
+}
+html[data-visual-profile^="aerospace"] main>section+section:is(.temi-section,.dsf-section,.mnem-section,.stations-section,.map-section,#canal-youtube,#apps-360,#downloads,#saude-digital,#creditos-autor){
+  border-top:1px solid var(--brd)
+}
+html.reveal-ready :is(.reveal,.phase,.pipeline-step):not(.visible){transform:translateY(8px)}
+
+/* ── Blog: a capa ocupa o destaque inteiro ─────────────────────── */
+@media(min-width:900px){
+  html .bp360-list li:first-child a{display:flex;flex-direction:column}
+  html .bp360-list li:first-child .bp-thumb{flex:1 1 auto;min-height:0;object-fit:cover}
+}
+
+/* ── Rodapé editorial na cor do tema ───────────────────────────── */
+html[data-visual-profile^="aerospace"] body>.antigravity-editorial-attribution{
+  background:var(--bg2);color:var(--soft);border-color:var(--brd)
+}
+html[data-visual-profile^="aerospace"] body>.antigravity-editorial-attribution :is(strong,a,p,span){color:inherit}
+
+/* ── Botões flutuantes num canto só, fora do começo das linhas ─── */
+html .rm-ui{left:auto;right:max(12px,env(safe-area-inset-right))}
+html .rm-ui__panel{left:auto;right:0}
+@media(min-width:761px){html .floaters{bottom:76px}}
+
+/* ── Celular ───────────────────────────────────────────────────── */
+@media(max-width:760px){
+  html .floaters{right:12px;bottom:calc(72px + env(safe-area-inset-bottom))}
+  .floaters{transition:transform .22s ease,opacity .22s ease}
+  html.header-away .floaters:not(:focus-within),
+  html.header-away .rm-ui:not(:focus-within){transform:translateX(calc(100% + 16px));opacity:0}
+
+  /* Módulos em linhas: ícone ao lado, tudo ainda visível. */
+  html .modules-grid{gap:10px}
+  html .module-card{
+    display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;
+    min-height:0;padding:14px 16px
+  }
+  html .module-card>*{grid-column:2}
+  html .module-card>.module-icon{grid-column:1;grid-row:1/span 4;width:40px;height:40px;margin:0;font-size:1.15rem}
+  html .module-card h3{margin:0 0 4px}
+  html .module-card p{margin:0 0 8px;font-size:.86rem;line-height:1.5}
+  html .module-tag-row{margin-bottom:8px;gap:4px}
+  html .module-card .module-link{margin-top:0}
+
+  /* Blog: destaque grande e, abaixo, posts com miniatura ao lado. */
+  html .bp360-list li:not(:first-child) a{
+    display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:14px;align-content:start;padding:14px
+  }
+  html .bp360-list li:not(:first-child) a>*{grid-column:2}
+  html .bp360-list li:not(:first-child) .bp-thumb{
+    grid-column:1;grid-row:1/span 4;height:96px;margin:0;object-fit:cover
+  }
+  html .bp360-list li:not(:first-child) b{font-size:1rem}
+  html .bp360-list li:not(:first-child) small{
+    display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden
+  }
+
+  html .home-preferences .view-controls{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  html .home-preferences .view-controls-label{grid-column:1/-1}
+  html .home-preferences :is(.view-select,.view-toggle,.launch-replay){width:100%;justify-content:center;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+  body>header,.page-guide,.floaters{transition:none}
+  .page-guide-list{scroll-behavior:auto}
+}
+html.a11y-reduce-motion .page-guide-list{scroll-behavior:auto}
+@media print{.page-guide{display:none}}

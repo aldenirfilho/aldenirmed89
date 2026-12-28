@@ -27,6 +27,22 @@ const getGradientForSection = (num) => {
     return gradients[(num - 1) % gradients.length];
 };
 
+// Endereços estáveis usados pelo mapa vivo, pela busca e pelo banco de questões:
+// âncora -> [seção, posição do item na lista].
+const TOPIC_ANCHORS = {
+    'edema': [2, 19],
+    'prevencao-secundaria': [2, 23],
+    'neuroimagem': [3, 3],
+    'trombectomia': [3, 9],
+    'trombolise': [4, 0],
+    'pressao': [4, 7]
+};
+
+const getTopicAnchor = (section, index) => {
+    const found = Object.entries(TOPIC_ANCHORS).find(([, [s, i]]) => s === section && i === index);
+    return found ? ` id="${found[0]}"` : '';
+};
+
 function renderMatriz() {
     const container = document.getElementById('dynamic-content');
     const sidebar = document.getElementById('sidebar-nav');
@@ -61,14 +77,14 @@ function renderMatriz() {
         } else {
             // Lista genérica de conteúdo clínico
             let listHTML = "";
-            sec.list.forEach(item => {
+            sec.list.forEach((item, index) => {
                 let p = item.split('. ');
                 let num = p[0] + '.';
                 let txt = p.slice(1).join('. ');
                 if(p.length === 1) { num = "•"; txt = item; }
                 
                 listHTML += `
-                    <li class="flex gap-3 items-start p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/50">
+                    <li${getTopicAnchor(i, index)} class="scroll-mt-24 flex gap-3 items-start p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/50">
                         <span class="font-bold text-violet-600 dark:text-violet-400 min-w-[20px]">${num}</span>
                         <span class="text-slate-700 dark:text-slate-300">${txt}</span>
                     </li>`;
