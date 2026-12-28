@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {chromium} = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const {aulas} = require('../canal/data/aulas.json');
 const {posts} = require('../blog-plantao/data/posts.json');
 const base = new URL(process.env.BASE_URL || 'http://127.0.0.1:8797/');
 const calculators = '03_Calculadoras_E_Apps/index.html';
@@ -65,6 +66,9 @@ async function check(browser, width) {
       'painel de visitantes':'18_Centro_Tripulacao/painel-visitas.html',
       'blog':'blog-plantao/index.html',
       'complexo 360x':'ecossistema/index.html#sites-publicos',
+      'nexus brasil':'ecossistema/index.html#site-nexus-brasil',
+      'atlas rochas':'ecossistema/index.html#site-atlas-rochas',
+      'temi 800':'questoes/temi_800_imagens_questoes.html',
       'NORA':calculators+'#t-dva',
       'gasometria':calculators+'#t-ab',
       'derrame':'01_Modulos_Clinicos/AVC_Turbo_TEMI/index.html',
@@ -73,6 +77,12 @@ async function check(browser, width) {
       'NPT':'blog-plantao/nutricao-parenteral-na-uti/index.html'
     })) assert.equal((await search(query))[0],target,query);
 
+    await input.fill('gasometria');
+    const lessons = page.locator('.quick-filters button').filter({hasText:'Aulas'});
+    await lessons.click();
+    assert.equal(await lessons.getAttribute('aria-pressed'),'true');
+    assert((await hrefs()).every(href => href.startsWith('canal/index.html#')));
+    for (const lesson of aulas) assert.equal((await search(lesson.titulo))[0],'canal/index.html#'+lesson.slug);
     await input.fill('calculadora');
     assert.equal(await links.count(),8);
     while (await more.isVisible()) {
@@ -112,6 +122,50 @@ async function check(browser, width) {
     else await input.press('Enter');
     await page.waitForURL('**/'+calculators+'#t-gcs');
     await page.locator('#t-gcs details[open]').waitFor();
+    let finishCatalog;
+    const delay = new Promise(resolve => {finishCatalog = resolve;});
+    await page.route('**/ecossistema/data/catalog.json', async route => {
+      await delay;
+      await route.continue();
+    });
+    await page.goto(new URL('ecossistema/index.html#sites-publicos', base).href, {waitUntil:'domcontentloaded'});
+    const catalog = page.locator('#searchInput');
+    await catalog.fill('temi banco');
+    finishCatalog();
+    await page.locator('#projectGrid .project-card').first().waitFor();
+    const directory = page.locator('#sitesSearch');
+    const related = page.locator('#sitesGrid .site-paths a');
+    await related.first().waitFor({state:'attached'});
+    const {connections} = require('../ecossistema/data/mapa-conexoes.json');
+    const {projects} = require('../ecossistema/data/sites-360x.json');
+    assert.equal(await related.count(),connections.length*2);
+    assert.equal(await page.locator('#sitesGrid .site-card').count(),projects.length);
+    assert.equal(await page.locator('#sitesGrid [data-related-site]').count(),3);
+    const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    assert(await overflow() <= 1,'directory overflow');
+    await directory.fill('antitese anjo');
+    await directory.press('Enter');
+    assert(await focused(page.locator('#site-realmetaverso')));
+    await directory.fill('rochas atlas');
+    const geo = page.locator('#site-atlas-rochas');
+    await geo.locator('summary').click();
+    const neighbor = geo.locator('.site-paths a').first();
+    const target = await neighbor.getAttribute('href');
+    await neighbor.click();
+    await page.waitForFunction(id => document.activeElement.id === id, target.slice(1));
+    await page.goBack();
+    await page.waitForFunction(() => document.querySelectorAll('#sitesGrid .site-card').length === 1);
+    assert.equal(await directory.inputValue(),'rochas atlas');
+    await geo.locator('a[href*="painel.html"]').click();
+    await page.locator('#destino-atlas-rochas').waitFor();
+    assert(await overflow() <= 1,'panel overflow');
+    await page.locator('#panelSearch').fill('brasil nexus');
+    const brazil = page.locator('#destino-nexus-brasil');
+    await brazil.locator('a[href*="mapa.html"]').click();
+    await page.waitForFunction(() => document.querySelector('#detailTitle')?.textContent.includes('Brasil'));
+    assert(await overflow() <= 1,'map overflow');
+    await page.locator('#mapDetails a[href$="#site-nexus-brasil"]').click();
+    await page.waitForFunction(() => document.activeElement.id === 'site-nexus-brasil');
     assert.deepEqual(errors,[]);
     console.log('PASS',width+'px',posts.length,'posts',tools.length,'calculators');
   } finally {

@@ -54,6 +54,7 @@
   const blogKind = t('Blog de Plantão', 'ICU Shift Blog');
   const libraryKind = t('Biblioteca IA · conferir revisão na fonte', 'AI Library · check review status');
   const calculator = t('Calculadora', 'Calculator');
+  const lessonKind = t('Videoaula · apostila e slides', 'Video lesson · notes and slides');
   const feed = document.getElementById('blog-plantao');
   const selector = 'a.module-card, a[data-search-route], #siteNavMenu a, .topic-pill, .quick-door, a.neuro-resource-card, a.uti360x-primary, a[href^="ecossistema/"], .bp360-list a';
   document.querySelectorAll(selector).forEach(card => {
@@ -111,6 +112,8 @@
   // Rank matches in names above exact tags, then loose prefix matches.
   const ignore = new Set(['de','do','da','dos','das','em','na','no','para','e','the','and','of','in']);
   const topRoutes = new Map([
+    ['gasometria', '03_Calculadoras_E_Apps/index.html#t-ab'],
+    ['temi 800', 'questoes/temi_800_imagens_questoes.html'],
     ['vm', '01_Modulos_Clinicos/Ventilacao_Mecanica/respirasense/index.html'],
     ['npt', 'blog-plantao/nutricao-parenteral-na-uti/index.html'],
     ['derrame', '01_Modulos_Clinicos/AVC_Turbo_TEMI/index.html'],
@@ -136,7 +139,7 @@
     else if (item.name.includes(query)) points += 15;
     return points;
   };
-  const initialStatus = t('Encontre módulos, cálculos, posts e documentos.', 'Find modules, calculators, posts and documents.');
+  const initialStatus = t('Encontre aulas, sites, módulos, cálculos, posts e documentos.', 'Find lessons, sites, modules, calculators, posts and documents.');
   const keyboardHint = matchMedia('(pointer:coarse)').matches ? '' : t(' · Enter abre o primeiro. ↑ ↓ para navegar.', ' · Enter opens the first. ↑ ↓ to navigate.');
   const hint = document.createElement('kbd');
   hint.textContent = /Mac/.test(navigator.platform) ? '⌘ K' : 'Ctrl K';
@@ -159,6 +162,31 @@
   const pageSize = 8;
   let limit = pageSize;
 
+  // Keep the same buttons while asynchronous indexes arrive so keyboard focus survives.
+  let scope = '';
+  const filters = document.createElement('div');
+  filters.className = 'quick-filters';
+  filters.setAttribute('role', 'group');
+  filters.setAttribute('aria-label', t('Filtrar resultados por tipo', 'Filter results by type'));
+  filters.hidden = true;
+  list.before(filters);
+  const kinds = [
+    ['', t('Tudo', 'All')], [lessonKind, t('Aulas', 'Lessons')], [ecosystem, 'Sites 360X'],
+    [libraryKind, t('Biblioteca', 'Library')], [calculator, t('Cálculos', 'Calculators')], [blogKind, 'Blog']
+  ].map(([kind, label]) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-controls', list.id);
+    button.addEventListener('click', () => {
+      scope = kind;
+      limit = pageSize;
+      show();
+      list.scrollTop = 0;
+    });
+    filters.append(button);
+    return {kind, label, button};
+  });
+
   function linkTo(href, title) {
     const link = document.createElement('a');
     link.href = href;
@@ -179,14 +207,26 @@
     list.replaceChildren();
     extra.replaceChildren();
     list.hidden = extra.hidden = more.hidden = true;
+    filters.hidden = true;
     if (!query) {
+      scope = '';
       status.textContent = initialStatus;
       return;
     }
-    const results = [...routes.values()]
+    const matches = [...routes.values()]
       .map(item => ({item, rank:score(item, query, words.length ? words : query.split(' '))}))
       .filter(result => result.rank > 0)
       .sort((a,b) => b.rank - a.rank);
+    const counts = new Map();
+    for (const {item} of matches) counts.set(item.kind, (counts.get(item.kind) || 0) + 1);
+    if (!counts.has(scope)) scope = '';
+    filters.hidden = counts.size < 2 || !kinds.some(({kind}) => counts.has(kind));
+    for (const {kind, label, button} of kinds) {
+      button.hidden = !!kind && !counts.has(kind);
+      button.textContent = label + ' (' + (kind ? counts.get(kind) || 0 : matches.length) + ')';
+      button.setAttribute('aria-pressed', String(scope === kind));
+    }
+    const results = scope ? matches.filter(({item}) => item.kind === scope) : matches;
     const count = results.length;
     list.hidden = !count;
     results.slice(0,limit).forEach(({item}) => {
@@ -222,6 +262,7 @@
     list.children[next]?.querySelector('a')?.focus();
   });
   input.addEventListener('input', () => {
+    scope = '';
     limit = pageSize;
     show();
     list.scrollTop = 0;
@@ -270,20 +311,31 @@
   indexBlog();
 
   // Load the broader indexes on demand. No search terms are sent while typing.
+  const requested = new Set();
   async function read(path, consume) {
+    if (requested.has(path)) return;
+    requested.add(path);
     try {
       const response = await fetch(path, {credentials:'same-origin'});
-      if (!response.ok) return;
+      if (!response.ok) throw new Error('Index unavailable');
       consume(await response.json());
       if (input.value) show();
-    } catch (_) { /* Static routes and direct search links still work offline. */ }
+    } catch (_) { requested.delete(path); }
   }
   function expandIndex() {
+    read('canal/data/aulas.json', data => {
+      if (data?.schemaVersion !== 1 || !Array.isArray(data.aulas)) return;
+      for (const lesson of data.aulas) {
+        if (typeof lesson?.slug !== 'string' || !/^[a-z0-9-]{2,100}$/.test(lesson.slug)) continue;
+        add('canal/index.html#' + lesson.slug, lesson.titulo, lessonKind,
+          [lesson.slug, lesson.resumo, lesson.trilha, 'aula video videoaula slides apostila pdf lesson youtube'].join(' '), 2);
+      }
+    });
     read('ecossistema/data/sites-360x.json', data => {
       if (!Array.isArray(data.projects)) return;
       for (const project of data.projects) {
         if (!project || typeof project.id !== 'string' || !/^[a-z0-9-]{2,100}$/.test(project.id)) continue;
-        add('ecossistema/index.html#site-' + project.id, project.title, ecosystem, [project.category, project.description, 'site projeto complexo'].join(' '), 3);
+        add('ecossistema/index.html#site-' + project.id, project.title, ecosystem, [project.id, project.category, project.description, 'site projeto complexo'].join(' '), 3);
       }
     });
     read('02_Biblioteca_IA_Engine/data/biblioteca_documentos_manifest.json', data => {
@@ -295,6 +347,12 @@
       }
     });
   }
-  input.addEventListener('focus', expandIndex, {once:true});
-  if (input.value) show();
+  input.addEventListener('focus', expandIndex);
+  window.addEventListener('online', () => {
+    if (input.value || document.activeElement === input) expandIndex();
+  });
+  if (input.value || document.activeElement === input) {
+    expandIndex();
+    show();
+  }
 })();
