@@ -51,7 +51,7 @@ class CreditosAutorTests(unittest.TestCase):
             self.assertIn(f'href="creditos-autor/ebooks/{ebook["arquivo"]}"', HOME)
 
     def test_home_section_sits_near_the_end_before_backstage(self) -> None:
-        order = ['id="downloads"', 'id="universo-360x"', 'id="auditoria-uti"',
+        order = ['id="auditoria-uti"', 'id="downloads"', 'id="universo-360x"',
                  'id="creditos-autor"', 'id="bastidores"', "</main>"]
         positions = [HOME.index(marker) for marker in order]
         self.assertEqual(positions, sorted(positions))
@@ -82,11 +82,9 @@ class CreditosAutorTests(unittest.TestCase):
         self.assertFalse((ROOT / "creditos-autor/ebooks/Axiomas_360X_Estudo_Estatistico_v2_2026-11-12.pdf").exists())
 
     def test_jornal_lists_the_eight_cadernos(self) -> None:
-        jornal = HOME[HOME.index('id="jornal-360"'):HOME.index('id="portal-upgrade"')]
         page = (ROOT / "jornal-360/index.html").read_text(encoding="utf-8")
         for name in ("Notícias", "Pílulas do Dia", "Esportes 360", "Educação financeira",
                      "Humor 360", "Honra 360", "Equilíbrio 360", "Arcanos 360"):
-            self.assertIn(f"<b>{name}</b>", jornal, name)
             self.assertIn(f"<b>{name}</b>", page, name)
         self.assertIn('id="cadernos"', page)
 

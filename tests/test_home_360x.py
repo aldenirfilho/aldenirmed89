@@ -57,7 +57,7 @@ class Home360xTests(unittest.TestCase):
             "02_Biblioteca_IA_Engine/index.html",
             "13_RenalDose_Antimicrobianos/index.html",
             "14_SAPS3_Calculator/index.html",
-            "#apps-360", "#jornal-360",
+            "#apps-360", "jornal-360/index.html",
         ):
             self.assertIn(f'href="{href}"', menu, href)
         self.assertGreaterEqual(menu.count('<details class="nav-group">'), 4)
@@ -69,9 +69,10 @@ class Home360xTests(unittest.TestCase):
 
     def test_sections_follow_the_new_reading_order(self) -> None:
         order = [
-            'id="comece"', 'id="jornal-360"', 'id="portal-upgrade"', 'id="estacoes"',
-            'id="modulos"', 'id="temi"', 'id="apps-360"', 'id="downloads"',
-            'id="universo-360x"', 'id="bastidores"', 'id="campo-total"', 'id="pipeline"',
+            'id="blog-plantao"', '<!-- VIDEOAULA:START -->', '<!-- VIDEOAULA:END -->',
+            'id="comece"', 'id="vias"', 'id="modulos"', 'id="temi"', 'id="estacoes"',
+            'id="apps-360"', 'id="downloads"', 'id="outros-projetos"', 'id="universo-360x"',
+            'id="bastidores"', 'id="portal-upgrade"', 'id="campo-total"', 'id="pipeline"',
             'id="roadmap"', 'id="audiencia"',
         ]
         positions = [HOME.index(marker) for marker in order]
@@ -80,6 +81,25 @@ class Home360xTests(unittest.TestCase):
         for marker in ('id="campo-total"', 'id="pipeline"', 'id="roadmap"', 'id="audiencia"'):
             self.assertIn(marker, backstage)
         self.assertEqual(HOME.count('<a class="hub-tile'), 8)
+
+    def test_main_blocks_are_balanced(self) -> None:
+        """Mover seções não pode deixar <div>/<section> abertos ou fechados fora do lugar."""
+        main = re.sub(r"<!--.*?-->|<(script|style)\b.*?</\1>", "", HOME[HOME.index("<main"):HOME.index("</main>")], flags=re.S)
+        stack: list[str] = []
+        for closing, tag in re.findall(r"<(/?)(main|section|details|article|aside|div)\b", main):
+            if not closing:
+                stack.append(tag)
+            else:
+                self.assertEqual(stack.pop(), tag)
+        self.assertEqual(stack, ["main"])
+
+    def test_jornal_lives_only_in_its_own_section(self) -> None:
+        """Pedido do proprietário (28/12/2026): o Jornal sai da home e fica só na seção própria."""
+        self.assertNotIn('id="jornal-360"', HOME)
+        self.assertNotIn("JORNAL360:INICIO", HOME)
+        self.assertIn('href="jornal-360/index.html"', HOME)
+        # Links antigos para a âncora da home seguem para a seção própria.
+        self.assertIn('location.hash==="#jornal-360"', HOME)
 
     def test_jornal_block_and_page_are_generated_and_pdfs_exist(self) -> None:
         result = subprocess.run(
@@ -102,7 +122,7 @@ class Home360xTests(unittest.TestCase):
                 # PDFs servidos pelo repositório, fora do artefato do Pages (30/11/2026)
                 self.assertIn(f'href="{PDF_BASE}{name}"', page)
         latest = editions[0]
-        self.assertIn(f'jornal-360/edicoes/{latest["arquivos"]["jornal"]}', HOME)
+        self.assertIn(f'jornal-360/edicoes/{latest["arquivos"]["jornal"]}', page)
         # Os PDFs continuam no repositório, mas não entram no artefato do Pages.
         spec = importlib.util.spec_from_file_location("build_public_site_j360", ROOT / "scripts_admin/build_public_site.py")
         site = importlib.util.module_from_spec(spec)
@@ -119,7 +139,7 @@ class Home360xTests(unittest.TestCase):
         self.assertIn('href="apps/focusai-360/index.html"', apps)
         self.assertIn('href="downloads/FocusAI-Reader-360X-v8.0.0.zip" download', apps)
         self.assertEqual(HOME.count('data-download-card="'), 3)
-        self.assertEqual(HOME.count('data-app-download="'), 4)
+        self.assertEqual(HOME.count('data-app-download="'), 3)
 
         spec = importlib.util.spec_from_file_location("builder360", ROOT / "scripts_admin/build_public_site.py")
         builder = importlib.util.module_from_spec(spec)

@@ -88,6 +88,6 @@ antiga sem fato novo.
 - **Limite do artefato (27/11/2026) → resolvido em 30/11/2026:** a nº 022 levaria o site a 902,0 MiB (limite 900 MiB). Por
   decisão do proprietário ("manter os PDF"), **nenhum PDF foi apagado**: todos continuam em `jornal-360/edicoes/` no
   repositório, mas `build_public_site.py` deixa `jornal-360/edicoes/*.pdf` fora do artefato do Pages, e os links (página
-  do jornal, bloco da página inicial, app e leitura no celular) apontam para o visualizador do GitHub
+  do jornal, app e leitura no celular) apontam para o visualizador do GitHub
   (`build_jornal_360.PDF_BASE` = `https://github.com/aldenirfilho/aldenirmed89/blob/main/jornal-360/edicoes/`). O Pages
   passa a guardar só HTML, capas e imagens (~0,7 MB por edição). Os PDFs só abrem depois do merge em `main`.

@@ -165,7 +165,6 @@ process.stdout.write(JSON.stringify({
         for phase in ("all", "evidence", "shift", "study", "review"):
             self.assertIn(f'data-tf-filter="{phase}"', HOME)
         self.assertIn("Campo Total 4–3–3", HOME)
-        self.assertIn("função primária", HOME)
         self.assertIn("demais rotas continuam disponíveis", HOME)
         self.assertIn(".module-card p,.dsf-excerpt", HOME)
 
