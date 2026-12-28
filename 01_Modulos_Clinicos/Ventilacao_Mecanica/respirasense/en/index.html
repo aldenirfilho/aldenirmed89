@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<!-- gerado por scripts_admin/build_english_respira.py a partir de index.html; edite a página em português e data/i18n/respira.en.json -->
+<link rel="canonical" href="https://aldenirfilho.github.io/aldenirmed89/01_Modulos_Clinicos/Ventilacao_Mecanica/respirasense/en/">
+<link rel="alternate" hreflang="pt-BR" href="https://aldenirfilho.github.io/aldenirmed89/01_Modulos_Clinicos/Ventilacao_Mecanica/respirasense/">
+<link rel="alternate" hreflang="en" href="https://aldenirfilho.github.io/aldenirmed89/01_Modulos_Clinicos/Ventilacao_Mecanica/respirasense/en/">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="RespiraSense ICU — respiratory calculator and mechanical ventilation dashboard for the Intensive Care Medical Encyclopedia." />
+  <title>RespiraSense ICU | Intensive Care Medical Encyclopedia</title>
+  <meta name="theme-color" content="#07111f" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <script>
+    /* Aplica a preferência global antes da primeira pintura e evita flash de tema. */
+    try {
+      const savedPrefs = JSON.parse(localStorage.getItem("antigravity:a11y:v1") || "{}");
+      if (savedPrefs.contrast === true) {
+        document.documentElement.classList.add("a11y-contrast");
+        document.documentElement.style.colorScheme = "dark";
+        document.querySelector('meta[name="theme-color"]').content = "#000000";
+      } else if (
+        savedPrefs.theme === "light" ||
+        (savedPrefs.theme === "system" && matchMedia("(prefers-color-scheme: light)").matches) ||
+        (!["dark", "light", "system"].includes(savedPrefs.theme) && savedPrefs.clarity === true)
+      ) {
+        document.documentElement.classList.add("a11y-light");
+        document.documentElement.style.colorScheme = "light";
+        document.querySelector('meta[name="theme-color"]').content = "#ffffff";
+        document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]').content = "default";
+      }
+    } catch (_) {}
+  </script>
+  <link rel="stylesheet" href="../styles.css" />
+  <style>
+    .module-editorial-image{display:block;width:min(100%,28rem);height:auto;aspect-ratio:16/9;border:1px solid var(--line);border-radius:18px;margin-top:1rem}
+    @media print{.module-editorial-image{display:none}}
+  </style>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="../icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="../icons/icon-192.png" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../../../../en/index.html" title="Back to the main site">
+      <span class="brand-icon">🫁</span>
+      <span>
+        <strong>RespiraSense ICU</strong>
+        <small>Respiratory calculator • ICU • TEMI</small>
+      </span>
+    </a>
+    <nav class="top-actions">
+      <a class="ghost" href="../../../../en/index.html">🏠 Encyclopedia main page</a>
+      <a class="ghost" href="../index.html" hreflang="pt-BR" lang="pt-BR">🌐 Português</a>
+      <span id="offlineStatus" class="status-pill online">🟢 online</span>
+      <button id="btnClarity" class="ghost clarity-toggle" type="button" aria-pressed="false" aria-label="Turn on light view with white background">☀️ Light view</button>
+      <button id="btnInstallPWA" class="ghost" type="button">📲 Install</button>
+      <button id="btnPrint" class="ghost" type="button">🖨️ Print</button>
+      <button id="btnExport" class="primary" type="button">⬇️ Export JSON</button>
+    </nav>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">🧠 Educational decision-support engine — static HTML version • Antigravity upgrade v3</p>
+        <h1>RespiraSense ICU 🫁</h1>
+        <p class="hero-subtitle">Pluggable dashboard for oxygen therapy, HFNC, NIV, mechanical ventilation, ARDS, blood gas, respiratory mechanics, asynchronies and simplified waveform simulation.</p>
+        <div class="hero-badges">
+          <span>⚡ GitHub Pages ready</span>
+          <span>📦 PWA/offline v3</span>
+          <span>📱 iPhone friendly</span>
+          <span>💾 anonymous localStorage</span>
+          <span>🏆 TEMI mode</span>
+        </div>
+      </div>
+      <aside class="warning-box">
+        <strong>⚠️ Clinical safety</strong>
+        <p>Educational/research tool. Not an approved medical device. Does not replace clinical judgment, bedside assessment, institutional protocol, clinical validation or medical decision.</p>
+      </aside>
+    </section>
+
+    <section class="quick-grid" id="metricGrid" aria-live="polite"></section>
+
+    <section id="criticalBanner" class="banner"></section>
+
+    <div class="layout">
+      <aside class="panel input-panel">
+        <div class="panel-title">
+          <h2>Clinical input</h2>
+          <small>Fill in and the calculations update automatically ⚙️</small>
+        </div>
+
+        <label class="field full">
+          <span>Load demonstration case</span>
+          <select id="demoCase"></select>
+        </label>
+
+        <details open>
+          <summary>👤 Patient</summary>
+          <div class="form-grid">
+            <label class="field"><span>Age</span><input id="age" type="number" min="18" max="110" step="1" value="60"></label>
+            <label class="field"><span>Sex for PBW</span><select id="sex"><option>Male</option><option>Female</option></select></label>
+            <label class="field"><span>Height (cm)</span><input id="height_cm" type="number" min="120" max="230" step="1" value="170"></label>
+            <label class="field"><span>Actual weight (kg)</span><input id="weight_kg" type="number" min="25" max="250" step="1" value="75"></label>
+            <label class="field full"><span>Current support</span><select id="support"></select></label>
+            <label class="field full"><span>Ventilation/respiratory mode</span><select id="vent_mode"></select></label>
+            <label class="check full"><input id="hypercapnia_risk" type="checkbox"> <span>Hypercapnia/COPD risk</span></label>
+          </div>
+        </details>
+
+        <details>
+          <summary>🫁 Clinical criteria for ARDS</summary>
+          <div class="form-grid check-list">
+            <label class="check"><input id="ards_suspected" type="checkbox" checked> Suspected ARDS</label>
+            <label class="check"><input id="acute_onset" type="checkbox" checked> Acute onset / ≤ 1 week</label>
+            <label class="check"><input id="bilateral_opacities" type="checkbox" checked> Bilateral opacities</label>
+            <label class="check"><input id="noncardiogenic_edema" type="checkbox" checked> Not explained by HF/fluid overload</label>
+          </div>
+        </details>
+
+        <details open>
+          <summary>🚑 Bedside</summary>
+          <div class="form-grid">
+            <label class="field"><span>SpO₂ (%)</span><input id="spo2" type="number" min="40" max="100" step="1" value="92"></label>
+            <label class="field"><span>RR (/min)</span><input id="rr" type="number" min="4" max="70" step="1" value="28"></label>
+            <label class="field"><span>HR (/min)</span><input id="hr" type="number" min="20" max="220" step="1" value="105"></label>
+            <label class="field"><span>SBP (mmHg)</span><input id="sbp" type="number" min="40" max="260" step="1" value="110"></label>
+            <label class="check"><input id="high_wob" type="checkbox" checked> Work of breathing ↑</label>
+            <label class="check"><input id="shock" type="checkbox"> Shock/vasopressor</label>
+            <label class="check"><input id="altered_mental_status" type="checkbox"> Obtundation/limiting agitation</label>
+            <label class="check"><input id="airway_unprotected" type="checkbox"> Unprotected airway/aspiration</label>
+            <label class="check full"><input id="niv_contraindication" type="checkbox"> NIV contraindication/intolerance</label>
+          </div>
+        </details>
+
+        <details open>
+          <summary>🧪 Blood gas</summary>
+          <div class="form-grid">
+            <label class="field"><span>pH</span><input id="ph" type="number" min="6.80" max="7.80" step="0.01" value="7.30"></label>
+            <label class="field"><span>PaCO₂</span><input id="paco2" type="number" min="10" max="150" step="1" value="48"></label>
+            <label class="field"><span>PaO₂</span><input id="pao2" type="number" min="20" max="700" step="1" value="70"></label>
+            <label class="field"><span>HCO₃⁻</span><input id="hco3" type="number" min="2" max="60" step="1" value="23"></label>
+            <label class="field"><span>BE</span><input id="be" type="number" min="-30" max="30" step="1" value="-3"></label>
+            <label class="field"><span>Lactate</span><input id="lactate" type="number" min="0" max="25" step="0.1" value="2.2"></label>
+            <label class="field"><span>SaO₂ (%)</span><input id="sao2" type="number" min="40" max="100" step="1" value="92"></label>
+            <label class="field"><span>FiO₂ (decimal)</span><input id="fio2" type="number" min="0.21" max="1" step="0.01" value="0.60"></label>
+          </div>
+        </details>
+
+        <details open>
+          <summary>⚙️ Ventilator / support</summary>
+          <div class="form-grid">
+            <label class="field"><span>VT (mL)</span><input id="vt_ml" type="number" min="0" max="1500" step="10" value="420"></label>
+            <label class="field"><span>PEEP/EPAP/CPAP</span><input id="peep" type="number" min="0" max="30" step="1" value="10"></label>
+            <label class="field"><span>Pplat (0 = not measured)</span><input id="pplat" type="number" min="0" max="80" step="1" value="25"></label>
+            <label class="field"><span>Ppeak</span><input id="ppeak" type="number" min="0" max="90" step="1" value="32"></label>
+            <label class="field"><span>Pinsp/PS above PEEP</span><input id="pinsp" type="number" min="0" max="60" step="1" value="15"></label>
+            <label class="field"><span>Total PEEP (exp. hold)</span><input id="pexp" type="number" min="0" max="40" step="1" value="10"></label>
+            <label class="field"><span>Ti (s)</span><input id="ti" type="number" min="0.1" max="5" step="0.1" value="0.9"></label>
+            <label class="field"><span>Te (s)</span><input id="te" type="number" min="0.1" max="10" step="0.1" value="1.1"></label>
+            <label class="field"><span>Flow (L/min)</span><input id="flow_l_min" type="number" min="0" max="120" step="1" value="55"></label>
+            <label class="field"><span>Mean Paw/MAP</span><input id="map_cmH2O" type="number" min="0" max="60" step="1" value="15"></label>
+          </div>
+        </details>
+
+        <details>
+          <summary>🧬 Electrolytes and advanced oxygenation</summary>
+          <div class="form-grid">
+            <label class="field"><span>Na⁺</span><input id="na" type="number" min="0" max="180" step="1" placeholder="optional"></label>
+            <label class="field"><span>Cl⁻</span><input id="cl" type="number" min="0" max="150" step="1" placeholder="optional"></label>
+            <label class="field"><span>Albumin g/dL</span><input id="albumin" type="number" min="0" max="8" step="0.1" placeholder="optional"></label>
+            <label class="field"><span>Hb g/dL</span><input id="hb" type="number" min="0" max="25" step="0.1" placeholder="optional"></label>
+            <label class="field"><span>Barometric pressure</span><input id="patm" type="number" min="500" max="800" step="1" value="760"></label>
+            <label class="field"><span>RQ</span><input id="rq" type="number" min="0.6" max="1.2" step="0.05" value="0.8"></label>
+          </div>
+        </details>
+      </aside>
+
+      <section class="workspace">
+        <div class="tabs" role="tablist" aria-label="RespiraSense ICU modules">
+          <button type="button" class="tab active" id="tab-button-conduct" data-tab="conduct" role="tab" aria-selected="true" aria-controls="tab-conduct" tabindex="0">🧭 Management</button>
+          <button type="button" class="tab" id="tab-button-gas" data-tab="gas" role="tab" aria-selected="false" aria-controls="tab-gas" tabindex="-1">🧪 Blood gas</button>
+          <button type="button" class="tab" id="tab-button-protective" data-tab="protective" role="tab" aria-selected="false" aria-controls="tab-protective" tabindex="-1">🫁 Protective ventilation</button>
+          <button type="button" class="tab" id="tab-button-sim" data-tab="sim" role="tab" aria-selected="false" aria-controls="tab-sim" tabindex="-1">📈 Ventilation simulator</button>
+          <button type="button" class="tab" id="tab-button-vg70" data-tab="vg70" role="tab" aria-selected="false" aria-controls="tab-vg70" tabindex="-1">🖥️ Set up on the VG70</button>
+          <button type="button" class="tab" id="tab-button-async" data-tab="async" role="tab" aria-selected="false" aria-controls="tab-async" tabindex="-1">🌊 Asynchronies</button>
+          <button type="button" class="tab" id="tab-button-quick" data-tab="quick" role="tab" aria-selected="false" aria-controls="tab-quick" tabindex="-1">⚡ Quick panel</button>
+          <button type="button" class="tab" id="tab-button-db" data-tab="db" role="tab" aria-selected="false" aria-controls="tab-db" tabindex="-1">💾 Snapshots</button>
+          <button type="button" class="tab" id="tab-button-validation" data-tab="validation" role="tab" aria-selected="false" aria-controls="tab-validation" tabindex="-1">🧬 Validation</button>
+        </div>
+
+        <section class="tabpage active" id="tab-conduct" role="tabpanel" aria-labelledby="tab-button-conduct" tabindex="0">
+          <div class="section-head">
+            <h2>Management suggested by the clinical engine</h2>
+            <p>Recommendations ordered by risk. Interpret with trends, physical exam, imaging, local resources and institutional protocol.</p>
+          </div>
+          <div id="recommendations"></div>
+          <div class="save-card">
+            <h3>💾 Save anonymous snapshot</h3>
+            <p>Saves only in the current browser using <code>localStorage</code>. Do not record name, ID numbers, medical record, phone, bed or identifiable photo.</p>
+            <div class="form-grid four">
+              <label class="field"><span>Anonymous code</span><input id="snapCode" value="ICU-CASE-001" maxlength="40" autocomplete="off"></label>
+              <label class="field"><span>Setting</span><select id="snapSetting"><option>ICU</option><option>Emergency</option><option>Ward</option><option>Resuscitation room</option><option>Simulation/Training</option></select></label>
+              <label class="field"><span>Diagnosis/hypothesis</span><input id="snapDiagnosis" value="Respiratory failure / ARDS" maxlength="160" autocomplete="off"></label>
+              <label class="field"><span>Feedback</span><select id="snapFeedback"><option>not rated</option><option>agree</option><option>partly</option><option>disagree</option><option>useful alert</option><option>false positive</option><option>false negative</option></select></label>
+              <label class="field full"><span>Final team decision</span><textarea id="snapConduct" maxlength="600" autocomplete="off" placeholder="E.g.: increase PEEP, prone, keep HFNC, intubate, start SBT..."></textarea></label>
+              <label class="field full"><span>Tags</span><input id="snapTags" maxlength="160" autocomplete="off" placeholder="ARDS, HFNC, NIV, prone, TEMI"></label>
+            </div>
+            <button id="btnSaveSnapshot" class="primary" type="button">Save snapshot</button>
+          </div>
+        </section>
+
+        <section class="tabpage" id="tab-gas" role="tabpanel" aria-labelledby="tab-button-gas" tabindex="0" hidden>
+          <div class="section-head"><h2>Blood gas and metabolic analysis</h2><p>Includes oxygenation, acid-base disorder, anion gap, delta ratio and arterial oxygen content.</p></div>
+          <div id="gasPanel"></div>
+        </section>
+
+        <section class="tabpage" id="tab-protective" role="tabpanel" aria-labelledby="tab-button-protective" tabindex="0" hidden>
+          <div class="section-head"><h2>Protective ventilation and ARDS</h2><p>PBW, target VT, respiratory mechanics, PEEP/FiO₂ and protective checklist.</p></div>
+          <div id="protectivePanel"></div>
+        </section>
+
+        <section class="tabpage" id="tab-sim" role="tabpanel" aria-labelledby="tab-button-sim" tabindex="0" hidden>
+          <div class="section-head"><h2>Mechanical ventilation simulator — 1 compartment</h2><p>Educational model: passive patient, no effort, no leak, no nonlinear recruitment.</p></div>
+          <div class="panel soft">
+            <div class="form-grid four">
+              <label class="field"><span>Simulated mode</span><select id="sim_mode"><option>VCV</option><option>PCV</option><option>PRVC</option><option>PSV/PC</option></select></label>
+              <label class="field"><span>Sim RR</span><input id="sim_rr" type="number" min="4" max="60" step="1" value="20"></label>
+              <label class="field"><span>Sim VT (mL)</span><input id="sim_vt" type="number" min="100" max="1000" step="10" value="420"></label>
+              <label class="field"><span>Sim PEEP</span><input id="sim_peep" type="number" min="0" max="25" step="1" value="8"></label>
+              <label class="field"><span>Compliance</span><input id="sim_c" type="number" min="5" max="150" step="1" value="35"></label>
+              <label class="field"><span>Resistance</span><input id="sim_r" type="number" min="1" max="80" step="1" value="12"></label>
+              <label class="field"><span>Sim Ti (s)</span><input id="sim_ti" type="number" min="0.2" max="3" step="0.1" value="0.9"></label>
+              <label class="field"><span>Pinsp above PEEP</span><input id="sim_pinsp" type="number" min="1" max="50" step="1" value="15"></label>
+            </div>
+          </div>
+          <div id="simMetrics" class="quick-grid mini"></div>
+          <canvas id="pressureChart" height="180" role="img" aria-label="Pressure-time curve; values update with the simulation.">Pressure-time curve of the ventilation simulation.</canvas>
+          <canvas id="flowChart" height="180" role="img" aria-label="Flow-time curve; values update with the simulation.">Flow-time curve of the ventilation simulation.</canvas>
+          <canvas id="volumeChart" height="180" role="img" aria-label="Volume-time curve; values update with the simulation.">Volume-time curve of the ventilation simulation.</canvas>
+          <img class="module-editorial-image" src="../assets/illustrations/ventilacao-mecanica-simulacao-480.webp"
+               srcset="../assets/illustrations/ventilacao-mecanica-simulacao-480.webp 480w, ../assets/illustrations/ventilacao-mecanica-simulacao-960.webp 960w"
+               sizes="auto, (max-width: 520px) calc(100vw - 64px), 448px" width="960" height="540"
+               loading="lazy" decoding="async" alt="Illustration of a mechanical ventilator switched off, with a separate corrugated tube, in a simulation room."/>
+        </section>
+
+        <section class="tabpage" id="tab-vg70" role="tabpanel" aria-labelledby="tab-button-vg70" tabindex="0" hidden>
+          <div class="section-head"><h2>From calculation to button: VG70 ventilator</h2><p>Uses height, sex, FiO₂ and compliance from the clinical input. Shows the key, the value and the alarms.</p></div>
+          <div class="info-card">
+            <label class="field"><span>Target PaCO₂ (mmHg)</span><input id="vg_target" type="number" min="20" max="100" step="1" placeholder="e.g.: 45"></label>
+            <p id="vgRate" role="status"></p>
+          </div>
+          <div id="vg70Panel" class="vg70-panel"></div>
+        </section>
+
+        <section class="tabpage" id="tab-async" role="tabpanel" aria-labelledby="tab-button-async" tabindex="0" hidden>
+          <div class="section-head"><h2>Waveforms and asynchrony diagnosis</h2><p>Select findings seen on the waveform/photo/parameters. The app generates hypotheses and corrective actions.</p></div>
+          <div id="asyncChecklist" class="check-grid"></div>
+          <div id="asyncResults"></div>
+          <h3>📚 Asynchrony library</h3>
+          <div id="asyncLibrary" class="table-wrap"></div>
+        </section>
+
+        <section class="tabpage" id="tab-quick" role="tabpanel" aria-labelledby="tab-button-quick" tabindex="0" hidden>
+          <div class="section-head"><h2>Quick panel</h2><p>Oxygen devices, ventilation modes, formulas, PEEP/FiO₂ tables and protective targets.</p></div>
+          <div id="quickTables"></div>
+        </section>
+
+        <section class="tabpage" id="tab-db" role="tabpanel" aria-labelledby="tab-button-db" tabindex="0" hidden>
+          <div class="section-head"><h2>Local snapshot bank</h2><p>Anonymous history in the current browser. For hospital production, use a backend with authentication, PostgreSQL, logs and data-protection compliance (LGPD).</p></div>
+          <div class="toolbar">
+            <button id="btnDownloadSnapshots" class="primary">⬇️ Download snapshots JSON</button>
+            <button id="btnClearSnapshots" class="danger">🗑️ Clear local snapshots</button>
+          </div>
+          <div id="snapshotSummary" class="quick-grid mini"></div>
+          <div id="snapshotTable" class="table-wrap"></div>
+        </section>
+
+        <section class="tabpage" id="tab-validation" role="tabpanel" aria-labelledby="tab-button-validation" tabindex="0" hidden>
+          <div class="section-head"><h2>Validation, accreditation and real-world use</h2><p>Safe path to turn a prototype into a validated CDS/SaMD.</p></div>
+          <div class="validation-grid">
+            <article class="info-card"><h3>0️⃣ Technical</h3><p>Unit tests of formulas, physiological limits, extreme scenarios, unit errors and medical/physiotherapy review.</p></article>
+            <article class="info-card"><h3>1️⃣ Retrospective</h3><p>Anonymized blood gas, ventilator, support and outcome data. Compare agreement with experts.</p></article>
+            <article class="info-card"><h3>2️⃣ Silent prospective</h3><p>The engine runs without influencing care; measures agreement, false positives, false negatives and usability.</p></article>
+            <article class="info-card"><h3>3️⃣ Impact</h3><p>After safety: assess time to prone positioning, HFNC/NIV failure, adherence to protective ventilation and ventilator-free days.</p></article>
+            <article class="info-card"><h3>🔐 Production</h3><p>HTTPS, authentication, RBAC, logs, backup, retention policy, data protection (LGPD), versioning and rollback plan.</p></article>
+            <article class="info-card"><h3>⚖️ Regulatory</h3><p>Classify as CDS/SaMD per ANVISA/FDA/MDR/IMDRF; limit claims to what has been validated.</p></article>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>🫁 RespiraSense ICU HTML • Module of the Intensive Care Medical Encyclopedia • Educational/research use • Human-in-the-loop required.</p>
+  </footer>
+
+  <script src="pwa.js"></script>
+  <script src="../../vg70/vg70-core.js"></script>
+  <script src="../../vg70/vg70-mini.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

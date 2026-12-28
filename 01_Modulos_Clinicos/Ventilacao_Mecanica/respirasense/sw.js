@@ -1,11 +1,15 @@
 const CACHE_PREFIX = "respirasense-icu-";
-const CACHE_NAME = `${CACHE_PREFIX}v3.3.0`;
+const CACHE_NAME = `${CACHE_PREFIX}v3.4.0`;
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
   "./pwa.js",
+  "./en/index.html",
+  "./en/app.js",
+  "./en/pwa.js",
+  "./en/manifest.webmanifest",
   "../vg70/vg70-core.js",
   "../vg70/vg70-mini.js",
   "./manifest.webmanifest",
@@ -64,7 +68,7 @@ self.addEventListener("fetch", event => {
       }).catch(async () => {
         const cached = await caches.match(event.request);
         if (cached) return cached;
-        if (event.request.mode === "navigate") return caches.match("./index.html");
+        if (event.request.mode === "navigate") return caches.match(url.pathname.includes("/respirasense/en/") ? "./en/index.html" : "./index.html");
         throw new Error("Recurso clínico indisponível offline.");
       })
   );
