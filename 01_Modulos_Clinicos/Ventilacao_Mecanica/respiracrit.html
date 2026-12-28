@@ -882,6 +882,8 @@ function analyzeGas() {
   const pf = Math.round(po2 / fio2);
   const pao2_expected = (713 * fio2) - (pco2 / 0.8);
   const aa_grad = Math.round(pao2_expected - po2);
+  // Gradiente negativo é fisiologicamente impossível: os dados informados não combinam
+  const aaInvalid = aa_grad < 0;
   const do2 = Math.round((1.34 * hgb * (sao2/100) + 0.003 * po2) * 5 * 10); // approx
   const cao2 = ((1.34 * hgb * (sao2/100)) + (0.003 * po2)).toFixed(2);
   const calculatedPH = 6.1 + Math.log10(hco3 / (0.03 * pco2));
@@ -944,7 +946,7 @@ function analyzeGas() {
     metricCard(hco3, 'HCO₃', hco3>=22&&hco3<=26?'ok':hco3<16||hco3>30?'danger':'warn', 'mEq/L') +
     metricCard(pf, 'P/F ratio', pf>=300?'ok':pf>=200?'warn':'danger', '') +
     metricCard(lac.toFixed(1), 'Lactato', lac_class, 'mmol/L') +
-    metricCard(aa_grad, 'A-a gradiente', aa_grad<=20?'ok':aa_grad<=35?'warn':'danger', 'mmHg') +
+    metricCard(aaInvalid?'—':aa_grad, 'A-a gradiente', aaInvalid?'warn':aa_grad<=20?'ok':aa_grad<=35?'warn':'danger', aaInvalid?'revisar dados':'mmHg') +
     metricCard(cao2, 'CaO₂', parseFloat(cao2)>=17?'ok':parseFloat(cao2)>=14?'warn':'danger', 'mL/dL');
 
   // INTERPRETATION
@@ -956,7 +958,8 @@ function analyzeGas() {
         <div style="font-size:14px;font-weight:600;color:${ab_color};margin-bottom:4px">${ab_diag}</div>
         ${comp_note?`<div style="font-size:11px;color:var(--muted);margin-bottom:6px">${comp_note}</div>`:''}
         <div style="margin-bottom:4px">P/F: <b>${pf}</b> ${pf_class}</div>
-        <div style="font-size:11px;color:var(--muted)">Gradiente A-a: ${aa_grad} mmHg (normal 0–20) · CaO₂: ${cao2} mL/dL</div>
+        <div style="font-size:11px;color:var(--muted)">Gradiente A-a: ${aaInvalid?'não calculado':`${aa_grad} mmHg (normal 0–20)`} · CaO₂: ${cao2} mL/dL</div>
+        ${aaInvalid?`<div class="alert alert-warn" style="margin-top:8px">⚠️ PaO₂ incompatível com a FiO₂ informada: o gradiente A-a sairia negativo. Revisar PaO₂, PaCO₂ e FiO₂ antes de interpretar a oxigenação.</div>`:''}
         ${be<-4?`<div class="alert alert-warn" style="margin-top:8px">⚠️ Base Excess ${be}: déficit significativo de bases — investigar causa metabólica</div>`:''}
         ${lac>2?`<div class="alert alert-danger" style="margin-top:8px">🔴 Lactato elevado (${lac}) — hipoperfusão tecidual? Choque? Sepse?</div>`:''}
         ${pH<7.20||pH>7.60?`<div class="alert alert-danger" style="margin-top:8px">🚨 pH CRÍTICO (${pH.toFixed(2)}) — confirmar a amostra e avaliar imediatamente!</div>`:''}
@@ -978,12 +981,15 @@ function analyzeGas() {
     if(pH<7.20 || pH>7.60) actions.push('pH informado em faixa crítica: não aguardar a correção do dado para avaliar o paciente e a qualidade da amostra');
   } else if(pf<100 || (pH<7.20 || pH>7.60) || (pH<7.25 && pco2>55) || po2<55) {
     level='escalate';
-    if(pf<100) actions.push('P/F <100: considerar PRONA se em VM (≥16h/dia, PROSEVA)');
+    if(pf<150) actions.push('P/F <150: considerar PRONA se em VM (≥16h/dia, PROSEVA)');
     if(pH<7.20 || pH>7.60) actions.push('pH extremo: confirmar a amostra e iniciar avaliação imediata da causa no contexto clínico');
     if(pH<7.25 && pco2>55) actions.push('Acidose respiratória grave: aumentar FR ou VC (cuidado com Pplat)');
     if(po2<55) actions.push('Hipoxemia grave: aumentar FiO₂ e/ou PEEP (tabela ARDSNet)');
     if(pf<150) actions.push('Considerar bloqueio neuromuscular (cisatracúrio 48h)');
     if(pf<80) actions.push('Avaliar critérios para VV-ECMO (Murray score, pH)');
+  } else if(aaInvalid) {
+    titleOverride='🟠 REVISAR DADOS ANTES DA CONDUTA';
+    actions.push('PaO₂ incompatível com a FiO₂ informada (gradiente A-a negativo): conferir PaO₂, PaCO₂ e FiO₂ antes de decidir o suporte');
   } else if(pf>=300 && pH>=7.35 && pH<=7.45 && lac<2) {
     level='deescalate';
     actions.push('Gasometria dentro dos alvos — considerar desmame/redução de suporte');
@@ -1553,7 +1559,7 @@ function evalSARA() {
         <li>PEEP pela tabela ARDSNet (FiO₂/PEEP)</li>
         <li>SaO₂ alvo 88–95% — hipoxemia permissiva</li>
         <li>Hipercapnia permissiva (pH ≥ 7.20 tolerável)</li>
-        ${pf<200?'<li>P/F &lt;200: iniciar protocolo de PRONA se sem contraindicação</li>':''}
+        ${pf<150?'<li>P/F &lt;150 com PEEP ≥5: iniciar protocolo de PRONA se sem contraindicação (PROSEVA)</li>':''}
         ${pf<150?'<li>P/F &lt;150: BNM (cisatracúrio 37,5 mg/h por 48h) — reavaliado pós-ROSE</li>':''}
         ${pf<100?'<li>P/F &lt;100: avaliar VV-ECMO (Murray Score, pH, reversibilidade)</li>':''}
       </ul>
@@ -1570,11 +1576,12 @@ function evalRescue() {
   const rec = document.getElementById('rescue-recommendations');
 
   let items = [];
-  if(pf<200) items.push({ok:true,text:'✅ PRONA indicada (P/F <200): posicionar 16h/dia, mínimo 1 ciclo — PROSEVA 2013'});
-  if(pf<200 && hrs<16) items.push({ok:false,text:`⏱ Completar ciclo de prona: ${(16-hrs).toFixed(0)}h restantes (total ≥16h/ciclo)`});
+  if(pf<150) items.push({ok:true,text:'✅ PRONA indicada (P/F <150): posicionar 16h/dia, mínimo 1 ciclo — PROSEVA 2013'});
+  if(pf<150 && hrs<16) items.push({ok:false,text:`⏱ Completar ciclo de prona: ${(16-hrs).toFixed(0)}h restantes (total ≥16h/ciclo)`});
   if(pf<150) items.push({ok:false,text:'⚠️ BNM 48h: Cisatracúrio 37,5 mg/h — indicado se P/F <150 (reavaliado pós-ROSE trial)'});
   if(vasp===2) items.push({ok:false,text:'⚠️ Vasopressor em alta dose: corticoide (Hidrocortisona 200 mg/dia) — Sepse+SARA'});
   if(pf<100) items.push({ok:false,text:'🔴 P/F <100 refratário: avaliar critérios VV-ECMO (Murray Score ≥3 OU pH <7.20 refratário)'});
+  if(pf>=150 && pf<200) items.push({ok:true,text:'P/F 150–199: acima do corte de prona (<150). Otimizar a ventilação protetora e reavaliar'});
   if(pf>=200) items.push({ok:true,text:'✅ P/F ≥200: sem indicação atual de resgate agressivo'});
   if(items.length===0) items.push({ok:true,text:'Inserir P/F para recomendações'});
 
