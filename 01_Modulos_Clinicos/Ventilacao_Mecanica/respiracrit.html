@@ -1547,7 +1547,7 @@ function evalSARA() {
     </div>`;
 
   const proto = document.getElementById('sara-protocol');
-  if(stage.includes('SARA')) {
+  if(stage.startsWith('SARA')) {
     proto.innerHTML=`
     <div class="conduct-box conduct-escalate">
       <div class="conduct-title">📋 PROTOCOLO SARA — ARDSNet / SBTI 2023</div>
@@ -1564,6 +1564,8 @@ function evalSARA() {
         ${pf<100?'<li>P/F &lt;100: avaliar VV-ECMO (Murray Score, pH, reversibilidade)</li>':''}
       </ul>
     </div>`;
+  } else {
+    proto.innerHTML='';
   }
 
   evalRescue();

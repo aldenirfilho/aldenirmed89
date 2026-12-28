@@ -37,6 +37,11 @@ class RespiraCritProneAndGradientTests(unittest.TestCase):
             self.source.index("level='deescalate';"),
         )
 
+    def test_protocol_only_with_ards(self) -> None:
+        self.assertIn("if(stage.startsWith('SARA')) {", self.source)
+        self.assertNotIn("stage.includes('SARA')", self.source)
+        self.assertIn("proto.innerHTML='';", self.source)
+
 
 if __name__ == "__main__":
     unittest.main()
