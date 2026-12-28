@@ -44,6 +44,7 @@ LANGS = {
             "assets/videoaula/videoaula-360x-pt.webp": "assets/videoaula/videoaula-360x-en.webp",
             'assets/videoaula/videoaula-360x-pt.vtt" srclang="pt-BR" label="Português': 'assets/videoaula/videoaula-360x-en.vtt" srclang="en" label="English',
             "assets/videoaula/videoaula-360x-pt.capitulos.json": "assets/videoaula/videoaula-360x-en.capitulos.json",
+            "01_Modulos_Clinicos/Ventilacao_Mecanica/vg70/index.html": "01_Modulos_Clinicos/Ventilacao_Mecanica/vg70/en/index.html",
         },
     },
 }

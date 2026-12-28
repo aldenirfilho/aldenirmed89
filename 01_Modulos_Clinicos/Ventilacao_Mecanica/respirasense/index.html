@@ -149,10 +149,10 @@
           <div class="form-grid">
             <label class="field"><span>VT (mL)</span><input id="vt_ml" type="number" min="0" max="1500" step="10" value="420"></label>
             <label class="field"><span>PEEP/EPAP/CPAP</span><input id="peep" type="number" min="0" max="30" step="1" value="10"></label>
-            <label class="field"><span>Pplat</span><input id="pplat" type="number" min="0" max="80" step="1" value="25"></label>
+            <label class="field"><span>Pplat (0 = não medida)</span><input id="pplat" type="number" min="0" max="80" step="1" value="25"></label>
             <label class="field"><span>Ppico</span><input id="ppeak" type="number" min="0" max="90" step="1" value="32"></label>
             <label class="field"><span>Pinsp/PS acima PEEP</span><input id="pinsp" type="number" min="0" max="60" step="1" value="15"></label>
-            <label class="field"><span>Pexp total</span><input id="pexp" type="number" min="0" max="40" step="1" value="10"></label>
+            <label class="field"><span>PEEP total (pausa exp.)</span><input id="pexp" type="number" min="0" max="40" step="1" value="10"></label>
             <label class="field"><span>Ti (s)</span><input id="ti" type="number" min="0.1" max="5" step="0.1" value="0.9"></label>
             <label class="field"><span>Te (s)</span><input id="te" type="number" min="0.1" max="10" step="0.1" value="1.1"></label>
             <label class="field"><span>Fluxo (L/min)</span><input id="flow_l_min" type="number" min="0" max="120" step="1" value="55"></label>
@@ -179,6 +179,7 @@
           <button type="button" class="tab" id="tab-button-gas" data-tab="gas" role="tab" aria-selected="false" aria-controls="tab-gas" tabindex="-1">🧪 Gasometria</button>
           <button type="button" class="tab" id="tab-button-protective" data-tab="protective" role="tab" aria-selected="false" aria-controls="tab-protective" tabindex="-1">🫁 VM protetora</button>
           <button type="button" class="tab" id="tab-button-sim" data-tab="sim" role="tab" aria-selected="false" aria-controls="tab-sim" tabindex="-1">📈 Simulador VM</button>
+          <button type="button" class="tab" id="tab-button-vg70" data-tab="vg70" role="tab" aria-selected="false" aria-controls="tab-vg70" tabindex="-1">🖥️ Ajustar no VG70</button>
           <button type="button" class="tab" id="tab-button-async" data-tab="async" role="tab" aria-selected="false" aria-controls="tab-async" tabindex="-1">🌊 Assincronias</button>
           <button type="button" class="tab" id="tab-button-quick" data-tab="quick" role="tab" aria-selected="false" aria-controls="tab-quick" tabindex="-1">⚡ Painel rápido</button>
           <button type="button" class="tab" id="tab-button-db" data-tab="db" role="tab" aria-selected="false" aria-controls="tab-db" tabindex="-1">💾 Snapshots</button>
@@ -240,6 +241,15 @@
                loading="lazy" decoding="async" alt="Ilustração de um ventilador mecânico desligado, com tubo corrugado separado, em uma sala de simulação."/>
         </section>
 
+        <section class="tabpage" id="tab-vg70" role="tabpanel" aria-labelledby="tab-button-vg70" tabindex="0" hidden>
+          <div class="section-head"><h2>Do cálculo ao botão: ventilador VG70</h2><p>Usa altura, sexo, FiO₂ e complacência da entrada clínica. Mostra a tecla, o valor e os alarmes.</p></div>
+          <div class="info-card">
+            <label class="field"><span>PaCO₂ alvo (mmHg)</span><input id="vg_target" type="number" min="20" max="100" step="1" placeholder="ex.: 45"></label>
+            <p id="vgRate" role="status"></p>
+          </div>
+          <div id="vg70Panel" class="vg70-panel"></div>
+        </section>
+
         <section class="tabpage" id="tab-async" role="tabpanel" aria-labelledby="tab-button-async" tabindex="0" hidden>
           <div class="section-head"><h2>Curvas e diagnóstico de assincronias</h2><p>Selecione achados observados na curva/foto/parâmetros. O app gera hipóteses e ações corretivas.</p></div>
           <div id="asyncChecklist" class="check-grid"></div>
@@ -283,6 +293,8 @@
   </footer>
 
   <script src="pwa.js"></script>
+  <script src="../vg70/vg70-core.js"></script>
+  <script src="../vg70/vg70-mini.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

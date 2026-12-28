@@ -104,7 +104,7 @@ class RespiraSenseClarityTests(unittest.TestCase):
         self.assertIn('window.addEventListener("afterprint"', controller)
         self.assertIn('classList.add("print-light")', controller)
         self.assertIn('classList.remove("print-light")', controller)
-        self.assertIn('const CACHE_NAME = `${CACHE_PREFIX}v3.2.1`', worker)
+        self.assertIn('const CACHE_NAME = `${CACHE_PREFIX}v3.3.0`', worker)
         self.assertIn('event.request.headers.has("range")', worker)
         self.assertIn("event.respondWith(fetch(event.request))", worker)
         for asset in ("./index.html", "./styles.css", "./app.js", "./pwa.js"):
@@ -113,10 +113,10 @@ class RespiraSenseClarityTests(unittest.TestCase):
     def test_tabs_expose_state_panels_and_keyboard_navigation(self) -> None:
         index = (MODULE / "index.html").read_text(encoding="utf-8")
         app = (MODULE / "app.js").read_text(encoding="utf-8")
-        self.assertEqual(index.count('role="tab"'), 8)
-        self.assertEqual(index.count('role="tabpanel"'), 8)
-        self.assertEqual(index.count('aria-controls="tab-'), 8)
-        self.assertEqual(index.count('aria-labelledby="tab-button-'), 8)
+        self.assertEqual(index.count('role="tab"'), 9)
+        self.assertEqual(index.count('role="tabpanel"'), 9)
+        self.assertEqual(index.count('aria-controls="tab-'), 9)
+        self.assertEqual(index.count('aria-labelledby="tab-button-'), 9)
         self.assertIn('aria-selected="true"', index)
         self.assertIn('aria-selected="false"', index)
         self.assertIn("function activateTab(button", app)

@@ -1,11 +1,13 @@
 const CACHE_PREFIX = "respirasense-icu-";
-const CACHE_NAME = `${CACHE_PREFIX}v3.2.1`;
+const CACHE_NAME = `${CACHE_PREFIX}v3.3.0`;
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
   "./pwa.js",
+  "../vg70/vg70-core.js",
+  "../vg70/vg70-mini.js",
   "./manifest.webmanifest",
   "./logo.svg",
   "./icons/icon-192.png",

@@ -34,7 +34,8 @@
     ['09_POCUS_Hub/index.html', 'ultrassom ultrassonografia ecografia usg ultrasound'],
     ['14_SAPS3_Calculator/index.html', 'saps3 gravidade prognóstico'],
     ['13_RenalDose_Antimicrobianos/index.html', 'antibióticos dose posologia ajuste renal hemodiálise'],
-    ['01_Modulos_Clinicos/Ventilacao_Mecanica/respirasense/index.html', 'ventilador ventilação mecânica vm sdra']
+    ['01_Modulos_Clinicos/Ventilacao_Mecanica/respirasense/index.html', 'ventilador ventilação mecânica vm sdra'],
+    ['01_Modulos_Clinicos/Ventilacao_Mecanica/vg70/index.html', 'vg70 vg-70 aeonmed ventilador respirador aparelho manual alarmes painel ajuste vm']
   ]);
 
   // Merge the short name in the menu and the richer descriptions on the cards.
