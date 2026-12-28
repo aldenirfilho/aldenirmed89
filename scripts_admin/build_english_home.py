@@ -40,6 +40,10 @@ LANGS = {
         "image_swaps": {
             "./assets/brand-360x/aldenirmed-360x-launch-card.png": "./assets/i18n/en/aldenirmed-360x-launch-card-en.png",
             "https://aldenirfilho.github.io/aldenirmed89/assets/icons/360x-v1/social-card.png": "https://aldenirfilho.github.io/aldenirmed89/assets/i18n/en/aldenirmed-360x-launch-card-en.png",
+            "assets/videoaula/videoaula-360x-pt.mp4": "assets/videoaula/videoaula-360x-en.mp4",
+            "assets/videoaula/videoaula-360x-pt.webp": "assets/videoaula/videoaula-360x-en.webp",
+            'assets/videoaula/videoaula-360x-pt.vtt" srclang="pt-BR" label="Português': 'assets/videoaula/videoaula-360x-en.vtt" srclang="en" label="English',
+            "assets/videoaula/videoaula-360x-pt.capitulos.json": "assets/videoaula/videoaula-360x-en.capitulos.json",
         },
     },
 }
