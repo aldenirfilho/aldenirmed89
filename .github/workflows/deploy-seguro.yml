@@ -43,6 +43,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      indexnow_payload: ${{ steps.indexnow-plan.outputs.payload }}
 
     steps:
       - name: Checkout
@@ -113,6 +115,7 @@ jobs:
         run: |
           set -e
           python3 scripts_admin/build_public_site.py . site
+          python3 scripts_admin/indexnow.py prepare site
           test ! -e site/membros/README.md
           python3 scripts_admin/publication_guard.py sanitize-site site
           python3 scripts_admin/publication_guard.py check-site site
@@ -315,6 +318,16 @@ jobs:
           (cd site/downloads && sha256sum -c SHA256SUMS.txt)
           test ! -e site/23_Cosmos_NEXUS
 
+      - name: Planejar URLs públicas alteradas para o IndexNow
+        id: indexnow-plan
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+        run: |
+          python3 scripts_admin/indexnow.py plan site --before "$BEFORE_SHA" --after "$AFTER_SHA" >> "$GITHUB_OUTPUT"
+
       - name: Upload Pages artifact
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v5
@@ -424,3 +437,35 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+      - name: Notificar IndexNow após publicação bem-sucedida
+        if: success() && needs.build.outputs.indexnow_payload != ''
+        continue-on-error: true
+        env:
+          INDEXNOW_PAYLOAD: ${{ needs.build.outputs.indexnow_payload }}
+        run: |
+          set -euo pipefail
+          KEY_URL="$(jq -er '.keyLocation' <<< "$INDEXNOW_PAYLOAD")"
+          EXPECTED_KEY="$(jq -er '.key' <<< "$INDEXNOW_PAYLOAD")"
+          URL_COUNT="$(jq -er '.urlList | length' <<< "$INDEXNOW_PAYLOAD")"
+          # Sem redirecionamentos: valida exclusivamente o arquivo publicado
+          # na raiz deste projeto Pages antes de qualquer notificação.
+          KEY_VALID=false
+          for attempt in 1 2 3 4; do
+            KEY_STATUS="$(curl --silent --show-error --proto '=https' --max-time 15 --output "$RUNNER_TEMP/indexnow-key.txt" --write-out '%{http_code}' "$KEY_URL")" || KEY_STATUS=000
+            if [ "$KEY_STATUS" = 200 ] && cmp -s "$RUNNER_TEMP/indexnow-key.txt" <(printf '%s' "$EXPECTED_KEY"); then
+              KEY_VALID=true
+              break
+            fi
+            if [ "$attempt" -lt 4 ]; then sleep 5; fi
+          done
+          if [ "$KEY_VALID" != true ]; then
+            echo "::warning::IndexNow não notificado: chave pública ainda indisponível ou divergente."
+            exit 1
+          fi
+          HTTP_STATUS="$(curl --silent --show-error --proto '=https' --max-time 30 --output "$RUNNER_TEMP/indexnow-response.txt" --write-out '%{http_code}' -H 'Content-Type: application/json; charset=utf-8' --data-binary "$INDEXNOW_PAYLOAD" https://api.indexnow.org/indexnow)"
+          case "$HTTP_STATUS" in
+            200) echo "IndexNow: HTTP 200; $URL_COUNT URL(s) recebida(s). Indexação não garantida." ;;
+            202) echo "IndexNow: HTTP 202; $URL_COUNT URL(s) recebida(s), validação da chave pendente." ;;
+            *) echo "::warning::IndexNow: recebimento não confirmado (HTTP $HTTP_STATUS). O deploy permanece publicado."; exit 1 ;;
+          esac
