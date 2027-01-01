@@ -71,6 +71,8 @@ REQUIRED = (
 )
 
 OPTIONAL = (
+    "zh",
+    "ar",
     "planos",
     "membros",
     ".nojekyll",
@@ -1709,6 +1711,47 @@ def write_translated_homes(site: Path) -> str:
     return ", ".join(report)
 
 
+def link_international_directories(site: Path) -> int:
+    """Add a visible international directory selector after generating the English home.
+
+    The three directories are equivalent to one another, not to the full PT/EN
+    home. Their reciprocal hreflang stays on the respective directory pages.
+    Use project-absolute links so they work with the English home <base>.
+    """
+    destinations = (
+        ("en/global/", "en", "English"),
+        ("zh/", "zh-Hans", "简体中文"),
+        ("ar/", "ar", "العربية"),
+    )
+    if not all((site / route / "index.html").is_file() for route, _, _ in destinations):
+        return 0
+    marker = '<!-- aldenirmed-international-directory:v1 -->'
+    count = 0
+    for relative, label in (("index.html", "Diretório internacional"), ("en/index.html", "International directory")):
+        page = site / relative
+        if not page.is_file():
+            continue
+        source = page.read_text(encoding="utf-8")
+        if marker in source:
+            continue
+        main = re.search(r"<main\b[^>]*>", source, re.I)
+        if main is None:
+            raise ValueError(f"Main element not found in {relative}.")
+        links = "".join(
+            f'<a class="chip" href="{PUBLIC_PATH_PREFIX}{route}" lang="{lang}" hreflang="{lang}">{name}</a>'
+            for route, lang, name in destinations
+        )
+        nav = (
+            f'{marker}<nav class="shell" aria-label="{label}" '
+            'style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-block:14px;">'
+            f'<strong>{label}:</strong>{links}</nav>'
+        )
+        source = source[:main.end()] + "\n" + nav + "\n" + source[main.end():]
+        page.write_text(source, encoding="utf-8")
+        count += 1
+    return count
+
+
 def write_search_discovery(root: Path, site: Path) -> tuple[int, int]:
     """Gera sitemap e robots a partir das rotas canônicas homologadas."""
 
@@ -2027,6 +2070,7 @@ def build(root: Path, site: Path) -> int:
     reading = inject_reading_modes(site)
     flow, trails = inject_site_flow(site)
     translated_homes = write_translated_homes(site)
+    international_navigation = link_international_directories(site)
     github_downloads = point_large_downloads_to_github(site)
     normalize_permissions(site)
     total = sum(path.stat().st_size for path in site.rglob("*") if path.is_file())
@@ -2039,6 +2083,7 @@ def build(root: Path, site: Path) -> int:
     print(f"🧭 Continuidade entre páginas em {flow} página(s); barra de volta em {trails}.")
     print(f"🗺️ Sitemap público gerado com {indexed_urls} URL(s) canônicas.")
     print(f"🌐 Home bilíngue: versão(ões) traduzida(s) gerada(s) a partir da home PT: {translated_homes}.")
+    print(f"🌐 Diretório internacional ligado em {international_navigation} home(s).")
     print(f"📦 Downloads grandes servidos pelo GitHub: {github_downloads} página(s) com link reescrito.")
     if analytics_config["enabled"]:
         print("📊 Métricas públicas habilitadas com contador de visitas registradas.")
