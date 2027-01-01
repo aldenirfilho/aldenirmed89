@@ -20,7 +20,9 @@ import stat
 import sys
 import unicodedata
 import zipfile
+from calendar import monthrange
 from collections import Counter
+from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path, PurePosixPath
 from typing import NamedTuple
@@ -198,6 +200,8 @@ LEGACY_BASE_URL = "https://aldenirfilho.github.io/antigravity-consultas/"
 LEGACY_REPOSITORY_URL = "https://github.com/aldenirfilho/antigravity-consultas"
 PUBLIC_HOST = "aldenirfilho.github.io"
 ANALYTICS_CONFIG_PATH = "data/site-analytics.json"
+CLINICAL_VALIDITY_PATH = "data/validade-clinica.json"
+CLINICAL_VALIDITY_MARKER = "validade-clinica-360x"
 PUBLIC_METADATA_MARKER = "antigravity-public-metadata:v1"
 READING_MODES_MARKER = "antigravity-reading-modes:v1"
 READING_MODES_SCRIPT = "assets/reading-modes/reading-modes.js"
@@ -1236,6 +1240,56 @@ def inject_editorial_attribution(site: Path) -> int:
     return updated
 
 
+def clinical_validity_text(page: dict, months_by_type: dict, today: date) -> str:
+    """Texto do aviso de validade. Sem data, revisor e fonte, não há validade."""
+
+    if not (page.get("revisado_em") and page.get("revisor") and page.get("fonte")):
+        return "Sem revisão médica registrada. Confira dose e conduta na diretriz vigente."
+    reviewed = date.fromisoformat(page["revisado_em"])
+    if reviewed > today:
+        raise ValueError(f"Revisão clínica com data futura: {page['path']}")
+    months = reviewed.month - 1 + months_by_type[page["tipo"]]
+    year, month = reviewed.year + months // 12, months % 12 + 1
+    until = date(year, month, min(reviewed.day, monthrange(year, month)[1]))
+    if until < today:
+        return f"Revisão vencida em {until:%d/%m/%Y}. Confira na diretriz vigente."
+    return f"Revisão médica de {reviewed:%d/%m/%Y}, válida até {until:%d/%m/%Y}."
+
+
+def inject_clinical_validity(root: Path, site: Path, today: date | None = None) -> int:
+    """Mostra, no topo das páginas clínicas registradas, a validade da revisão.
+
+    A injeção acontece somente no artefato público. O registro mora em
+    ``data/validade-clinica.json`` e só o médico responsável preenche a revisão.
+    """
+
+    registry_path = root / CLINICAL_VALIDITY_PATH
+    if not registry_path.is_file():
+        return 0
+    registry = _load_json_object(registry_path, "Registro de validade clínica")
+    updated = 0
+    for page in registry["paginas"]:
+        html_path = site / page["path"]
+        if not html_path.is_file():
+            continue
+        html = html_path.read_text(encoding="utf-8")
+        if CLINICAL_VALIDITY_MARKER in html:
+            continue
+        opening = re.search(r"<body\b[^>]*>", html, re.IGNORECASE)
+        if opening is None:
+            raise ValueError(f"Página clínica sem <body>: {page['path']}")
+        prefix = posixpath.relpath(".", start=posixpath.dirname(page["path"]) or ".")
+        text = clinical_validity_text(page, registry["meses_de_validade"], today or date.today())
+        block = (
+            f'\n<link rel="stylesheet" href="{prefix}/assets/clinical-validity.css">'
+            f'\n<aside class="{CLINICAL_VALIDITY_MARKER}" aria-label="Validade clínica">⏳ {html_lib.escape(text)} '
+            f'<a href="{html_lib.escape(registry["painel"])}">Ver a fila de revisão</a></aside>'
+        )
+        html_path.write_text(html[: opening.end()] + block + html[opening.end() :], encoding="utf-8")
+        updated += 1
+    return updated
+
+
 def load_site_analytics_config(root: Path) -> dict:
     """Valida a configuração pública sem aceitar credenciais ou URLs arbitrárias."""
 
@@ -2065,6 +2119,7 @@ def build(root: Path, site: Path) -> int:
     (site / ".nojekyll").touch(exist_ok=True)
     rebranded = migrate_public_identity(site)
     attributed = inject_editorial_attribution(site)
+    dated = inject_clinical_validity(root, site)
     enriched = inject_public_metadata(site, analytics_config)
     indexed_urls, _ = write_search_discovery(root, site)
     reading = inject_reading_modes(site)
@@ -2078,6 +2133,7 @@ def build(root: Path, site: Path) -> int:
     print(f"✅ Artefato montado: {count} arquivo(s), {total / 1024 / 1024:.1f} MiB.")
     print(f"✨ Identidade AldenirMed89 aplicada a {rebranded} página(s) HTML.")
     print(f"🛡️ Atribuição editorial aplicada a {attributed} página(s) HTML.")
+    print(f"⏳ Validade clínica mostrada em {dated} página(s) HTML.")
     print(f"🔎 Canonical e métricas preparados em {enriched} página(s) HTML.")
     print(f"📖 Modos de leitura (OpenDyslexic, Códice, Pergaminho) em {reading} página(s) HTML.")
     print(f"🧭 Continuidade entre páginas em {flow} página(s); barra de volta em {trails}.")
