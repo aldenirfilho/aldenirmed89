@@ -147,11 +147,28 @@ def read_json(path: Path, fallback):
         return fallback
 
 
+EDITORIAL_FIELDS = ("title", "description", "tags", "updatedAt")
+
+
+def load_file_metadata(module: Path) -> dict[str, dict]:
+    """Metadados editoriais opcionais por path; o arquivo físico segue sendo a fonte."""
+    raw = read_json(module / "data" / "metadados_arquivos.json", {})
+    files = raw.get("files", {}) if isinstance(raw, dict) else {}
+    if not isinstance(files, dict):
+        return {}
+    return {
+        path: {key: meta[key] for key in EDITORIAL_FIELDS if meta.get(key)}
+        for path, meta in files.items()
+        if isinstance(meta, dict)
+    }
+
+
 def scan_files(module: Path) -> list[dict]:
     public_dir = module / "public"
     items = []
     if not public_dir.exists():
         return items
+    metadata = load_file_metadata(module)
 
     for path in sorted(public_dir.rglob("*")):
         if not path.is_file() or path.name.startswith(".") or path.name.lower() == "readme.md":
@@ -178,6 +195,7 @@ def scan_files(module: Path) -> list[dict]:
                 "updatedAt": datetime.fromtimestamp(stat.st_mtime).isoformat(timespec="seconds"),
                 "tags": [fmt, ext.lstrip(".")],
                 "description": "Arquivo aprovado para publicação neste módulo.",
+                **metadata.get(rel, {}),
             }
         )
     return items

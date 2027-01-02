@@ -276,7 +276,8 @@ function openPreview(encodedPath, title, format, source) {
   frame.style.display = "block";
   body.style.display = "none";
 
-  if (source === "link") {
+  // Navegadores bloqueiam PDF em iframe com sandbox: abrir no leitor nativo.
+  if (source === "link" || format === "pdf") {
     window.open(href, "_blank", "noopener");
     return;
   }

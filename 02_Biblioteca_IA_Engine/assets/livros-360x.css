@@ -59,14 +59,20 @@
 .books360-amazon[hidden] { display: none; }
 .books360-note { margin-top: 1.2rem; color: #5c4e68; font-size: .82rem; }
 .books360 a:focus-visible, .books360 summary:focus-visible { outline: 3px solid #855400; outline-offset: 4px; }
+.apostilas360-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 860px; }
+.apostilas360 .books360-cover { aspect-ratio: 720 / 1018; }
+.apostilas360-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.apostilas360 .books360-note a { color: #43255f; font-weight: 700; }
 .books360-free { max-width: 900px; margin: 2rem auto 0; padding: 0 1rem; scroll-margin-top: 1rem; }
 .books360-free h2 { font-size: 1.35rem; margin-bottom: .6rem; }
 .books360-free p { line-height: 1.6; font-size: .94rem; }
 html.a11y-contrast .books360, html.a11y-contrast .books360-card { color: #fff; background: #000; border-color: #fff; }
 html.a11y-contrast .books360 :is(h2,h3,p,li,summary,span) { color: #fff; }
+html.a11y-contrast .apostilas360 .books360-note a { color: #ff0; }
 html.a11y-contrast .books360 :is(.books360-release,.books360-status,.books360-nav a,.books360-amazon) { color: #fff; background: #000; border-color: #fff; }
 @media (max-width: 800px) {
   .books360-grid { grid-template-columns: 1fr; }
+  .apostilas360-grid { max-width: none; }
   .books360-card { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
   .books360-cover { align-self: start; border-bottom: 0; }
   .books360-card-body { padding: 1rem; }
